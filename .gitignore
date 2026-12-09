@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+
+# Real panel images and snapshots hold codes and telephone numbers. Never commit them.
+/local/
+
+frontend/node_modules/
+frontend/build/
+frontend/.svelte-kit/
