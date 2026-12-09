@@ -193,7 +193,8 @@ try {
 		eq(await text('main h1'), 'Stato della centrale', 'heading');
 		await wait(`${$('[data-testid=connection] [data-value]')}?.textContent === '127.0.0.1'`);
 		eq(await text('[data-fact=link] [data-session]'), 'Sessione chiusa', 'the session starts closed');
-		eq(await text('[data-fact=write] b'), 'Bloccata', 'the write lock is on by default');
+		eq(await count('[data-action=lock], [data-lock], [data-fact=write]'), 0, 'the page has no write lock');
+		eq(await count('header [data-session]'), 0, 'the top bar says nothing while the session is closed');
 		const values = await texts('[data-testid=connection] [data-value]');
 		ok(values[2] === '******' && values[3] === '******', 'the two codes are masked');
 		ok(!(await tab.evaluate(`document.body.innerText.includes(${JSON.stringify(TECH)}) || document.body.innerText.includes(${JSON.stringify(REMOTE)})`)), 'the page text holds no real code');
@@ -213,16 +214,6 @@ try {
 		await tab.click('[data-action=test]');
 		await wait(`${$('[data-testid=test-result]')}?.textContent.includes('Collegamento riuscito')`);
 		ok(/firmware 6\.8/.test(await text('[data-testid=test-result]')), 'the connection test reports the firmware of the panel');
-
-		await tab.click('[data-action=lock]');
-		await wait(`${$('[data-lock=unlocked]')}`);
-		ok(/Sbloccata, \d+:\d\d/.test(await text('[data-lock=unlocked]')), 'the lock shows a countdown after Sblocca');
-		const first = await text('[data-lock=unlocked]');
-		await sleep(2300);
-		ok((await text('[data-lock=unlocked]')) !== first, 'the countdown moves');
-		await tab.click('[data-action=lock]');
-		await wait(`${$('[data-lock=locked]')}`);
-		ok(true, 'Blocca closes the lock again');
 
 		await tab.click('[data-action=verify]');
 		await wait(`${$('[data-fact=backup] .okv')}`, 20_000);
@@ -256,8 +247,9 @@ try {
 
 	await scenarioRun('first use', async () => {
 		await open(mounts.empty);
-		await waitSel('section.intro');
-		ok(await tab.evaluate(`document.body.innerText.includes('Leggi la centrale')`), 'the first-use screen asks for a first read');
+		await waitSel('[data-testid=first-read]');
+		eq(await text('[data-testid=first-read]'), 'Leggi la centrale', 'the first-use screen asks for a first read');
+		eq(await count('section.intro'), 0, 'the first-use screen has no introduction box');
 		eq(await count('aside.tl ol li.snap'), 0, 'the timeline holds no snapshot');
 	});
 
@@ -287,6 +279,11 @@ try {
 		await tab.navigate(mounts.slow.root + '#/leggi');
 		await waitSel('[data-op=done]');
 		ok(true, 'a finished read stays after a reload');
+		await tab.evaluate(`location.hash = '#/programmazione'`);
+		await wait(`${$('main h1')}?.textContent === 'Programmazione'`);
+		eq(await count('[data-op]'), 0, 'a finished read does not follow the owner to other pages');
+		await tab.evaluate(`location.hash = '#/leggi'`);
+		await waitSel('[data-op=done]');
 		await tab.click('[data-action=dismiss]');
 		await wait(`!${$('[data-op]')}`);
 		ok(true, 'the owner closes it');

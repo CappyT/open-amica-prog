@@ -111,9 +111,9 @@
 {#if app.schema && !section}
 	<section>
 		<div class="head"><div><h1>{t('prog.missing.title')}</h1></div></div>
-		<div class="panel empty">
+		<div class="empty">
 			<p>{t('prog.missing.text')}</p>
-			<a class="btn" href={resolve('/programmazione')}><Icon name="back" /> {t('nav.programming')}</a>
+			<a class="btn" href={resolve('/programmazione')}>{t('nav.programming')}</a>
 		</div>
 	</section>
 {:else if section && table}
@@ -133,10 +133,9 @@
 		</div>
 
 		{#if app.firstRun}
-			<div class="panel empty">
+			<div class="empty">
 				<b>{t('sections.empty.title')}</b>
-				<p>{t('sections.empty.text')}</p>
-				<a class="btn primary" href={resolve('/leggi')}><Icon name="download" /> {t('tl.empty.action')}</a>
+				<a class="btn primary" href={resolve('/leggi')}>{t('tl.empty.action')}</a>
 			</div>
 		{:else}
 			<div class="ztools">
@@ -147,7 +146,7 @@
 				{/if}
 				{#if table.count > 1}
 					<label class="find">
-						<span class="sr">{t('prog.search')}</span><Icon name="search" />
+						<span class="sr">{t('prog.search')}</span>
 						<input type="search" placeholder={t('prog.search.placeholder')} bind:value={query} />
 					</label>
 				{/if}
@@ -155,7 +154,7 @@
 
 			{#if isZones}
 				<details class="explain">
-					<summary><Icon name="info" /> {t('matrix.explain.title')}</summary>
+					<summary>{t('matrix.explain.title')}</summary>
 					<dl>
 						{#each ['instant', 'delayed', 'follow', 'always'] as k (k)}
 							<div><dt>{t(`matrix.explain.${k}` as Key)}</dt><dd>{t(`matrix.explain.${k}.text` as Key)}</dd></div>
@@ -173,7 +172,7 @@
 							<ZoneMatrix {matrix} {typeParam} {areaNames} {locale} {query} selected={selected} href={(i) => link(i)} />
 						{:else}
 							{#if items.length === 0}
-								<div class="panel empty"><p>{t('prog.list.empty')}</p></div>
+								<p class="empty">{t('prog.list.empty')}</p>
 							{:else}
 								<ul class="panel el" data-testid="elements">
 									{#each items as item (item.i)}
@@ -216,6 +215,6 @@
 				</div>
 			{/if}
 		{/if}
-		{#if error}<p class="panel warnbox" role="alert">{error}</p>{/if}
+		{#if error}<p class="warnbox" role="alert">{error}</p>{/if}
 	</section>
 {/if}

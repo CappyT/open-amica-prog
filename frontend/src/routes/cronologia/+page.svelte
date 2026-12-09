@@ -3,7 +3,6 @@
 	import { resolve } from '$app/paths';
 	import { api, ApiError } from '#lib/api.ts';
 	import { app } from '#lib/app.svelte.ts';
-	import Icon from '#lib/Icon.svelte';
 	import { t } from '#lib/i18n.svelte.ts';
 
 	let files = $state<FileList | null>(null);
@@ -35,22 +34,16 @@
 	<div class="head">
 		<div>
 			<h1>{t('history.title')}</h1>
-			<p>{t('history.lead')}</p>
 		</div>
-		<a class="btn primary" href={resolve('/leggi')}><Icon name="download" /> {t('tl.empty.action')}</a>
+		<a class="btn primary" href={resolve('/leggi')}>{t('tl.empty.action')}</a>
 	</div>
 
 	{#if app.firstRun}
-		<div class="panel empty">
-			<b>{t('backup.empty.title')}</b>
-			<p>{t('backup.empty.text')}</p>
-		</div>
-	{:else if app.snapshotsLoaded}
-		<p class="panel empty plainp">{t('history.pick')}</p>
+		<p class="empty"><b>{t('backup.empty.title')}</b></p>
 	{/if}
 
 	{#if app.problems.length > 0}
-		<section class="panel warnbox" data-testid="problems">
+		<section class="warnbox" data-testid="problems">
 			<b>{t('history.problems')}</b>
 			<ul>
 				{#each app.problems as p (p.name)}<li><span class="mono">{p.name}</span> {p.reason}</li>{/each}
@@ -59,15 +52,14 @@
 	{/if}
 
 	<h2>{t('import.title')}</h2>
-	<form class="panel readform" onsubmit={importFile}>
-		<p class="dim">{t('import.text')}</p>
+	<form class="readform" onsubmit={importFile}>
 		<label class="fl" for="import-file">{t('import.file')}</label>
 		<input id="import-file" type="file" accept=".oapimg" bind:files />
 		<label class="fl" for="import-note">{t('read.note')}</label>
 		<input id="import-note" type="text" maxlength="1000" bind:value={note} autocomplete="off" />
 		{#if error}<p class="errline" role="alert">{error}</p>{/if}
 		<div class="acts">
-			<button class="btn" type="submit" data-action="import" disabled={busy || !files?.length}><Icon name="upload" /> {t('import.action')}</button>
+			<button class="btn" type="submit" data-action="import" disabled={busy || !files?.length}>{t('import.action')}</button>
 		</div>
 	</form>
 </section>

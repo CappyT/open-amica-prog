@@ -18,12 +18,19 @@ export function stepLabel(kind: OperationKind, step: StepId): Key {
 	return step === 'connection' ? 'op.step.connection' : 'op.step.close';
 }
 
-/** Whether the page shows the operation in the panel: always while it runs, until dismissed after. */
-export function panelVisible(op: Operation | null, dismissed: string | null): boolean {
+/** The routes where a finished read or comparison shows its result: where the owner starts one. */
+const RESULT_ROUTES = ['/', '/leggi'];
+
+/**
+ * Whether the page shows the operation in the panel: always while it runs. A failure stays on every
+ * page until dismissed. A result shows only where the owner starts the operation.
+ */
+export function panelVisible(op: Operation | null, dismissed: string | null, route = '/'): boolean {
 	if (!op) return false;
 	if (op.state === 'running') return true;
 	// A finished connection test shows its result in the status screen.
-	return op.kind !== 'test' && op.id !== dismissed;
+	if (op.kind === 'test' || op.id === dismissed) return false;
+	return op.state === 'failed' || RESULT_ROUTES.includes(route);
 }
 
 /** The percentage of read blocks that are done, 0 to 100. */

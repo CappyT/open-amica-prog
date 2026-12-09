@@ -14,16 +14,14 @@
 	<div class="tl-in">
 		<div class="tlh">
 			<h2>{t('tl.title')}</h2>
-			{#if !app.firstRun}<a class="btn sm primary" href={resolve('/leggi')}><Icon name="download" /> {t('tl.read')}</a>{/if}
+			{#if !app.firstRun}<a class="btn sm" href={resolve('/leggi')}>{t('tl.read')}</a>{/if}
 		</div>
 		{#if app.firstRun}
 			<div class="tl-empty">
 				<b>{t('tl.empty.title')}</b>
-				<p>{t('tl.empty.text')}</p>
-				<a class="btn sm primary" href={resolve('/leggi')}><Icon name="download" /> {t('tl.empty.action')}</a>
+				<a class="btn sm" href={resolve('/leggi')}>{t('tl.empty.action')}</a>
 			</div>
 		{:else if app.snapshotsLoaded}
-			<p class="tl-note">{t('tl.note')}</p>
 			<ol>
 				<li class="pend">
 					<span class="inert">

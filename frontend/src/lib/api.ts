@@ -101,10 +101,5 @@ export const api = {
 		call<SnapshotValues>(`api/snapshots/${encodeURIComponent(id)}/values`, { query: show(codes) }),
 	diff: (from: string, to: string, codes = false) =>
 		call<DiffResponse>('api/diff', { query: { from, to, ...show(codes) } }),
-	schema: () => call<Schema>('api/schema'),
-	setWriteLock: (unlocked: boolean) =>
-		call<{ locked: boolean; expires_at: string | null; expires_in: number | null }>('api/write-lock', {
-			method: 'POST',
-			json: { unlocked }
-		})
+	schema: () => call<Schema>('api/schema')
 };

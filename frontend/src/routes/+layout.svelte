@@ -3,7 +3,6 @@
 	import '../app.css';
 	import { app } from '#lib/app.svelte.ts';
 	import Guide from '#lib/Guide.svelte';
-	import Icon from '#lib/Icon.svelte';
 	import { t } from '#lib/i18n.svelte.ts';
 	import OperationPanel from '#lib/OperationPanel.svelte';
 	import { prefs } from '#lib/prefs.svelte.ts';
@@ -28,9 +27,8 @@
 <Guide />
 {#if app.offline}
 	<div class="offline" role="alert" data-testid="offline">
-		<Icon name="unplug" />
 		<span><b>{t('offline.title')}</b> {t('offline.text')}</span>
-		<button class="btn sm" onclick={() => app.refresh()}><Icon name="refresh" /> {t('offline.retry')}</button>
+		<button class="btn sm" onclick={() => app.refresh()}>{t('offline.retry')}</button>
 	</div>
 {/if}
 <div class="frame" class:show-tl={page.route.id === '/cronologia'}>

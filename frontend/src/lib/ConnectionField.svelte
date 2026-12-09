@@ -1,5 +1,4 @@
 <script lang="ts">
-	import Icon from './Icon.svelte';
 	import { t, type Key } from './i18n.svelte.ts';
 
 	let {
@@ -26,7 +25,7 @@
 		<summary>
 			<span class="pl">{t(`conn.${id}.label` as Key)}</span>
 			<span class="vt">{t(`conn.${id}.term` as Key)}</span>
-			<span class="hi"><Icon name="info" /><span class="sr">{t('action.explain')}</span></span>
+			<span class="sr">{t('action.explain')}</span>
 		</summary>
 		<dl class="hb">
 			{#each parts[id] ?? [] as part (part)}

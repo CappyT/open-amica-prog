@@ -59,7 +59,7 @@
 		<tbody>
 			{#each rows as zone (zone.index)}
 				<tr aria-current={selected === zone.index ? 'true' : undefined} data-zone={zone.index}>
-					<td class="n mono">{String(zone.number).padStart(2, '0')}</td>
+					<td class="n">{String(zone.number).padStart(2, '0')}</td>
 					<th scope="row"><a href={href(zone.index)}>{zone.name || t('matrix.unnamed', { n: zone.number })}</a></th>
 					<td class="ty"><span class="pl">{typeNames(zone.zoneType).main}</span>{#if typeNames(zone.zoneType).term}<span class="vt">{typeNames(zone.zoneType).term}</span>{/if}</td>
 					{#each matrix.columns as a (a)}
@@ -69,15 +69,14 @@
 						</td>
 					{/each}
 					<td class="chips">
-						{#each zone.areas as a (a)}<span class="chip2">{areaName(a)}</span>{/each}
-						{#if zone.areas.length === 0}<span class="chip2 warnchip">{t('matrix.noarea')}</span>{/if}
+						{#if zone.areas.length === 0}<span class="warnchip">{t('matrix.noarea')}</span>{:else}{zone.areas.map(areaName).join(', ')}{/if}
 					</td>
 					<td class="sir"><span class="lab">{t('matrix.sirens')}</span> <span>{zone.siren ? t('value.yes') : t('value.no')}</span></td>
 				</tr>
 			{/each}
 			{#if matrix.unused > 0 && !query.trim()}
 				<tr class="unused">
-					<td class="n mono">{unusedFrom}-{unusedFrom + matrix.unused - 1}</td>
+					<td class="n">{unusedFrom}-{unusedFrom + matrix.unused - 1}</td>
 					<th scope="row" colspan={matrix.columns.length + 3}>{t('matrix.unused', { n: matrix.unused })}</th>
 				</tr>
 			{/if}

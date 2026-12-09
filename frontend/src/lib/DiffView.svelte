@@ -61,20 +61,20 @@
 
 <div class="diffview" data-testid="diff">
 	{#if diff.identical}
-		<p class="panel okbox" data-testid="diff-identical"><b class="okv"><Icon name="check" /> {t('diff.identical')}</b></p>
+		<p class="okbox" data-testid="diff-identical"><b class="okv"><Icon name="check" /> {t('diff.identical')}</b></p>
 	{:else}
 		<div class="diffsum">
 			<p data-testid="diff-summary">
 				{t('diff.summary', { n: diff.changes.length, s: groups.length })}
-				{#if dangerous > 0}<b class="warnv"><Icon name="warning" /> {t('diff.dangerCount', { n: dangerous })}</b>{/if}
+				{#if dangerous > 0}<b class="warnv">{t('diff.dangerCount', { n: dangerous })}</b>{/if}
 			</p>
 			{#if hasSensitive}
 				<button class="btn sm" aria-pressed={revealed} onclick={onreveal}>{revealed ? t('diff.hideCodes') : t('diff.showCodes')}</button>
 			{/if}
 		</div>
 		<p class="legend">
-			<span class="ln del"><span class="sg" aria-hidden="true">-</span>{minus}</span>
-			<span class="ln add"><span class="sg" aria-hidden="true">+</span>{plus}</span>
+			<span class="ln del"><span class="sg" aria-hidden="true">-</span><span>{minus}</span></span>
+			<span class="ln add"><span class="sg" aria-hidden="true">+</span><span>{plus}</span></span>
 		</p>
 		{#each groups as group (group.section)}
 			<h2>{sectionName(group.section)}</h2>
@@ -88,13 +88,17 @@
 						{@const before = show(change, 'old')}
 						{@const after = show(change, 'new')}
 						{@const why = practice(change)}
+						<div class="chg">
 						<div class="par"><span class="pl">{pn.main}</span>{#if pn.term}<span class="vt">{pn.term}</span>{/if}</div>
-						<div class="ln del"><span class="sg" aria-hidden="true">-</span><span class="sr">{minus}: </span>{before.main}{#if before.term}<span class="vt">{before.term}</span>{/if}</div>
-						<div class="ln add"><span class="sg" aria-hidden="true">+</span><span class="sr">{plus}: </span>{after.main}{#if after.term}<span class="vt">{after.term}</span>{/if}</div>
-						{#if !change.new_applies || !change.old_applies}<p class="hint pad">{t('diff.inactive')}</p>{/if}
+						<div class="lines">
+							<div class="ln del"><span class="sg" aria-hidden="true">-</span><span class="sr">{minus}: </span><span><span class="val">{before.main}</span>{#if before.term}<span class="vt">{before.term}</span>{/if}</span></div>
+							<div class="ln add"><span class="sg" aria-hidden="true">+</span><span class="sr">{plus}: </span><span><span class="val">{after.main}</span>{#if after.term}<span class="vt">{after.term}</span>{/if}</span></div>
+						</div>
+						{#if !change.new_applies || !change.old_applies}<p class="hint">{t('diff.inactive')}</p>{/if}
 						{#if why}
 							<details class="why"><summary>{t('help.practice')}</summary><p>{why}</p></details>
 						{/if}
+						</div>
 					{/each}
 					{#each rules as rule (rule)}
 						<div class="danger" role="note" data-rule={rule}>
@@ -111,7 +115,7 @@
 	{/if}
 
 	{#if diff.unmodelled.length > 0}
-		<section class="panel unmod" data-testid="unmodelled">
+		<section class="unmod" data-testid="unmodelled">
 			<h2>{t('diff.unmodelled.title')}</h2>
 			<p>{t('diff.unmodelled.text', { n: diff.unmodelled.length })}</p>
 			<ul class="mono">

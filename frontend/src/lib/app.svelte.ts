@@ -58,16 +58,6 @@ class AppState {
 	get busy() {
 		return this.status?.session.busy ?? this.operation?.busy ?? null;
 	}
-	/** Seconds until the write lock closes again, or null while it is locked. */
-	get lockRemaining(): number | null {
-		const lock = this.status?.write_lock;
-		if (!lock || lock.locked || lock.expires_in === null) return null;
-		const left = lock.expires_in - (this.now - this.statusAt) / 1000;
-		return left > 0 ? left : null;
-	}
-	get writeLocked(): boolean {
-		return this.lockRemaining === null;
-	}
 	/** Seconds until the next busy attempt. */
 	get busyRemaining(): number | null {
 		const left = this.busy?.next_retry_in;
@@ -196,13 +186,6 @@ class AppState {
 	async cancel(): Promise<void> {
 		await api.cancel();
 		await this.refresh();
-	}
-
-	async setWriteLock(unlocked: boolean): Promise<void> {
-		const lock = await api.setWriteLock(unlocked);
-		if (this.status) this.status = { ...this.status, write_lock: lock };
-		this.statusAt = Date.now();
-		this.now = this.statusAt;
 	}
 
 	/** The schema never changes while the app runs: load it once. */

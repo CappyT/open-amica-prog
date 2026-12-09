@@ -16,6 +16,13 @@ describe('panelVisible', () => {
 		expect(panelVisible(op({ state: 'failed' }), 'o1')).toBe(false);
 		expect(panelVisible(op({ state: 'failed' }), 'other')).toBe(true);
 	});
+	it('shows a result only where the owner starts an operation', () => {
+		expect(panelVisible(op({ state: 'done' }), null, '/leggi')).toBe(true);
+		expect(panelVisible(op({ state: 'done' }), null, '/')).toBe(true);
+		expect(panelVisible(op({ state: 'done' }), null, '/programmazione')).toBe(false);
+		expect(panelVisible(op({ state: 'cancelled' }), null, '/cronologia/[id]')).toBe(false);
+		expect(panelVisible(op({ state: 'failed' }), null, '/programmazione')).toBe(true);
+	});
 	it('leaves a finished connection test to the status screen', () => {
 		expect(panelVisible(op({ state: 'done', kind: 'test' }), null)).toBe(false);
 		expect(panelVisible(op({ state: 'failed', kind: 'test' }), null)).toBe(false);
@@ -48,7 +55,7 @@ describe('stepLabel and blockPercent', () => {
 describe('pollDelay', () => {
 	const status = (over: Partial<Status>): Status => ({
 		configured: true, session: { state: 'closed', busy: null, error: null }, operation: null,
-		write_lock: { locked: true, expires_at: null, expires_in: null }, last_snapshot: null, ...over
+		last_snapshot: null, ...over
 	});
 	it('polls fast during an operation and slow when idle', () => {
 		expect(pollDelay(status({ operation: op({}) }))).toBeLessThan(1000);

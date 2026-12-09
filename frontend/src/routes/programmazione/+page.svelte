@@ -4,7 +4,6 @@
 	import { resolve } from '$app/paths';
 	import { app } from '#lib/app.svelte.ts';
 	import { routeQuery } from '#lib/query.ts';
-	import Icon from '#lib/Icon.svelte';
 	import { t } from '#lib/i18n.svelte.ts';
 	import SectionList from '#lib/SectionList.svelte';
 	import SnapshotPicker from '#lib/SnapshotPicker.svelte';
@@ -31,19 +30,16 @@
 	<div class="head">
 		<div>
 			<h1>{t('prog.title')}</h1>
-			<p>{t('prog.lead')}</p>
 		</div>
 		<SnapshotPicker value={snapshotId} onchange={(id) => goto(resolve('/programmazione') + `?s=${encodeURIComponent(id)}`, { replace: true, reset: false })} />
 	</div>
 	{#if app.firstRun}
-		<div class="panel empty">
+		<div class="empty">
 			<b>{t('sections.empty.title')}</b>
-			<p>{t('sections.empty.text')}</p>
-			<a class="btn primary" href={resolve('/leggi')}><Icon name="download" /> {t('tl.empty.action')}</a>
+			<a class="btn primary" href={resolve('/leggi')}>{t('tl.empty.action')}</a>
 		</div>
 	{:else if app.schema}
 		<SectionList index={app.schema} {values} snapshot={chosen} />
-		<p class="lockhint">{t('prog.readonly')}</p>
 	{/if}
-	{#if error}<p class="panel warnbox" role="alert">{error}</p>{/if}
+	{#if error}<p class="warnbox" role="alert">{error}</p>{/if}
 </section>

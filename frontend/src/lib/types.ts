@@ -95,7 +95,6 @@ export interface Status {
 	configured: boolean;
 	session: { state: SessionStateId; busy: BusyInfo | null; error: Failure | null };
 	operation: Operation | null;
-	write_lock: { locked: boolean; expires_at: string | null; expires_in: number | null };
 	last_snapshot: { id: string; created_at: string; kind: 'manual' | 'automatic' } | null;
 }
 

@@ -1,14 +1,14 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { app } from './app.svelte.ts';
 	import { countdown } from './format.ts';
-	import Icon from './Icon.svelte';
 	import { t, type Key } from './i18n.svelte.ts';
 	import { blockPercent, errorKeys, panelVisible, stepLabel } from './operation.ts';
 	import type { Operation } from './types.ts';
 
 	const op = $derived(app.operation);
-	const visible = $derived(panelVisible(op, app.dismissed));
+	const visible = $derived(panelVisible(op, app.dismissed, page.route.id ?? '/'));
 	const busy = $derived(op?.state === 'running' && op.busy !== null);
 	const remaining = $derived(app.busyRemaining);
 	let cancelError = $state<string | null>(null);
@@ -30,13 +30,11 @@
 
 {#if op && visible}
 	{@const failed = op.state === 'failed'}
-	<div class="op" class:bad={failed} data-op={op.state} data-kind={op.kind} role={failed ? 'alert' : 'status'}>
+	{@const running = op.state === 'running'}
+	<div class="op" class:bad={failed} class:quiet={!running && !failed} data-op={op.state} data-kind={op.kind} role={failed ? 'alert' : 'status'}>
 		<div class="op-head">
-			<strong>
-				<Icon name={failed ? 'octagon' : busy ? 'ban' : op.state === 'done' ? 'check' : op.state === 'cancelled' ? 'close' : 'activity'} />
-				{t(title(op, busy))}
-			</strong>
-			{#if op.state === 'running'}
+			<strong>{t(title(op, busy))}</strong>
+			{#if running}
 				<button class="btn sm" data-action="cancel" onclick={cancel}>{t('action.cancel')}</button>
 			{:else}
 				<button class="btn sm" data-action="dismiss" onclick={() => app.dismiss(op)}>{t(failed ? 'action.understood' : 'action.close')}</button>
@@ -80,15 +78,17 @@
 		{/if}
 		{#if cancelError}<p class="code" role="alert">{cancelError}</p>{/if}
 
-		<ol class="track" aria-label={t('op.steps')}>
-			{#each op.steps as step (step.id)}
-				<li class={step.state === 'active' ? 'now' : step.state} data-step={step.id} data-state={step.state}>
-					{t(stepLabel(op.kind, step.id))}
-					{#if step.state !== 'pending'}<span class="st">{t(`op.state.${step.state}` as Key)}</span>{/if}
-				</li>
-			{/each}
-		</ol>
-		{#if op.blocks.total > 0 && op.steps.some((s) => s.id === 'read' && s.state !== 'pending')}
+		{#if running || failed}
+			<ol class="track" aria-label={t('op.steps')}>
+				{#each op.steps as step (step.id)}
+					<li class={step.state === 'active' ? 'now' : step.state} data-step={step.id} data-state={step.state}>
+						{t(stepLabel(op.kind, step.id))}
+						{#if step.state !== 'pending'}<span class="st">{t(`op.state.${step.state}` as Key)}</span>{/if}
+					</li>
+				{/each}
+			</ol>
+		{/if}
+		{#if running && op.blocks.total > 0 && op.steps.some((s) => s.id === 'read' && s.state !== 'pending')}
 			{@const pct = blockPercent(op.blocks.done, op.blocks.total)}
 			<div class="prog">
 				<progress max={op.blocks.total} value={op.blocks.done} aria-label={t('op.blocks.label')}></progress>

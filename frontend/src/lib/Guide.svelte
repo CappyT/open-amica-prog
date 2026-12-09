@@ -1,5 +1,4 @@
 <script lang="ts">
-	import Icon from './Icon.svelte';
 	import { t, type Key } from './i18n.svelte.ts';
 	import { SESSION, SESSION_STATES } from './session.ts';
 	import SessionState from './SessionState.svelte';
@@ -11,13 +10,13 @@
 <div id="guida" class="gpanel" popover aria-labelledby="guida-title">
 	<div class="ghead">
 		<h2 id="guida-title">{t('guide.title')}</h2>
-		<button class="btn sm" popovertarget="guida" popovertargetaction="hide"><Icon name="close" /> {t('action.close')}</button>
+		<button class="btn sm" popovertarget="guida" popovertargetaction="hide">{t('action.close')}</button>
 	</div>
-	<ol class="how">
+	<dl class="gloss">
 		{#each steps as n (n)}
-			<li><b>{t(`guide.step${n}.name` as Key)}</b><span>{t(`guide.step${n}.text` as Key)}</span></li>
+			<div><dt>{t(`guide.step${n}.name` as Key)}</dt><dd>{t(`guide.step${n}.text` as Key)}</dd></div>
 		{/each}
-	</ol>
+	</dl>
 	<h3>{t('guide.terms.title')}</h3>
 	<dl class="gloss">
 		{#each GUIDE_TERMS as term (term)}
@@ -31,5 +30,5 @@
 		{/each}
 	</ul>
 	<h3>{t('guide.labels.title')}</h3>
-	<p class="now">{t('guide.labels.text')}</p>
+	<p class="dim">{t('guide.labels.text')}</p>
 </div>

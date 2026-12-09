@@ -128,9 +128,9 @@
 {#if !snapshot}
 	<section>
 		<div class="head"><div><h1>{t('snap.missing.title')}</h1></div></div>
-		<div class="panel empty">
+		<div class="empty">
 			<p>{app.snapshotsLoaded ? t('snap.missing.text', { id }) : t('snap.loading')}</p>
-			<a class="btn" href={resolve('/cronologia')}><Icon name="back" /> {t('nav.history')}</a>
+			<a class="btn" href={resolve('/cronologia')}>{t('nav.history')}</a>
 		</div>
 	</section>
 {:else}
@@ -139,18 +139,17 @@
 			<div>
 				<a class="btn sm backlink wide-hide" href={resolve('/cronologia')}><Icon name="back" /> {t('nav.history')}</a>
 				<h1>{t('snap.title', { when: when(snapshot.created_at) })}</h1>
-				<p>{t('snap.lead')}</p>
 			</div>
 			<div class="acts">
-				<a class="btn" href={resolve('/programmazione') + `?s=${snapshot.id}`}><Icon name="file" /> {t('snap.open')}</a>
-				<button class="btn" data-action="export" aria-expanded={exporting} onclick={() => ((exporting = !exporting), (deleting = false))}><Icon name="download" /> {t('snap.export')}</button>
-				<button class="btn" data-action="delete" aria-expanded={deleting} onclick={() => ((deleting = !deleting), (exporting = false))}><Icon name="trash" /> {t('snap.delete')}</button>
+				<a class="btn" href={resolve('/programmazione') + `?s=${snapshot.id}`}>{t('snap.open')}</a>
+				<button class="btn" data-action="export" aria-expanded={exporting} onclick={() => ((exporting = !exporting), (deleting = false))}>{t('snap.export')}</button>
+				<button class="btn" data-action="delete" aria-expanded={deleting} onclick={() => ((deleting = !deleting), (exporting = false))}>{t('snap.delete')}</button>
 			</div>
 		</div>
 
 		{#if exporting}
-			<div class="panel warnbox" role="group" aria-label={t('snap.export')} data-testid="export-warning">
-				<p><b><Icon name="warning" /> {t('snap.export.warn.title')}</b></p>
+			<div class="warnbox" role="group" aria-label={t('snap.export')} data-testid="export-warning">
+				<p><b>{t('snap.export.warn.title')}</b></p>
 				<p>{t('snap.export.warn.text')}</p>
 				<div class="acts">
 					<a class="btn primary" data-action="export-download" href={api.exportUrl(snapshot.id)} download>{t('snap.export.go')}</a>
@@ -159,16 +158,16 @@
 			</div>
 		{/if}
 		{#if deleting}
-			<div class="panel warnbox" role="group" aria-label={t('snap.delete')} data-testid="delete-confirm">
+			<div class="warnbox" role="group" aria-label={t('snap.delete')} data-testid="delete-confirm">
 				<p><b>{t('snap.delete.title', { id: snapshot.id })}</b></p>
 				<p>{t('snap.delete.text')}</p>
 				<div class="acts">
-					<button class="btn danger" data-action="delete-confirm" onclick={remove}><Icon name="trash" /> {t('snap.delete.go')}</button>
+					<button class="btn danger" data-action="delete-confirm" onclick={remove}>{t('snap.delete.go')}</button>
 					<button class="btn" onclick={() => (deleting = false)}>{t('action.cancel')}</button>
 				</div>
 			</div>
 		{/if}
-		{#if actionError}<p class="panel warnbox" role="alert">{actionError}</p>{/if}
+		{#if actionError}<p class="warnbox" role="alert">{actionError}</p>{/if}
 
 		<dl class="panel meta">
 			<div><dt>{t('snap.meta.at')}</dt><dd>{when(snapshot.created_at)}</dd></div>
@@ -177,18 +176,18 @@
 			<div><dt>{t('snap.meta.id')}</dt><dd class="mono">{snapshot.id}</dd></div>
 		</dl>
 
-		<form class="panel readform" onsubmit={saveNote}>
+		<form class="readform" onsubmit={saveNote}>
 			<label class="fl" for="snap-note">{t('snap.meta.note')}</label>
 			<div class="noterow">
 				<input id="snap-note" type="text" maxlength="1000" bind:value={noteDraft} autocomplete="off" />
-				<button class="btn" type="submit" data-action="note-save" disabled={noteDraft.trim() === snapshot.note}><Icon name="pencil" /> {t('action.save')}</button>
+				<button class="btn" type="submit" data-action="note-save" disabled={noteDraft.trim() === snapshot.note}>{t('action.save')}</button>
 			</div>
 			{#if noteSaved}<p class="okv" role="status"><Icon name="check" /> {t('snap.note.saved')}</p>{/if}
 			{#if noteError}<p class="errline" role="alert">{noteError}</p>{/if}
 		</form>
 
 		<h2>{t('snap.compare.title')}</h2>
-		<div class="panel readform">
+		<div class="readform">
 			<label class="fl" for="compare-with">{t('snap.compare.with')}</label>
 			<select id="compare-with" value={vs} onchange={(e) => compareWith(e.currentTarget.value)}>
 				<option value="">{t('snap.compare.none')}</option>
@@ -200,9 +199,9 @@
 		</div>
 
 		{#if vs === 'panel' && !verifyDiff}
-			<div class="panel empty" data-testid="verify-needed">
+			<div class="empty" data-testid="verify-needed">
 				<p>{t('snap.compare.panelNeeds')}</p>
-				<button class="btn primary" data-action="verify" disabled={!app.configured || app.running} onclick={verify}><Icon name="compare" /> {t('snap.compare.panelGo')}</button>
+				<button class="btn primary" data-action="verify" disabled={!app.configured || app.running} onclick={verify}>{t('snap.compare.panelGo')}</button>
 			</div>
 		{:else if shownDiff && index}
 			<DiffView
@@ -215,7 +214,7 @@
 				onreveal={() => (revealed = !revealed)}
 			/>
 		{:else if diffError}
-			<p class="panel warnbox" role="alert">{diffError}</p>
+			<p class="warnbox" role="alert">{diffError}</p>
 		{/if}
 	</section>
 {/if}

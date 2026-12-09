@@ -7,14 +7,7 @@
 	const info = $derived(SESSION[state]);
 </script>
 
-{#if chip}
-	<span class="chip" class:warn={info.tone === 'warn'} class:bad={info.tone === 'bad'} data-session={state}>
-		<Icon name={info.icon} />
-		<span>{t(info.label)}</span>
-	</span>
-{:else}
-	<b class="sessword" class:warn={info.tone === 'warn'} class:bad={info.tone === 'bad'} data-session={state}>
-		<Icon name={info.icon} />
-		{t(info.label)}
-	</b>
-{/if}
+<b class={chip ? 'chip' : 'sessword'} class:warn={info.tone === 'warn'} class:bad={info.tone === 'bad'} data-session={state}>
+	<Icon name={info.icon} />
+	{t(info.label)}
+</b>

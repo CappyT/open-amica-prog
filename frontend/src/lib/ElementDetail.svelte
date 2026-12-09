@@ -41,8 +41,8 @@
 	<div class="dhead">
 		<a class="btn sm backlink" href={backHref}><Icon name="back" /> {backLabel}</a>
 		<h2>
-			<span class="mono dim">{index + 1}</span>
-			{name || (table.count === 1 ? tableName : tableName)}
+			<span class="dim">{index + 1}</span>
+			{name || tableName}
 			{#if !name && table.count > 1}<span class="vt">{tableName}</span>{/if}
 		</h2>
 	</div>
@@ -56,7 +56,7 @@
 			<summary>
 				<Icon name="chevron" />
 				<b>{t('adv.title')}</b>
-				<span>{t('adv.count', { n: advancedCount })} {t('adv.hint')}</span>
+				<span>{t('adv.count', { n: advancedCount })}</span>
 			</summary>
 			{#each groups as [raw, params] (raw)}
 				<section class="fg">

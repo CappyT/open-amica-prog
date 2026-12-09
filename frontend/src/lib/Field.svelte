@@ -34,7 +34,7 @@
 			<summary>
 				<span class="pl">{names.main}</span>
 				{#if names.term}<span class="vt">{names.term}</span>{/if}
-				<span class="hi"><Icon name="info" /><span class="sr">{t('action.explain')}</span></span>
+				<span class="sr">{t('action.explain')}</span>
 			</summary>
 			<dl class="hb">
 				{#each parts as part (part.id)}
@@ -66,7 +66,7 @@
 				{/each}
 			</ul>
 		{:else}
-			<span class="vv" class:mono={param.kind !== 'enum' && param.kind !== 'bool'} class:dim={shown.empty} data-value>{shown.main}</span>
+			<span class="vv" class:mono={param.kind === 'digits' || param.sensitive} class:dim={shown.empty} data-value>{shown.main}</span>
 		{/if}
 		{#if shown.term}<span class="vt">{shown.term}</span>{/if}
 		{#if param.sensitive && value !== '' && value !== null}
