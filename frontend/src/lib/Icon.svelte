@@ -19,7 +19,14 @@
 		diff: ['M5 9h14', 'M5 15h14', 'M9 4l-2 16', 'M17 4l-2 16'],
 		activity: ['M3 12h4l3-7 4 14 3-7h4'],
 		file: ['M7 3h7l4 4v14H7z', 'M14 3v4h4'],
-		pending: ['M12 20V9', 'M7 13l5-5 5 5', 'M5 4h14']
+		pending: ['M12 20V9', 'M7 13l5-5 5 5', 'M5 4h14'],
+		octagon: ['M8 3h8l5 5v8l-5 5H8l-5-5V8z', 'M9.5 9.5l5 5', 'M14.5 9.5l-5 5'],
+		trash: ['M5 7h14', 'M10 7V4h4v3', 'M7 7l1 13h8l1-13', 'M10 11v6', 'M14 11v6'],
+		pencil: ['M4 20l1-4L16 5l3 3L8 19z', 'M14 7l3 3'],
+		upload: ['M12 16V5', 'M7 9l5-5 5 5', 'M5 20h14'],
+		back: ['M15 6l-6 6 6 6'],
+		search: ['M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12z', 'M16 16l4 4'],
+		refresh: ['M20 11a8 8 0 0 0-14-4', 'M5 3v4h4', 'M4 13a8 8 0 0 0 14 4', 'M19 21v-4h-4']
 	} as const;
 	export type IconName = keyof typeof paths;
 </script>

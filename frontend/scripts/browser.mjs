@@ -71,6 +71,7 @@ export async function launch({ chrome = findChrome(), width = 1280, height = 900
 	await call('Runtime.enable');
 	await call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
 
+	let size = { w: width, h: height, mobile: false };
 	const page = {
 		call,
 		/** Calls handler(params) for each event of this page with that method name. */
@@ -113,6 +114,7 @@ export async function launch({ chrome = findChrome(), width = 1280, height = 900
 			await call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: scheme }] });
 		},
 		async viewport(w, h, mobile = false) {
+			size = { w, h, mobile };
 			await call('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile });
 		},
 		async language(tag) {
@@ -123,14 +125,62 @@ export async function launch({ chrome = findChrome(), width = 1280, height = 900
 		async init(source) {
 			await call('Page.addScriptToEvaluateOnNewDocument', { source });
 		},
+		/** The first visible element that matches the selector and holds the text. */
+		async locate(selector, text) {
+			const found = await page.evaluate(`(() => {
+				const text = ${JSON.stringify(text ?? null)};
+				const all = [...document.querySelectorAll(${JSON.stringify(selector)})].filter((e) => text === null || e.textContent.includes(text));
+				const el = all.find((e) => e.getClientRects().length > 0) ?? null;
+				if (!el) return null;
+				el.scrollIntoView({ block: 'center', inline: 'center' });
+				const r = el.getBoundingClientRect();
+				return { x: r.x + r.width / 2, y: r.y + r.height / 2, width: r.width, height: r.height };
+			})()`);
+			if (!found) throw new Error(`no visible element for ${selector}${text ? ` with "${text}"` : ''}`);
+			return found;
+		},
+		/** A real mouse click on the centre of the element, as a person would do it. */
+		async click(selector, text) {
+			const { x, y } = await page.locate(selector, text);
+			await call('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+			await call('Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button: 'left', clickCount: 1 });
+			await call('Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button: 'left', clickCount: 1 });
+		},
+		async focus(selector) {
+			await page.evaluate(`document.querySelector(${JSON.stringify(selector)}).focus()`);
+		},
+		/** A key press that the page sees as keyboard input. */
+		async key(name) {
+			const keys = {
+				Enter: { key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r' },
+				Space: { key: ' ', code: 'Space', windowsVirtualKeyCode: 32, text: ' ' },
+				Tab: { key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 },
+				Escape: { key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 }
+			};
+			const k = keys[name];
+			if (!k) throw new Error('unknown key ' + name);
+			await call('Input.dispatchKeyEvent', { type: k.text ? 'keyDown' : 'rawKeyDown', ...k });
+			await call('Input.dispatchKeyEvent', { type: 'keyUp', key: k.key, code: k.code, windowsVirtualKeyCode: k.windowsVirtualKeyCode });
+		},
+		/** Types text into the focused field. */
+		async type(text) {
+			await call('Input.insertText', { text });
+		},
+		async setFiles(selector, files) {
+			const { root } = await call('DOM.getDocument');
+			const { nodeId } = await call('DOM.querySelector', { nodeId: root.nodeId, selector });
+			await call('DOM.setFileInputFiles', { nodeId, files });
+		},
+		/** A full page shot makes the viewport as tall as the page, so that sticky parts stay at the top. */
 		async screenshot(file, { fullPage = false } = {}) {
-			let clip;
 			if (fullPage) {
-				const { cssContentSize: size } = await call('Page.getLayoutMetrics');
-				clip = { x: 0, y: 0, width: size.width, height: size.height, scale: 1 };
+				const height = await page.evaluate('Math.ceil(document.documentElement.scrollHeight)');
+				await call('Emulation.setDeviceMetricsOverride', { width: size.w, height: Math.max(size.h, height), deviceScaleFactor: 1, mobile: size.mobile });
+				await new Promise((r) => setTimeout(r, 150));
 			}
-			const { data } = await call('Page.captureScreenshot', { format: 'png', clip, captureBeyondViewport: fullPage });
+			const { data } = await call('Page.captureScreenshot', { format: 'png' });
 			writeFileSync(file, Buffer.from(data, 'base64'));
+			if (fullPage) await call('Emulation.setDeviceMetricsOverride', { width: size.w, height: size.h, deviceScaleFactor: 1, mobile: size.mobile });
 		}
 	};
 

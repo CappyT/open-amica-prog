@@ -13,7 +13,7 @@ export function t(key: Key, params?: Record<string, string | number>): string {
 }
 
 /** A UTC instant as "today at 10:42" or "2 Nov 2026, 17:51". With capital true it starts a sentence. */
-export function when(iso: string, nowIso: string, capital = false): string {
+export function when(iso: string, capital = false, nowIso = new Date().toISOString()): string {
 	const w = describeWhen(iso, nowIso, prefs.locale);
 	return w.kind === 'today' ? t(capital ? 'when.todayCap' : 'when.today', { time: w.time }) : w.text;
 }

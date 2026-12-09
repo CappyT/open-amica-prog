@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { describeWhen, detectLocale, interpolate } from '../src/lib/format.ts';
+import { countdown, describeWhen, detectLocale, hexAddress, interpolate } from '../src/lib/format.ts';
 
 describe('interpolate', () => {
 	it('replaces known names and keeps unknown ones', () => {
@@ -20,11 +20,31 @@ describe('detectLocale', () => {
 describe('describeWhen', () => {
 	const now = '2026-12-09T10:48:00Z';
 	it('says today with the time', () => {
-		expect(describeWhen('2026-12-09T10:42:00Z', now, 'it')).toEqual({ kind: 'today', time: '10:42' });
+		expect(describeWhen('2026-12-09T10:42:00Z', now, 'it', 'UTC')).toEqual({ kind: 'today', time: '10:42' });
 	});
 	it('gives a date and the time for another day', () => {
-		const w = describeWhen('2026-11-02T17:51:00Z', now, 'en');
+		const w = describeWhen('2026-11-02T17:51:00Z', now, 'en', 'UTC');
 		expect(w.kind).toBe('date');
 		expect(w).toMatchObject({ text: expect.stringMatching(/2 Nov 2026.*17:51/) });
+	});
+});
+
+describe('describeWhen in a time zone', () => {
+	it('compares days in the given zone, not in UTC', () => {
+		// 23:30 UTC on 8 Dec is 00:30 on 9 Dec in Rome: the same day as 10:00 on 9 Dec.
+		expect(describeWhen('2026-12-08T23:30:00Z', '2026-12-09T09:00:00Z', 'it', 'Europe/Rome')).toEqual({ kind: 'today', time: '00:30' });
+		expect(describeWhen('2026-12-08T23:30:00Z', '2026-12-09T09:00:00Z', 'it', 'UTC').kind).toBe('date');
+	});
+});
+
+describe('countdown and hexAddress', () => {
+	it('writes seconds as m:ss and never below zero', () => {
+		expect(countdown(599.2)).toBe('10:00');
+		expect(countdown(65)).toBe('1:05');
+		expect(countdown(-3)).toBe('0:00');
+	});
+	it('writes an address as hex with four digits', () => {
+		expect(hexAddress(162)).toBe('0x00A2');
+		expect(hexAddress(21710)).toBe('0x54CE');
 	});
 });

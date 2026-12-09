@@ -19,13 +19,37 @@ export function interpolate(text: string, params?: Record<string, string | numbe
 
 export type When = { kind: 'today'; time: string } | { kind: 'date'; text: string };
 
-/** Splits a UTC instant into "same day as now" with the time, or a short date with the time. */
-export function describeWhen(iso: string, nowIso: string, locale: Locale): When {
-	const tag = locale === 'en' ? 'en-GB' : 'it-IT';
+const tag = (locale: Locale) => (locale === 'en' ? 'en-GB' : 'it-IT');
+
+/** The calendar day of an instant in a time zone, as yyyy-mm-dd. A zone of undefined is the local one. */
+function dayOf(at: Date, timeZone?: string): string {
+	return new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone }).format(at);
+}
+
+/** The clock time of an instant, as hh:mm. */
+export function clockTime(iso: string, locale: Locale, timeZone?: string): string {
+	return new Intl.DateTimeFormat(tag(locale), { hour: '2-digit', minute: '2-digit', hour12: false, timeZone }).format(new Date(iso));
+}
+
+/**
+ * Splits an instant into "same day as now" with the time, or a short date with the time.
+ * The zone is the one of the browser unless a test gives one.
+ */
+export function describeWhen(iso: string, nowIso: string, locale: Locale, timeZone?: string): When {
 	const at = new Date(iso);
-	const now = new Date(nowIso);
-	const time = new Intl.DateTimeFormat(tag, { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' }).format(at);
-	if (at.toISOString().slice(0, 10) === now.toISOString().slice(0, 10)) return { kind: 'today', time };
-	const date = new Intl.DateTimeFormat(tag, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(at);
+	const time = clockTime(iso, locale, timeZone);
+	if (dayOf(at, timeZone) === dayOf(new Date(nowIso), timeZone)) return { kind: 'today', time };
+	const date = new Intl.DateTimeFormat(tag(locale), { day: 'numeric', month: 'short', year: 'numeric', timeZone }).format(at);
 	return { kind: 'date', text: `${date}, ${time}` };
+}
+
+/** Seconds as m:ss, for a countdown. A value below zero counts as zero. */
+export function countdown(seconds: number): string {
+	const total = Math.max(0, Math.ceil(seconds));
+	return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
+}
+
+/** An address of the image as 0x0000 with at least four hex digits. */
+export function hexAddress(address: number): string {
+	return '0x' + address.toString(16).toUpperCase().padStart(4, '0');
 }

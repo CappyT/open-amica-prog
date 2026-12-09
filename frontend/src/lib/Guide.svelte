@@ -3,7 +3,7 @@
 	import { t, type Key } from './i18n.svelte.ts';
 	import { SESSION, SESSION_STATES } from './session.ts';
 	import SessionState from './SessionState.svelte';
-	import { GUIDE_TERMS } from './synthetic.ts';
+	import { GUIDE_TERMS } from './guide.ts';
 
 	const steps = [1, 2, 3] as const;
 </script>

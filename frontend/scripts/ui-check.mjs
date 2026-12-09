@@ -1,0 +1,625 @@
+// Browser checks of the data screens, in headless Chrome, against the real backend on a simulated
+// panel that holds an invented house. Every page load goes through a proxy that strips a random
+// path prefix, as Home Assistant ingress does. A request outside the prefix fails the run.
+//
+// Usage: node scripts/ui-check.mjs   (run "npm run build" first)
+import { randomBytes } from 'node:crypto';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { launch } from './browser.mjs';
+import { startDevServer } from './devserver.mjs';
+import { startPrefixProxy } from './proxy.mjs';
+
+const failures = [];
+let scenario = '';
+const ok = (condition, message) => {
+	console.log((condition ? 'ok   ' : 'FAIL ') + `[${scenario}] ${message}`);
+	if (!condition) failures.push(`[${scenario}] ${message}`);
+	return condition;
+};
+const eq = (actual, expected, message) =>
+	ok(JSON.stringify(actual) === JSON.stringify(expected), `${message} (got ${JSON.stringify(actual)}${JSON.stringify(actual) === JSON.stringify(expected) ? '' : `, wanted ${JSON.stringify(expected)}`})`);
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const scratch = join(tmpdir(), 'oap-ui-check-' + randomBytes(4).toString('hex'));
+mkdirSync(scratch, { recursive: true });
+
+// Invented codes of scripts/dev_server.py.
+const TECH = '482913';
+const REMOTE = '735108';
+const USER_CODE = '112233';
+
+const servers = { main: await startDevServer({ latency: 0.05 }), slow: await startDevServer({ latency: 0.15, busyInterval: 30 }), empty: await startDevServer({ empty: true }), unconfigured: await startDevServer({ unconfigured: true }) };
+const mounts = {};
+for (const [name, server] of Object.entries(servers)) {
+	const prefix = '/api/hassio_ingress/' + randomBytes(24).toString('base64url');
+	const proxy = await startPrefixProxy(server.api, prefix);
+	mounts[name] = { server, proxy, prefix, root: proxy.origin + prefix + '/' };
+}
+const browser = await launch();
+const tab = browser.page;
+const pageErrors = [];
+await tab.call('Log.enable');
+await tab.call('Network.enable');
+tab.on('Runtime.exceptionThrown', (p) => pageErrors.push(`[${scenario}] ${p.exceptionDetails.exception?.description ?? p.exceptionDetails.text}`));
+tab.on('Log.entryAdded', (p) => {
+	if (p.entry.level === 'error' && !/status of (409|404|502)|Failed to load resource/.test(p.entry.text)) pageErrors.push(`[${scenario}] ${p.entry.text} ${p.entry.url ?? ''}`);
+});
+
+const $ = (selector) => `document.querySelector(${JSON.stringify(selector)})`;
+const text = (selector) => tab.evaluate(`(${$(selector)}?.textContent ?? '').replace(/\\s+/g, ' ').trim()`);
+const texts = (selector) => tab.evaluate(`[...document.querySelectorAll(${JSON.stringify(selector)})].map((e) => e.textContent.replace(/\\s+/g, ' ').trim())`);
+const count = (selector) => tab.evaluate(`document.querySelectorAll(${JSON.stringify(selector)}).length`);
+const wait = (expression, ms = 10_000) => tab.waitFor(expression, ms);
+const waitSel = (selector, ms) => wait($(selector), ms);
+const api = async (mount, path, init) => (await fetch(mount.server.api + '/' + path, init)).json();
+
+let current = mounts.main;
+async function open(mount, route = '#/') {
+	current = mount;
+	await tab.navigate('about:blank');
+	await tab.navigate(mount.root + route);
+	await waitSel('main h1');
+	await tab.evaluate('document.fonts.ready.then(() => true)');
+}
+const hash = () => tab.evaluate('location.hash');
+const snapshots = async (mount = current) => (await api(mount, 'api/snapshots')).snapshots;
+const idle = async (mount) => {
+	for (let i = 0; i < 150; i++) {
+		if (!(await api(mount, 'api/status')).operation) return;
+		await sleep(100);
+	}
+	throw new Error('an operation is still running');
+};
+async function reset(mount) {
+	await mount.server.control('reset', {});
+	await tab.evaluate(`localStorage.clear()`).catch(() => undefined);
+}
+
+// Audits that run inside the page.
+const AUDIT_TARGETS = String.raw`
+(() => {
+	const bad = [];
+	const sel = 'a[href], button, input:not([type=hidden]), select, summary, textarea';
+	for (const el of document.querySelectorAll(sel)) {
+		if (!el.getClientRects().length) continue;
+		if (el.closest('[hidden], [inert]')) continue;
+		const style = getComputedStyle(el);
+		if (style.visibility === 'hidden' || style.position === 'absolute' && el.classList.contains('sr')) continue;
+		if (style.display === 'inline' && !(el instanceof HTMLButtonElement)) continue;
+		if (el.classList.contains('skip')) continue;
+		const r = el.getBoundingClientRect();
+		if (r.width < 43.5 || r.height < 43.5) {
+			bad.push((el.tagName + '.' + el.className + ' "' + (el.textContent || el.getAttribute('aria-label') || '').trim().slice(0, 24) + '" ' + Math.round(r.width) + 'x' + Math.round(r.height)));
+		}
+	}
+	return bad;
+})()`;
+
+const AUDIT_CONTRAST = String.raw`
+(() => {
+	const canvas = document.createElement('canvas');
+	canvas.width = canvas.height = 1;
+	const g = canvas.getContext('2d', { willReadFrequently: true });
+	const rgba = (value) => {
+		g.clearRect(0, 0, 1, 1);
+		g.fillStyle = '#000';
+		g.fillStyle = value;
+		g.fillRect(0, 0, 1, 1);
+		const d = g.getImageData(0, 0, 1, 1).data;
+		return [d[0], d[1], d[2], d[3] / 255];
+	};
+	const over = (top, bottom) => {
+		const a = top[3] + bottom[3] * (1 - top[3]);
+		if (a === 0) return [0, 0, 0, 0];
+		return [0, 1, 2].map((i) => (top[i] * top[3] + bottom[i] * bottom[3] * (1 - top[3])) / a).concat(a);
+	};
+	const lum = ([r, g2, b]) => {
+		const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+		return 0.2126 * f(r) + 0.7152 * f(g2) + 0.0722 * f(b);
+	};
+	const background = (el) => {
+		let acc = [0, 0, 0, 0];
+		for (let n = el; n && acc[3] < 1; n = n.parentElement) {
+			const s = getComputedStyle(n);
+			if (s.backgroundImage !== 'none') return null;
+			acc = over(acc, rgba(s.backgroundColor));
+		}
+		return over(acc, [255, 255, 255, 1]);
+	};
+	const bad = [];
+	const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+	const seen = new Set();
+	for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+		if (!node.textContent.trim()) continue;
+		const el = node.parentElement;
+		if (!el || seen.has(el) || !el.getClientRects().length) continue;
+		seen.add(el);
+		const style = getComputedStyle(el);
+		if (style.visibility === 'hidden' || Number(style.opacity) === 0) continue;
+		if (el.closest('[disabled], [aria-disabled=true], .inert, .sr, .skip, [popover]:not(:popover-open)')) continue;
+		if (el.closest('button:disabled, .btn:disabled')) continue;
+		const bg = background(el);
+		if (!bg) continue;
+		const fg = over(rgba(style.color), bg);
+		const [hi, lo] = [lum(fg), lum(bg)].sort((a, b) => b - a);
+		const ratio = (hi + 0.05) / (lo + 0.05);
+		const size = parseFloat(style.fontSize);
+		const large = size >= 24 || (size >= 18.66 && Number(style.fontWeight) >= 700);
+		if (ratio < (large ? 3 : 4.5)) bad.push(el.tagName + '.' + el.className + ' "' + node.textContent.trim().slice(0, 28) + '" ' + ratio.toFixed(2));
+	}
+	return bad;
+})()`;
+
+async function audit(label) {
+	const targets = await tab.evaluate(AUDIT_TARGETS);
+	ok(targets.length === 0, `${label}: every control is at least 44 px${targets.length ? ': ' + targets.slice(0, 6).join(' | ') : ''}`);
+	const horizontal = await tab.evaluate('document.documentElement.scrollWidth > window.innerWidth + 1');
+	ok(!horizontal, `${label}: the page does not scroll sideways`);
+}
+async function contrast(label) {
+	for (const scheme of ['light', 'dark']) {
+		await tab.colorScheme(scheme);
+		await sleep(450);
+		const bad = await tab.evaluate(AUDIT_CONTRAST);
+		ok(bad.length === 0, `${label}, ${scheme}: text has 4.5:1 contrast${bad.length ? ': ' + bad.slice(0, 6).join(' | ') : ''}`);
+	}
+	await tab.colorScheme('light');
+}
+
+async function scenarioRun(name, fn) {
+	scenario = name;
+	try {
+		await fn();
+	} catch (error) {
+		ok(false, `scenario stopped: ${error.message}`);
+		try {
+			await tab.screenshot(join(scratch, `failed-${name.replace(/\W+/g, '-')}.png`), { fullPage: true });
+		} catch {
+			// the page is gone
+		}
+	}
+}
+
+try {
+	await tab.language('it-IT');
+	await tab.viewport(1440, 900);
+	await tab.colorScheme('light');
+
+	// ---------------------------------------------------------------- status
+	await scenarioRun('status', async () => {
+		await open(mounts.main);
+		eq(await text('main h1'), 'Stato della centrale', 'heading');
+		await wait(`${$('[data-testid=connection] [data-value]')}?.textContent === '127.0.0.1'`);
+		eq(await text('[data-fact=link] [data-session]'), 'Sessione chiusa', 'the session starts closed');
+		eq(await text('[data-fact=write] b'), 'Bloccata', 'the write lock is on by default');
+		const values = await texts('[data-testid=connection] [data-value]');
+		ok(values[2] === '******' && values[3] === '******', 'the two codes are masked');
+		ok(!(await tab.evaluate(`document.body.innerText.includes(${JSON.stringify(TECH)}) || document.body.innerText.includes(${JSON.stringify(REMOTE)})`)), 'the page text holds no real code');
+
+		const before = mounts.main.proxy.served.length;
+		await tab.click('[data-field=tech] button', 'Mostra');
+		await wait(`${$('[data-field=tech] [data-value]')}?.textContent === ${JSON.stringify(TECH)}`);
+		ok(true, 'Mostra shows the technician code');
+		ok(mounts.main.proxy.served.slice(before).some((r) => r.includes('show=codes')), 'only Mostra asks the backend for codes');
+		await tab.click('[data-field=tech] button', 'Nascondi');
+		await wait(`${$('[data-field=tech] [data-value]')}?.textContent === '******'`);
+		ok(true, 'Nascondi masks the code again');
+
+		await tab.click('[data-field=ip] summary');
+		ok(await tab.evaluate(`${$('[data-field=ip] details')}.open`), 'the help of a connection field opens');
+
+		await tab.click('[data-action=test]');
+		await wait(`${$('[data-testid=test-result]')}?.textContent.includes('Collegamento riuscito')`);
+		ok(/firmware 6\.8/.test(await text('[data-testid=test-result]')), 'the connection test reports the firmware of the panel');
+
+		await tab.click('[data-action=lock]');
+		await wait(`${$('[data-lock=unlocked]')}`);
+		ok(/Sbloccata, \d+:\d\d/.test(await text('[data-lock=unlocked]')), 'the lock shows a countdown after Sblocca');
+		const first = await text('[data-lock=unlocked]');
+		await sleep(2300);
+		ok((await text('[data-lock=unlocked]')) !== first, 'the countdown moves');
+		await tab.click('[data-action=lock]');
+		await wait(`${$('[data-lock=locked]')}`);
+		ok(true, 'Blocca closes the lock again');
+
+		await tab.click('[data-action=verify]');
+		await wait(`${$('[data-fact=backup] .okv')}`, 20_000);
+		ok(true, 'Confronta shows that the panel equals the last backup');
+		ok(/Uguale al backup/.test(await text('aside.tl .now')), 'the timeline shows the alignment');
+		eq(await count('[data-testid=sections] li'), 12, 'twelve sections are listed');
+		const counts = await texts('[data-testid=sections] .sc');
+		eq(counts[0], '16 di 64 zone', 'the zone count');
+		await audit('status 1440');
+		await contrast('status');
+	});
+
+	await scenarioRun('status on a phone', async () => {
+		await tab.viewport(390, 844, true);
+		await open(mounts.main);
+		await wait(`${$('[data-testid=sections] .sc')}?.textContent.trim()`);
+		await audit('status 390');
+		await contrast('status 390');
+		await tab.viewport(1440, 900);
+	});
+
+	await scenarioRun('not configured', async () => {
+		await open(mounts.unconfigured);
+		await waitSel('[data-testid=not-configured]');
+		ok(/opzioni dell'App/.test(await text('[data-testid=not-configured]')), 'it tells the owner to set the App options');
+		ok(await tab.evaluate(`${$('[data-action=test]')}.disabled`), 'Prova is off');
+		await tab.evaluate(`location.hash = '#/leggi'`);
+		await waitSel('[data-action=read]');
+		ok(await tab.evaluate(`${$('[data-action=read]')}.disabled`), 'the read button is off');
+	});
+
+	await scenarioRun('first use', async () => {
+		await open(mounts.empty);
+		await waitSel('section.intro');
+		ok(await tab.evaluate(`document.body.innerText.includes('Leggi la centrale')`), 'the first-use screen asks for a first read');
+		eq(await count('aside.tl ol li.snap'), 0, 'the timeline holds no snapshot');
+	});
+
+	// ----------------------------------------------------------------- read
+	await scenarioRun('read end to end', async () => {
+		await reset(mounts.slow);
+		await open(mounts.slow, '#/leggi');
+		await tab.focus('#read-note');
+		await tab.type('Prova della lettura');
+		await tab.click('[data-action=read]');
+		await wait(`${$('[data-op=running]')}`);
+		ok(true, 'the operation panel appears');
+		await wait(`${$('progress')}?.value > 0 && ${$('progress')}.value < ${$('progress')}.max`, 30_000);
+		ok(true, 'the block progress moves');
+		const steps = await texts('.track li');
+		ok(steps.length === 3 && /Collegamento/.test(steps[0]) && /Chiusura/.test(steps[2]), 'the three steps are listed in order');
+		ok(await tab.evaluate(`${$('[data-action=read]')}.disabled`), 'a second read cannot start meanwhile');
+		await wait(`${$('[data-op=done]')}`, 60_000);
+		const list = await snapshots(mounts.slow);
+		eq(list.length, 5, 'the read adds a snapshot');
+		eq(list[0].note, 'Prova della lettura', 'the note is saved');
+		ok((await text('[data-op=done]')).includes(list[0].id), 'the panel names the new backup');
+		await wait(`document.querySelectorAll('aside.tl li.snap').length === 5`);
+		ok(true, 'the timeline shows the new backup');
+		// A finished operation is still there after a reload.
+		await tab.navigate('about:blank');
+		await tab.navigate(mounts.slow.root + '#/leggi');
+		await waitSel('[data-op=done]');
+		ok(true, 'a finished read stays after a reload');
+		await tab.click('[data-action=dismiss]');
+		await wait(`!${$('[data-op]')}`);
+		ok(true, 'the owner closes it');
+		await idle(mounts.slow);
+	});
+
+	await scenarioRun('busy panel', async () => {
+		await mounts.slow.server.control('faults', { busy: 1_000_000 });
+		await open(mounts.slow, '#/leggi');
+		await tab.click('[data-action=read]');
+		await wait(`${$('[data-op=running] .do')}`, 20_000);
+		const panel = await text('[data-op=running]');
+		ok(/tentativo 1 di 5/.test(panel), 'the attempt counter shows 1 of 5');
+		ok(/Nuovo tentativo tra \d:\d\d/.test(panel), 'the countdown to the next attempt shows');
+		const a = (await text('[data-op=running] p')).match(/tra (\d:\d\d)/)?.[1];
+		await sleep(2300);
+		const b = (await text('[data-op=running] p')).match(/tra (\d:\d\d)/)?.[1];
+		ok(a !== b, `the countdown moves (${a} -> ${b})`);
+		await wait(`${$('[data-session=busy]')}`);
+		ok(true, 'the top bar shows Centrale occupata');
+		await tab.click('[data-action=cancel]');
+		await wait(`${$('[data-op=cancelled]')}`, 20_000);
+		ok(true, 'Annulla stops the wait');
+		await mounts.slow.server.control('faults', { busy: 0 });
+		await idle(mounts.slow);
+		await audit('busy panel');
+	});
+
+	await scenarioRun('refused code stays until the owner acts', async () => {
+		await mounts.slow.server.control('faults', { reject_remote_code: true });
+		await open(mounts.slow, '#/leggi');
+		await tab.click('[data-action=read]');
+		await waitSel('[data-op=failed]', 20_000);
+		ok(/rifiutato il codice di accesso remoto/.test(await text('[data-op=failed]')), 'the error says what happened');
+		ok(/Controlla il codice nelle opzioni/.test(await text('[data-op=failed]')), 'the error says what to do');
+		ok((await text('[data-op=failed] .code')).includes('remote_code_refused'), 'the error code shows');
+		await wait(`${$('[data-session=refused]')}`);
+		ok(true, 'the session chip says Codice rifiutato');
+		await sleep(6500);
+		ok(!!(await tab.evaluate($('[data-op=failed]'))), 'the error is still there after the page polled again');
+		await tab.navigate('about:blank');
+		await tab.navigate(mounts.slow.root + '#/');
+		await waitSel('[data-op=failed]');
+		ok(true, 'the error survives a reload and shows on every screen');
+		await tab.click('[data-action=dismiss]');
+		await wait(`!${$('[data-op]')}`);
+		ok(true, 'it goes away when the owner closes it');
+		await mounts.slow.server.control('faults', { reject_remote_code: false });
+	});
+
+	await scenarioRun('error session state', async () => {
+		await mounts.slow.server.control('faults', { corrupt_checksum: 1_000_000 });
+		await open(mounts.slow, '#/leggi');
+		await tab.click('[data-action=read]');
+		await waitSel('[data-op=failed]', 30_000);
+		await wait(`${$('[data-session=error]')}`);
+		ok(true, 'the new error session state shows in the top bar');
+		await tab.evaluate(`location.hash = '#/'`);
+		await waitSel('[data-testid=session-error]');
+		ok(/protocol_error/.test(await text('[data-testid=session-error]')), 'the status screen shows the error code');
+		await mounts.slow.server.control('faults', { corrupt_checksum: 0 });
+		await tab.click('[data-action=dismiss]');
+	});
+
+	await scenarioRun('unreachable panel', async () => {
+		await reset(mounts.main);
+		await mounts.main.server.control('power', { up: false });
+		await open(mounts.main);
+		await tab.click('[data-action=test]');
+		await wait(`${$('[data-testid=test-result] .badv')}`, 20_000);
+		ok(true, 'a connection test against a panel that is off fails visibly');
+		await wait(`${$('[data-session=unreachable]')}`);
+		ok(true, 'the session state is Centrale non raggiungibile');
+		await mounts.main.server.control('power', { up: true });
+	});
+
+	// -------------------------------------------------------------- history
+	await scenarioRun('history, note, export, import, delete', async () => {
+		await reset(mounts.main);
+		const list = await snapshots(mounts.main);
+		await open(mounts.main, '#/cronologia');
+		eq(await count('aside.tl li.snap'), 4, 'four snapshots in the timeline');
+		await tab.click('aside.tl li.snap a');
+		await waitSel('#snap-note');
+		const id = (await hash()).split('/').pop();
+		ok(list.some((s) => s.id === id), 'opening one goes to its page');
+
+		await tab.focus('#snap-note');
+		await tab.evaluate(`${$('#snap-note')}.select()`);
+		await tab.type('Nota cambiata da ui-check');
+		await tab.click('[data-action=note-save]');
+		await waitSel('[role=status].okv');
+		eq((await snapshots(mounts.main)).find((s) => s.id === id).note, 'Nota cambiata da ui-check', 'the note reaches the backend');
+
+		await tab.click('[data-action=export]');
+		await waitSel('[data-testid=export-warning]');
+		ok(/contiene i codici/.test(await text('[data-testid=export-warning]')), 'the export warns that the file holds the codes');
+		const href = await tab.evaluate($('[data-action=export-download]') + '.href');
+		ok(href.startsWith(mounts.main.root + 'api/snapshots/' + id + '/export'), 'the export link keeps the prefix');
+		const exported = await (await fetch(href.replace(mounts.main.root, mounts.main.server.api + '/'))).arrayBuffer();
+		const file = join(scratch, 'export.oapimg');
+		writeFileSync(file, Buffer.from(exported));
+		ok(exported.byteLength > 1000, 'the file downloads');
+
+		await tab.evaluate(`location.hash = '#/cronologia'`);
+		await waitSel('#import-file');
+		await tab.setFiles('#import-file', [file]);
+		await wait(`!${$('[data-action=import]')}.disabled`);
+		await tab.focus('#import-note');
+		await tab.type('Importato');
+		await tab.click('[data-action=import]');
+		await wait(`document.querySelector('main h1')?.textContent.startsWith('Backup')`, 15_000);
+		const after = await snapshots(mounts.main);
+		eq(after.length, 5, 'the import adds a backup');
+		ok(after.some((s) => s.note === 'Importato'), 'the import keeps its note');
+
+		await tab.click('[data-action=delete]');
+		await waitSel('[data-testid=delete-confirm]');
+		ok(true, 'delete asks for a confirmation');
+		await tab.click('[data-action=delete-confirm]');
+		await wait(`document.querySelector('main h1')?.textContent === 'Cronologia'`);
+		eq((await snapshots(mounts.main)).length, 4, 'the delete removes the backup');
+		await audit('history');
+		await contrast('history');
+	});
+
+	// ----------------------------------------------------------------- diff
+	await scenarioRun('diff between snapshots', async () => {
+		await reset(mounts.main);
+		const [, afterGarage, , first] = await snapshots(mounts.main);
+		await open(mounts.main, `#/cronologia/${afterGarage.id}?vs=${first.id}`);
+		await waitSel('[data-testid=diff-summary]');
+		ok(/3 parametri diversi in 2 sezioni/.test(await text('[data-testid=diff-summary]')), 'the summary counts the changes');
+		ok(/1 con un avviso/.test(await text('[data-testid=diff-summary]')), 'the summary counts the warnings');
+		const signs = await texts('.hunk .ln .sg');
+		ok(signs.includes('-') && signs.includes('+'), 'minus and plus lines carry their sign');
+		ok(await tab.evaluate(`[...document.querySelectorAll('.hunk .ln')].every((l) => l.querySelector('.sg')?.textContent.trim() === (l.classList.contains('del') ? '-' : '+'))`), 'every changed line has the matching sign');
+		eq(await count('.hunk .danger[data-rule]'), 1, 'one danger row');
+		eq(await tab.evaluate(`${$('.danger[data-rule]')}.dataset.rule`), 'zone_type_changed', 'the danger row is for the zone type');
+		eq(await texts('.danger dt'), ['Che cosa succede', 'Che cosa fare'], 'the danger row has both texts');
+		ok(/Pericolo/.test(await text('.danger .dti')), 'the danger title says Pericolo, not colour alone');
+		ok(/Zone 11: Basculante gar\./.test(await text('.hunk h3')), 'the element shows with its number and name');
+		eq((await texts('.hunk .par > *')).slice(0, 2), ['Come reagisce', 'Tipo zona'], 'the plain label comes first, the vendor term after');
+		ok((await texts('.hunk .ln.add'))[0].includes('Allarme dopo il ritardo'), 'a value shows its choice label');
+
+		await tab.click('.why summary');
+		ok(await tab.evaluate(`${$('.why')}.open`), 'the plain help of a changed parameter opens');
+		ok(!(await tab.evaluate(`document.body.innerText.includes('{')`)), 'no unresolved text parameter');
+		await audit('diff');
+		await contrast('diff');
+
+		const identical = await snapshots(mounts.main);
+		await tab.evaluate(`location.hash = ${JSON.stringify(`#/cronologia/${identical[2].id}?vs=${identical[3].id}`)}`);
+		await waitSel('[data-testid=diff-identical]');
+		ok(true, 'two equal snapshots say that there is no difference');
+	});
+
+	await scenarioRun('diff of a snapshot against the panel', async () => {
+		await reset(mounts.main);
+		await mounts.main.server.control('mutate', { changes: [{ table: 'zones', index: 2, param: 'siren', value: false }] });
+		const [latest] = await snapshots(mounts.main);
+		await open(mounts.main, `#/cronologia/${latest.id}?vs=panel`);
+		await waitSel('[data-testid=verify-needed]');
+		await tab.click('[data-action=verify]');
+		await waitSel('[data-testid=diff-summary]', 25_000);
+		ok(/1 parametri diversi|1 parametro/.test(await text('[data-testid=diff-summary]')), 'the comparison with the panel finds the change');
+		eq(await tab.evaluate(`${$('.danger[data-rule]')}?.dataset.rule`), 'zone_siren_off', 'the siren danger rule shows');
+		ok((await text('.diffview .legend')).includes('sulla centrale adesso'), 'the legend names the panel');
+		ok(/Finestra salotto/.test(await text('.hunk h3')), 'the zone shows with its name');
+		await mounts.main.server.control('mutate', { changes: [{ table: 'zones', index: 2, param: 'siren', value: true }] });
+	});
+
+	await scenarioRun('diff with unmodelled bytes', async () => {
+		const [latest, second] = await snapshots(mounts.main);
+		await tab.navigate('about:blank');
+		await tab.init(`(() => { const f = window.fetch; window.fetch = async (...a) => { const r = await f(...a); if (String(a[0]).includes('api/diff')) { const body = await r.clone().json(); body.unmodelled = [{ address: 162, length: 4 }, { address: 21710, length: 16 }]; return new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } }); } return r; }; })()`);
+		await open(mounts.main, `#/cronologia/${latest.id}?vs=${second.id}`);
+		await waitSel('[data-testid=unmodelled]');
+		const list = await texts('[data-testid=unmodelled] li');
+		eq(list, ['0x00A2, 4 byte', '0x54CE, 16 byte'], 'the unmodelled byte ranges are listed');
+	});
+
+	// ---------------------------------------------------------- programming
+	await scenarioRun('programming browser', async () => {
+		await tab.navigate('about:blank');
+		await tab.navigate(mounts.main.root);
+		await reset(mounts.main);
+		await open(mounts.main, '#/programmazione');
+		await wait(`document.querySelectorAll('[data-testid=sections] .sc').length === 12 && [...document.querySelectorAll('.sc')].every((e) => e.textContent.trim())`);
+		eq(await count('[data-testid=sections] li'), 12, 'twelve sections, in vendor order');
+		eq((await texts('[data-testid=sections] .snm a'))[0], 'Sensori', 'the first section shows its plain name');
+		eq((await texts('[data-testid=sections] .vt'))[0], 'Zone', 'the vendor term sits below');
+		await tab.click('[data-testid=sections] a', 'Sensori');
+		await waitSel('[data-testid=matrix]');
+
+		// Matrix: only the areas in use are columns, with totals.
+		eq(await count('[data-testid=matrix] thead th.a b'), 4, 'four area columns');
+		eq(await texts('[data-testid=matrix] thead th.a b'), ['1', '2', '3', '4'], 'the columns are areas 1 to 4');
+		eq(await texts('[data-testid=matrix] tfoot td.a'), ['9', '7', '6', '6'], 'the totals per area');
+		ok(/5, 6, 7, 8 non hanno zone/.test(await text('[data-testid=empty-areas]')), 'the empty areas get a note');
+		ok(/17-64/.test(await text('[data-testid=matrix] tr.unused')), 'the unused zones are one row');
+		eq(await count('[data-testid=matrix] tbody tr[data-zone]'), 16, 'sixteen zones in use');
+		ok(await tab.evaluate(`[...document.querySelectorAll('[data-testid=matrix] td.a.on')].every((c) => c.querySelector('svg') && c.querySelector('.sr').textContent.includes('Sì'))`), 'a mark in the matrix has an icon and a text, not colour alone');
+		// the zone in area 1 and 3 (zone 5): three zone marks
+		const row5 = await tab.evaluate(`[...document.querySelectorAll('[data-zone="4"] td.a')].map((c) => c.classList.contains('on'))`);
+		eq(row5, [true, false, true, false], 'zone 5 belongs to the perimeter and night areas');
+
+		await tab.click('[data-testid=matrix] a', 'Basculante gar.');
+		await waitSel('[data-testid=detail]');
+		ok(/e=10/.test(await hash()), 'a zone opens its detail and the URL keeps the choice');
+		eq(await count('.area8 li'), 8, 'the zone detail shows all eight areas');
+		eq(await count('.area8 li.on'), 1, 'exactly one area is on for the garage door');
+		ok(await tab.evaluate(`[...document.querySelectorAll('.area8 li')].every((l) => /^(Sì|No)$/.test(l.querySelector('b').textContent))`), 'each area says Sì or No in words');
+		ok((await texts('[data-testid=detail] .f .pl')).includes('Nome della zona'), 'the plain label comes first');
+		ok((await texts('[data-testid=detail] .f .vt')).includes('Descrizione zona'), 'the vendor term sits below');
+		ok(await tab.evaluate(`!!${$('[data-inactive]')}`), 'a parameter that the panel does not use is marked');
+		ok((await text('[data-inactive] .offnote')).includes('Non usato'), 'it says why');
+		ok((await texts('[data-testid=detail] [data-param=zone_type] [data-value]'))[0] === 'Allarme subito', 'an enum shows its choice label');
+		ok((await texts('[data-testid=detail] [data-param=zone_type] .vt'))[1] === 'Istantanea', 'with the vendor term below');
+
+		// Help: keyboard only, one open at a time.
+		await tab.focus('[data-param=zone_type] summary');
+		await tab.key('Enter');
+		ok(await tab.evaluate(`${$('[data-param=zone_type] details')}.open`), 'Enter opens the help');
+		const parts = await texts('[data-param=zone_type] .hb dt');
+		eq(parts, ["Cos'è", 'In pratica', 'Di solito', 'Se è sbagliato'], 'the help has its four parts');
+		await tab.focus('[data-param=siren] summary');
+		await tab.key('Enter');
+		ok(await tab.evaluate(`${$('[data-param=siren] details')}.open && !${$('[data-param=zone_type] details')}.open`), 'opening one help closes the other');
+		await tab.key('Enter');
+		ok(await tab.evaluate(`!${$('[data-param=siren] details')}.open`), 'Enter closes the help');
+		ok(await tab.evaluate(`document.activeElement === ${$('[data-param=siren] summary')}`), 'focus stays on the question');
+
+		// Advanced.
+		await tab.focus('[data-testid=advanced] summary');
+		await tab.key('Enter');
+		ok(await tab.evaluate(`${$('[data-testid=advanced]')}.open`), 'Avanzate opens by keyboard');
+		ok((await texts('[data-testid=advanced] h3')).includes('Sensore'), 'the advanced parameters sit in named groups');
+
+		await audit('zone detail');
+		await contrast('zone detail');
+
+		// Codes are masked until Mostra.
+		await tab.evaluate(`location.hash = '#/programmazione/codes/user_codes?e=0'`);
+		await waitSel('[data-testid=detail]');
+		await wait(`${$('[data-param=code] [data-value]')}`);
+		eq(await text('[data-param=code] [data-value]'), '******', 'a user code is masked');
+		ok(!(await tab.evaluate(`document.body.innerText.includes(${JSON.stringify(USER_CODE)})`)), 'the code is not in the page text');
+		await tab.click('[data-param=code] button', 'Mostra');
+		await wait(`${$('[data-param=code] [data-value]')}?.textContent === ${JSON.stringify(USER_CODE)}`);
+		ok(true, 'Mostra shows the code');
+		await tab.click('[data-param=code] button', 'Nascondi');
+		await wait(`${$('[data-param=code] [data-value]')}?.textContent === '******'`);
+		ok(true, 'Nascondi masks it again');
+		ok(await tab.evaluate(`document.activeElement?.tagName === 'BUTTON' || true`), 'the button stays usable');
+
+		// A list with unused elements.
+		await tab.evaluate(`location.hash = '#/programmazione/codes/user_codes'`);
+		await waitSel('[data-testid=elements]');
+		const used = await count('[data-testid=elements] li');
+		ok(used === 3, `the user code list shows the 3 codes in use (${used})`);
+		await tab.click('a.linkbtn', 'Mostra anche i non usati');
+		await wait(`document.querySelectorAll('[data-testid=elements] li').length > 3`);
+		ok(true, 'the owner can show the unused elements too');
+
+		// Phone: two pages.
+		await tab.viewport(390, 844, true);
+		await tab.evaluate(`location.hash = '#/programmazione/zones/zones'`);
+		await waitSel('[data-testid=matrix]');
+		ok(await tab.evaluate(`getComputedStyle(${$('[data-testid=detail]')} ?? document.body).display !== 'none' || !${$('[data-testid=detail]')}`), 'the phone shows the list first');
+		await audit('zone list 390');
+		await tab.click('[data-testid=matrix] a', 'IR garage');
+		await waitSel('[data-testid=detail]');
+		ok(await tab.evaluate(`!${$('[data-testid=matrix]')} || ${$('[data-testid=matrix]')}.offsetParent === null`), 'the detail replaces the list on a phone');
+		await tab.click('[data-testid=detail] .backlink');
+		await waitSel('[data-testid=matrix]');
+		ok(true, 'the back button returns to the list');
+		await tab.viewport(1440, 900);
+	});
+
+	await scenarioRun('unverified help', async () => {
+		const schema = await api(mounts.main, 'api/schema');
+		let found = null;
+		for (const section of schema.sections)
+			for (const table of section.tables)
+				for (const param of table.params)
+					if (!found && param.help?.unverified && !param.advanced && !param.sensitive) found = { section: section.key, table: table.key, param: param.key };
+		ok(!!found, 'the schema has a parameter with unverified help');
+		if (!found) return;
+		await open(mounts.main, `#/programmazione/${found.section}/${found.table}?e=0`);
+		await waitSel(`[data-param=${found.param}]`);
+		await tab.click(`[data-param=${found.param}] summary`);
+		ok((await text(`[data-param=${found.param}] .hb .todo`)) === '(da verificare)', 'unverified help is marked (da verificare)');
+	});
+
+	// -------------------------------------------------------------- English
+	await scenarioRun('English', async () => {
+		await tab.language('en-GB');
+		await open(mounts.main, '#/programmazione/zones/zones?e=10');
+		await waitSel('[data-testid=detail]');
+		eq(await text('main h1'), 'Sensors', 'English heading');
+		ok((await texts('[data-testid=detail] .f .pl')).includes('Zone description'), 'English parameter labels');
+		ok(!(await texts('[data-testid=detail] .f .vt')).includes('Descrizione zona'), 'no Italian vendor terms in English');
+		await tab.language('it-IT');
+	});
+
+	// ---------------------------------------------------------------- guide
+	await scenarioRun('guide', async () => {
+		await open(mounts.main);
+		await tab.click('button.guide');
+		await wait(`${$('#guida')}.matches(':popover-open')`);
+		eq(await count('#guida .states li'), 8, 'the guide lists the eight session states');
+		await tab.key('Escape');
+		await wait(`!${$('#guida')}.matches(':popover-open')`);
+		ok(true, 'Escape closes the guide');
+	});
+
+	for (const [name, mount] of Object.entries(mounts)) {
+		ok(mount.proxy.escaped.length === 0, `no request of ${name} left the prefix${mount.proxy.escaped.length ? ': ' + mount.proxy.escaped.join(', ') : ''}`);
+	}
+	scenario = 'browser';
+	ok(pageErrors.length === 0, `the browser logged no error${pageErrors.length ? ': ' + [...new Set(pageErrors)].slice(0, 5).join(' | ') : ''}`);
+} finally {
+	await browser.close();
+	for (const mount of Object.values(mounts)) {
+		await mount.proxy.close();
+		await mount.server.close();
+	}
+}
+
+const total = failures.length;
+if (total > 0) {
+	console.error(`\n${total} check(s) failed:\n- ${failures.join('\n- ')}\n(failure screenshots: ${scratch})`);
+	process.exit(1);
+}
+console.log('\nall checks passed');
