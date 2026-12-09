@@ -11,3 +11,7 @@ dist/
 frontend/node_modules/
 frontend/build/
 frontend/.svelte-kit/
+*.oapimg
+*.trace
+.env*
+.claude/settings.local.json
