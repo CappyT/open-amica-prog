@@ -59,9 +59,8 @@ jobs:
           path: ${{ runner.temp }}/ui-check-shots
           if-no-files-found: ignore
 
-  # The image builds on a pull request and is not pushed. The release pushes it.
+  # The image builds and starts on every run and is not pushed. The release pushes it.
   image:
-    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
@@ -70,5 +69,19 @@ jobs:
         with:
           context: .
           push: false
+          load: true
+          tags: open-amica-prog:ci
           cache-from: type=gha
           cache-to: type=gha,mode=max
+      # Supervisor starts the App with init: false, so the image runs without the Docker init.
+      - name: The image starts and answers
+        run: |
+          cid=$(docker run -d open-amica-prog:ci)
+          ok=0
+          for _ in $(seq 1 30); do
+            if docker exec "$cid" python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8099/api/status')"; then ok=1; break; fi
+            sleep 1
+          done
+          docker logs "$cid"
+          docker rm -f "$cid"
+          test "$ok" = 1
