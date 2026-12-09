@@ -10,10 +10,38 @@ from open_amica_prog.image.segments import IMAGE_SIZE
 
 MAGIC = b"OAPIMG1\n"
 _HEADER_LEN_BYTES = 4
+MAX_HEADER_BYTES = 64 * 1024
 
 
 class ImageFormatError(ValueError):
     pass
+
+
+def _is_int(value: object) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _check_header_types(header: object) -> None:
+    if not isinstance(header, dict):
+        raise ImageFormatError("header is not an object")
+    checks = {
+        "read_at": isinstance(header["read_at"], str),
+        "duration_s": isinstance(header["duration_s"], int | float)
+        and not isinstance(header["duration_s"], bool),
+        "firmware": isinstance(header["firmware"], str),
+        "hardware": isinstance(header["hardware"], str),
+        "web_version": _is_int(header["web_version"]),
+        "sections": isinstance(header["sections"], list)
+        and all(isinstance(k, str) for k in header["sections"]),
+        "ranges": isinstance(header["ranges"], list)
+        and all(
+            isinstance(r, list) and len(r) == 2 and all(_is_int(v) for v in r)
+            for r in header["ranges"]
+        ),
+    }
+    for key, ok in checks.items():
+        if not ok:
+            raise ImageFormatError(f"bad header: {key} has the wrong type")
 
 
 @dataclass(frozen=True, slots=True)
@@ -61,6 +89,8 @@ class ProgrammingImage:
         if len(blob) < start:
             raise ImageFormatError("truncated header")
         header_len = int.from_bytes(blob[len(MAGIC) : start], "big")
+        if header_len > MAX_HEADER_BYTES:
+            raise ImageFormatError(f"header length {header_len} is above {MAX_HEADER_BYTES}")
         body = start + header_len
         if len(blob) < body:
             raise ImageFormatError("truncated header")
@@ -73,17 +103,18 @@ class ProgrammingImage:
                 raise ImageFormatError(f"data length {len(data)}, header says {header['length']}")
             if hashlib.sha256(data).hexdigest() != header["sha256"]:
                 raise ImageFormatError("SHA-256 mismatch")
+            _check_header_types(header)
             return cls(
                 data=data,
                 read_at=datetime.fromisoformat(header["read_at"]),
                 duration_s=float(header["duration_s"]),
                 firmware=header["firmware"],
                 hardware=header["hardware"],
-                web_version=int(header["web_version"]),
+                web_version=header["web_version"],
                 sections=tuple(header["sections"]),
-                ranges=tuple((int(a), int(n)) for a, n in header["ranges"]),
+                ranges=tuple((a, n) for a, n in header["ranges"]),
             )
-        except (KeyError, TypeError, ValueError) as exc:
+        except (KeyError, TypeError, ValueError, RecursionError) as exc:
             if isinstance(exc, ImageFormatError):
                 raise
             raise ImageFormatError(f"bad header: {exc}") from exc
