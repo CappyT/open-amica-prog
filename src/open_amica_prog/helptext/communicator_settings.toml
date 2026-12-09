@@ -1,0 +1,263 @@
+[calls]
+it.what = "Quante volte la centrale ripete il giro di chiamate vocali a tutti i numeri della rubrica durante un allarme."
+it.practice = "Un numero che conferma con il tasto # sul telefono non viene più chiamato nei giri successivi."
+it.usual = "2 (valore di fabbrica). Il campo va da 1 a 9."
+it.wrong = "Troppo basso: se il telefono è spento al primo giro, nessuno risponde. Troppo alto: la linea resta occupata più a lungo."
+en.what = "How many times the panel repeats the round of voice calls to all phonebook numbers during an alarm."
+en.practice = "A number that confirms with the # key on the phone is not called again in later rounds."
+en.usual = "2 (factory value). The field goes from 1 to 9."
+en.wrong = "Too low: if the phone is off in the first round, nobody answers. Too high: the line stays busy longer."
+
+[message_repeats]
+it.what = "Quante volte la centrale ripete il messaggio vocale di allarme dopo che il numero ha risposto."
+it.practice = "Se chi risponde preme # sul telefono, il messaggio si ferma e la chiamata si chiude subito."
+it.usual = "3 (valore di fabbrica). Il campo va da 1 a 9."
+it.wrong = "Troppo basso: chi risponde può perdere il messaggio. Troppo alto: la chiamata dura più del necessario."
+en.what = "How many times the panel repeats the voice alarm message after the number answers."
+en.practice = "If the person who answers presses # on the phone, the message stops and the call closes at once."
+en.usual = "3 (factory value). The field goes from 1 to 9."
+en.wrong = "Too low: the person who answers may miss the message. Too high: the call lasts longer than needed."
+
+[sms_count]
+it.what = "Quanti SMS la centrale manda allo stesso numero durante un allarme. Serve il modulo cellulare."
+it.practice = "L'SMS parte subito prima della chiamata vocale. Se il numero conferma la chiamata con #, gli SMS rimasti non partono."
+it.usual = "1 (valore di fabbrica). Il campo va da 1 a 9."
+it.wrong = "Troppo alto: consuma il credito della SIM e riempie il telefono di messaggi uguali."
+en.what = "How many SMS the panel sends to the same number during an alarm. It needs the cellular module."
+en.practice = "The SMS goes out just before the voice call. If the number confirms the call with #, the remaining SMS are not sent."
+en.usual = "1 (factory value). The field goes from 1 to 9."
+en.wrong = "Too high: it uses up the SIM credit and fills the phone with identical messages."
+
+[rings]
+it.what = "Dopo quanti squilli la centrale risponde a una chiamata in arrivo sulla linea fissa. Serve il modulo opzionale per linea telefonica."
+it.practice = "La centrale risponde e chiede il codice. Da lì l'utente comanda l'impianto con il menu vocale."
+it.usual = "0 (valore di fabbrica): la centrale non risponde mai sulla linea fissa. Il campo va da 0 a 15."
+it.wrong = "Un valore basso fa rispondere la centrale prima di una segreteria o di un fax sulla stessa linea."
+en.what = "After how many rings the panel answers an incoming call on the fixed line. It needs the optional telephone line module."
+en.practice = "The panel answers and asks for the code. From there the user controls the system with the voice menu."
+en.usual = "0 (factory value): the panel never answers on the fixed line. The field goes from 0 to 15."
+en.wrong = "A low value makes the panel answer before an answering machine or a fax on the same line."
+
+[dial_type]
+it.what = "Il modo in cui la centrale compone il numero sulla linea fissa: a toni (multifrequenza) o a impulsi (decadica). Serve il modulo per linea telefonica."
+it.practice = "Le linee moderne accettano i toni. La selezione a impulsi serve solo con centralini molto vecchi."
+it.usual = "Multifrequenza."
+it.wrong = "Se la linea non accetta il tipo scelto, il numero non viene composto e nessuno riceve la chiamata."
+en.what = "How the panel dials on the fixed line: tone (multifrequency) or pulse (decadic). It needs the telephone line module."
+en.practice = "Modern lines accept tones. Pulse dialling is only needed with very old exchanges."
+en.usual = "Multifrequency."
+en.wrong = "If the line does not accept the chosen type, the number is not dialled and nobody gets the call."
+
+[skip_answering_machine]
+it.what = "Permette di superare una segreteria, un fax o un centralino sulla linea fissa quando si chiama la centrale dall'esterno."
+it.practice = "Si chiama la linea e si chiude dopo il primo squillo. Dopo 4 o 5 secondi si richiama entro 60 secondi. La centrale risponde al primo squillo."
+it.usual = "Attivo solo se sulla linea c'è una segreteria o un fax."
+it.wrong = "Disattivo con una segreteria: la segreteria risponde per prima e la centrale non è raggiungibile."
+en.what = "Lets you get past an answering machine, a fax or a switchboard on the fixed line when you call the panel from outside."
+en.practice = "Call the line and hang up after the first ring. After 4 or 5 seconds call again within 60 seconds. The panel answers on the first ring."
+en.usual = "On only if the line has an answering machine or a fax."
+en.wrong = "Off with an answering machine: the machine answers first and the panel cannot be reached."
+
+[line_check]
+it.what = "La centrale controlla di continuo con la tensione che la linea telefonica fissa sia presente."
+it.practice = "Se la linea manca, la centrale segnala l'assenza linea."
+it.usual = "Attivo. Si spegne solo se la verifica disturba altri apparecchi sulla stessa linea, come modem o fax."
+it.wrong = "Disattivo: un taglio della linea non viene notato."
+en.what = "The panel checks continuously, by line voltage, that the fixed telephone line is present."
+en.practice = "If the line is missing, the panel reports a line loss."
+en.usual = "On. Turn it off only if the check disturbs other devices on the same line, such as a modem or a fax."
+en.wrong = "Off: a cut line goes unnoticed."
+
+[gsm_use]
+it.what = "Come la centrale usa il cellulare quando ha anche il modulo per la linea fissa. Prioritario alterna le due linee. Backup usa il cellulare solo se la linea fissa manca."
+it.practice = "Prioritario: ogni giro di chiamate alterna cellulare e linea fissa. L'allarme arriva anche se la linea fissa è sabotata."
+it.usual = "Prioritario, perché resiste al taglio della linea fissa."
+it.wrong = "Con Backup e una linea fissa che sembra sana ma non funziona, le chiamate possono non partire."
+en.what = "How the panel uses the cellular module when it also has the fixed line module. Priority alternates the two lines. Backup uses the cellular line only when the fixed line is missing."
+en.practice = "Priority: each round of calls alternates cellular and fixed line. The alarm still arrives if the fixed line is sabotaged."
+en.usual = "Priority, because it survives a cut fixed line."
+en.wrong = "With Backup and a fixed line that looks healthy but does not work, calls may not go out."
+
+[credit_check]
+it.what = "La centrale legge il credito residuo di una SIM prepagata."
+it.practice = "Con il credito sotto la soglia la centrale manda un SMS di basso credito ai numeri abilitati."
+it.usual = "Attivo solo con SIM prepagata. L'operatore può sospendere o cambiare il servizio."
+it.wrong = "Attivo con una SIM non prepagata: i tentativi di leggere il credito possono costare."
+en.what = "The panel reads the remaining credit of a prepaid SIM."
+en.practice = "With credit below the threshold, the panel sends a low credit SMS to the enabled numbers."
+en.usual = "On only with a prepaid SIM. The operator can suspend or change the service."
+en.wrong = "On with a SIM that is not prepaid: the attempts to read the credit may cost money."
+
+[tone_check]
+it.what = "Quali toni della linea fissa la centrale controlla prima e durante la chiamata. Serve il modulo per linea telefonica."
+it.practice = "Totale: attende il tono di libero e riconosce la voce di chi risponde. Parziale: non cerca il tono di libero e compone dopo 5 secondi. Nessuno: non controlla niente e manda il messaggio dopo 5 secondi."
+it.usual = "Totale. Si passa a Parziale o Nessuno se la linea ha un tono insolito, per esempio dietro un centralino."
+it.wrong = "Con Totale e un tono insolito la centrale non compone mai. Con Nessuno il messaggio può partire quando nessuno ha risposto."
+en.what = "Which tones of the fixed line the panel checks before and during the call. It needs the telephone line module."
+en.practice = "Total: waits for the dial tone and recognises the voice of the person who answers. Partial: does not look for the dial tone and dials after 5 seconds. None: checks nothing and sends the message after 5 seconds."
+en.usual = "Total. Switch to Partial or None if the line has an unusual tone, for example behind a switchboard."
+en.wrong = "With Total and an unusual tone the panel never dials. With None the message may play when nobody has answered."
+
+[multicontrol_number]
+it.what = "Il numero del modem GSM del sistema Combivox Multicontrol. Multicontrol interroga la centrale e ne controlla segnale, credito della SIM e funzionamento."
+it.practice = "Il campo resta vuoto se l'impianto non usa Multicontrol."
+it.usual = "Vuoto."
+it.wrong = "Un numero sbagliato impedisce a Multicontrol di controllare la centrale."
+en.what = "The number of the GSM modem of the Combivox Multicontrol system. Multicontrol queries the panel and checks signal, SIM credit and operation."
+en.practice = "Leave the field empty if the system does not use Multicontrol."
+en.usual = "Empty."
+en.wrong = "A wrong number stops Multicontrol from checking the panel."
+
+[credit_threshold]
+it.what = "Il credito della SIM prepagata sotto cui la centrale manda l'SMS di basso credito."
+it.practice = "Il valore è in euro. Vale solo con il controllo del credito attivo."
+it.usual = "3 euro (valore di fabbrica)."
+it.wrong = "Troppo basso: l'avviso arriva quando la ricarica è già urgente. Troppo alto: l'avviso arriva sempre."
+en.what = "The credit of the prepaid SIM below which the panel sends the low credit SMS."
+en.practice = "The value is in euro. It applies only when the credit check is on."
+en.usual = "3 euro (factory value)."
+en.wrong = "Too low: the warning arrives when the top-up is already urgent. Too high: the warning is always on."
+
+[international_prefix]
+it.what = "Il prefisso internazionale del paese dove sta la centrale, senza zeri iniziali e senza il segno più."
+it.practice = "Il modulo cellulare lo usa per gestire i numeri. In Italia è 39."
+it.usual = "39 per l'Italia. Non si cambia in Italia."
+it.wrong = "Un prefisso sbagliato può far fallire il riconoscimento dei numeri e le chiamate."
+en.what = "The international dialling code of the country where the panel is, without leading zeros and without the plus sign."
+en.practice = "The cellular module uses it to handle numbers. In Italy it is 39."
+en.usual = "39 for Italy. Do not change it in Italy."
+en.wrong = "A wrong code can break number recognition and calls."
+
+[sim_expiry_enabled]
+it.what = "La centrale ricorda la data di scadenza della SIM prepagata e avvisa quando arriva."
+it.practice = "Alla data impostata la centrale segnala un'anomalia e manda un SMS ai numeri abilitati. Senza una data impostata la funzione è spenta."
+it.usual = "Attivo con SIM prepagata. Conviene scegliere una data qualche giorno prima della scadenza reale."
+it.wrong = "Disattivo: nessun avviso, e la SIM può scadere senza che nessuno se ne accorga."
+en.what = "The panel remembers the expiry date of the prepaid SIM and warns when it arrives."
+en.practice = "On the set date the panel reports a fault and sends an SMS to the enabled numbers. With no date set, the function is off."
+en.usual = "On with a prepaid SIM. Choose a date a few days before the real expiry."
+en.wrong = "Off: no warning, and the SIM can expire unnoticed."
+
+[sim_expiry_day]
+it.what = "Il giorno del mese in cui scade la SIM."
+it.practice = "Vale solo con la scadenza SIM attiva. Va aggiornato a mano dopo una ricarica, se l'aggiornamento automatico è spento."
+it.usual = "Un giorno prima della scadenza reale, per avere tempo di ricaricare."
+it.wrong = "Una data sbagliata fa arrivare l'avviso troppo tardi o troppo presto."
+en.what = "The day of the month on which the SIM expires."
+en.practice = "It applies only with SIM expiry on. Update it by hand after a top-up if automatic extension is off."
+en.usual = "One day before the real expiry, to leave time to top up."
+en.wrong = "A wrong date makes the warning arrive too late or too early."
+
+[sim_expiry_month]
+it.what = "Il mese in cui scade la SIM."
+it.practice = "Va letto insieme a giorno e anno. Vale solo con la scadenza SIM attiva."
+it.usual = "Il mese della scadenza reale."
+it.wrong = "Una data sbagliata fa arrivare l'avviso troppo tardi o troppo presto."
+en.what = "The month in which the SIM expires."
+en.practice = "Read it together with day and year. It applies only with SIM expiry on."
+en.usual = "The month of the real expiry."
+en.wrong = "A wrong date makes the warning arrive too late or too early."
+
+[sim_expiry_year]
+it.what = "L'anno in cui scade la SIM, contato dal 2000. Il valore 26 indica il 2026."
+it.practice = "Il programma del costruttore salva anche l'anno. Il manuale parla solo di giorno e mese."
+it.usual = "L'anno della scadenza reale, in due cifre."
+it.wrong = "Un anno nel passato fa scattare subito l'avviso di scadenza."
+en.what = "The year in which the SIM expires, counted from 2000. The value 26 means 2026."
+en.practice = "The vendor program also stores the year. The manual only mentions day and month."
+en.usual = "The year of the real expiry, as two digits."
+en.wrong = "A year in the past triggers the expiry warning at once."
+
+[sim_auto_extension]
+it.what = "Di quanti mesi la centrale sposta la scadenza della SIM quando vede salire il credito dopo una ricarica."
+it.practice = "Funziona solo con una data di scadenza valida. Il valore 0 spegne l'aggiornamento automatico."
+it.usual = "Il numero di mesi di validità che l'operatore dà a ogni ricarica. Il campo va da 0 a 12."
+it.wrong = "Un valore sbagliato sposta la data oltre o prima della scadenza vera."
+en.what = "By how many months the panel moves the SIM expiry when it sees the credit rise after a top-up."
+en.practice = "It works only with a valid expiry date. The value 0 turns automatic extension off."
+en.usual = "The number of months of validity the operator gives with each top-up. The field goes from 0 to 12."
+en.wrong = "A wrong value moves the date beyond or before the real expiry."
+
+[test_sms_enabled]
+it.what = "La centrale manda un SMS di prova ai numeri abilitati, per dire che funziona."
+it.practice = "Il messaggio parte all'ora impostata, ogni 30 giorni. Ogni numero lo riceve solo se ha abilitato l'evento Test negli SMS speciali."
+it.usual = "Attivo su un numero di controllo, di solito quello dell'installatore o dell'amministratore."
+it.wrong = "Disattivo: nessuno sa se la parte cellulare è ancora viva, finché non scatta un allarme."
+en.what = "The panel sends a test SMS to the enabled numbers to say it works."
+en.practice = "The message goes out at the set time, every 30 days. A number receives it only if it has the Test event on in the special SMS events."
+en.usual = "On for one check number, usually the installer or the administrator."
+en.wrong = "Off: nobody knows whether the cellular part is still alive until an alarm happens."
+
+[test_sms_hour]
+it.what = "L'ora in cui parte l'SMS di prova."
+it.practice = "Vale solo con il test SMS attivo."
+it.usual = "Un'ora in cui qualcuno guarda il telefono."
+it.wrong = "Un'ora scomoda fa arrivare il messaggio di notte."
+en.what = "The hour at which the test SMS goes out."
+en.practice = "It applies only with the SMS test on."
+en.usual = "An hour when somebody looks at the phone."
+en.wrong = "An awkward hour makes the message arrive at night."
+
+[test_sms_minute]
+it.what = "I minuti dell'ora in cui parte l'SMS di prova."
+it.practice = "Vale solo con il test SMS attivo."
+it.usual = "Qualsiasi valore. Si lascia quello che segue l'ora scelta."
+it.wrong = "Un valore fuori dal campo da 0 a 59 non viene accettato."
+en.what = "The minutes of the time at which the test SMS goes out."
+en.practice = "It applies only with the SMS test on."
+en.usual = "Any value. Keep the one that follows the chosen hour."
+en.wrong = "A value outside the 0 to 59 range is not accepted."
+
+[anti_jammer]
+it.what = "Livello di sensibilità del controllo contro i disturbatori di frequenza GSM, i jammer. Il valore Disattivato spegne la funzione."
+it.practice = "Il manuale descrive il controllo con un secondo combinatore Combivox. Il manuale non spiega i livelli Alto, Medio e Basso."
+it.usual = "Il programma del costruttore parte con Alto."
+it.wrong = "Troppo sensibile può dare falsi preallarmi. Troppo poco sensibile può non vedere un disturbo vero."
+en.what = "Sensitivity level of the check against GSM frequency jammers. The value Off turns the function off."
+en.practice = "The manual describes the check with a second Combivox dialler. The manual does not explain the High, Medium and Low levels."
+en.usual = "The vendor program starts with High."
+en.wrong = "Too sensitive can give false pre-alarms. Not sensitive enough can miss a real jam."
+unverified = true
+question = "What do the anti-jammer levels High, Medium and Low change on the panel (ring detection threshold, timeout, number of retries)?"
+
+[country]
+it.what = "Il paese della linea telefonica."
+it.practice = "Il valore sceglie le regole del paese, probabilmente i toni di linea. Il manuale non dice cosa cambia."
+it.usual = "Italia."
+it.wrong = "Un paese sbagliato può far riconoscere male i toni della linea fissa."
+en.what = "The country of the telephone line."
+en.practice = "The value selects the rules of the country, probably the line tones. The manual does not say what changes."
+en.usual = "Italy."
+en.wrong = "A wrong country can make the panel misread the fixed line tones."
+unverified = true
+question = "What does the Country field change on the panel (line tone detection, dial rules, voice language)?"
+
+[jammer_number]
+it.what = "Il numero del combinatore remoto che controlla il cellulare della centrale contro i disturbatori GSM."
+it.practice = "La centrale fa uno squillo periodico a questo numero. Il combinatore riconosce il numero, chiude e non costa niente. Senza squilli il combinatore dà il preallarme."
+it.usual = "Vuoto se non c'è un secondo combinatore Combivox. Sulle SIM va tolta la segreteria e ogni deviazione di chiamata."
+it.wrong = "Un numero sbagliato fa suonare un telefono estraneo o fa scattare falsi allarmi sul combinatore."
+en.what = "The number of the remote dialler that checks the panel's cellular line against GSM jammers."
+en.practice = "The panel rings this number at intervals. The dialler recognises the number, hangs up and it costs nothing. Without rings the dialler raises a pre-alarm."
+en.usual = "Empty if there is no second Combivox dialler. On both SIMs, turn off voicemail and every call forwarding."
+en.wrong = "A wrong number rings an unrelated phone or triggers false alarms on the dialler."
+
+[jammer_interval]
+it.what = "Ogni quanti minuti la centrale fa lo squillo di controllo verso il combinatore remoto."
+it.practice = "Il combinatore deve aspettare lo squillo più a lungo di questo intervallo. Con troppo traffico la centrale può ritardare lo squillo."
+it.usual = "15 minuti (valore di fabbrica). Il campo va da 5 a 240."
+it.wrong = "Troppo basso con molto traffico: lo squillo arriva in ritardo e il combinatore dà falsi allarmi."
+en.what = "Every how many minutes the panel rings the remote dialler as a check."
+en.practice = "The dialler must wait for the ring longer than this interval. With heavy traffic the panel may delay the ring."
+en.usual = "15 minutes (factory value). The field goes from 5 to 240."
+en.wrong = "Too low with heavy traffic: the ring arrives late and the dialler raises false alarms."
+
+[jammer_confirm]
+it.what = "Come la centrale risponde alla chiamata di preallarme del combinatore remoto."
+it.practice = "Solo squillo: chiude e richiama entro un minuto, a costo zero. Conferma su risposta: risponde e manda i toni di conferma, ma la chiamata costa."
+it.usual = "Solo squillo (valore di fabbrica). La conferma su risposta è più sicura perché prova che la rete GSM funziona."
+it.wrong = "Un tipo diverso da quello atteso dal combinatore fa scattare l'allarme anche con la centrale sana."
+en.what = "How the panel answers the pre-alarm call from the remote dialler."
+en.practice = "Ring only: hangs up and calls back within one minute, at no cost. Confirm on answer: answers and sends the confirm tones, but the call costs money."
+en.usual = "Ring only (factory value). Confirm on answer is safer because it proves the GSM network works."
+en.wrong = "A type that differs from what the dialler expects triggers the alarm even with a healthy panel."

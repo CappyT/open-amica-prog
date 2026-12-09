@@ -1,0 +1,151 @@
+[number]
+it.what = "Il numero di telefono di una delle 16 memorie della rubrica. La centrale lo chiama in caso di allarme o lo riconosce quando chiama."
+it.practice = "Il numero ha al massimo 16 caratteri. Oltre alle cifre accetta P (pausa di circa 2 secondi), E (pausa che esclude le cifre prima dal cellulare, per i centralini), * e #. Una I in fondo nasconde il numero della centrale a chi riceve."
+it.usual = "Il numero di un utente o dell'installatore. Le memorie non usate restano vuote."
+it.wrong = "Un numero sbagliato o incompleto: nessuno riceve la chiamata, o la riceve una persona estranea."
+en.what = "The telephone number of one of the 16 phonebook memories. The panel calls it on an alarm, or recognises it when it calls."
+en.practice = "The number has at most 16 characters. Besides digits it accepts P (pause of about 2 seconds), E (a pause that excludes the digits before it from the cellular line, for switchboards), * and #. An I at the end hides the panel number from the receiver."
+en.usual = "The number of a user or of the installer. Unused memories stay empty."
+en.wrong = "A wrong or incomplete number: nobody gets the call, or a stranger gets it."
+
+[voice_events]
+it.what = "Quali eventi vocali da 1 a 8 fanno chiamare questo numero. Ogni zona ha un evento vocale, scelto nella scheda della zona."
+it.practice = "Se una zona va in allarme, la centrale chiama solo i numeri che hanno spuntato l'evento di quella zona."
+it.usual = "Tutti gli eventi per i numeri che devono sapere ogni allarme. Pochi eventi per chi deve sapere solo certe zone."
+it.wrong = "Un evento non spuntato: questo numero non viene chiamato per le zone che usano quell'evento."
+en.what = "Which voice events from 1 to 8 make the panel call this number. Each zone has a voice event, chosen in the zone sheet."
+en.practice = "When a zone goes into alarm, the panel calls only the numbers that ticked the event of that zone."
+en.usual = "All events for the numbers that must know every alarm. Few events for people who need only some zones."
+en.wrong = "An event not ticked: this number is not called for the zones that use that event."
+
+[sms_events]
+it.what = "Quali eventi SMS da 1 a 8 fanno mandare un SMS a questo numero. Ogni zona ha un evento SMS, scelto nella scheda della zona. Serve il modulo cellulare."
+it.practice = "Se una zona va in allarme, la centrale manda l'SMS solo ai numeri che hanno spuntato l'evento di quella zona."
+it.usual = "Come per gli eventi vocali. Gli SMS riportano il testo dell'evento, l'etichetta della zona e i dati dell'impianto."
+it.wrong = "Un evento non spuntato: questo numero non riceve l'SMS per le zone che usano quell'evento."
+en.what = "Which SMS events from 1 to 8 make the panel send an SMS to this number. Each zone has an SMS event, chosen in the zone sheet. It needs the cellular module."
+en.practice = "When a zone goes into alarm, the panel sends the SMS only to the numbers that ticked the event of that zone."
+en.usual = "Same as for the voice events. The SMS carries the event text, the zone label and the installation data."
+en.wrong = "An event not ticked: this number does not get the SMS for the zones that use that event."
+
+[special_voice_events]
+it.what = "Quali segnalazioni di sistema fanno chiamare questo numero: coercizione, rapina, manomissione, batteria scarica, assenza linea o guasto cellulare, assenza rete, ritorno rete, avaria generale."
+it.practice = "La centrale chiama solo i numeri che hanno spuntato l'evento speciale. I messaggi vocali di questi eventi sono di fabbrica e non si cambiano."
+it.usual = "Coercizione, rapina e manomissione per chi deve intervenire. Assenza rete e batteria per chi fa manutenzione."
+it.wrong = "Una voce non spuntata: questo numero non sa nulla di quel guasto."
+en.what = "Which system signals make the panel call this number: duress, robbery, tamper, low battery, line loss or cellular fault, mains loss, mains restored, general fault."
+en.practice = "The panel calls only the numbers that ticked the special event. The voice messages of these events are fixed at the factory and cannot be changed."
+en.usual = "Duress, robbery and tamper for people who must act. Mains loss and battery for people who do maintenance."
+en.wrong = "An item not ticked: this number knows nothing about that fault."
+
+[special_sms_events]
+it.what = "Quali segnalazioni di sistema fanno mandare un SMS a questo numero. Oltre a quelle vocali ci sono inserimento e disinserimento, basso credito, scadenza SIM, test ed eco dei messaggi."
+it.practice = "L'eco inoltra a questo numero ogni SMS che la centrale riceve e non capisce, compresi i messaggi dell'operatore. Il manuale avverte che può consumare il credito molto in fretta."
+it.usual = "Eco spento. Test, basso credito e scadenza SIM per chi gestisce la SIM."
+it.wrong = "Eco acceso: l'SMS dell'operatore viene inoltrato di continuo e la SIM si scarica."
+en.what = "Which system signals make the panel send an SMS to this number. Besides the voice ones there are arm and disarm, low credit, SIM expiry, test and message echo."
+en.practice = "The echo forwards to this number every SMS that the panel receives and does not understand, including operator messages. The manual warns that it can use up the credit very fast."
+en.usual = "Echo off. Test, low credit and SIM expiry for the person who manages the SIM."
+en.wrong = "Echo on: operator SMS are forwarded all the time and the SIM runs out."
+unverified = true
+question = "What is the 14th special SMS event, shown here as 'arm/disarm failed'? The manual lists only 13 events."
+
+[remote_voice_access]
+it.what = "Permette a questo numero di chiamare la centrale e usare il menu vocale. Dal menu si inserisce e disinserisce, si escludono zone, si cambiano numeri e si eseguono comandi."
+it.practice = "Serve il modulo cellulare. Con il cloud Combivox via GPRS o via SIM Combivox l'accesso remoto vocale non è più disponibile, anche se abilitato."
+it.usual = "Attivo per l'utente principale e per l'installatore."
+it.wrong = "Attivo su un numero estraneo: chi chiama conosce il menu e deve ancora indovinare il codice, ma il rischio esiste."
+en.what = "Lets this number call the panel and use the voice menu. From the menu you arm and disarm, exclude zones, change numbers and run commands."
+en.practice = "It needs the cellular module. With the Combivox cloud over GPRS or over a Combivox SIM, voice remote access is no longer available, even if enabled."
+en.usual = "On for the main user and the installer."
+en.wrong = "On for a stranger's number: the caller knows the menu and still has to guess the code, but the risk exists."
+
+[remote_sms_access]
+it.what = "Permette a questo numero di mandare alla centrale SMS di comando: inserimento, disinserimento, attivazione e disattivazione dei telecomandi."
+it.practice = "La centrale riconosce questi SMS solo se arrivano da un numero con questa casella spuntata."
+it.usual = "Attivo per chi comanda l'impianto da telefono."
+it.wrong = "Disattivo: gli SMS di comando di questo numero vengono ignorati."
+en.what = "Lets this number send command SMS to the panel: arm, disarm, turn remote controls on and off."
+en.practice = "The panel recognises these SMS only when they come from a number with this box ticked."
+en.usual = "On for people who control the system from a phone."
+en.wrong = "Off: command SMS from this number are ignored."
+
+[clip_output]
+it.what = "Il numero dell'uscita filare, da 1 a 76, che questo numero comanda con uno squillo a costo zero (comando CLIP)."
+it.practice = "La centrale vede il numero che chiama, chiude e attiva l'uscita. L'uscita deve essere programmata come telecomando con funzione CLIP."
+it.usual = "0 (nessun comando). Un'uscita, per esempio il cancello, per chi lo apre da telefono."
+it.wrong = "Un'uscita non programmata per il CLIP: lo squillo non fa nulla."
+en.what = "The number of the wired output, from 1 to 76, that this number operates with a free ring (CLIP command)."
+en.practice = "The panel sees the calling number, hangs up and activates the output. The output must be programmed as a remote control with the CLIP function."
+en.usual = "0 (no command). One output, for example the gate, for the person who opens it by phone."
+en.wrong = "An output not programmed for CLIP: the ring does nothing."
+
+[clip_actuator]
+it.what = "Il numero del comando radio o BUS, da 1 a 64, che questo numero comanda con uno squillo a costo zero (comando CLIP)."
+it.practice = "Un attuatore a relè con due uscite usa due numeri: 1 e 2 per l'attuatore 1, 3 e 4 per l'attuatore 2, e così via fino a 64."
+it.usual = "0 (nessun comando)."
+it.wrong = "Un numero che non corrisponde all'attuatore voluto accende un'altra uscita."
+en.what = "The number of the radio or BUS command, from 1 to 64, that this number operates with a free ring (CLIP command)."
+en.practice = "A relay actuator with two outputs uses two numbers: 1 and 2 for actuator 1, 3 and 4 for actuator 2, and so on up to 64."
+en.usual = "0 (no command)."
+en.wrong = "A number that does not match the wanted actuator switches another output."
+
+[notice_sirens]
+it.what = "Le sirene BUS che suonano come avviso quando questo numero chiama la centrale. Fa parte della funzione allerta guardiano in ricezione."
+it.practice = "La centrale chiude la chiamata e fa suonare le sirene scelte. Il suono è più basso di un allarme vero. Si ferma da tastiera con un codice valido."
+it.usual = "Una sirena all'interno della casa, dove sta il guardiano o chi deve svegliarsi."
+it.wrong = "Nessuna sirena scelta: la chiamata non produce nessun avviso."
+en.what = "The BUS sirens that sound as a notice when this number calls the panel. It is part of the guardian alert function, receiving side."
+en.practice = "The panel hangs up and sounds the chosen sirens. The sound is lower than a real alarm. A valid code on a keypad stops it."
+en.usual = "One siren inside the house, where the guard or the person to wake up is."
+en.wrong = "No siren chosen: the call produces no notice."
+
+[notice_duration]
+it.what = "Per quanti secondi suonano le sirene quando questo numero le attiva con una chiamata."
+it.practice = "Il campo va da 1 a 255 secondi. Si può fermare prima da tastiera, inseritore o radiocomando."
+it.usual = "Pochi secondi, quanto basta per attirare l'attenzione."
+it.wrong = "Troppo corto: l'avviso passa inosservato. Troppo lungo: disturba senza necessità."
+en.what = "For how many seconds the sirens sound when this number triggers them with a call."
+en.practice = "The field goes from 1 to 255 seconds. It can be stopped earlier from a keypad, a reader or a remote."
+en.usual = "A few seconds, enough to catch attention."
+en.wrong = "Too short: the notice goes unnoticed. Too long: it disturbs without need."
+
+[notice_level]
+it.what = "Il volume del suono di avviso delle sirene attivate da questo numero: basso, medio o alto."
+it.practice = "Il livello resta più basso di un allarme normale."
+it.usual = "Medio o basso, secondo quanto è grande la casa."
+it.wrong = "Troppo basso: non si sente. Troppo alto: spaventa chi lo ascolta."
+en.what = "The volume of the notice sound of the sirens triggered by this number: low, medium or high."
+en.practice = "The level stays lower than a normal alarm."
+en.usual = "Medium or low, depending on the size of the house."
+en.wrong = "Too low: it is not heard. Too high: it startles whoever hears it."
+
+[notice_tone]
+it.what = "Il tipo di suono dell'avviso: tono 1 o tono 2."
+it.practice = "Serve a distinguere l'avviso dall'allarme."
+it.usual = "Il tono che si distingue meglio dagli altri suoni dell'impianto."
+it.wrong = "Nessun danno, ma può confondere con altri segnali."
+en.what = "The type of notice sound: tone 1 or tone 2."
+en.practice = "It helps tell the notice apart from the alarm."
+en.usual = "The tone that stands out most from the other sounds of the system."
+en.wrong = "No harm, but it may be confused with other signals."
+
+[notice_flashing]
+it.what = "Il lampeggiante della sirena si accende insieme al suono dell'avviso."
+it.practice = "Vale solo per le sirene che hanno un lampeggiante."
+it.usual = "Attivo se l'avviso deve vedersi anche a distanza."
+it.wrong = "Disattivo: con le sirene dotate di lampeggiante resta solo il suono."
+en.what = "The siren flasher turns on together with the notice sound."
+en.practice = "It applies only to sirens that have a flasher."
+en.usual = "On if the notice must also be seen from a distance."
+en.wrong = "Off: with sirens that have a flasher, only the sound remains."
+
+[guardian_alert]
+it.what = "Imposta questo numero come guardiano. In caso di allarme la centrale squilla e basta, senza il messaggio vocale. La funzione allerta guardiano fa suonare la sirena di un'altra centrale Combivox."
+it.practice = "La chiamata usa solo la rete cellulare. L'altra centrale riconosce il numero e attiva le sue sirene."
+it.usual = "Disattivo. Si attiva solo per il numero di un'altra centrale Combivox, per esempio la casa o la guardiania."
+it.wrong = "Attivo su un telefono normale: chi risponde non sente nessun messaggio."
+en.what = "Sets this number as the guardian. On an alarm the panel only rings, with no voice message. The guardian alert function sounds the siren of another Combivox panel."
+en.practice = "The call uses the cellular network only. The other panel recognises the number and triggers its sirens."
+en.usual = "Off. Turn it on only for the number of another Combivox panel, for example the house or the guard post."
+en.wrong = "On for a normal phone: the person who answers hears no message."

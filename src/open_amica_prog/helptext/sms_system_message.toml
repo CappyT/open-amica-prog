@@ -1,0 +1,9 @@
+[text]
+it.what = "Il testo che identifica l'impianto in tutti gli SMS, di al massimo 48 caratteri. Di solito contiene il nome o l'indirizzo."
+it.practice = "La centrale lo aggiunge in fondo agli SMS di allarme di zona e a quelli di segnalazione speciale."
+it.usual = "Il nome del sito e la via, senza dati personali superflui."
+it.wrong = "Vuoto: chi gestisce più impianti non capisce da dove arriva l'SMS. Troppo lungo: il testo viene tagliato."
+en.what = "The text that identifies the installation in all SMS, with at most 48 characters. It usually holds the name or the address."
+en.practice = "The panel adds it at the end of zone alarm SMS and of special signal SMS."
+en.usual = "The site name and the street, with no needless personal data."
+en.wrong = "Empty: someone who manages several systems cannot tell where the SMS comes from. Too long: the text is cut."

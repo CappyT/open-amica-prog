@@ -1,0 +1,9 @@
+[code]
+it.what = "Il codice dell'installatore. Apre la programmazione tecnica, da tastiera e da PC."
+it.practice = "Un codice utente con livello Accesso tecnico può sostituire il codice master subito dopo questo codice, per entrare nella programmazione."
+it.usual = "Quello scelto dall'installatore. Il valore di fabbrica è 000000, oppure 0000 con codici a 4 cifre."
+it.wrong = "Un codice dimenticato blocca la programmazione tecnica. Se resta quello di fabbrica, chiunque lo sappia può riprogrammare la centrale."
+en.what = "The installer code. It opens technical programming, from the keypad and from a PC."
+en.practice = "A user code with the Technical access level can replace the master code right after this code, to enter programming."
+en.usual = "The one chosen by the installer. The factory value is 000000, or 0000 with 4 digit codes."
+en.wrong = "A forgotten code blocks technical programming. If it stays at the factory value, anyone who knows it can reprogram the panel."

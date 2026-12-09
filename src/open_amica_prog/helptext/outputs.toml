@@ -1,0 +1,293 @@
+[description]
+it.what = "Il nome che la centrale mostra per l'uscita. Al massimo 16 caratteri."
+it.practice = "Il nome compare dove l'utente sceglie un comando, per esempio sulla tastiera o nell'app. Il nome conta per le uscite di tipo Comando."
+it.usual = "Quello che l'uscita comanda, per esempio Luce giardino."
+it.wrong = "Il funzionamento non cambia. L'utente fatica a riconoscere il comando giusto."
+en.what = "The name that the panel shows for the output. Maximum 16 characters."
+en.practice = "The name shows where the user picks a command, for example on the keypad or in the app. The name matters for Command outputs."
+en.usual = "What the output controls, for example Garden light."
+en.wrong = "The operation does not change. The user cannot easily find the right command."
+
+[event]
+it.what = "Il motivo per cui l'uscita si attiva."
+it.practice = "Comando: l'uscita si accende su richiesta, da tastiera, app, telefono, radiocomando o programma orario. Inserimento e Disinserimento: segue lo stato delle aree. Allarme area, Area, H24, Incendio, Rapina e Coercizione: segue un allarme. Sirena, Ritardo uscita e Ritardo ingresso: segue la sirena e i ritardi. Zona e Allarme zona: segue una zona. Batteria scarica, Assenza rete, Assenza linea telefonica e Avaria GSM: segue un guasto."
+it.usual = "Comando per le uscite che accendono luci, cancelli o irrigazione. Sirena per la sirena esterna. Inutilizzata per i morsetti liberi."
+it.wrong = "Una sirena con l'evento sbagliato non suona per l'allarme, o suona per un altro motivo. Un comando con un altro evento non risponde ai tasti."
+en.what = "The reason why the output switches on."
+en.practice = "Command: the output switches on when asked, from the keypad, app, phone, remote control or time program. Arming and Disarming: it follows the state of the areas. Area alarm, Area armed, 24-hour, Fire, Robbery and Duress: it follows an alarm. Siren, Exit delay and Entry delay: it follows the siren and the delays. Zone and Zone alarm: it follows a zone. Low battery, Mains failure, Phone line failure and GSM fault: it follows a fault."
+en.usual = "Command for outputs that switch lights, gates or irrigation. Siren for the outdoor siren. Unused for free terminals."
+en.wrong = "A siren with the wrong event does not sound for the alarm, or sounds for another reason. A command with another event does not answer the keys."
+
+[areas]
+it.what = "Le aree che l'evento controlla."
+it.practice = "Con Inserimento, Allarme area, Sirena e gli altri eventi di area, l'uscita guarda solo queste aree. Con Disinserimento si attiva quando tutte sono disinserite."
+it.usual = "Le aree dove sta il dispositivo. La sirena di tutta la casa usa tutte le aree."
+it.wrong = "L'uscita non reagisce agli eventi delle aree non scelte. Per esempio la sirena non suona per l'allarme di quell'area."
+en.what = "The areas that the event watches."
+en.practice = "With Arming, Area alarm, Siren and the other area events, the output looks only at these areas. With Disarming it switches on when all of them are disarmed."
+en.usual = "The areas where the device is. The siren of the whole house uses all areas."
+en.wrong = "The output does not react to events of the areas that are not selected. For example the siren does not sound for the alarm of that area."
+
+[zone]
+it.what = "Il numero della zona legata all'evento, da 0 a 199."
+it.practice = "Con Zona e Allarme zona l'uscita segue questa zona. Con Comando indica la zona di retroazione, che legge lo stato reale del carico. Con Comando da zona indica la zona dell'interruttore."
+it.usual = "Per un comando, la zona che legge lo stato del carico. Vale 0 se non c'è retroazione."
+it.wrong = "L'uscita segue un altro sensore. Con una retroazione sbagliata la centrale mostra uno stato del comando che non corrisponde al carico."
+en.what = "The number of the zone linked to the event, from 0 to 199."
+en.practice = "With Zone and Zone alarm the output follows this zone. With Command it is the feedback zone, which reads the real state of the load. With Zone command it is the zone of the switch."
+en.usual = "For a command, the zone that reads the state of the load. It is 0 when there is no feedback."
+en.wrong = "The output follows another sensor. With wrong feedback the panel shows a command state that does not match the load."
+
+[follow_output]
+unverified = true
+question = "Does an output with the event Follow output copy the state of the chosen output exactly, including its rest state and pulse mode?"
+it.what = "Il numero dell'uscita che questa uscita copia, da 1 a 76."
+it.practice = "Con l'evento Segue uscita questa uscita assume lo stato dell'altra."
+it.usual = "Quasi sempre vuoto. Pochi impianti usano questo evento."
+it.wrong = "L'uscita copia un'altra uscita e si attiva per motivi che non hai scelto."
+en.what = "The number of the output that this output copies, from 1 to 76."
+en.practice = "With the Follow output event, this output takes the state of the other one."
+en.usual = "Almost always empty. Few installations use this event."
+en.wrong = "The output copies another output and switches on for reasons that you did not choose."
+
+[event_2]
+it.what = "Il secondo evento che può attivare questa uscita. Si aggiunge al primo."
+it.practice = "Vale lo stesso elenco di eventi del primo, tranne Comando. Il Modo evento decide se basta un evento o se servono tutti."
+it.usual = "Inutilizzata. Quasi tutte le uscite hanno un solo evento."
+it.wrong = "Un evento in più cambia quando l'uscita si attiva. L'uscita può accendersi per un motivo che non volevi."
+en.what = "The second event that can switch on this output. It adds to the first one."
+en.practice = "The list of events is the same as for the first one, except Command. The Event mode decides if one event is enough or all are needed."
+en.usual = "Unused. Most outputs have one event only."
+en.wrong = "An extra event changes when the output switches on. The output can switch on for a reason that you did not want."
+
+[areas_2]
+it.what = "Le aree del secondo evento."
+it.practice = "Vale come le aree del primo evento. Conta solo se il secondo evento è un evento di area."
+it.usual = "Le aree dove sta il dispositivo."
+it.wrong = "L'uscita non reagisce agli eventi delle aree non scelte per il secondo evento."
+en.what = "The areas of the second event."
+en.practice = "It works like the areas of the first event. It matters only if the second event is an area event."
+en.usual = "The areas where the device is."
+en.wrong = "The output does not react to the events of the areas that are not selected for the second event."
+
+[zone_2]
+it.what = "La zona del secondo evento, da 0 a 199."
+it.practice = "Vale come la zona del primo evento. Conta solo se il secondo evento è Zona o Allarme zona."
+it.usual = "La zona che l'uscita deve seguire."
+it.wrong = "L'uscita segue un altro sensore."
+en.what = "The zone of the second event, from 0 to 199."
+en.practice = "It works like the zone of the first event. It matters only if the second event is Zone or Zone alarm."
+en.usual = "The zone that the output must follow."
+en.wrong = "The output follows another sensor."
+
+[follow_output_2]
+unverified = true
+question = "Does an output with the event Follow output copy the state of the chosen output exactly, including its rest state and pulse mode?"
+it.what = "L'uscita copiata dal secondo evento, da 1 a 76."
+it.practice = "Vale come l'uscita seguita del primo evento. Conta solo se il secondo evento è Segue uscita."
+it.usual = "Quasi sempre vuoto."
+it.wrong = "L'uscita copia un'altra uscita e si attiva per motivi che non hai scelto."
+en.what = "The output copied by the second event, from 1 to 76."
+en.practice = "It works like the followed output of the first event. It matters only if the second event is Follow output."
+en.usual = "Almost always empty."
+en.wrong = "The output copies another output and switches on for reasons that you did not choose."
+
+[event_3]
+it.what = "Il terzo evento che può attivare questa uscita. Si aggiunge al primo."
+it.practice = "Vale lo stesso elenco di eventi del primo, tranne Comando. Il Modo evento decide se basta un evento o se servono tutti."
+it.usual = "Inutilizzata. Quasi tutte le uscite hanno un solo evento."
+it.wrong = "Un evento in più cambia quando l'uscita si attiva. L'uscita può accendersi per un motivo che non volevi."
+en.what = "The third event that can switch on this output. It adds to the first one."
+en.practice = "The list of events is the same as for the first one, except Command. The Event mode decides if one event is enough or all are needed."
+en.usual = "Unused. Most outputs have one event only."
+en.wrong = "An extra event changes when the output switches on. The output can switch on for a reason that you did not want."
+
+[areas_3]
+it.what = "Le aree del terzo evento."
+it.practice = "Vale come le aree del primo evento. Conta solo se il terzo evento è un evento di area."
+it.usual = "Le aree dove sta il dispositivo."
+it.wrong = "L'uscita non reagisce agli eventi delle aree non scelte per il terzo evento."
+en.what = "The areas of the third event."
+en.practice = "It works like the areas of the first event. It matters only if the third event is an area event."
+en.usual = "The areas where the device is."
+en.wrong = "The output does not react to the events of the areas that are not selected for the third event."
+
+[zone_3]
+it.what = "La zona del terzo evento, da 0 a 199."
+it.practice = "Vale come la zona del primo evento. Conta solo se il terzo evento è Zona o Allarme zona."
+it.usual = "La zona che l'uscita deve seguire."
+it.wrong = "L'uscita segue un altro sensore."
+en.what = "The zone of the third event, from 0 to 199."
+en.practice = "It works like the zone of the first event. It matters only if the third event is Zone or Zone alarm."
+en.usual = "The zone that the output must follow."
+en.wrong = "The output follows another sensor."
+
+[follow_output_3]
+unverified = true
+question = "Does an output with the event Follow output copy the state of the chosen output exactly, including its rest state and pulse mode?"
+it.what = "L'uscita copiata dal terzo evento, da 1 a 76."
+it.practice = "Vale come l'uscita seguita del primo evento. Conta solo se il terzo evento è Segue uscita."
+it.usual = "Quasi sempre vuoto."
+it.wrong = "L'uscita copia un'altra uscita e si attiva per motivi che non hai scelto."
+en.what = "The output copied by the third event, from 1 to 76."
+en.practice = "It works like the followed output of the first event. It matters only if the third event is Follow output."
+en.usual = "Almost always empty."
+en.wrong = "The output copies another output and switches on for reasons that you did not choose."
+
+[event_4]
+it.what = "Il quarto evento che può attivare questa uscita. Si aggiunge al primo."
+it.practice = "Vale lo stesso elenco di eventi del primo, tranne Comando. Il Modo evento decide se basta un evento o se servono tutti."
+it.usual = "Inutilizzata. Quasi tutte le uscite hanno un solo evento."
+it.wrong = "Un evento in più cambia quando l'uscita si attiva. L'uscita può accendersi per un motivo che non volevi."
+en.what = "The fourth event that can switch on this output. It adds to the first one."
+en.practice = "The list of events is the same as for the first one, except Command. The Event mode decides if one event is enough or all are needed."
+en.usual = "Unused. Most outputs have one event only."
+en.wrong = "An extra event changes when the output switches on. The output can switch on for a reason that you did not want."
+
+[areas_4]
+it.what = "Le aree del quarto evento."
+it.practice = "Vale come le aree del primo evento. Conta solo se il quarto evento è un evento di area."
+it.usual = "Le aree dove sta il dispositivo."
+it.wrong = "L'uscita non reagisce agli eventi delle aree non scelte per il quarto evento."
+en.what = "The areas of the fourth event."
+en.practice = "It works like the areas of the first event. It matters only if the fourth event is an area event."
+en.usual = "The areas where the device is."
+en.wrong = "The output does not react to the events of the areas that are not selected for the fourth event."
+
+[zone_4]
+it.what = "La zona del quarto evento, da 0 a 199."
+it.practice = "Vale come la zona del primo evento. Conta solo se il quarto evento è Zona o Allarme zona."
+it.usual = "La zona che l'uscita deve seguire."
+it.wrong = "L'uscita segue un altro sensore."
+en.what = "The zone of the fourth event, from 0 to 199."
+en.practice = "It works like the zone of the first event. It matters only if the fourth event is Zone or Zone alarm."
+en.usual = "The zone that the output must follow."
+en.wrong = "The output follows another sensor."
+
+[follow_output_4]
+unverified = true
+question = "Does an output with the event Follow output copy the state of the chosen output exactly, including its rest state and pulse mode?"
+it.what = "L'uscita copiata dal quarto evento, da 1 a 76."
+it.practice = "Vale come l'uscita seguita del primo evento. Conta solo se il quarto evento è Segue uscita."
+it.usual = "Quasi sempre vuoto."
+it.wrong = "L'uscita copia un'altra uscita e si attiva per motivi che non hai scelto."
+en.what = "The output copied by the fourth event, from 1 to 76."
+en.practice = "It works like the followed output of the first event. It matters only if the fourth event is Follow output."
+en.usual = "Almost always empty."
+en.wrong = "The output copies another output and switches on for reasons that you did not choose."
+
+[event_mode]
+unverified = true
+question = "With several events on one output, does Or switch the output on when any event is active, and And only when all events are active at the same time?"
+it.what = "Il modo in cui la centrale combina gli eventi della stessa uscita."
+it.practice = "Or: basta un evento per attivare l'uscita. And: servono tutti gli eventi insieme. Conta solo se l'uscita ha più di un evento."
+it.usual = "Or."
+it.wrong = "Con And, un evento che non si verifica insieme agli altri tiene spenta l'uscita. Con Or l'uscita si accende per ogni evento."
+en.what = "The way the panel combines the events of one output."
+en.practice = "Or: one event is enough to switch on the output. And: all events must be true together. It matters only if the output has more than one event."
+en.usual = "Or."
+en.wrong = "With And, an event that does not happen together with the others keeps the output off. With Or the output switches on for each event."
+
+[rest_state]
+it.what = "Lo stato dell'uscita quando nessun evento la attiva."
+it.practice = "Disattivata: il contatto è aperto verso il comune negativo, oppure il relè è diseccitato. Attivata: il contatto è chiuso, oppure il relè è eccitato."
+it.usual = "Disattivata. Attivata solo se il dispositivo collegato deve restare alimentato a riposo."
+it.wrong = "Il dispositivo collegato lavora al contrario. Per esempio la sirena suona quando tutto è tranquillo e tace in allarme."
+en.what = "The state of the output when no event activates it."
+en.practice = "Disabled: the contact is open to the negative common, or the relay is de-energized. Enabled: the contact is closed, or the relay is energized."
+en.usual = "Disabled. Enabled only if the connected device must stay powered at rest."
+en.wrong = "The connected device works the opposite way. For example the siren sounds when all is quiet and stays silent in an alarm."
+
+[output_mode]
+it.what = "Il modo in cui l'uscita si accende e si spegne."
+it.practice = "Bistabile: l'uscita resta attiva fino alla fine dell'evento o alla richiesta di spegnimento. Impulsiva: l'uscita resta attiva per la durata impostata, poi torna a riposo."
+it.usual = "Bistabile per un carico che deve restare acceso, come una luce. Impulsiva per un impulso breve, come l'apertura di un cancello."
+it.wrong = "Un cancello bistabile resta comandato e non si richiude. Una luce impulsiva si spegne da sola dopo la durata."
+en.what = "The way the output switches on and off."
+en.practice = "Bistable: the output stays active until the event ends or until an off request. Pulse: the output stays active for the set duration, then returns to rest."
+en.usual = "Bistable for a load that must stay on, such as a light. Pulse for a short pulse, such as opening a gate."
+en.wrong = "A bistable gate stays commanded and does not close. A pulse light switches off by itself after the duration."
+
+[duration]
+it.what = "I secondi per cui resta attiva un'uscita impulsiva, da 1 a 255."
+it.practice = "Dopo questo tempo l'uscita torna a riposo. Conta solo con Tipo uscita Impulsiva o con l'attivazione temporizzata da zona."
+it.usual = "Il tempo che serve al dispositivo. Il valore iniziale della centrale è 3 secondi."
+it.wrong = "Troppo breve: il dispositivo non fa in tempo a reagire. Troppo lungo: l'uscita resta attiva più del necessario."
+en.what = "The seconds that a pulse output stays active, from 1 to 255."
+en.practice = "After this time the output returns to rest. It matters only with Output type Pulse or with timed activation by zone."
+en.usual = "The time that the device needs. The initial value of the panel is 3 seconds."
+en.wrong = "Too short: the device has no time to react. Too long: the output stays active longer than needed."
+
+[command_type]
+it.what = "Il tipo di comando. Serve a raggruppare i comandi e a scegliere l'icona."
+it.practice = "I tipi sono Altro, Luce, Cancello, Riscaldamento, Condizionatore, Irrigazione, Tapparella, Serranda, Clima, Porta, Campanello e Remoto clima. Remoto clima è per un'uscita virtuale che accende un termostato. Vale solo per le uscite di tipo Comando."
+it.usual = "Il tipo che descrive il carico, per esempio Luce per un punto luce."
+it.wrong = "Il comando funziona lo stesso. Compare nel gruppo sbagliato e con l'icona sbagliata."
+en.what = "The command type. It groups the commands and picks the icon."
+en.practice = "The types are Other, Light, Gate, Heating, Air conditioner, Irrigation, Roller shutter, Damper, Climate, Door, Doorbell and Climate remote. Climate remote is for a virtual output that switches a thermostat. It applies only to Command outputs."
+en.usual = "The type that describes the load, for example Light for a light point."
+en.wrong = "The command still works. It shows in the wrong group and with the wrong icon."
+
+[load_type]
+unverified = true
+question = "Does the load type only set the name and icon of the load in the apps, or does it also change how the load control sheds it?"
+it.what = "Il tipo di apparecchio collegato a un'uscita di controllo carichi."
+it.practice = "I tipi sono Altro, Luce, Cancello, Riscaldamento, Condizionatore, Irrigazione, Tapparella, Serranda, Linea prese, Frigorifero, Forno, Lavatrice e Lavastoviglie. Descrive il carico che il modulo controlla."
+it.usual = "Il tipo dell'apparecchio vero, per esempio Forno o Lavatrice."
+it.wrong = "Il carico è descritto male nei programmi e nelle app."
+en.what = "The type of appliance connected to a load control output."
+en.practice = "The types are Other, Light, Gate, Heating, Air conditioner, Irrigation, Roller shutter, Damper, Socket line, Refrigerator, Oven, Washing machine and Dishwasher. It describes the load that the module controls."
+en.usual = "The type of the real appliance, for example Oven or Washing machine."
+en.wrong = "The load is described wrongly in the programs and in the apps."
+
+[clip_function]
+it.what = "Permette di attivare il comando con una chiamata telefonica a costo zero."
+it.practice = "La centrale riconosce il numero di chi chiama e attiva l'uscita. Servono i numeri di telefono abilitati alla funzione CLIP per questo comando. Vale solo per le uscite di tipo Comando."
+it.usual = "Spenta. Si accende per un comando che vuoi dare con una telefonata, come l'apertura di un cancello."
+it.wrong = "Spenta per errore: la telefonata non fa nulla. Accesa senza numeri programmati: nessun telefono può usare il comando."
+en.what = "It lets a phone call activate the command at no cost."
+en.practice = "The panel recognizes the caller number and activates the output. The phone numbers allowed to use the CLIP function for this command must be programmed. It applies only to Command outputs."
+en.usual = "Off. Turn it on for a command that you want to give with a phone call, such as opening a gate."
+en.wrong = "Off by mistake: the phone call does nothing. On without programmed numbers: no phone can use the command."
+
+[climate_output]
+it.what = "Rende il comando utilizzabile solo dal sistema di clima della tastiera Simplya."
+it.practice = "Il sistema di clima usa l'uscita per accendere il riscaldamento o il condizionatore, in base alla temperatura impostata. Con questa opzione il tipo comando vale solo Riscaldamento o Condizionatore."
+it.usual = "Spenta. Si accende solo per le uscite che comandano caldaia o condizionatore dal clima Simplya."
+it.wrong = "Accesa per errore: l'utente non può più usare il comando a mano. Spenta per un termostato: il clima non lo comanda."
+en.what = "It makes the command usable only by the climate system of the Simplya keypad."
+en.practice = "The climate system uses the output to switch heating or air conditioning, based on the set temperature. With this option the command type is only Heating or Air conditioner."
+en.usual = "Off. Turn it on only for outputs that control a boiler or air conditioner from the Simplya climate."
+en.wrong = "On by mistake: the user can no longer use the command by hand. Off for a thermostat: the climate does not control it."
+
+[zone_command]
+it.what = "Permette di comandare l'uscita anche con un interruttore o un pulsante collegato a una zona."
+it.practice = "La zona deve essere di tipo Comando. Con uscita bistabile, l'uscita cambia stato a ogni cambio della zona: serve un interruttore. Con uscita impulsiva, cambia a ogni attivazione della zona: serve un pulsante."
+it.usual = "Spenta. Si accende per una luce che deve avere anche un interruttore a muro."
+it.wrong = "Con il tipo di zona sbagliato l'interruttore non comanda l'uscita. Con il tipo di uscita sbagliato l'interruttore si comporta in modo diverso dal previsto."
+en.what = "It lets a switch or push button on a zone also control the output."
+en.practice = "The zone must be of type Command. With a bistable output, the output changes state at each change of the zone: use a switch. With a pulse output, it changes at each activation of the zone: use a push button."
+en.usual = "Off. Turn it on for a light that must also have a wall switch."
+en.wrong = "With the wrong zone type the switch does not control the output. With the wrong output type the switch behaves differently than expected."
+
+[timed_by_zone]
+unverified = true
+question = "On a Command output with timed activation by zone, which zones start the output: the zones of the selected areas? Does the output stay on for the Duration?"
+it.what = "Accende l'uscita per il tempo di durata quando scatta una zona."
+it.practice = "L'uscita resta attiva per la durata impostata. Il campo Aree indica da dove arriva l'attivazione."
+it.usual = "Spenta."
+it.wrong = "L'uscita si accende per un motivo che non volevi, oppure non si accende quando scatta la zona."
+en.what = "It switches on the output for the set duration when a zone triggers."
+en.practice = "The output stays active for the set duration. The Areas field shows where the activation comes from."
+en.usual = "Off."
+en.wrong = "The output switches on for a reason that you did not want, or it does not switch on when the zone triggers."
+
+[load_control]
+it.what = "Mette l'uscita sotto il controllo carichi."
+it.practice = "La centrale legge la potenza assorbita dai moduli di controllo carichi. Se supera la soglia, dopo un ritardo stacca i carichi meno prioritari. Poi prova a riattivarli dopo un tempo di ripristino."
+it.usual = "Spenta. Si accende per i carichi che si possono staccare, come forno o lavatrice."
+it.wrong = "Accesa su un'uscita che non è un carico: la centrale la stacca in caso di sovraccarico. Spenta su un carico da gestire: il contatore può scattare."
+en.what = "It puts the output under load control."
+en.practice = "The panel reads the power drawn from the load control modules. If it passes the threshold, after a delay it sheds the lower priority loads. Then it tries to restore them after a restore time."
+en.usual = "Off. Turn it on for loads that can be shed, such as an oven or washing machine."
+en.wrong = "On for an output that is not a load: the panel sheds it on overload. Off for a load that must be managed: the energy meter can trip."

@@ -1,0 +1,9 @@
+[text]
+it.what = "Il testo dell'evento SMS, uno degli 8 disponibili, di al massimo 30 caratteri. Descrive cosa è successo, per esempio un allarme furto."
+it.practice = "Ogni zona usa uno degli 8 eventi. L'SMS di allarme di zona contiene il testo dell'evento, l'etichetta della zona e i dati dell'impianto. Le segnalazioni speciali hanno testi fissi."
+it.usual = "Testi brevi e chiari, per esempio il tipo di allarme. Non servono nome e indirizzo: li aggiunge il messaggio dei dati dell'impianto."
+it.wrong = "Un testo vuoto o ambiguo: chi riceve l'SMS non capisce il tipo di allarme."
+en.what = "The text of the SMS event, one of the 8 available, with at most 30 characters. It says what happened, for example a burglary alarm."
+en.practice = "Each zone uses one of the 8 events. The zone alarm SMS holds the event text, the zone label and the installation data. Special signals have fixed texts."
+en.usual = "Short and clear texts, for example the type of alarm. Name and address are not needed: the installation data message adds them."
+en.wrong = "An empty or vague text: the person who gets the SMS cannot tell the type of alarm."

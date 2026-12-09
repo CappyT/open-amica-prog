@@ -1,0 +1,455 @@
+[description]
+it.what = "Il nome del programma orario. Al massimo 16 caratteri."
+it.practice = "Il nome ti aiuta a riconoscere il programma nell'elenco."
+it.usual = "Quello che il programma fa, per esempio Inserimento notte."
+it.wrong = "Il funzionamento non cambia. È difficile capire a cosa serve il programma."
+en.what = "The name of the time program. Maximum 16 characters."
+en.practice = "The name helps you recognize the program in the list."
+en.usual = "What the program does, for example Night arming."
+en.wrong = "The operation does not change. It is hard to tell what the program is for."
+
+[enabled]
+it.what = "Accende o spegne il programma."
+it.practice = "Spento: il programma non gira, fino alla prossima accensione. Le impostazioni restano salvate."
+it.usual = "Acceso per un programma in uso."
+it.wrong = "Spento per errore: il programma non fa nulla. Acceso per un programma di prova: scatta quando non serve."
+en.what = "It turns the program on or off."
+en.practice = "Off: the program does not run, until you turn it on again. The settings stay saved."
+en.usual = "On for a program that is in use."
+en.wrong = "Off by mistake: the program does nothing. On for a test program: it runs when it is not needed."
+
+[weekdays]
+it.what = "I giorni della settimana in cui il programma vale."
+it.practice = "Il programma scatta solo nei giorni scelti, da lunedì a domenica."
+it.usual = "I giorni in cui la casa segue quell'orario, per esempio lunedì-venerdì per un programma da lavoro."
+it.wrong = "Il programma non scatta nei giorni che servono, o scatta in giorni in cui non deve."
+en.what = "The days of the week when the program applies."
+en.practice = "The program runs only on the selected days, from Monday to Sunday."
+en.usual = "The days when the house follows that schedule, for example Monday to Friday for a work program."
+en.wrong = "The program does not run on the days that you need, or it runs on days when it must not."
+
+[holidays]
+it.what = "I periodi di festività in cui il programma è fermo."
+it.practice = "In ognuno dei periodi scelti, da 1 a 16, il programma non gira. Fuori dai periodi gira come sempre."
+it.usual = "Nessuno, o i periodi in cui la casa è vuota o segue un altro ritmo."
+it.wrong = "Un periodo scelto per errore ferma il programma quando serve. Un periodo mancante lo fa girare nei giorni di festa."
+en.what = "The holiday periods when the program is stopped."
+en.practice = "In each selected period, from 1 to 16, the program does not run. Outside the periods it runs as usual."
+en.usual = "None, or the periods when the house is empty or follows another rhythm."
+en.wrong = "A period selected by mistake stops the program when it is needed. A missing period lets it run on holidays."
+
+[window_1_start_enabled]
+unverified = true
+question = "What does a time window do if only the start time or only the end time is set?"
+it.what = "Dice se la prima fascia ha un'ora di inizio."
+it.practice = "Con l'ora di inizio spenta la fascia non ha un orario di attivazione."
+it.usual = "Acceso per una fascia che deve cominciare a un'ora precisa."
+it.wrong = "Spento per errore: la fascia non fa l'azione all'inizio."
+en.what = "It tells whether the first window has a start time."
+en.practice = "With the start time off, the window has no activation time."
+en.usual = "On for a window that must start at a set time."
+en.wrong = "Off by mistake: the window does not do the action at the start."
+
+[window_1_start_hour]
+it.what = "L'ora di inizio della prima fascia, da 0 a 23."
+it.practice = "A questa ora la centrale esegue l'azione di attivazione. La centrale agisce solo a quell'ora. Non agisce se l'ora è già passata."
+it.usual = "L'ora in cui deve cominciare l'azione, per esempio 23 per l'inserimento notturno."
+it.wrong = "L'azione scatta all'ora sbagliata. Per le prove, sposta l'orologio o l'ora di inizio."
+en.what = "The start hour of the first window, from 0 to 23."
+en.practice = "At this hour the panel runs the activation action. The panel acts only at that time. It does not act if the time has already passed."
+en.usual = "The hour when the action must start, for example 23 for night arming."
+en.wrong = "The action runs at the wrong hour. To test, move the clock or the start time."
+
+[window_1_start_minute]
+it.what = "I minuti dell'ora di inizio della prima fascia, da 0 a 59."
+it.practice = "Insieme all'ora dà il momento in cui scatta l'azione di attivazione."
+it.usual = "00, o i minuti che servono."
+it.wrong = "L'azione scatta pochi minuti prima o dopo."
+en.what = "The minutes of the start time of the first window, from 0 to 59."
+en.practice = "Together with the hour it gives the moment when the activation action runs."
+en.usual = "00, or the minutes that you need."
+en.wrong = "The action runs a few minutes early or late."
+
+[window_1_end_enabled]
+unverified = true
+question = "What does a time window do if only the start time or only the end time is set?"
+it.what = "Dice se la prima fascia ha un'ora di fine."
+it.practice = "Con l'ora di fine spenta la fascia non ha un orario di disattivazione."
+it.usual = "Acceso per un'azione che deve finire a un'ora precisa."
+it.wrong = "Spento per errore: l'azione non viene annullata a fine fascia."
+en.what = "It tells whether the first window has an end time."
+en.practice = "With the end time off, the window has no deactivation time."
+en.usual = "On for an action that must end at a set time."
+en.wrong = "Off by mistake: the action is not undone at the end of the window."
+
+[window_1_end_hour]
+it.what = "L'ora di fine della prima fascia, da 0 a 23."
+it.practice = "A questa ora la centrale esegue l'azione di disattivazione. Per esempio disinserisce le aree."
+it.usual = "L'ora in cui deve finire l'azione, per esempio 7 per il disinserimento del mattino."
+it.wrong = "L'azione di fine scatta all'ora sbagliata."
+en.what = "The end hour of the first window, from 0 to 23."
+en.practice = "At this hour the panel runs the deactivation action. For example it disarms the areas."
+en.usual = "The hour when the action must end, for example 7 for morning disarming."
+en.wrong = "The end action runs at the wrong hour."
+
+[window_1_end_minute]
+it.what = "I minuti dell'ora di fine della prima fascia, da 0 a 59."
+it.practice = "Insieme all'ora dà il momento in cui scatta l'azione di disattivazione."
+it.usual = "00, o i minuti che servono."
+it.wrong = "L'azione di fine scatta pochi minuti prima o dopo."
+en.what = "The minutes of the end time of the first window, from 0 to 59."
+en.practice = "Together with the hour it gives the moment when the deactivation action runs."
+en.usual = "00, or the minutes that you need."
+en.wrong = "The end action runs a few minutes early or late."
+
+[window_1_activity]
+it.what = "L'azione che la prima fascia esegue."
+it.practice = "Nessuna: non fa nulla. Ins./Dis.: inserisce le aree all'inizio e le disinserisce alla fine. Att./Disatt. comando: accende e spegne un comando. Abil./Disabil. codici, chiavi e radiocomandi: li abilita all'inizio e li disabilita alla fine. Scenario: esegue uno scenario all'inizio."
+it.usual = "Ins./Dis. per l'inserimento automatico. Att./Disatt. comando per luci o irrigazione."
+it.wrong = "La fascia fa un'azione diversa da quella voluta. I parametri dell'azione giusta non hanno effetto."
+en.what = "The action that the first window runs."
+en.practice = "None: it does nothing. Arm/Disarm: it arms the areas at the start and disarms them at the end. On/Off command: it switches a command on and off. Enable/Disable codes, keys and remote controls: it enables them at the start and disables them at the end. Scenario: it runs a scenario at the start."
+en.usual = "Arm/Disarm for automatic arming. On/Off command for lights or irrigation."
+en.wrong = "The window runs a different action from the one that you want. The parameters of the right action have no effect."
+
+[window_1_areas]
+it.what = "Le aree da inserire e disinserire nella prima fascia."
+it.practice = "Conta con l'azione Ins./Dis. Le aree si inseriscono all'ora di inizio e si disinseriscono all'ora di fine."
+it.usual = "Le aree che si inseriscono di notte, per esempio il perimetro."
+it.wrong = "Il programma inserisce aree diverse da quelle volute."
+en.what = "The areas to arm and disarm in the first window."
+en.practice = "It matters with the Arm/Disarm action. The areas arm at the start time and disarm at the end time."
+en.usual = "The areas that arm at night, for example the perimeter."
+en.wrong = "The program arms different areas from the ones that you want."
+
+[window_1_forced]
+it.what = "Permette alla prima fascia di inserire anche con zone aperte."
+it.practice = "Conta con l'azione Ins./Dis. Con una zona aperta l'inserimento riesce lo stesso."
+it.usual = "Spento, se l'impianto deve avvisare di una zona aperta. Acceso se l'inserimento non deve fallire."
+it.wrong = "Spento: con una finestra aperta l'inserimento automatico non avviene. Acceso: l'impianto si inserisce con una zona aperta."
+en.what = "It lets the first window arm even with open zones."
+en.practice = "It matters with the Arm/Disarm action. With an open zone the arming still succeeds."
+en.usual = "Off, if the system must warn about an open zone. On if arming must not fail."
+en.wrong = "Off: with a window open, automatic arming does not happen. On: the system arms with a zone open."
+
+[window_1_notice_beep]
+it.what = "Abilita il bip di avviso prima dello straordinario nella prima fascia."
+it.practice = "Conta con l'azione Ins./Dis. Le tastiere fanno un bip ogni tre secondi nel tempo di avviso."
+it.usual = "Acceso se l'utente può prorogare l'inserimento."
+it.wrong = "Spento: l'utente vede solo il LED ARM che lampeggia e non sente l'avviso."
+en.what = "It enables the notice beep before the overtime in the first window."
+en.practice = "It matters with the Arm/Disarm action. The keypads give one beep every three seconds during the notice time."
+en.usual = "On if the user can extend the arming."
+en.wrong = "Off: the user sees only the ARM LED flashing and does not hear the notice."
+
+[window_1_send_sms]
+it.what = "Invia un SMS quando la prima fascia inserisce o disinserisce."
+it.practice = "Conta con l'azione Ins./Dis. La centrale manda un messaggio all'inserimento e uno al disinserimento."
+it.usual = "Acceso se qualcuno vuole sapere che l'impianto si è inserito da solo."
+it.wrong = "Spento: nessuno riceve l'avviso. Acceso senza numeri programmati: nessuno riceve il messaggio."
+en.what = "It sends an SMS when the first window arms or disarms."
+en.practice = "It matters with the Arm/Disarm action. The panel sends one message at arming and one at disarming."
+en.usual = "On if someone wants to know that the system armed itself."
+en.wrong = "Off: nobody gets the notice. On without programmed numbers: nobody receives the message."
+
+[window_1_notice_minutes]
+it.what = "I minuti di avviso prima dell'inserimento automatico della prima fascia, da 0 a 30."
+it.practice = "Conta con l'azione Ins./Dis. In questo tempo la tastiera avvisa che l'utente può prorogare l'inserimento. Con 0 la proroga è disabilitata. L'avviso usa il LED ARM che lampeggia."
+it.usual = "Qualche minuto, se l'utente può prorogare. 0 negli altri casi."
+it.wrong = "Con 0 l'utente non può prorogare l'inserimento. Un valore troppo breve dà poco tempo per decidere."
+en.what = "The minutes of notice before the automatic arming of the first window, from 0 to 30."
+en.practice = "It matters with the Arm/Disarm action. In this time the keypad warns that the user can extend the arming. With 0 the extension is disabled. The notice uses the ARM LED that flashes."
+en.usual = "A few minutes, if the user can extend. 0 in other cases."
+en.wrong = "With 0 the user cannot extend the arming. A value that is too short leaves little time to decide."
+
+[window_1_overtime_hours]
+it.what = "Le ore di proroga concesse nella prima fascia, da 1 a 3."
+it.practice = "Conta con l'azione Ins./Dis. È il massimo di ore di cui l'utente può rinviare l'inserimento automatico."
+it.usual = "1 o 2 ore."
+it.wrong = "Un valore troppo basso non basta per chi lavora più a lungo. Un valore alto lascia la casa non inserita più a lungo."
+en.what = "The extension hours allowed in the first window, from 1 to 3."
+en.practice = "It matters with the Arm/Disarm action. It is the maximum number of hours by which the user can postpone automatic arming."
+en.usual = "1 or 2 hours."
+en.wrong = "A value that is too low is not enough for someone who works longer. A high value leaves the house unarmed for longer."
+
+[window_1_command]
+it.what = "Il comando che la prima fascia accende e spegne."
+it.practice = "Conta con l'azione Att./Disatt. comando. Da 1 a 76 sono le uscite. Da 77 a 140 sono gli attuatori radio e bus, con due numeri per attuatore."
+it.usual = "Il numero dell'uscita che comanda la luce o l'irrigazione."
+it.wrong = "La fascia comanda un altro dispositivo."
+en.what = "The command that the first window switches on and off."
+en.practice = "It matters with the On/Off command action. Numbers 1 to 76 are outputs. Numbers 77 to 140 are radio and bus actuators, with two numbers for each actuator."
+en.usual = "The number of the output that controls the light or irrigation."
+en.wrong = "The window controls another device."
+
+[window_1_scenario]
+it.what = "Lo scenario che la prima fascia esegue, da 1 a 10."
+it.practice = "Conta con l'azione Scenario. Lo scenario parte all'ora di inizio."
+it.usual = "Il numero dello scenario che serve."
+it.wrong = "Parte lo scenario sbagliato."
+en.what = "The scenario that the first window runs, from 1 to 10."
+en.practice = "It matters with the Scenario action. The scenario starts at the start time."
+en.usual = "The number of the scenario that you need."
+en.wrong = "The wrong scenario runs."
+
+[window_1_codes]
+it.what = "I codici utente che la prima fascia abilita, da 1 a 48."
+it.practice = "Conta con l'azione Abil./Disabil. codici. Vale solo per i codici con l'opzione temporaneo. All'ora di inizio si abilitano, all'ora di fine si disabilitano."
+it.usual = "I codici di chi può entrare solo in certi orari, per esempio le pulizie."
+it.wrong = "Un codice che non è temporaneo ignora la fascia. Un codice scelto per errore funziona negli orari sbagliati."
+en.what = "The user codes that the first window enables, from 1 to 48."
+en.practice = "It matters with the Enable/Disable codes action. It applies only to codes with the temporary option. They enable at the start time and disable at the end time."
+en.usual = "The codes of people who may enter only at set times, for example cleaners."
+en.wrong = "A code that is not temporary ignores the window. A code selected by mistake works at the wrong times."
+
+[window_1_keys]
+it.what = "Le chiavi che la prima fascia abilita, da 1 a 48."
+it.practice = "Conta con l'azione Abil./Disabil. chiavi. Vale solo per le chiavi di prossimità con l'opzione temporanea. All'ora di inizio si abilitano, all'ora di fine si disabilitano."
+it.usual = "Le chiavi di chi può entrare solo in certi orari."
+it.wrong = "Una chiave che non è temporanea ignora la fascia. Una chiave scelta per errore funziona negli orari sbagliati."
+en.what = "The keys that the first window enables, from 1 to 48."
+en.practice = "It matters with the Enable/Disable keys action. It applies only to proximity keys with the temporary option. They enable at the start time and disable at the end time."
+en.usual = "The keys of people who may enter only at set times."
+en.wrong = "A key that is not temporary ignores the window. A key selected by mistake works at the wrong times."
+
+[window_1_remotes]
+it.what = "I radiocomandi che la prima fascia abilita, da 1 a 32."
+it.practice = "Conta con l'azione Abil./Disabil. radiocomandi. Vale solo per i radiocomandi con l'opzione temporaneo. All'ora di inizio si abilitano, all'ora di fine si disabilitano."
+it.usual = "I radiocomandi di chi può usare l'impianto solo in certi orari."
+it.wrong = "Un radiocomando che non è temporaneo ignora la fascia. Uno scelto per errore funziona negli orari sbagliati."
+en.what = "The remote controls that the first window enables, from 1 to 32."
+en.practice = "It matters with the Enable/Disable remote controls action. It applies only to remote controls with the temporary option. They enable at the start time and disable at the end time."
+en.usual = "The remote controls of people who may use the system only at set times."
+en.wrong = "A remote control that is not temporary ignores the window. One selected by mistake works at the wrong times."
+
+[window_1_start_zone]
+unverified = true
+question = "What does the start condition zone of a time window do exactly: does the action wait, or is it skipped, if the zone is not at rest at the start time?"
+it.what = "La zona che deve essere a riposo perché la prima fascia cominci, da 0 a 199."
+it.practice = "La fascia comincia solo se questa zona è a riposo. Con 0 non c'è nessuna condizione."
+it.usual = "0. Una zona serve per esempio per non inserire se una porta è aperta."
+it.wrong = "La fascia non comincia se la zona resta aperta. Con la zona sbagliata la condizione guarda un altro sensore."
+en.what = "The zone that must be at rest for the first window to start, from 0 to 199."
+en.practice = "The window starts only if this zone is at rest. With 0 there is no condition."
+en.usual = "0. A zone is useful for example to avoid arming if a door is open."
+en.wrong = "The window does not start if the zone stays open. With the wrong zone the condition looks at another sensor."
+
+[window_1_end_zone]
+unverified = true
+question = "What does the end condition zone of a time window do exactly: does the end action wait, or is it skipped, if the zone is not at rest at the end time?"
+it.what = "La zona che deve essere a riposo perché la prima fascia finisca, da 0 a 199."
+it.practice = "La fascia finisce solo se questa zona è a riposo. Con 0 non c'è nessuna condizione."
+it.usual = "0."
+it.wrong = "La fascia non finisce se la zona resta aperta. Con la zona sbagliata la condizione guarda un altro sensore."
+en.what = "The zone that must be at rest for the first window to end, from 0 to 199."
+en.practice = "The window ends only if this zone is at rest. With 0 there is no condition."
+en.usual = "0."
+en.wrong = "The window does not end if the zone stays open. With the wrong zone the condition looks at another sensor."
+
+[window_2_start_enabled]
+unverified = true
+question = "What does a time window do if only the start time or only the end time is set?"
+it.what = "Dice se la seconda fascia ha un'ora di inizio."
+it.practice = "Con l'ora di inizio spenta la fascia non ha un orario di attivazione."
+it.usual = "Acceso per una fascia che deve cominciare a un'ora precisa."
+it.wrong = "Spento per errore: la fascia non fa l'azione all'inizio."
+en.what = "It tells whether the second window has a start time."
+en.practice = "With the start time off, the window has no activation time."
+en.usual = "On for a window that must start at a set time."
+en.wrong = "Off by mistake: the window does not do the action at the start."
+
+[window_2_start_hour]
+it.what = "L'ora di inizio della seconda fascia, da 0 a 23."
+it.practice = "A questa ora la centrale esegue l'azione di attivazione. La centrale agisce solo a quell'ora. Non agisce se l'ora è già passata."
+it.usual = "L'ora in cui deve cominciare l'azione, per esempio 23 per l'inserimento notturno."
+it.wrong = "L'azione scatta all'ora sbagliata. Per le prove, sposta l'orologio o l'ora di inizio."
+en.what = "The start hour of the second window, from 0 to 23."
+en.practice = "At this hour the panel runs the activation action. The panel acts only at that time. It does not act if the time has already passed."
+en.usual = "The hour when the action must start, for example 23 for night arming."
+en.wrong = "The action runs at the wrong hour. To test, move the clock or the start time."
+
+[window_2_start_minute]
+it.what = "I minuti dell'ora di inizio della seconda fascia, da 0 a 59."
+it.practice = "Insieme all'ora dà il momento in cui scatta l'azione di attivazione."
+it.usual = "00, o i minuti che servono."
+it.wrong = "L'azione scatta pochi minuti prima o dopo."
+en.what = "The minutes of the start time of the second window, from 0 to 59."
+en.practice = "Together with the hour it gives the moment when the activation action runs."
+en.usual = "00, or the minutes that you need."
+en.wrong = "The action runs a few minutes early or late."
+
+[window_2_end_enabled]
+unverified = true
+question = "What does a time window do if only the start time or only the end time is set?"
+it.what = "Dice se la seconda fascia ha un'ora di fine."
+it.practice = "Con l'ora di fine spenta la fascia non ha un orario di disattivazione."
+it.usual = "Acceso per un'azione che deve finire a un'ora precisa."
+it.wrong = "Spento per errore: l'azione non viene annullata a fine fascia."
+en.what = "It tells whether the second window has an end time."
+en.practice = "With the end time off, the window has no deactivation time."
+en.usual = "On for an action that must end at a set time."
+en.wrong = "Off by mistake: the action is not undone at the end of the window."
+
+[window_2_end_hour]
+it.what = "L'ora di fine della seconda fascia, da 0 a 23."
+it.practice = "A questa ora la centrale esegue l'azione di disattivazione. Per esempio disinserisce le aree."
+it.usual = "L'ora in cui deve finire l'azione, per esempio 7 per il disinserimento del mattino."
+it.wrong = "L'azione di fine scatta all'ora sbagliata."
+en.what = "The end hour of the second window, from 0 to 23."
+en.practice = "At this hour the panel runs the deactivation action. For example it disarms the areas."
+en.usual = "The hour when the action must end, for example 7 for morning disarming."
+en.wrong = "The end action runs at the wrong hour."
+
+[window_2_end_minute]
+it.what = "I minuti dell'ora di fine della seconda fascia, da 0 a 59."
+it.practice = "Insieme all'ora dà il momento in cui scatta l'azione di disattivazione."
+it.usual = "00, o i minuti che servono."
+it.wrong = "L'azione di fine scatta pochi minuti prima o dopo."
+en.what = "The minutes of the end time of the second window, from 0 to 59."
+en.practice = "Together with the hour it gives the moment when the deactivation action runs."
+en.usual = "00, or the minutes that you need."
+en.wrong = "The end action runs a few minutes early or late."
+
+[window_2_activity]
+it.what = "L'azione che la seconda fascia esegue."
+it.practice = "Nessuna: non fa nulla. Ins./Dis.: inserisce le aree all'inizio e le disinserisce alla fine. Att./Disatt. comando: accende e spegne un comando. Abil./Disabil. codici, chiavi e radiocomandi: li abilita all'inizio e li disabilita alla fine. Scenario: esegue uno scenario all'inizio."
+it.usual = "Ins./Dis. per l'inserimento automatico. Att./Disatt. comando per luci o irrigazione."
+it.wrong = "La fascia fa un'azione diversa da quella voluta. I parametri dell'azione giusta non hanno effetto."
+en.what = "The action that the second window runs."
+en.practice = "None: it does nothing. Arm/Disarm: it arms the areas at the start and disarms them at the end. On/Off command: it switches a command on and off. Enable/Disable codes, keys and remote controls: it enables them at the start and disables them at the end. Scenario: it runs a scenario at the start."
+en.usual = "Arm/Disarm for automatic arming. On/Off command for lights or irrigation."
+en.wrong = "The window runs a different action from the one that you want. The parameters of the right action have no effect."
+
+[window_2_areas]
+it.what = "Le aree da inserire e disinserire nella seconda fascia."
+it.practice = "Conta con l'azione Ins./Dis. Le aree si inseriscono all'ora di inizio e si disinseriscono all'ora di fine."
+it.usual = "Le aree che si inseriscono di notte, per esempio il perimetro."
+it.wrong = "Il programma inserisce aree diverse da quelle volute."
+en.what = "The areas to arm and disarm in the second window."
+en.practice = "It matters with the Arm/Disarm action. The areas arm at the start time and disarm at the end time."
+en.usual = "The areas that arm at night, for example the perimeter."
+en.wrong = "The program arms different areas from the ones that you want."
+
+[window_2_forced]
+it.what = "Permette alla seconda fascia di inserire anche con zone aperte."
+it.practice = "Conta con l'azione Ins./Dis. Con una zona aperta l'inserimento riesce lo stesso."
+it.usual = "Spento, se l'impianto deve avvisare di una zona aperta. Acceso se l'inserimento non deve fallire."
+it.wrong = "Spento: con una finestra aperta l'inserimento automatico non avviene. Acceso: l'impianto si inserisce con una zona aperta."
+en.what = "It lets the second window arm even with open zones."
+en.practice = "It matters with the Arm/Disarm action. With an open zone the arming still succeeds."
+en.usual = "Off, if the system must warn about an open zone. On if arming must not fail."
+en.wrong = "Off: with a window open, automatic arming does not happen. On: the system arms with a zone open."
+
+[window_2_notice_beep]
+it.what = "Abilita il bip di avviso prima dello straordinario nella seconda fascia."
+it.practice = "Conta con l'azione Ins./Dis. Le tastiere fanno un bip ogni tre secondi nel tempo di avviso."
+it.usual = "Acceso se l'utente può prorogare l'inserimento."
+it.wrong = "Spento: l'utente vede solo il LED ARM che lampeggia e non sente l'avviso."
+en.what = "It enables the notice beep before the overtime in the second window."
+en.practice = "It matters with the Arm/Disarm action. The keypads give one beep every three seconds during the notice time."
+en.usual = "On if the user can extend the arming."
+en.wrong = "Off: the user sees only the ARM LED flashing and does not hear the notice."
+
+[window_2_send_sms]
+it.what = "Invia un SMS quando la seconda fascia inserisce o disinserisce."
+it.practice = "Conta con l'azione Ins./Dis. La centrale manda un messaggio all'inserimento e uno al disinserimento."
+it.usual = "Acceso se qualcuno vuole sapere che l'impianto si è inserito da solo."
+it.wrong = "Spento: nessuno riceve l'avviso. Acceso senza numeri programmati: nessuno riceve il messaggio."
+en.what = "It sends an SMS when the second window arms or disarms."
+en.practice = "It matters with the Arm/Disarm action. The panel sends one message at arming and one at disarming."
+en.usual = "On if someone wants to know that the system armed itself."
+en.wrong = "Off: nobody gets the notice. On without programmed numbers: nobody receives the message."
+
+[window_2_notice_minutes]
+it.what = "I minuti di avviso prima dell'inserimento automatico della seconda fascia, da 0 a 30."
+it.practice = "Conta con l'azione Ins./Dis. In questo tempo la tastiera avvisa che l'utente può prorogare l'inserimento. Con 0 la proroga è disabilitata. L'avviso usa il LED ARM che lampeggia."
+it.usual = "Qualche minuto, se l'utente può prorogare. 0 negli altri casi."
+it.wrong = "Con 0 l'utente non può prorogare l'inserimento. Un valore troppo breve dà poco tempo per decidere."
+en.what = "The minutes of notice before the automatic arming of the second window, from 0 to 30."
+en.practice = "It matters with the Arm/Disarm action. In this time the keypad warns that the user can extend the arming. With 0 the extension is disabled. The notice uses the ARM LED that flashes."
+en.usual = "A few minutes, if the user can extend. 0 in other cases."
+en.wrong = "With 0 the user cannot extend the arming. A value that is too short leaves little time to decide."
+
+[window_2_overtime_hours]
+it.what = "Le ore di proroga concesse nella seconda fascia, da 1 a 3."
+it.practice = "Conta con l'azione Ins./Dis. È il massimo di ore di cui l'utente può rinviare l'inserimento automatico."
+it.usual = "1 o 2 ore."
+it.wrong = "Un valore troppo basso non basta per chi lavora più a lungo. Un valore alto lascia la casa non inserita più a lungo."
+en.what = "The extension hours allowed in the second window, from 1 to 3."
+en.practice = "It matters with the Arm/Disarm action. It is the maximum number of hours by which the user can postpone automatic arming."
+en.usual = "1 or 2 hours."
+en.wrong = "A value that is too low is not enough for someone who works longer. A high value leaves the house unarmed for longer."
+
+[window_2_command]
+it.what = "Il comando che la seconda fascia accende e spegne."
+it.practice = "Conta con l'azione Att./Disatt. comando. Da 1 a 76 sono le uscite. Da 77 a 140 sono gli attuatori radio e bus, con due numeri per attuatore."
+it.usual = "Il numero dell'uscita che comanda la luce o l'irrigazione."
+it.wrong = "La fascia comanda un altro dispositivo."
+en.what = "The command that the second window switches on and off."
+en.practice = "It matters with the On/Off command action. Numbers 1 to 76 are outputs. Numbers 77 to 140 are radio and bus actuators, with two numbers for each actuator."
+en.usual = "The number of the output that controls the light or irrigation."
+en.wrong = "The window controls another device."
+
+[window_2_scenario]
+it.what = "Lo scenario che la seconda fascia esegue, da 1 a 10."
+it.practice = "Conta con l'azione Scenario. Lo scenario parte all'ora di inizio."
+it.usual = "Il numero dello scenario che serve."
+it.wrong = "Parte lo scenario sbagliato."
+en.what = "The scenario that the second window runs, from 1 to 10."
+en.practice = "It matters with the Scenario action. The scenario starts at the start time."
+en.usual = "The number of the scenario that you need."
+en.wrong = "The wrong scenario runs."
+
+[window_2_codes]
+it.what = "I codici utente che la seconda fascia abilita, da 1 a 48."
+it.practice = "Conta con l'azione Abil./Disabil. codici. Vale solo per i codici con l'opzione temporaneo. All'ora di inizio si abilitano, all'ora di fine si disabilitano."
+it.usual = "I codici di chi può entrare solo in certi orari, per esempio le pulizie."
+it.wrong = "Un codice che non è temporaneo ignora la fascia. Un codice scelto per errore funziona negli orari sbagliati."
+en.what = "The user codes that the second window enables, from 1 to 48."
+en.practice = "It matters with the Enable/Disable codes action. It applies only to codes with the temporary option. They enable at the start time and disable at the end time."
+en.usual = "The codes of people who may enter only at set times, for example cleaners."
+en.wrong = "A code that is not temporary ignores the window. A code selected by mistake works at the wrong times."
+
+[window_2_keys]
+it.what = "Le chiavi che la seconda fascia abilita, da 1 a 48."
+it.practice = "Conta con l'azione Abil./Disabil. chiavi. Vale solo per le chiavi di prossimità con l'opzione temporanea. All'ora di inizio si abilitano, all'ora di fine si disabilitano."
+it.usual = "Le chiavi di chi può entrare solo in certi orari."
+it.wrong = "Una chiave che non è temporanea ignora la fascia. Una chiave scelta per errore funziona negli orari sbagliati."
+en.what = "The keys that the second window enables, from 1 to 48."
+en.practice = "It matters with the Enable/Disable keys action. It applies only to proximity keys with the temporary option. They enable at the start time and disable at the end time."
+en.usual = "The keys of people who may enter only at set times."
+en.wrong = "A key that is not temporary ignores the window. A key selected by mistake works at the wrong times."
+
+[window_2_remotes]
+it.what = "I radiocomandi che la seconda fascia abilita, da 1 a 32."
+it.practice = "Conta con l'azione Abil./Disabil. radiocomandi. Vale solo per i radiocomandi con l'opzione temporaneo. All'ora di inizio si abilitano, all'ora di fine si disabilitano."
+it.usual = "I radiocomandi di chi può usare l'impianto solo in certi orari."
+it.wrong = "Un radiocomando che non è temporaneo ignora la fascia. Uno scelto per errore funziona negli orari sbagliati."
+en.what = "The remote controls that the second window enables, from 1 to 32."
+en.practice = "It matters with the Enable/Disable remote controls action. It applies only to remote controls with the temporary option. They enable at the start time and disable at the end time."
+en.usual = "The remote controls of people who may use the system only at set times."
+en.wrong = "A remote control that is not temporary ignores the window. One selected by mistake works at the wrong times."
+
+[window_2_start_zone]
+unverified = true
+question = "What does the start condition zone of a time window do exactly: does the action wait, or is it skipped, if the zone is not at rest at the start time?"
+it.what = "La zona che deve essere a riposo perché la seconda fascia cominci, da 0 a 199."
+it.practice = "La fascia comincia solo se questa zona è a riposo. Con 0 non c'è nessuna condizione."
+it.usual = "0. Una zona serve per esempio per non inserire se una porta è aperta."
+it.wrong = "La fascia non comincia se la zona resta aperta. Con la zona sbagliata la condizione guarda un altro sensore."
+en.what = "The zone that must be at rest for the second window to start, from 0 to 199."
+en.practice = "The window starts only if this zone is at rest. With 0 there is no condition."
+en.usual = "0. A zone is useful for example to avoid arming if a door is open."
+en.wrong = "The window does not start if the zone stays open. With the wrong zone the condition looks at another sensor."
+
+[window_2_end_zone]
+unverified = true
+question = "What does the end condition zone of a time window do exactly: does the end action wait, or is it skipped, if the zone is not at rest at the end time?"
+it.what = "La zona che deve essere a riposo perché la seconda fascia finisca, da 0 a 199."
+it.practice = "La fascia finisce solo se questa zona è a riposo. Con 0 non c'è nessuna condizione."
+it.usual = "0."
+it.wrong = "La fascia non finisce se la zona resta aperta. Con la zona sbagliata la condizione guarda un altro sensore."
+en.what = "The zone that must be at rest for the second window to end, from 0 to 199."
+en.practice = "The window ends only if this zone is at rest. With 0 there is no condition."
+en.usual = "0."
+en.wrong = "The window does not end if the zone stays open. With the wrong zone the condition looks at another sensor."

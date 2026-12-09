@@ -1,0 +1,71 @@
+[description]
+it.what = "Il nome del periodo di festività. Al massimo 16 caratteri."
+it.practice = "Il nome ti aiuta a riconoscere il periodo quando lo associ a un programma."
+it.usual = "La festività, per esempio Natale o Pasqua."
+it.wrong = "Il funzionamento non cambia. È difficile capire quale periodo è quale."
+en.what = "The name of the holiday period. Maximum 16 characters."
+en.practice = "The name helps you recognize the period when you link it to a program."
+en.usual = "The holiday, for example Christmas or Easter."
+en.wrong = "The operation does not change. It is hard to tell which period is which."
+
+[start_enabled]
+unverified = true
+question = "What does a holiday period do if the start date is not set but the end date is?"
+it.what = "Dice se il periodo ha una data di inizio."
+it.practice = "Con la data di inizio spenta il periodo non è definito."
+it.usual = "Acceso per ogni festività in uso. Spento per un periodo libero."
+it.wrong = "Spento per errore: il periodo non ha effetto e i programmi girano anche nei giorni di festa."
+en.what = "It tells whether the period has a start date."
+en.practice = "With the start date off, the period is not defined."
+en.usual = "On for each holiday in use. Off for a free period."
+en.wrong = "Off by mistake: the period has no effect and the programs run on holidays."
+
+[start_day]
+it.what = "Il giorno del mese in cui comincia il periodo, da 1 a 31."
+it.practice = "Il periodo vale ogni anno dal giorno e dal mese di inizio."
+it.usual = "Il primo giorno di festa."
+it.wrong = "I programmi si fermano un giorno troppo presto o troppo tardi."
+en.what = "The day of the month when the period starts, from 1 to 31."
+en.practice = "The period applies every year from the start day and month."
+en.usual = "The first day of the holiday."
+en.wrong = "The programs stop one day too early or too late."
+
+[start_month]
+it.what = "Il mese in cui comincia il periodo, da 1 a 12."
+it.practice = "Il periodo vale ogni anno dal giorno e dal mese di inizio."
+it.usual = "Il mese del primo giorno di festa."
+it.wrong = "I programmi si fermano nel mese sbagliato."
+en.what = "The month when the period starts, from 1 to 12."
+en.practice = "The period applies every year from the start day and month."
+en.usual = "The month of the first holiday day."
+en.wrong = "The programs stop in the wrong month."
+
+[end_enabled]
+it.what = "Dice se il periodo ha una data di fine."
+it.practice = "Con la data di fine spenta il periodo dura fino al 31 dicembre dello stesso anno."
+it.usual = "Acceso per un periodo che finisce prima di fine anno. Spento per un periodo che dura fino a dicembre."
+it.wrong = "Spento per errore: i programmi restano fermi fino al 31 dicembre."
+en.what = "It tells whether the period has an end date."
+en.practice = "With the end date off, the period lasts until 31 December of the same year."
+en.usual = "On for a period that ends before the end of the year. Off for a period that lasts until December."
+en.wrong = "Off by mistake: the programs stay stopped until 31 December."
+
+[end_day]
+it.what = "Il giorno del mese in cui finisce il periodo, da 1 a 31."
+it.practice = "Il periodo vale fino a questo giorno compreso. Se la data di fine viene prima di quella di inizio, il periodo finisce nell'anno dopo."
+it.usual = "L'ultimo giorno di festa."
+it.wrong = "I programmi ripartono un giorno troppo presto o troppo tardi."
+en.what = "The day of the month when the period ends, from 1 to 31."
+en.practice = "The period applies up to this day. If the end date comes before the start date, the period ends in the next year."
+en.usual = "The last day of the holiday."
+en.wrong = "The programs restart one day too early or too late."
+
+[end_month]
+it.what = "Il mese in cui finisce il periodo, da 1 a 12."
+it.practice = "Se il mese di fine viene prima del mese di inizio, il periodo attraversa il capodanno e finisce nell'anno dopo."
+it.usual = "Il mese dell'ultimo giorno di festa."
+it.wrong = "I programmi ripartono nel mese sbagliato. Un mese di fine troppo presto fa durare il periodo oltre l'anno."
+en.what = "The month when the period ends, from 1 to 12."
+en.practice = "If the end month comes before the start month, the period crosses New Year and ends in the next year."
+en.usual = "The month of the last holiday day."
+en.wrong = "The programs restart in the wrong month. An end month that is too early makes the period last past the year."

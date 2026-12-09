@@ -1,0 +1,201 @@
+[zones]
+it.what = "Quali zone, da 1 a 64, mandano alla vigilanza il report di allarme."
+it.practice = "La zona spuntata manda il report quando va in allarme. Le zone si scorrono a gruppi di 8."
+it.usual = "Tutte le zone che la vigilanza deve controllare."
+it.wrong = "Una zona non spuntata: l'allarme suona in casa ma la vigilanza non lo sa."
+en.what = "Which zones, from 1 to 64, send the alarm report to the monitoring station."
+en.practice = "A ticked zone sends the report when it goes into alarm. Zones are shown in groups of 8."
+en.usual = "All the zones that the monitoring station must watch."
+en.wrong = "A zone not ticked: the alarm sounds in the house but the monitoring station does not know."
+
+[zone_tampers]
+it.what = "Quali zone mandano alla vigilanza il report di manomissione."
+it.practice = "La manomissione di una zona spuntata genera un report separato dall'allarme."
+it.usual = "Le stesse zone del report di allarme."
+it.wrong = "Una zona non spuntata: un sabotaggio del sensore non arriva alla vigilanza."
+en.what = "Which zones send the tamper report to the monitoring station."
+en.practice = "The tamper of a ticked zone generates a report separate from the alarm."
+en.usual = "The same zones as the alarm report."
+en.wrong = "A zone not ticked: a sensor sabotage does not reach the monitoring station."
+
+[areas]
+it.what = "Quali aree, da 1 a 8, mandano alla vigilanza il report di disinserimento."
+it.practice = "Quando un utente disinserisce un'area spuntata, la vigilanza lo sa."
+it.usual = "Tutte le aree, se la vigilanza deve vedere gli orari di apertura."
+it.wrong = "Un'area non spuntata: la vigilanza non vede quando viene disinserita."
+en.what = "Which areas, from 1 to 8, send the disarm report to the monitoring station."
+en.practice = "When a user disarms a ticked area, the monitoring station knows."
+en.usual = "All areas, if the monitoring station must see the opening times."
+en.wrong = "An area not ticked: the monitoring station does not see when it is disarmed."
+
+[arm_total]
+it.what = "Segnala alla vigilanza l'evento di inserimento o disinserimento di tutto l'impianto."
+it.practice = "Il report parte quando tutte le aree cambiano stato insieme."
+it.usual = "Attivo se la vigilanza segue gli orari di apertura e chiusura."
+it.wrong = "Disattivo: la vigilanza non vede il cambio di stato totale."
+en.what = "Reports to the monitoring station the arm or disarm of the whole system."
+en.practice = "The report goes out when all areas change state together."
+en.usual = "On if the monitoring station follows opening and closing times."
+en.wrong = "Off: the monitoring station does not see the whole-system change of state."
+unverified = true
+question = "In the alarm report, does 'Ins. totale' report the full arm or the full disarm? The manual text describes the disarm of the whole panel."
+
+[low_battery]
+it.what = "Segnala alla vigilanza la batteria scarica della centrale o dell'alimentatore BUS."
+it.practice = "Il report parte quando l'evento si verifica."
+it.usual = "Attivo, se la vigilanza deve conoscere questo evento."
+it.wrong = "Disattivo: l'evento resta in casa e la vigilanza non lo vede."
+en.what = "Reports to the monitoring station a low battery of the panel or of the BUS power supply."
+en.practice = "The report goes out when the event happens."
+en.usual = "On, if the monitoring station must know this event."
+en.wrong = "Off: the event stays in the house and the monitoring station does not see it."
+
+[mains_loss]
+it.what = "Segnala alla vigilanza l'assenza di tensione di rete."
+it.practice = "Il report parte dopo il ritardo programmato per l'assenza rete."
+it.usual = "Attivo, se la vigilanza deve conoscere questo evento."
+it.wrong = "Disattivo: l'evento resta in casa e la vigilanza non lo vede."
+en.what = "Reports to the monitoring station the loss of mains power."
+en.practice = "The report goes out after the programmed mains loss delay."
+en.usual = "On, if the monitoring station must know this event."
+en.wrong = "Off: the event stays in the house and the monitoring station does not see it."
+
+[robbery]
+it.what = "Segnala alla vigilanza l'allarme rapina."
+it.practice = "Il report parte quando l'evento si verifica."
+it.usual = "Attivo, se la vigilanza deve conoscere questo evento."
+it.wrong = "Disattivo: l'evento resta in casa e la vigilanza non lo vede."
+en.what = "Reports to the monitoring station a robbery alarm."
+en.practice = "The report goes out when the event happens."
+en.usual = "On, if the monitoring station must know this event."
+en.wrong = "Off: the event stays in the house and the monitoring station does not see it."
+
+[duress]
+it.what = "Segnala alla vigilanza l'allarme coercizione."
+it.practice = "Il report parte quando l'evento si verifica."
+it.usual = "Attivo, se la vigilanza deve conoscere questo evento."
+it.wrong = "Disattivo: l'evento resta in casa e la vigilanza non lo vede."
+en.what = "Reports to the monitoring station a duress alarm."
+en.practice = "The report goes out when the event happens."
+en.usual = "On, if the monitoring station must know this event."
+en.wrong = "Off: the event stays in the house and the monitoring station does not see it."
+
+[line_loss]
+it.what = "Segnala alla vigilanza l'assenza della linea telefonica."
+it.practice = "Il report parte quando l'evento si verifica."
+it.usual = "Attivo, se la vigilanza deve conoscere questo evento."
+it.wrong = "Disattivo: l'evento resta in casa e la vigilanza non lo vede."
+en.what = "Reports to the monitoring station the loss of the telephone line."
+en.practice = "The report goes out when the event happens."
+en.usual = "On, if the monitoring station must know this event."
+en.wrong = "Off: the event stays in the house and the monitoring station does not see it."
+
+[general_fault]
+it.what = "Segnala alla vigilanza l'avaria generale."
+it.practice = "Il report parte quando l'evento si verifica."
+it.usual = "Attivo, se la vigilanza deve conoscere questo evento."
+it.wrong = "Disattivo: l'evento resta in casa e la vigilanza non lo vede."
+en.what = "Reports to the monitoring station a general fault."
+en.practice = "The report goes out when the event happens."
+en.usual = "On, if the monitoring station must know this event."
+en.wrong = "Off: the event stays in the house and the monitoring station does not see it."
+
+[gsm_fault]
+it.what = "Segnala alla vigilanza l'anomalia del modulo cellulare."
+it.practice = "Il report parte quando l'evento si verifica."
+it.usual = "Attivo, se la vigilanza deve conoscere questo evento."
+it.wrong = "Disattivo: l'evento resta in casa e la vigilanza non lo vede."
+en.what = "Reports to the monitoring station a cellular module fault."
+en.practice = "The report goes out when the event happens."
+en.usual = "On, if the monitoring station must know this event."
+en.wrong = "Off: the event stays in the house and the monitoring station does not see it."
+
+[tamper_keypads]
+it.what = "Segnala alla vigilanza la manomissione o il guasto BUS di una tastiera."
+it.practice = "Il report parte quando il modulo segnala manomissione o perde il collegamento sul BUS."
+it.usual = "Attivo, se la vigilanza deve conoscere questo guasto."
+it.wrong = "Disattivo: la vigilanza non vede il sabotaggio di quel modulo."
+en.what = "Reports to the monitoring station the tamper or BUS fault of a keypad."
+en.practice = "The report goes out when the module reports a tamper or loses its BUS link."
+en.usual = "On, if the monitoring station must know this fault."
+en.wrong = "Off: the monitoring station does not see a sabotage of that module."
+
+[tamper_input_expanders]
+it.what = "Segnala alla vigilanza la manomissione o il guasto BUS di un'espansione ingressi."
+it.practice = "Il report parte quando il modulo segnala manomissione o perde il collegamento sul BUS."
+it.usual = "Attivo, se la vigilanza deve conoscere questo guasto."
+it.wrong = "Disattivo: la vigilanza non vede il sabotaggio di quel modulo."
+en.what = "Reports to the monitoring station the tamper or BUS fault of an input expander."
+en.practice = "The report goes out when the module reports a tamper or loses its BUS link."
+en.usual = "On, if the monitoring station must know this fault."
+en.wrong = "Off: the monitoring station does not see a sabotage of that module."
+
+[tamper_output_expanders]
+it.what = "Segnala alla vigilanza la manomissione o il guasto BUS di un'espansione uscite."
+it.practice = "Il report parte quando il modulo segnala manomissione o perde il collegamento sul BUS."
+it.usual = "Attivo, se la vigilanza deve conoscere questo guasto."
+it.wrong = "Disattivo: la vigilanza non vede il sabotaggio di quel modulo."
+en.what = "Reports to the monitoring station the tamper or BUS fault of an output expander."
+en.practice = "The report goes out when the module reports a tamper or loses its BUS link."
+en.usual = "On, if the monitoring station must know this fault."
+en.wrong = "Off: the monitoring station does not see a sabotage of that module."
+
+[tamper_power_supplies]
+it.what = "Segnala alla vigilanza la manomissione o il guasto BUS di un alimentatore BUS."
+it.practice = "Il report parte quando il modulo segnala manomissione o perde il collegamento sul BUS."
+it.usual = "Attivo, se la vigilanza deve conoscere questo guasto."
+it.wrong = "Disattivo: la vigilanza non vede il sabotaggio di quel modulo."
+en.what = "Reports to the monitoring station the tamper or BUS fault of a BUS power supply."
+en.practice = "The report goes out when the module reports a tamper or loses its BUS link."
+en.usual = "On, if the monitoring station must know this fault."
+en.wrong = "Off: the monitoring station does not see a sabotage of that module."
+
+[tamper_receivers]
+it.what = "Segnala alla vigilanza la manomissione o il guasto BUS di un ricevitore radio BUS."
+it.practice = "Il report parte quando il modulo segnala manomissione o perde il collegamento sul BUS."
+it.usual = "Attivo, se la vigilanza deve conoscere questo guasto."
+it.wrong = "Disattivo: la vigilanza non vede il sabotaggio di quel modulo."
+en.what = "Reports to the monitoring station the tamper or BUS fault of a BUS radio receiver."
+en.practice = "The report goes out when the module reports a tamper or loses its BUS link."
+en.usual = "On, if the monitoring station must know this fault."
+en.wrong = "Off: the monitoring station does not see a sabotage of that module."
+
+[tamper_sirens]
+it.what = "Segnala alla vigilanza la manomissione o il guasto BUS di una sirena BUS."
+it.practice = "Il report parte quando il modulo segnala manomissione o perde il collegamento sul BUS."
+it.usual = "Attivo, se la vigilanza deve conoscere questo guasto."
+it.wrong = "Disattivo: la vigilanza non vede il sabotaggio di quel modulo."
+en.what = "Reports to the monitoring station the tamper or BUS fault of a BUS siren."
+en.practice = "The report goes out when the module reports a tamper or loses its BUS link."
+en.usual = "On, if the monitoring station must know this fault."
+en.wrong = "Off: the monitoring station does not see a sabotage of that module."
+
+[tamper_inserters]
+it.what = "Segnala alla vigilanza la manomissione o il guasto BUS di un inseritore BUS."
+it.practice = "Il report parte quando il modulo segnala manomissione o perde il collegamento sul BUS."
+it.usual = "Attivo, se la vigilanza deve conoscere questo guasto."
+it.wrong = "Disattivo: la vigilanza non vede il sabotaggio di quel modulo."
+en.what = "Reports to the monitoring station the tamper or BUS fault of a BUS reader."
+en.practice = "The report goes out when the module reports a tamper or loses its BUS link."
+en.usual = "On, if the monitoring station must know this fault."
+en.wrong = "Off: the monitoring station does not see a sabotage of that module."
+
+[tamper_panel]
+it.what = "Segnala alla vigilanza la manomissione della centrale, cioè l'apertura dell'interruttore antisabotaggio."
+it.practice = "Il report parte quando l'interruttore sulla scheda della centrale cambia stato."
+it.usual = "Attivo."
+it.wrong = "Disattivo: aprire la centrale non avvisa la vigilanza."
+en.what = "Reports to the monitoring station the tamper of the panel, that is the opening of its tamper switch."
+en.practice = "The report goes out when the switch on the panel board changes state."
+en.usual = "On."
+en.wrong = "Off: opening the panel does not warn the monitoring station."
+
+[periodic_test]
+it.what = "Manda alla vigilanza il test periodico, un segnale che prova che la centrale è viva."
+it.practice = "Serve l'intervallo di test in ore o in blocchi da 5 minuti. Con intervallo 0 il test non parte."
+it.usual = "Attivo, se la vigilanza controlla la presenza della centrale."
+it.wrong = "Disattivo: la vigilanza non sa se la centrale è ancora collegata."
+en.what = "Sends the periodic test to the monitoring station, a signal that proves the panel is alive."
+en.practice = "It needs the test interval in hours or in 5 minute steps. With interval 0 the test does not go out."
+en.usual = "On, if the monitoring station checks the presence of the panel."
+en.wrong = "Off: the monitoring station does not know whether the panel is still connected."

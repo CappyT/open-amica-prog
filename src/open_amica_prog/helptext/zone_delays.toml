@@ -1,0 +1,19 @@
+[entry_delay]
+it.what = "Il tempo, da 1 a 240 secondi, che hai per disinserire dopo aver aperto una zona ritardata. Si chiama anche preallarme."
+it.practice = "Allo scadere, se non hai digitato il codice, scatta l'allarme. Ogni gruppo di ritardi, da 1 a 4, ha il suo valore."
+it.usual = "10 secondi, il valore di fabbrica. Lo si allunga se il percorso fino alla tastiera è lungo."
+it.wrong = "Troppo corto: l'allarme parte prima che tu arrivi alla tastiera. Troppo lungo: un intruso ha più tempo."
+en.what = "The time, 1 to 240 seconds, you have to disarm after you open a delayed zone. It is also called pre-alarm."
+en.practice = "When it ends and you have not entered the code, the alarm starts. Each delay group, 1 to 4, has its own value."
+en.usual = "10 seconds, the factory value. Make it longer when the walk to the keypad is long."
+en.wrong = "Too short: the alarm starts before you reach the keypad. Too long: an intruder has more time."
+
+[exit_delay]
+it.what = "Il tempo, da 1 a 240 secondi, che hai per uscire dopo aver inserito la centrale."
+it.practice = "Durante il ritardo di uscita le zone ritardate non danno allarme. Ogni gruppo di ritardi, da 1 a 4, ha il suo valore."
+it.usual = "20 secondi, il valore di fabbrica."
+it.wrong = "Troppo corto: l'allarme parte mentre esci. Troppo lungo: l'impianto resta senza protezione più a lungo."
+en.what = "The time, 1 to 240 seconds, you have to leave after you arm the panel."
+en.practice = "During the exit delay the delayed zones raise no alarm. Each delay group, 1 to 4, has its own value."
+en.usual = "20 seconds, the factory value."
+en.wrong = "Too short: the alarm starts while you leave. Too long: the system stays unprotected for longer."

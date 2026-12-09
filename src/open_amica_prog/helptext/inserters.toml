@@ -1,0 +1,171 @@
+[installed]
+it.what = "Dice che l'inseritore è programmato nella centrale."
+it.practice = "La centrale gestisce solo i moduli che ha riconosciuto con la ricerca moduli. Anche i lettori di prossimità nelle tastiere sono inseritori."
+it.usual = "Acceso per ogni inseritore collegato. Spento per gli indirizzi liberi."
+it.wrong = "Spento per un inseritore collegato: la centrale non lo gestisce e le chiavi non funzionano. Acceso per un indirizzo libero: la centrale cerca un modulo che non c'è."
+en.what = "It says that the inserter is programmed in the panel."
+en.practice = "The panel manages only the modules that it recognized with the module search. The proximity readers inside the keypads are also inserters."
+en.usual = "On for each inserter that is connected. Off for free addresses."
+en.wrong = "Off for a connected inserter: the panel does not manage it and the keys do not work. On for a free address: the panel looks for a module that is not there."
+
+[tamper_report]
+it.what = "Dice se la centrale segnala l'apertura del contatto antimanomissione dell'inseritore."
+it.practice = "Acceso: l'apertura genera una segnalazione di allarme, con sirena o chiamate. Spento: l'evento va solo nell'archivio eventi. Conta se il modulo ha il contatto."
+it.usual = "Acceso."
+it.wrong = "Spento: nessuno viene avvisato se qualcuno apre l'inseritore."
+en.what = "It tells whether the panel reports the opening of the tamper contact of the inserter."
+en.practice = "On: the opening makes an alarm report, with siren or calls. Off: the event goes only to the event log. It matters if the module has the contact."
+en.usual = "On."
+en.wrong = "Off: nobody is told if someone opens the inserter."
+
+[bus_fault_report]
+it.what = "Dice se la centrale segnala che l'inseritore non risponde sul bus."
+it.practice = "Acceso: un taglio di fili o un guasto sul bus genera una segnalazione di allarme, con sirena o chiamate. Spento: l'evento va solo nell'archivio eventi."
+it.usual = "Acceso."
+it.wrong = "Spento: nessuno viene avvisato se l'inseritore si scollega."
+en.what = "It tells whether the panel reports that the inserter does not answer on the bus."
+en.practice = "On: a cut wire or a bus fault makes an alarm report, with siren or calls. Off: the event goes only to the event log."
+en.usual = "On."
+en.wrong = "Off: nobody is told if the inserter disconnects."
+
+[areas]
+unverified = true
+question = "What do the areas of the inserter do, besides the areas set for each LED?"
+it.what = "Le aree che l'inseritore gestisce."
+it.practice = "L'inseritore inserisce e disinserisce solo queste aree con le chiavi di prossimità."
+it.usual = "Le aree che l'utente deve poter comandare dalla porta dove sta l'inseritore."
+it.wrong = "Una chiave non può comandare un'area non scelta. Con troppe aree la chiave comanda parti che non dovrebbe."
+en.what = "The areas that the inserter manages."
+en.practice = "The inserter arms and disarms only these areas with the proximity keys."
+en.usual = "The areas that the user must be able to control from the door where the inserter is."
+en.wrong = "A key cannot control an area that is not selected. With too many areas the key controls parts that it should not."
+
+[audio]
+it.what = "Abilita i messaggi vocali guida dell'inseritore."
+it.practice = "Durante inserimento, disinserimento e comandi, un modulo audio abbinato dice cosa succede."
+it.usual = "Acceso se all'inseritore è abbinato un modulo audio. Spento negli altri casi."
+it.wrong = "Spento: l'inseritore resta muto. Acceso senza modulo audio: nessun effetto."
+en.what = "It enables the voice guide messages of the inserter."
+en.practice = "During arming, disarming and commands, a paired audio module says what happens."
+en.usual = "On if an audio module is paired with the inserter. Off in other cases."
+en.wrong = "Off: the inserter stays silent. On without an audio module: no effect."
+
+[led_green_function]
+it.what = "Che cosa segnala il LED verde dell'inseritore."
+it.practice = "Non utilizzato: il LED resta spento. Area: acceso se l'area è inserita, lampeggia in allarme. Uscita: segue lo stato di un'uscita. Anomalia: lampeggia se c'è un'anomalia. Allarme: lampeggia in allarme."
+it.usual = "Area per il LED principale. Uscita per un LED che segnala una luce o un cancello."
+it.wrong = "Il LED mostra uno stato che non interessa, oppure resta spento. Le chiavi non comandano le aree o l'uscita che l'utente si aspetta."
+en.what = "What the green LED of the inserter reports."
+en.practice = "Not used: the LED stays off. Area: on if the area is armed, flashes on alarm. Output: it follows the state of an output. Fault: it flashes if there is a fault. Alarm: it flashes on alarm."
+en.usual = "Area for the main LED. Output for a LED that reports a light or a gate."
+en.wrong = "The LED shows a state that does not matter, or it stays off. The keys do not control the areas or the output that the user expects."
+
+[led_green_areas]
+it.what = "Le aree legate al LED verde."
+it.practice = "Conta con la funzione Area. Il LED è acceso solo se tutte le aree sono inserite. La chiave inserisce o disinserisce tutte le aree insieme, senza parzializzare."
+it.usual = "Le aree che la chiave deve comandare insieme, per esempio tutta la casa."
+it.wrong = "Con aree diverse da quelle della chiave, la chiave non può inserire né disinserire."
+en.what = "The areas linked to the green LED."
+en.practice = "It matters with the Area function. The LED is on only if all areas are armed. The key arms or disarms all the areas together, with no partial arming."
+en.usual = "The areas that the key must control together, for example the whole house."
+en.wrong = "With areas that differ from those of the key, the key cannot arm or disarm."
+
+[led_green_output]
+it.what = "L'uscita legata al LED verde, da 1 a 76."
+it.practice = "Conta con la funzione Uscita. Il LED è acceso se l'uscita è attiva. Una chiave di prossimità può attivare o disattivare un'uscita di tipo Comando. L'uscita può anche non esistere fisicamente."
+it.usual = "L'uscita che comanda la luce o il cancello, oppure un'uscita virtuale che segue un evento."
+it.wrong = "Il LED segue un'altra uscita. La chiave comanda il dispositivo sbagliato."
+en.what = "The output linked to the green LED, from 1 to 76."
+en.practice = "It matters with the Output function. The LED is on if the output is active. A proximity key can switch a Command output on or off. The output may also not exist physically."
+en.usual = "The output that controls the light or the gate, or a virtual output that follows an event."
+en.wrong = "The LED follows another output. The key controls the wrong device."
+
+[led_red_function]
+it.what = "Che cosa segnala il LED rosso dell'inseritore."
+it.practice = "Non utilizzato: il LED resta spento. Area: acceso se l'area è inserita, lampeggia in allarme. Uscita: segue lo stato di un'uscita. Anomalia: lampeggia se c'è un'anomalia. Allarme: lampeggia in allarme."
+it.usual = "Area per il LED principale. Uscita per un LED che segnala una luce o un cancello."
+it.wrong = "Il LED mostra uno stato che non interessa, oppure resta spento. Le chiavi non comandano le aree o l'uscita che l'utente si aspetta."
+en.what = "What the red LED of the inserter reports."
+en.practice = "Not used: the LED stays off. Area: on if the area is armed, flashes on alarm. Output: it follows the state of an output. Fault: it flashes if there is a fault. Alarm: it flashes on alarm."
+en.usual = "Area for the main LED. Output for a LED that reports a light or a gate."
+en.wrong = "The LED shows a state that does not matter, or it stays off. The keys do not control the areas or the output that the user expects."
+
+[led_red_areas]
+it.what = "Le aree legate al LED rosso."
+it.practice = "Conta con la funzione Area. Il LED è acceso solo se tutte le aree sono inserite. La chiave inserisce o disinserisce tutte le aree insieme, senza parzializzare."
+it.usual = "Le aree che la chiave deve comandare insieme, per esempio tutta la casa."
+it.wrong = "Con aree diverse da quelle della chiave, la chiave non può inserire né disinserire."
+en.what = "The areas linked to the red LED."
+en.practice = "It matters with the Area function. The LED is on only if all areas are armed. The key arms or disarms all the areas together, with no partial arming."
+en.usual = "The areas that the key must control together, for example the whole house."
+en.wrong = "With areas that differ from those of the key, the key cannot arm or disarm."
+
+[led_red_output]
+it.what = "L'uscita legata al LED rosso, da 1 a 76."
+it.practice = "Conta con la funzione Uscita. Il LED è acceso se l'uscita è attiva. Una chiave di prossimità può attivare o disattivare un'uscita di tipo Comando. L'uscita può anche non esistere fisicamente."
+it.usual = "L'uscita che comanda la luce o il cancello, oppure un'uscita virtuale che segue un evento."
+it.wrong = "Il LED segue un'altra uscita. La chiave comanda il dispositivo sbagliato."
+en.what = "The output linked to the red LED, from 1 to 76."
+en.practice = "It matters with the Output function. The LED is on if the output is active. A proximity key can switch a Command output on or off. The output may also not exist physically."
+en.usual = "The output that controls the light or the gate, or a virtual output that follows an event."
+en.wrong = "The LED follows another output. The key controls the wrong device."
+
+[led_yellow_function]
+it.what = "Che cosa segnala il LED giallo dell'inseritore."
+it.practice = "Non utilizzato: il LED resta spento. Area: acceso se l'area è inserita, lampeggia in allarme. Uscita: segue lo stato di un'uscita. Anomalia: lampeggia se c'è un'anomalia. Allarme: lampeggia in allarme."
+it.usual = "Area per il LED principale. Uscita per un LED che segnala una luce o un cancello."
+it.wrong = "Il LED mostra uno stato che non interessa, oppure resta spento. Le chiavi non comandano le aree o l'uscita che l'utente si aspetta."
+en.what = "What the yellow LED of the inserter reports."
+en.practice = "Not used: the LED stays off. Area: on if the area is armed, flashes on alarm. Output: it follows the state of an output. Fault: it flashes if there is a fault. Alarm: it flashes on alarm."
+en.usual = "Area for the main LED. Output for a LED that reports a light or a gate."
+en.wrong = "The LED shows a state that does not matter, or it stays off. The keys do not control the areas or the output that the user expects."
+
+[led_yellow_areas]
+it.what = "Le aree legate al LED giallo."
+it.practice = "Conta con la funzione Area. Il LED è acceso solo se tutte le aree sono inserite. La chiave inserisce o disinserisce tutte le aree insieme, senza parzializzare."
+it.usual = "Le aree che la chiave deve comandare insieme, per esempio tutta la casa."
+it.wrong = "Con aree diverse da quelle della chiave, la chiave non può inserire né disinserire."
+en.what = "The areas linked to the yellow LED."
+en.practice = "It matters with the Area function. The LED is on only if all areas are armed. The key arms or disarms all the areas together, with no partial arming."
+en.usual = "The areas that the key must control together, for example the whole house."
+en.wrong = "With areas that differ from those of the key, the key cannot arm or disarm."
+
+[led_yellow_output]
+it.what = "L'uscita legata al LED giallo, da 1 a 76."
+it.practice = "Conta con la funzione Uscita. Il LED è acceso se l'uscita è attiva. Una chiave di prossimità può attivare o disattivare un'uscita di tipo Comando. L'uscita può anche non esistere fisicamente."
+it.usual = "L'uscita che comanda la luce o il cancello, oppure un'uscita virtuale che segue un evento."
+it.wrong = "Il LED segue un'altra uscita. La chiave comanda il dispositivo sbagliato."
+en.what = "The output linked to the yellow LED, from 1 to 76."
+en.practice = "It matters with the Output function. The LED is on if the output is active. A proximity key can switch a Command output on or off. The output may also not exist physically."
+en.usual = "The output that controls the light or the gate, or a virtual output that follows an event."
+en.wrong = "The LED follows another output. The key controls the wrong device."
+
+[led_orange_function]
+it.what = "Che cosa segnala il LED arancione dell'inseritore."
+it.practice = "Non utilizzato: il LED resta spento. Area: acceso se l'area è inserita, lampeggia in allarme. Uscita: segue lo stato di un'uscita. Anomalia: lampeggia se c'è un'anomalia. Allarme: lampeggia in allarme."
+it.usual = "Area per il LED principale. Uscita per un LED che segnala una luce o un cancello."
+it.wrong = "Il LED mostra uno stato che non interessa, oppure resta spento. Le chiavi non comandano le aree o l'uscita che l'utente si aspetta."
+en.what = "What the orange LED of the inserter reports."
+en.practice = "Not used: the LED stays off. Area: on if the area is armed, flashes on alarm. Output: it follows the state of an output. Fault: it flashes if there is a fault. Alarm: it flashes on alarm."
+en.usual = "Area for the main LED. Output for a LED that reports a light or a gate."
+en.wrong = "The LED shows a state that does not matter, or it stays off. The keys do not control the areas or the output that the user expects."
+
+[led_orange_areas]
+it.what = "Le aree legate al LED arancione."
+it.practice = "Conta con la funzione Area. Il LED è acceso solo se tutte le aree sono inserite. La chiave inserisce o disinserisce tutte le aree insieme, senza parzializzare."
+it.usual = "Le aree che la chiave deve comandare insieme, per esempio tutta la casa."
+it.wrong = "Con aree diverse da quelle della chiave, la chiave non può inserire né disinserire."
+en.what = "The areas linked to the orange LED."
+en.practice = "It matters with the Area function. The LED is on only if all areas are armed. The key arms or disarms all the areas together, with no partial arming."
+en.usual = "The areas that the key must control together, for example the whole house."
+en.wrong = "With areas that differ from those of the key, the key cannot arm or disarm."
+
+[led_orange_output]
+it.what = "L'uscita legata al LED arancione, da 1 a 76."
+it.practice = "Conta con la funzione Uscita. Il LED è acceso se l'uscita è attiva. Una chiave di prossimità può attivare o disattivare un'uscita di tipo Comando. L'uscita può anche non esistere fisicamente."
+it.usual = "L'uscita che comanda la luce o il cancello, oppure un'uscita virtuale che segue un evento."
+it.wrong = "Il LED segue un'altra uscita. La chiave comanda il dispositivo sbagliato."
+en.what = "The output linked to the orange LED, from 1 to 76."
+en.practice = "It matters with the Output function. The LED is on if the output is active. A proximity key can switch a Command output on or off. The output may also not exist physically."
+en.usual = "The output that controls the light or the gate, or a virtual output that follows an event."
+en.wrong = "The LED follows another output. The key controls the wrong device."

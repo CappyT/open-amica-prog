@@ -1,0 +1,189 @@
+[zones]
+it.what = "Quali zone, da 1 a 64, mandano alla vigilanza il report di fine allarme."
+it.practice = "La zona spuntata manda il report quando torna a riposo. Le zone si scorrono a gruppi di 8."
+it.usual = "Le stesse zone del report di allarme."
+it.wrong = "Una zona non spuntata: la vigilanza vede l'allarme ma non sa quando finisce."
+en.what = "Which zones, from 1 to 64, send the restore report to the monitoring station."
+en.practice = "A ticked zone sends the report when it returns to rest. Zones are shown in groups of 8."
+en.usual = "The same zones as the alarm report."
+en.wrong = "A zone not ticked: the monitoring station sees the alarm but does not know when it ends."
+
+[zone_tampers]
+it.what = "Quali zone mandano alla vigilanza il report di fine manomissione."
+it.practice = "Il report parte quando la manomissione di una zona spuntata rientra."
+it.usual = "Le stesse zone del report di manomissione."
+it.wrong = "Una zona non spuntata: la vigilanza non sa quando il sensore è tornato integro."
+en.what = "Which zones send the tamper restore report to the monitoring station."
+en.practice = "The report goes out when the tamper of a ticked zone ends."
+en.usual = "The same zones as the tamper report."
+en.wrong = "A zone not ticked: the monitoring station does not know when the sensor is intact again."
+
+[areas]
+it.what = "Quali aree, da 1 a 8, mandano alla vigilanza il report di inserimento."
+it.practice = "Quando un utente inserisce un'area spuntata, la vigilanza lo sa."
+it.usual = "Le stesse aree del report di disinserimento."
+it.wrong = "Un'area non spuntata: la vigilanza non vede quando viene inserita."
+en.what = "Which areas, from 1 to 8, send the arm report to the monitoring station."
+en.practice = "When a user arms a ticked area, the monitoring station knows."
+en.usual = "The same areas as the disarm report."
+en.wrong = "An area not ticked: the monitoring station does not see when it is armed."
+
+[arm_total]
+it.what = "Segnala alla vigilanza l'inserimento di tutto l'impianto."
+it.practice = "Il report parte quando tutte le aree risultano inserite."
+it.usual = "Attivo se la vigilanza segue gli orari di apertura e chiusura."
+it.wrong = "Disattivo: la vigilanza non vede l'inserimento totale."
+en.what = "Reports to the monitoring station the arming of the whole system."
+en.practice = "The report goes out when all areas are armed."
+en.usual = "On if the monitoring station follows opening and closing times."
+en.wrong = "Off: the monitoring station does not see the whole-system arming."
+
+[low_battery]
+it.what = "Segnala alla vigilanza la fine di questo evento: la batteria scarica della centrale o dell'alimentatore BUS."
+it.practice = "Il report parte quando la condizione rientra."
+it.usual = "Come per il report di allarme dello stesso evento."
+it.wrong = "Disattivo: la vigilanza vede l'evento ma non sa quando finisce."
+en.what = "Reports to the monitoring station the end of this event: a low battery of the panel or of the BUS power supply."
+en.practice = "The report goes out when the condition ends."
+en.usual = "Same as the alarm report of the same event."
+en.wrong = "Off: the monitoring station sees the event but does not know when it ends."
+
+[mains_loss]
+it.what = "Segnala alla vigilanza la fine di questo evento: l'assenza di tensione di rete."
+it.practice = "Il report parte quando la condizione rientra."
+it.usual = "Come per il report di allarme dello stesso evento."
+it.wrong = "Disattivo: la vigilanza vede l'evento ma non sa quando finisce."
+en.what = "Reports to the monitoring station the end of this event: the loss of mains power."
+en.practice = "The report goes out when the condition ends."
+en.usual = "Same as the alarm report of the same event."
+en.wrong = "Off: the monitoring station sees the event but does not know when it ends."
+
+[robbery]
+it.what = "Segnala alla vigilanza la fine di questo evento: l'allarme rapina."
+it.practice = "Il report parte quando la condizione rientra."
+it.usual = "Come per il report di allarme dello stesso evento."
+it.wrong = "Disattivo: la vigilanza vede l'evento ma non sa quando finisce."
+en.what = "Reports to the monitoring station the end of this event: a robbery alarm."
+en.practice = "The report goes out when the condition ends."
+en.usual = "Same as the alarm report of the same event."
+en.wrong = "Off: the monitoring station sees the event but does not know when it ends."
+
+[duress]
+it.what = "Segnala alla vigilanza la fine di questo evento: l'allarme coercizione."
+it.practice = "Il report parte quando la condizione rientra."
+it.usual = "Come per il report di allarme dello stesso evento."
+it.wrong = "Disattivo: la vigilanza vede l'evento ma non sa quando finisce."
+en.what = "Reports to the monitoring station the end of this event: a duress alarm."
+en.practice = "The report goes out when the condition ends."
+en.usual = "Same as the alarm report of the same event."
+en.wrong = "Off: the monitoring station sees the event but does not know when it ends."
+
+[line_loss]
+it.what = "Segnala alla vigilanza la fine di questo evento: l'assenza della linea telefonica."
+it.practice = "Il report parte quando la condizione rientra."
+it.usual = "Come per il report di allarme dello stesso evento."
+it.wrong = "Disattivo: la vigilanza vede l'evento ma non sa quando finisce."
+en.what = "Reports to the monitoring station the end of this event: the loss of the telephone line."
+en.practice = "The report goes out when the condition ends."
+en.usual = "Same as the alarm report of the same event."
+en.wrong = "Off: the monitoring station sees the event but does not know when it ends."
+
+[general_fault]
+it.what = "Segnala alla vigilanza la fine di questo evento: l'avaria generale."
+it.practice = "Il report parte quando la condizione rientra."
+it.usual = "Come per il report di allarme dello stesso evento."
+it.wrong = "Disattivo: la vigilanza vede l'evento ma non sa quando finisce."
+en.what = "Reports to the monitoring station the end of this event: a general fault."
+en.practice = "The report goes out when the condition ends."
+en.usual = "Same as the alarm report of the same event."
+en.wrong = "Off: the monitoring station sees the event but does not know when it ends."
+
+[gsm_fault]
+it.what = "Segnala alla vigilanza la fine di questo evento: l'anomalia del modulo cellulare."
+it.practice = "Il report parte quando la condizione rientra."
+it.usual = "Come per il report di allarme dello stesso evento."
+it.wrong = "Disattivo: la vigilanza vede l'evento ma non sa quando finisce."
+en.what = "Reports to the monitoring station the end of this event: a cellular module fault."
+en.practice = "The report goes out when the condition ends."
+en.usual = "Same as the alarm report of the same event."
+en.wrong = "Off: the monitoring station sees the event but does not know when it ends."
+
+[tamper_keypads]
+it.what = "Segnala alla vigilanza la fine della manomissione o del guasto BUS di una tastiera."
+it.practice = "Il report parte quando la condizione rientra."
+it.usual = "Come per il report di allarme dello stesso modulo."
+it.wrong = "Disattivo: la vigilanza vede il guasto ma non sa quando finisce."
+en.what = "Reports to the monitoring station the end of the tamper or BUS fault of a keypad."
+en.practice = "The report goes out when the condition ends."
+en.usual = "Same as the alarm report of the same module."
+en.wrong = "Off: the monitoring station sees the fault but does not know when it ends."
+
+[tamper_input_expanders]
+it.what = "Segnala alla vigilanza la fine della manomissione o del guasto BUS di un'espansione ingressi."
+it.practice = "Il report parte quando la condizione rientra."
+it.usual = "Come per il report di allarme dello stesso modulo."
+it.wrong = "Disattivo: la vigilanza vede il guasto ma non sa quando finisce."
+en.what = "Reports to the monitoring station the end of the tamper or BUS fault of an input expander."
+en.practice = "The report goes out when the condition ends."
+en.usual = "Same as the alarm report of the same module."
+en.wrong = "Off: the monitoring station sees the fault but does not know when it ends."
+
+[tamper_output_expanders]
+it.what = "Segnala alla vigilanza la fine della manomissione o del guasto BUS di un'espansione uscite."
+it.practice = "Il report parte quando la condizione rientra."
+it.usual = "Come per il report di allarme dello stesso modulo."
+it.wrong = "Disattivo: la vigilanza vede il guasto ma non sa quando finisce."
+en.what = "Reports to the monitoring station the end of the tamper or BUS fault of an output expander."
+en.practice = "The report goes out when the condition ends."
+en.usual = "Same as the alarm report of the same module."
+en.wrong = "Off: the monitoring station sees the fault but does not know when it ends."
+
+[tamper_power_supplies]
+it.what = "Segnala alla vigilanza la fine della manomissione o del guasto BUS di un alimentatore BUS."
+it.practice = "Il report parte quando la condizione rientra."
+it.usual = "Come per il report di allarme dello stesso modulo."
+it.wrong = "Disattivo: la vigilanza vede il guasto ma non sa quando finisce."
+en.what = "Reports to the monitoring station the end of the tamper or BUS fault of a BUS power supply."
+en.practice = "The report goes out when the condition ends."
+en.usual = "Same as the alarm report of the same module."
+en.wrong = "Off: the monitoring station sees the fault but does not know when it ends."
+
+[tamper_receivers]
+it.what = "Segnala alla vigilanza la fine della manomissione o del guasto BUS di un ricevitore radio BUS."
+it.practice = "Il report parte quando la condizione rientra."
+it.usual = "Come per il report di allarme dello stesso modulo."
+it.wrong = "Disattivo: la vigilanza vede il guasto ma non sa quando finisce."
+en.what = "Reports to the monitoring station the end of the tamper or BUS fault of a BUS radio receiver."
+en.practice = "The report goes out when the condition ends."
+en.usual = "Same as the alarm report of the same module."
+en.wrong = "Off: the monitoring station sees the fault but does not know when it ends."
+
+[tamper_sirens]
+it.what = "Segnala alla vigilanza la fine della manomissione o del guasto BUS di una sirena BUS."
+it.practice = "Il report parte quando la condizione rientra."
+it.usual = "Come per il report di allarme dello stesso modulo."
+it.wrong = "Disattivo: la vigilanza vede il guasto ma non sa quando finisce."
+en.what = "Reports to the monitoring station the end of the tamper or BUS fault of a BUS siren."
+en.practice = "The report goes out when the condition ends."
+en.usual = "Same as the alarm report of the same module."
+en.wrong = "Off: the monitoring station sees the fault but does not know when it ends."
+
+[tamper_inserters]
+it.what = "Segnala alla vigilanza la fine della manomissione o del guasto BUS di un inseritore BUS."
+it.practice = "Il report parte quando la condizione rientra."
+it.usual = "Come per il report di allarme dello stesso modulo."
+it.wrong = "Disattivo: la vigilanza vede il guasto ma non sa quando finisce."
+en.what = "Reports to the monitoring station the end of the tamper or BUS fault of a BUS reader."
+en.practice = "The report goes out when the condition ends."
+en.usual = "Same as the alarm report of the same module."
+en.wrong = "Off: the monitoring station sees the fault but does not know when it ends."
+
+[tamper_panel]
+it.what = "Segnala alla vigilanza la fine della manomissione della centrale."
+it.practice = "Il report parte quando l'interruttore antisabotaggio torna a riposo."
+it.usual = "Come per il report di allarme."
+it.wrong = "Disattivo: la vigilanza non sa quando la centrale è stata richiusa."
+en.what = "Reports to the monitoring station the end of the panel tamper."
+en.practice = "The report goes out when the tamper switch returns to rest."
+en.usual = "Same as the alarm report."
+en.wrong = "Off: the monitoring station does not know when the panel was closed again."

@@ -46,3 +46,23 @@ def load(table_key: str) -> dict[str, Help]:
             question=raw.get("question"),
         )
     return entries
+
+
+def installer_questions(tables) -> str:
+    """Markdown list of the open questions for the installer (DIRECTION decision 14)."""
+    lines = [
+        "# Questions for the installer",
+        "",
+        "The help text of these parameters is not confirmed by the vendor manual or by the vendor",
+        "code. Generated from src/open_amica_prog/helptext/*.toml by",
+        "`python -m open_amica_prog.helptext > docs/installer-questions.md`. Do not edit by hand.",
+    ]
+    for table in tables:
+        entries = load(table.key)
+        open_items = [(p, entries[p.key]) for p in table.params if p.key in entries]
+        open_items = [(p, e) for p, e in open_items if e.unverified]
+        if not open_items:
+            continue
+        lines += ["", f"## {table.label_it} ({table.key})", ""]
+        lines += [f"- `{p.key}` ({p.label_it}): {e.question}" for p, e in open_items]
+    return "\n".join(lines) + "\n"

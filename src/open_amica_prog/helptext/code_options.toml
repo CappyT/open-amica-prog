@@ -1,0 +1,11 @@
+[digits]
+it.what = "Quante cifre hanno tutti i codici della centrale: 4 o 6."
+it.practice = "Vale per il codice tecnico, master, accesso remoto, test impianto e i codici utente. I codici a 4 cifre sono più comodi ma meno sicuri."
+it.usual = "6 cifre. I valori di fabbrica sono 000000, 123456, 111111 e 123123, oppure 0000, 1234, 1111 e 1231 con 4 cifre."
+it.wrong = "Con 4 cifre sono possibili molte meno combinazioni, quindi un codice si indovina prima. Un codice con la lunghezza sbagliata non viene accettato."
+en.what = "How many digits all the panel codes have: 4 or 6."
+en.practice = "It applies to the technician, master, remote access and system test codes and to the user codes. 4 digit codes are easier but less secure."
+en.usual = "6 digits. The factory values are 000000, 123456, 111111 and 123123, or 0000, 1234, 1111 and 1231 with 4 digits."
+en.wrong = "With 4 digits far fewer combinations are possible, so a code is guessed sooner. A code with the wrong length is not accepted."
+unverified = true
+question = "What happens to the codes already set when the digit count changes between 4 and 6 (are they converted, kept, or cleared)?"

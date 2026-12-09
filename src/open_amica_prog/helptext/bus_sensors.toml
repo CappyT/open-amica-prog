@@ -1,0 +1,165 @@
+[model]
+it.what = "Il modello del sensore sul bus. La centrale lo ricava dalle prime cifre del codice."
+it.practice = "Il modello decide quali parametri hanno effetto. Per esempio il secondo infrarosso conta solo per Praesidio e Scudo."
+it.usual = "Il modello stampato sul sensore: Timoteo, Praesidio, Scudo, Tauro o VideoTauroIR."
+it.wrong = "Con un codice sbagliato la centrale sceglie un altro modello. I parametri mostrati non corrispondono al sensore."
+en.what = "The model of the sensor on the bus. The panel takes it from the first digits of the code."
+en.practice = "The model decides which parameters have an effect. For example the second infrared only matters for Praesidio and Scudo."
+en.usual = "The model printed on the sensor: Timoteo, Praesidio, Scudo, Tauro or VideoTauroIR."
+en.wrong = "With a wrong code the panel picks another model. The parameters shown do not match the sensor."
+
+[serial_code]
+unverified = true
+question = "What does the panel do with a bus sensor whose serial code is wrong or blank: does it report a bus fault or ignore the sensor?"
+it.what = "Il codice seriale del sensore, stampato sul sensore stesso."
+it.practice = "La centrale usa il codice per riconoscere il sensore sul bus e ricavarne il modello."
+it.usual = "Il codice dell'etichetta, copiato senza errori. Vuoto per un numero di sensore non usato."
+it.wrong = "La centrale non riconosce il sensore. Il sensore non è gestito."
+en.what = "The serial code of the sensor, printed on the sensor."
+en.practice = "The panel uses the code to recognize the sensor on the bus and to find its model."
+en.usual = "The code of the label, copied without errors. Empty for an unused sensor number."
+en.wrong = "The panel does not recognize the sensor. The sensor is not managed."
+
+[pir_upper_sensitivity]
+unverified = true
+question = "Does a higher PIR sensitivity widen the detection range or lower the detection threshold, and which value does the vendor recommend for a normal room?"
+it.what = "La sensibilità dell'infrarosso alto del sensore."
+it.practice = "I valori sono Bassa, Media, Normale e Alta. Più alta è la sensibilità, più il sensore rileva movimenti piccoli o lontani."
+it.usual = "Il valore iniziale della centrale è Alta."
+it.wrong = "Troppo alta: possibili falsi allarmi. Troppo bassa: il sensore può non vedere una persona che passa."
+en.what = "The sensitivity of the upper infrared of the sensor."
+en.practice = "The values are Low, Medium, Normal and High. The higher the sensitivity, the more the sensor detects small or distant movement."
+en.usual = "The initial value of the panel is High."
+en.wrong = "Too high: possible false alarms. Too low: the sensor may not see a person who walks past."
+
+[pir_lower_sensitivity]
+unverified = true
+question = "What does the lower infrared detect compared with the upper one?"
+it.what = "La sensibilità dell'infrarosso basso del sensore."
+it.practice = "I valori sono Bassa, Media, Normale e Alta. Conta solo per i modelli con due infrarossi, Praesidio e Scudo."
+it.usual = "Il valore iniziale della centrale è Alta."
+it.wrong = "Troppo alta: possibili falsi allarmi. Troppo bassa: il sensore può non vedere chi passa."
+en.what = "The sensitivity of the lower infrared of the sensor."
+en.practice = "The values are Low, Medium, Normal and High. It matters only for the models with two infrared detectors, Praesidio and Scudo."
+en.usual = "The initial value of the panel is High."
+en.wrong = "Too high: possible false alarms. Too low: the sensor may not see someone who passes."
+
+[microwave_range]
+unverified = true
+question = "Does the microwave range percentage scale the detection distance?"
+it.what = "La portata della microonda, da 10% a 100% della portata massima."
+it.practice = "Un valore più alto allarga la zona sorvegliata. Conta per Timoteo, Praesidio e Tauro."
+it.usual = "Il valore iniziale della centrale è 100%."
+it.wrong = "Troppo alta: la microonda può rilevare anche fuori dal locale. Troppo bassa: può non coprire tutto il locale."
+en.what = "The range of the microwave, from 10% to 100% of the maximum range."
+en.practice = "A higher value widens the watched zone. It matters for Timoteo, Praesidio and Tauro."
+en.usual = "The initial value of the panel is 100%."
+en.wrong = "Too high: the microwave may detect outside the room. Too low: it may not cover the whole room."
+
+[alarm_logic]
+unverified = true
+question = "What does each alarm logic do: OR/AND, OR, AND PIR1, AND PIR2, AAP (what does it stand for) and PET (pet immunity)?"
+it.what = "La regola con cui il sensore decide di dare allarme."
+it.practice = "Il sensore ha più rivelatori. Le regole sono OR/AND, OR, AND PIR1, AND PIR2, AAP e PET. Alcune regole esistono solo per Praesidio."
+it.usual = "OR/AND, il valore iniziale della centrale."
+it.wrong = "Con una regola troppo severa il sensore non dà allarme per una vera intrusione. Con una troppo larga dà falsi allarmi."
+en.what = "The rule that the sensor uses to decide on an alarm."
+en.practice = "The sensor has several detectors. The rules are OR/AND, OR, AND PIR1, AND PIR2, AAP and PET. Some rules exist only for Praesidio."
+en.usual = "OR/AND, the initial value of the panel."
+en.wrong = "With a rule that is too strict the sensor gives no alarm for a real intrusion. With one that is too loose it gives false alarms."
+
+[inertial_disabled]
+unverified = true
+question = "Does the inertial anti-tear function report a tamper when the sensor is moved, and is it a tamper or an alarm event on the panel?"
+it.what = "Spegne l'antistrappo inerziale del sensore."
+it.practice = "L'antistrappo segnala se il sensore viene mosso o staccato dal supporto. Se lo spegni, il sensore non segnala più questo movimento. Conta per Timoteo, Praesidio e Scudo."
+it.usual = "Spento: l'antistrappo resta attivo."
+it.wrong = "Acceso per errore: nessuno segnala che il sensore viene mosso o staccato."
+en.what = "It switches off the inertial anti-tear function of the sensor."
+en.practice = "The anti-tear function reports if the sensor is moved or pulled off its support. If you switch it off, the sensor no longer reports this movement. It matters for Timoteo, Praesidio and Scudo."
+en.usual = "Off: the anti-tear function stays active."
+en.wrong = "On by mistake: nobody gets a report when the sensor is moved or pulled off."
+
+[microwave_disabled_when_disarmed]
+unverified = true
+question = "Why switch off the microwave when disarmed, and does the sensor need a warm-up time after arming?"
+it.what = "Spegne la microonda quando l'impianto è disinserito."
+it.practice = "La microonda smette di trasmettere con l'impianto disinserito. Riparte all'inserimento."
+it.usual = "Spenta: la microonda lavora anche a impianto disinserito."
+it.wrong = "Accesa: la microonda non lavora quando l'impianto è disinserito. Non si può usare il sensore per segnalazioni a impianto disinserito."
+en.what = "It switches off the microwave while the system is disarmed."
+en.practice = "The microwave stops transmitting while the system is disarmed. It starts again at arming."
+en.usual = "Off: the microwave works also while disarmed."
+en.wrong = "On: the microwave does not work while disarmed. The sensor cannot give reports while disarmed."
+
+[buzzer]
+unverified = true
+question = "What does the sensor beep signal, and why is Disarmed the initial value?"
+it.what = "Quando il sensore emette un bip."
+it.practice = "I valori sono Mai, Disinserito e Sempre. Il bip segnala per esempio che il sensore ha rilevato movimento. Conta per Timoteo e Praesidio."
+it.usual = "Il valore iniziale della centrale è Disinserito."
+it.wrong = "Il sensore suona quando l'utente non vuole, oppure non dà il bip che serve per provarlo."
+en.what = "When the sensor gives a beep."
+en.practice = "The values are Never, Disarmed and Always. The beep reports for example that the sensor detected movement. It matters for Timoteo and Praesidio."
+en.usual = "The initial value of the panel is Disarmed."
+en.wrong = "The sensor beeps when the user does not want it, or it does not give the beep that is needed to test it."
+
+[microwave_disabled]
+unverified = true
+question = "When the microwave is disabled, does the sensor still alarm on the infrared only, and does the Alarm logic still apply?"
+it.what = "Spegne la microonda del sensore."
+it.practice = "Il sensore lavora solo con gli infrarossi. La portata della microonda non conta più."
+it.usual = "Spenta: la microonda lavora."
+it.wrong = "Accesa per errore: il sensore non rileva più con la microonda."
+en.what = "It switches off the microwave of the sensor."
+en.practice = "The sensor works with the infrareds only. The microwave range no longer matters."
+en.usual = "Off: the microwave works."
+en.wrong = "On by mistake: the sensor no longer detects with the microwave."
+
+[led_armed]
+unverified = true
+question = "What does each LED value do: No, Alarm LED only (when does it flash) and Yes (does it flash on movement)?"
+it.what = "Come si accende il LED del sensore con l'impianto inserito."
+it.practice = "I valori sono No, Solo LED allarme e Sì. Con Solo LED allarme il LED si accende solo se c'è un allarme."
+it.usual = "Il valore iniziale della centrale è Sì."
+it.wrong = "Il LED non si accende quando serve, oppure si accende quando non serve."
+en.what = "How the LED of the sensor lights with the system armed."
+en.practice = "The values are No, Alarm LED only and Yes. With Alarm LED only the LED lights only if there is an alarm."
+en.usual = "The initial value of the panel is Yes."
+en.wrong = "The LED does not light when it is needed, or it lights when it is not needed."
+
+[led_disarmed]
+unverified = true
+question = "What does each LED value do: No, Alarm LED only (when does it flash) and Yes (does it flash on movement)?"
+it.what = "Come si accende il LED del sensore con l'impianto disinserito."
+it.practice = "I valori sono No, Solo LED allarme e Sì. Con Solo LED allarme il LED si accende solo se c'è un allarme."
+it.usual = "Il valore iniziale della centrale è Sì."
+it.wrong = "Il LED non si accende quando serve, oppure si accende quando non serve."
+en.what = "How the LED of the sensor lights with the system disarmed."
+en.practice = "The values are No, Alarm LED only and Yes. With Alarm LED only the LED lights only if there is an alarm."
+en.usual = "The initial value of the panel is Yes."
+en.wrong = "The LED does not light when it is needed, or it lights when it is not needed."
+
+[bus_fault_report]
+unverified = true
+question = "Does the bus fault management of a bus sensor work like that of a keypad: siren and calls when on, event log only when off?"
+it.what = "Dice se la centrale segnala che il sensore non risponde sul bus."
+it.practice = "Acceso: un taglio di fili o un guasto sul bus genera una segnalazione di allarme, con sirena o chiamate. Spento: l'evento va solo nell'archivio eventi."
+it.usual = "Acceso."
+it.wrong = "Spento: nessuno viene avvisato se il sensore si scollega. Il sensore resta senza controllo."
+en.what = "It tells whether the panel reports that the sensor does not answer on the bus."
+en.practice = "On: a cut wire or a bus fault makes an alarm report, with siren or calls. Off: the event goes only to the event log."
+en.usual = "On."
+en.wrong = "Off: nobody is told if the sensor disconnects. The sensor stays unwatched."
+
+[aux_zone]
+unverified = true
+question = "Which zone number does the auxiliary input of a bus sensor use, and which sensor models have this input?"
+it.what = "Usa l'ingresso ausiliario del sensore come zona."
+it.practice = "Il sensore ha un ingresso in più, per esempio per un contatto. Acceso: la centrale legge questo ingresso come zona."
+it.usual = "Spento. Si accende solo se un contatto è collegato all'ingresso ausiliario."
+it.wrong = "Spento con un contatto collegato: il contatto non è sorvegliato. Acceso senza contatto: la zona resta aperta."
+en.what = "It uses the auxiliary input of the sensor as a zone."
+en.practice = "The sensor has one more input, for example for a contact. On: the panel reads this input as a zone."
+en.usual = "Off. Turn it on only if a contact is wired to the auxiliary input."
+en.wrong = "Off with a contact wired: the contact is not watched. On without a contact: the zone stays open."

@@ -1,0 +1,109 @@
+[peripheral_code]
+it.what = "Il codice a sei cifre con cui la vigilanza riconosce questa centrale nei report digitali."
+it.practice = "Con il formato Contact ID il codice è di quattro cifre. La centrale manda solo le ultime quattro, quindi le prime due restano 00."
+it.usual = "Il codice che assegna la vigilanza. Resta vuoto o a zero senza vigilanza."
+it.wrong = "Un codice sbagliato: la vigilanza riceve i report ma li attribuisce a un altro cliente o li scarta."
+en.what = "The six digit code by which the monitoring station recognises this panel in digital reports."
+en.practice = "With the Contact ID format the code has four digits. The panel sends only the last four, so the first two stay 00."
+en.usual = "The code assigned by the monitoring company. Empty or zero without monitoring."
+en.wrong = "A wrong code: the monitoring station gets the reports but assigns them to another customer or discards them."
+
+[data_format]
+it.what = "Il protocollo con cui la centrale manda i report alla vigilanza: Nessuno, Contact ID, Multilink, Combivox IP o SIA IP."
+it.practice = "Nessuno spegne i report digitali anche se i numeri sono presenti. Contact ID è lo standard Ademco. Multilink e Combivox IP funzionano solo con ricevitori Combivox Multilink. SIA IP funziona con ricevitori SIA DC-09."
+it.usual = "Il formato che il ricevitore della vigilanza supporta. Contact ID per la linea telefonica, SIA IP o Combivox IP per la rete."
+it.wrong = "Un formato che il ricevitore non capisce: i report arrivano illeggibili o non arrivano."
+en.what = "The protocol by which the panel sends reports to the monitoring station: None, Contact ID, Multilink, Combivox IP or SIA IP."
+en.practice = "None turns digital reports off even if numbers are present. Contact ID is the Ademco standard. Multilink and Combivox IP work only with Combivox Multilink receivers. SIA IP works with SIA DC-09 receivers."
+en.usual = "The format that the monitoring receiver supports. Contact ID for the telephone line, SIA IP or Combivox IP for the network."
+en.wrong = "A format the receiver does not understand: reports arrive unreadable or do not arrive."
+
+[call_attempts]
+it.what = "Quante volte la centrale riprova a mandare un report se il primo tentativo fallisce."
+it.practice = "Il campo vale per i numeri di centrale e per la trasmissione IP."
+it.usual = "8 (valore di fabbrica). Il campo va da 1 a 9."
+it.wrong = "Troppo basso: un disturbo breve sulla linea fa perdere il report."
+en.what = "How many times the panel retries a report if the first attempt fails."
+en.practice = "The field applies to the central station numbers and to IP transmission."
+en.usual = "8 (factory value). The field goes from 1 to 9."
+en.wrong = "Too low: a short disturbance on the line loses the report."
+
+[gsm_link_type]
+it.what = "Il protocollo dei report sulla rete GSM: Standard, comune a tutte le centrali operative, oppure Multilink, proprietario Combivox."
+it.practice = "Multilink è più efficace su GSM, ma lo capiscono solo le centrali operative Combivox Multilink."
+it.usual = "Standard, salvo una vigilanza Combivox Multilink."
+it.wrong = "Multilink verso un ricevitore che non lo supporta: i report non vengono letti."
+en.what = "The protocol of reports on the GSM network: Standard, common to all monitoring stations, or Multilink, a Combivox proprietary one."
+en.practice = "Multilink is more effective on GSM, but only Combivox Multilink monitoring stations understand it."
+en.usual = "Standard, unless the monitoring station is Combivox Multilink."
+en.wrong = "Multilink towards a receiver that does not support it: the reports are not read."
+
+[always_via_gsm]
+it.what = "Manda il test periodico sempre dalla rete GSM, anche se c'è una linea fissa."
+it.practice = "Il manuale riguarda solo il test periodico. Il programma del costruttore chiama il campo con il nome del test."
+it.usual = "Attivo se la linea fissa non basta a provare che il cellulare funziona."
+it.wrong = "Disattivo con la linea fissa sana: il test non prova che il cellulare di riserva funziona."
+en.what = "Sends the periodic test always over the GSM network, even if a fixed line exists."
+en.practice = "The manual covers only the periodic test. The vendor program names the field after the test."
+en.usual = "On if the fixed line is not enough to prove that the cellular path works."
+en.wrong = "Off with a healthy fixed line: the test does not prove that the backup cellular path works."
+
+[ip_via_web_module]
+it.what = "La centrale manda i report IP dalla rete LAN, con il modulo Amicaweb o Smartweb."
+it.practice = "Vale con il formato Combivox IP o SIA IP. Se sono attive anche le trasmissioni via GPRS, la LAN ha la precedenza e il GPRS è il backup."
+it.usual = "Attivo se il modulo web è collegato al router."
+it.wrong = "Disattivo con il solo modulo web: i report IP non partono."
+en.what = "The panel sends IP reports over the LAN, through the Amicaweb or Smartweb module."
+en.practice = "It applies with the Combivox IP or SIA IP format. If GPRS transmission is also on, the LAN has priority and GPRS is the backup."
+en.usual = "On if the web module is connected to the router."
+en.wrong = "Off with only the web module: IP reports do not go out."
+
+[ip_via_gprs]
+it.what = "La centrale manda i report IP dalla rete cellulare, GPRS o LTE, con il modulo cellulare."
+it.practice = "Vale con il formato Combivox IP o SIA IP. Serve l'APN giusto della SIM. Se è attiva anche la LAN, il GPRS fa da backup."
+it.usual = "Attivo come riserva della LAN, o da solo senza modulo web."
+it.wrong = "Con un APN sbagliato la connessione dati non parte oppure costa più del previsto."
+en.what = "The panel sends IP reports over the cellular network, GPRS or LTE, through the cellular module."
+en.practice = "It applies with the Combivox IP or SIA IP format. The SIM needs the right APN. If the LAN is also on, GPRS is the backup."
+en.usual = "On as the backup of the LAN, or alone without a web module."
+en.wrong = "With a wrong APN the data connection does not start or costs more than planned."
+
+[ip_timestamp]
+it.what = "Aggiunge data e ora a ogni pacchetto SIA IP."
+it.practice = "Vale solo con il formato SIA IP. Alcuni ricevitori richiedono l'ora, altri no."
+it.usual = "Disattivo (valore di fabbrica). Si attiva solo se il ricevitore lo chiede."
+it.wrong = "Se il ricevitore e la centrale non sono d'accordo sull'ora, i pacchetti possono essere rifiutati."
+en.what = "Adds date and time to every SIA IP packet."
+en.practice = "It applies only with the SIA IP format. Some receivers require the time, others do not."
+en.usual = "Off (factory value). Turn it on only if the receiver asks for it."
+en.wrong = "If the receiver and the panel disagree on the time field, packets may be rejected."
+
+[sia_ip_format]
+it.what = "Il tipo di dati dentro il pacchetto SIA IP DC-09: Ademco CID o SIA-DCS."
+it.practice = "I due formati hanno codici evento diversi. Il ricevitore decide quale va usato."
+it.usual = "Ademco CID (valore di fabbrica)."
+it.wrong = "Un formato diverso da quello atteso: la vigilanza non decodifica gli eventi."
+en.what = "The type of data inside the SIA IP DC-09 packet: Ademco CID or SIA-DCS."
+en.practice = "The two formats have different event codes. The receiver decides which one to use."
+en.usual = "Ademco CID (factory value)."
+en.wrong = "A format different from the expected one: the monitoring station cannot decode the events."
+
+[periodic_test_hours]
+it.what = "Ogni quante ore la centrale manda alla vigilanza il test di sopravvivenza, per provare che è viva. Vale per i report su linea telefonica."
+it.practice = "Il valore 0 spegne il test."
+it.usual = "Il valore chiesto dalla vigilanza. Il campo va da 0 a 255. Il valore di fabbrica è 0."
+it.wrong = "Troppo alto: un guasto resta nascosto a lungo. Con 0 la vigilanza non vede mai la centrale sparire."
+en.what = "Every how many hours the panel sends the survival test to the monitoring station, to prove it is alive. It applies to reports over the telephone line."
+en.practice = "The value 0 turns the test off."
+en.usual = "The value the monitoring company asks for. The field goes from 0 to 255. The factory value is 0."
+en.wrong = "Too high: a fault stays hidden for a long time. With 0 the monitoring station never notices the panel disappear."
+
+[periodic_test_steps]
+it.what = "Ogni quanti gruppi da 5 minuti la centrale manda il test di sopravvivenza con la trasmissione IP."
+it.practice = "Il valore 6 vale 30 minuti. Il valore 0 spegne il test. Il campo va da 0 a 255."
+it.usual = "Il valore chiesto dalla vigilanza."
+it.wrong = "Troppo alto: la vigilanza scopre tardi una centrale sparita. Troppo basso: più traffico dati del necessario."
+en.what = "Every how many groups of 5 minutes the panel sends the survival test with IP transmission."
+en.practice = "The value 6 means 30 minutes. The value 0 turns the test off. The field goes from 0 to 255."
+en.usual = "The value the monitoring company asks for."
+en.wrong = "Too high: the monitoring station learns late that a panel has gone. Too low: more data traffic than needed."

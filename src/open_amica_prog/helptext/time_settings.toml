@@ -1,0 +1,19 @@
+[summer_time]
+it.what = "Il passaggio automatico all'ora legale."
+it.practice = "La centrale porta avanti l'orologio l'ultima domenica di marzo alle 02:00. Il programmatore orario ne ha bisogno per funzionare bene."
+it.usual = "Acceso."
+it.wrong = "Spento: dopo il cambio d'ora i programmi orari scattano un'ora in ritardo, finché qualcuno non corregge l'orologio."
+en.what = "The automatic change to summer time."
+en.practice = "The panel moves the clock forward on the last Sunday of March at 02:00. The time programmer needs it to work well."
+en.usual = "On."
+en.wrong = "Off: after the time change the time programs run one hour late, until someone corrects the clock."
+
+[winter_time]
+it.what = "Il passaggio automatico all'ora solare."
+it.practice = "La centrale riporta indietro l'orologio l'ultima domenica di ottobre alle 03:00. Il programmatore orario ne ha bisogno per funzionare bene."
+it.usual = "Acceso."
+it.wrong = "Spento: dopo il cambio d'ora i programmi orari scattano un'ora in anticipo, finché qualcuno non corregge l'orologio."
+en.what = "The automatic change to winter time."
+en.practice = "The panel moves the clock back on the last Sunday of October at 03:00. The time programmer needs it to work well."
+en.usual = "On."
+en.wrong = "Off: after the time change the time programs run one hour early, until someone corrects the clock."

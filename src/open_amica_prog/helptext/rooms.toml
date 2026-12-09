@@ -1,0 +1,151 @@
+[programmed]
+it.what = "Dice se l'ambiente è in uso. La centrale ha 8 ambienti."
+it.practice = "Un ambiente non in uso non compare sulla tastiera Simplya, su Amicaweb e nell'app, e i suoi altri parametri non contano."
+it.usual = "Sì per gli ambienti che usi. No per gli altri."
+it.wrong = "Con No un ambiente configurato sparisce dalle interfacce. Con Sì su un ambiente vuoto resta una voce inutile."
+en.what = "Says whether the room is in use. The panel has 8 rooms."
+en.practice = "A room not in use does not appear on the Simplya keypad, on Amicaweb and in the app, and its other parameters do not matter."
+en.usual = "Yes for the rooms you use. No for the others."
+en.wrong = "With No a configured room disappears from the interfaces. With Yes on an empty room a useless entry stays."
+unverified = true
+question = "Does an unprogrammed room really disappear from the Simplya keypad, Amicaweb and the app?"
+
+[description]
+it.what = "Il testo che identifica l'ambiente. Al massimo 16 caratteri."
+it.practice = "Compare sulla tastiera Simplya, su Amicaweb e nell'app."
+it.usual = "Il locale, per esempio Soggiorno o Camera."
+it.wrong = "Il funzionamento non cambia. Diventa difficile capire a quale locale si riferisce un comando."
+en.what = "The text that identifies the room. At most 16 characters."
+en.practice = "It appears on the Simplya keypad, on Amicaweb and in the app."
+en.usual = "The room, for example Living room or Bedroom."
+en.wrong = "Operation does not change. It becomes hard to tell which room a control belongs to."
+
+[icon]
+it.what = "Il numero dell'icona che rappresenta l'ambiente. Il valore 0 vuol dire ambiente non in uso."
+it.practice = "Il valore scelto per un ambiente nuovo è 1."
+it.usual = "L'icona più vicina al tipo di locale."
+it.wrong = "Il funzionamento non cambia. L'icona può non corrispondere al locale. Con 0 l'ambiente risulta non in uso."
+en.what = "The number of the icon that represents the room. The value 0 means the room is not in use."
+en.practice = "The value chosen for a new room is 1."
+en.usual = "The icon closest to the kind of room."
+en.wrong = "Operation does not change. The icon may not fit the room. With 0 the room counts as not in use."
+unverified = true
+question = "Which picture does each icon number show, and on which devices does the room icon appear?"
+
+[map]
+it.what = "Il numero della mappa a cui appartiene l'ambiente."
+it.practice = "Il programmatore del vendor memorizza il numero e usa 1 per un ambiente nuovo."
+it.usual = "1."
+it.wrong = "Non si sa che effetto abbia un valore diverso."
+en.what = "The number of the map the room belongs to."
+en.practice = "The vendor tool stores the number and uses 1 for a new room."
+en.usual = "1."
+en.wrong = "The effect of a different value is not known."
+unverified = true
+question = "What is the map number for, and which devices use it?"
+
+[thermostat]
+it.what = "Il termostato che misura la temperatura dell'ambiente. Con 0 l'ambiente non ha termostato."
+it.practice = "Da 1 a 32 è un attuatore radio con funzione termostato. Da 33 in poi è una tastiera Simplya: il numero della tastiera più 32. Un termostato serve a un solo ambiente."
+it.usual = "Il termostato installato nel locale."
+it.wrong = "Con il termostato sbagliato il clima segue la temperatura di un altro locale. Con 0 l'ambiente non ha gestione del clima."
+en.what = "The thermostat that measures the temperature of the room. With 0 the room has no thermostat."
+en.practice = "1 to 32 is a radio actuator with a thermostat function. 33 and above is a Simplya keypad: the keypad number plus 32. One thermostat serves one room only."
+en.usual = "The thermostat installed in the room."
+en.wrong = "With the wrong thermostat the climate follows the temperature of another room. With 0 the room has no climate control."
+
+[climate_manager]
+it.what = "La tastiera Simplya che gestisce il clima dell'ambiente dal suo schermo. Con 0 nessuna."
+it.practice = "Da lì accendi e spegni il clima, regoli la temperatura e imposti i programmi orari. Una tastiera Simplya gestisce al massimo 5 impianti di clima."
+it.usual = "La tastiera Simplya che sta nel locale o più vicina al locale."
+it.wrong = "Con la tastiera sbagliata il clima si regola da un'altra tastiera. Con 0 nessuna tastiera lo regola."
+en.what = "The Simplya keypad that manages the room climate from its screen. With 0 none."
+en.practice = "From there you turn the climate on and off, set the temperature and set the time programs. A Simplya keypad manages at most 5 climate systems."
+en.usual = "The Simplya keypad in the room or closest to it."
+en.wrong = "With the wrong keypad the climate is set from another keypad. With 0 no keypad sets it."
+
+[heating_output]
+it.what = "L'uscita della centrale che accende la caldaia, o una elettrovalvola, in base alla temperatura dell'ambiente. Vale in modo inverno. Con 0 nessuna."
+it.practice = "L'uscita deve essere programmata come telecomando, con l'opzione Uscita clima e il tipo Riscaldamento."
+it.usual = "L'uscita collegata alla caldaia o alla valvola del locale."
+it.wrong = "Con l'uscita sbagliata il termostato accende un altro carico. Con 0 il riscaldamento non si comanda dalla centrale."
+en.what = "The panel output that turns on the boiler, or a valve, according to the room temperature. It applies in winter mode. With 0 none."
+en.practice = "The output must be programmed as a remote command, with the option Climate output and the type Heating."
+en.usual = "The output wired to the boiler or to the valve of the room."
+en.wrong = "With the wrong output the thermostat turns on another load. With 0 the panel does not control the heating."
+
+[cooling_output]
+it.what = "L'uscita della centrale che accende il condizionatore in base alla temperatura dell'ambiente. Vale in modo estate. Con 0 nessuna."
+it.practice = "L'uscita deve essere programmata come telecomando, con l'opzione Uscita clima e il tipo Condizionatore."
+it.usual = "L'uscita collegata al condizionatore del locale."
+it.wrong = "Con l'uscita sbagliata il termostato accende un altro carico. Con 0 il condizionatore non si comanda dalla centrale."
+en.what = "The panel output that turns on the air conditioner according to the room temperature. It applies in summer mode. With 0 none."
+en.practice = "The output must be programmed as a remote command, with the option Climate output and the type Air conditioner."
+en.usual = "The output wired to the air conditioner of the room."
+en.wrong = "With the wrong output the thermostat turns on another load. With 0 the panel does not control the air conditioner."
+
+[remote_climate_command]
+it.what = "L'uscita virtuale che accende e spegne il termostato dell'ambiente a distanza, dal menu vocale. Con 0 nessuna."
+it.practice = "L'uscita non va cablata. Deve essere programmata come telecomando di tipo Remoto clima. Da telefono non si regola la temperatura."
+it.usual = "Un'uscita libera dedicata, se vuoi spegnere il clima da telefono."
+it.wrong = "Con l'uscita sbagliata il comando da telefono agisce su un altro carico. Con 0 il termostato non si comanda da telefono."
+en.what = "The virtual output that turns the room thermostat on and off from far away, with the voice menu. With 0 none."
+en.practice = "The output is not wired. It must be programmed as a remote command of the type Remote climate. You cannot set the temperature by phone."
+en.usual = "A free dedicated output, if you want to switch the climate off by phone."
+en.wrong = "With the wrong output the phone command acts on another load. With 0 the thermostat cannot be controlled by phone."
+
+[external_climate]
+it.what = "Dice che il termostato è del tipo con sonda esterna. Il programmatore del vendor lo imposta da solo, secondo il modello del termostato."
+it.practice = "Vale 1 quando il termostato è un attuatore radio dei modelli con sonda esterna, e 0 negli altri casi."
+it.usual = "Lascia il valore che il programmatore calcola."
+it.wrong = "Con un valore diverso dal modello l'ambiente può mostrare il termostato in modo sbagliato."
+en.what = "Says that the thermostat is of the external-probe type. The vendor tool sets it by itself, from the thermostat model."
+en.practice = "It is 1 when the thermostat is a radio actuator of the external-probe models, and 0 otherwise."
+en.usual = "Leave the value the tool computes."
+en.wrong = "With a value that differs from the model, the room may show the thermostat wrongly."
+unverified = true
+question = "What does the external climate flag change on the keypad, Amicaweb or the app, and does the panel need it set by hand?"
+
+[zones]
+it.what = "Le zone che appartengono all'ambiente."
+it.practice = "Il manuale non spiega a che cosa servono. Probabilmente raggruppano i sensori del locale nelle interfacce."
+it.usual = "I sensori che stanno nel locale."
+it.wrong = "Non si sa che effetto abbia una scelta sbagliata."
+en.what = "The zones that belong to the room."
+en.practice = "The manual does not say what they are for. They probably group the room sensors in the interfaces."
+en.usual = "The sensors in the room."
+en.wrong = "The effect of a wrong choice is not known."
+unverified = true
+question = "What do the zones of a room do: do they only group the sensors on the keypad and in the app, or do they change the alarm?"
+
+[areas]
+it.what = "Le aree, da 1 a 32, che appartengono all'ambiente."
+it.practice = "Il manuale non spiega a che cosa servono. Probabilmente raggruppano le aree del locale nelle interfacce."
+it.usual = "Le aree che coprono il locale."
+it.wrong = "Non si sa che effetto abbia una scelta sbagliata."
+en.what = "The areas, 1 to 32, that belong to the room."
+en.practice = "The manual does not say what they are for. They probably group the room areas in the interfaces."
+en.usual = "The areas that cover the room."
+en.wrong = "The effect of a wrong choice is not known."
+unverified = true
+question = "What do the areas of a room do: do they only group the areas on the keypad and in the app, or do they change arming?"
+
+[commands]
+it.what = "Le uscite filari, comandi e luci, che appartengono all'ambiente."
+it.practice = "Sono le uscite programmate come telecomando, per esempio tapparelle motorizzate, irrigazione e luci. Compaiono nell'ambiente su tastiera, Amicaweb e app."
+it.usual = "Le uscite che comandano carichi del locale."
+it.wrong = "Con un'uscita in meno quel comando non compare nell'ambiente. Con un'uscita in più compare un comando di un altro locale."
+en.what = "The wired outputs, commands and lights, that belong to the room."
+en.practice = "They are the outputs programmed as a remote command, for example motorized shutters, irrigation and lights. They appear in the room on the keypad, Amicaweb and the app."
+en.usual = "The outputs that drive loads in the room."
+en.wrong = "With one output less, that command does not appear in the room. With one output more, a command of another room appears."
+
+[rf_commands]
+it.what = "Le uscite degli attuatori radio che appartengono all'ambiente. Ogni attuatore ha due uscite."
+it.practice = "Sono le luci e i comandi senza fili del locale. Compaiono nell'ambiente su tastiera, Amicaweb e app."
+it.usual = "Le uscite degli attuatori radio che comandano carichi del locale."
+it.wrong = "Con un'uscita in meno quel comando non compare nell'ambiente. Con un'uscita in più compare un comando di un altro locale."
+en.what = "The outputs of the radio actuators that belong to the room. Each actuator has two outputs."
+en.practice = "They are the wireless lights and commands of the room. They appear in the room on the keypad, Amicaweb and the app."
+en.usual = "The outputs of the radio actuators that drive loads in the room."
+en.wrong = "With one output less, that command does not appear in the room. With one output more, a command of another room appears."

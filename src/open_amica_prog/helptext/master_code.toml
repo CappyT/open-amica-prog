@@ -1,0 +1,9 @@
+[code]
+it.what = "Il codice principale dell'utente. Dà accesso a tutte le funzioni utente."
+it.practice = "Con il master si cambiano tutti i numeri di telefono e i codici utente, si inseriscono e si disinseriscono tutte le aree e si eseguono tutti i comandi."
+it.usual = "Quello scelto dal proprietario. Il valore di fabbrica è 123456, oppure 1234 con codici a 4 cifre."
+it.wrong = "Se resta quello di fabbrica, chiunque lo conosca controlla l'impianto. Se si perde, l'installatore deve riprogrammarlo."
+en.what = "The main code of the user. It gives access to all user functions."
+en.practice = "With the master code you change all telephone numbers and user codes, arm and disarm all areas and run all commands."
+en.usual = "The one chosen by the owner. The factory value is 123456, or 1234 with 4 digit codes."
+en.wrong = "If it stays at the factory value, anyone who knows it controls the system. If it is lost, the installer must reprogram it."

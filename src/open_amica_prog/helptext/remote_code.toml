@@ -1,0 +1,9 @@
+[code]
+it.what = "Il codice che abilita la telegestione e la programmazione a distanza con un PC e il software dedicato."
+it.practice = "Se non si conosce il codice in uso, l'utente deve prima abilitare l'accesso remoto dal menu utente della centrale."
+it.usual = "Quello scelto dall'installatore. Il valore di fabbrica è 111111, oppure 1111 con codici a 4 cifre."
+it.wrong = "Un codice sbagliato: la centrale rifiuta il collegamento da PC. Se resta quello di fabbrica, la protezione è debole."
+en.what = "The code that enables remote management and remote programming from a PC with the dedicated software."
+en.practice = "If the code in use is not known, the user must first enable remote access from the panel user menu."
+en.usual = "The one chosen by the installer. The factory value is 111111, or 1111 with 4 digit codes."
+en.wrong = "A wrong code: the panel refuses the PC connection. If it stays at the factory value, the protection is weak."

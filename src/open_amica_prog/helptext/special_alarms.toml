@@ -1,0 +1,39 @@
+[voice_call]
+it.what = "Abilita la chiamata vocale per questo evento."
+it.practice = "La centrale chiama i numeri che hanno questo evento associato. Il messaggio non si può cambiare e dice che cosa è successo, per esempio la zona o il modulo. Se qui è No, la chiamata non parte, anche se un numero ha l'evento."
+it.usual = "Sì, per gli eventi di cui vuoi sapere subito. È il valore del programmatore del vendor."
+it.wrong = "Con No nessuno riceve la chiamata di questo evento."
+en.what = "Turns on the voice call for this event."
+en.practice = "The panel calls the numbers that have this event linked. The message cannot be changed and says what happened, for example the zone or module. If this is No, the call does not start, even when a number has the event."
+en.usual = "Yes, for events you want to know about at once. It is the vendor tool value."
+en.wrong = "With No nobody receives the call for this event."
+
+[sms]
+it.what = "Abilita l'SMS per questo evento. Serve il modulo cellulare. L'anomalia GSM non ha l'SMS."
+it.practice = "La centrale invia l'SMS ai numeri che hanno questo evento associato. Il testo non si può cambiare. Se qui è No, l'SMS non parte, anche se un numero ha l'evento."
+it.usual = "Sì, per gli eventi di cui vuoi sapere subito. È il valore del programmatore del vendor."
+it.wrong = "Con No nessuno riceve l'SMS di questo evento."
+en.what = "Turns on the SMS for this event. It needs the cellular module. The GSM fault has no SMS."
+en.practice = "The panel sends the SMS to the numbers that have this event linked. The text cannot be changed. If this is No, the SMS does not go out, even when a number has the event."
+en.usual = "Yes, for events you want to know about at once. It is the vendor tool value."
+en.wrong = "With No nobody receives the SMS for this event."
+
+[local_signal]
+it.what = "La segnalazione acustica in casa per questo evento. La manomissione usa le sirene. Batteria scarica, assenza rete, assenza linea telefonica e anomalia GSM usano il bip."
+it.practice = "Sirene: suonano in caso di manomissione, ma non per il guasto di un sensore. Bip: un bip intermittente sulle tastiere. Gli altri eventi non hanno questa opzione."
+it.usual = "Sì. È il valore del programmatore del vendor."
+it.wrong = "Con No la manomissione della centrale non fa suonare le sirene. Con No il guasto non fa suonare le tastiere."
+en.what = "The audible signal in the house for this event. Tamper uses the sirens. Low battery, mains loss, phone line loss and GSM fault use the beep."
+en.practice = "Sirens: they sound on tamper, but not on a sensor fault. Beep: an intermittent beep on the keypads. The other events have no such option."
+en.usual = "Yes. It is the vendor tool value."
+en.wrong = "With No a panel tamper does not sound the sirens. With No a fault does not sound the keypads."
+
+[delay]
+it.what = "Il tempo di attesa prima di inviare la segnalazione remota, se il guasto dura ancora. È in minuti per assenza rete e anomalia GSM, in secondi per gli altri eventi con ritardo. Da 0 a 255."
+it.practice = "Assenza rete, assenza linea telefonica, ritorno rete e anomalia GSM: con 0 la segnalazione remota è spenta. Rapina e coercizione: con 0 la segnalazione è subito. Durante il ritardo di rapina e coercizione un codice annulla la segnalazione. Manomissione, batteria scarica e avaria generale non hanno ritardo."
+it.usual = "Assenza rete 20 minuti, assenza linea telefonica 60 secondi, anomalia GSM 20 minuti. Rapina e coercizione 0, cioè subito. Sono i valori di fabbrica del manuale."
+it.wrong = "Troppo corto: un'interruzione breve manda una segnalazione inutile. Troppo lungo: la segnalazione arriva tardi. Con 0 su assenza rete nessuno viene avvisato."
+en.what = "The wait before the remote report is sent, if the fault still lasts. It is in minutes for mains loss and GSM fault, in seconds for the other events with a delay. 0 to 255."
+en.practice = "Mains loss, phone line loss, mains return and GSM fault: with 0 the remote report is off. Robbery and duress: with 0 the report is immediate. During the robbery and duress delay, a code cancels the report. Tamper, low battery and general fault have no delay."
+en.usual = "Mains loss 20 minutes, phone line loss 60 seconds, GSM fault 20 minutes. Robbery and duress 0, that is immediate. These are the factory values in the manual."
+en.wrong = "Too short: a brief outage sends a useless report. Too long: the report arrives late. With 0 on mains loss nobody is told."

@@ -1,0 +1,49 @@
+[name]
+it.what = "Il testo che identifica lo scenario. Al massimo 16 caratteri."
+it.practice = "Compare sulla tastiera Simplya, su Amicaweb e nell'app."
+it.usual = "Quello che lo scenario fa, per esempio Esco di casa o Notte."
+it.wrong = "Lo scenario funziona lo stesso. Diventa difficile scegliere quello giusto."
+en.what = "The text that identifies the scenario. At most 16 characters."
+en.practice = "It appears on the Simplya keypad, on Amicaweb and in the app."
+en.usual = "What the scenario does, for example Leaving home or Night."
+en.wrong = "The scenario still works. It becomes hard to pick the right one."
+
+[enabled]
+it.what = "Dice che lo scenario è in uso."
+it.practice = "Solo gli scenari attivi si possono assegnare a codici, tastiere, chiavi, radiocomandi e programmi orari."
+it.usual = "Sì per gli scenari che usi. No per quelli vuoti."
+it.wrong = "Con No lo scenario non si può assegnare. Con Sì su uno scenario vuoto resta una voce inutile."
+en.what = "Says that the scenario is in use."
+en.practice = "Only enabled scenarios can be assigned to codes, keypads, keys, remotes and time programs."
+en.usual = "Yes for the scenarios you use. No for the empty ones."
+en.wrong = "With No the scenario cannot be assigned. With Yes on an empty scenario a useless entry stays."
+
+[require_code]
+it.what = "La centrale chiede un codice utente valido prima di eseguire lo scenario."
+it.practice = "Vale solo se lo scenario parte da tastiera, Amicaweb, Smartweb o app. Da chiave, radiocomando, programma orario o zona non chiede il codice."
+it.usual = "Sì per gli scenari che disinseriscono o aprono qualcosa. No per le luci."
+it.wrong = "Con No chiunque abbia accesso alla tastiera o all'app può avviare lo scenario."
+en.what = "The panel asks for a valid user code before it runs the scenario."
+en.practice = "It applies only when the scenario starts from a keypad, Amicaweb, Smartweb or the app. From a key, remote, time program or zone it asks for no code."
+en.usual = "Yes for scenarios that disarm or open something. No for lights."
+en.wrong = "With No anyone with access to the keypad or the app can start the scenario."
+
+[type]
+it.what = "Il genere dello scenario: Inserimento oppure Comando."
+it.practice = "Inserimento: tra le azioni c'è almeno un inserimento o un disinserimento. Comando: scenario generico. Il tipo serve solo a raggruppare gli scenari su tastiera, Amicaweb e app."
+it.usual = "Inserimento per uno scenario che inserisce o disinserisce aree. Comando per luci e altri comandi."
+it.wrong = "Il funzionamento non cambia. Lo scenario compare nel gruppo sbagliato."
+en.what = "The kind of scenario: Arming or Command."
+en.practice = "Arming: the actions include at least one arm or disarm. Command: a generic scenario. The type only groups the scenarios on the keypad, Amicaweb and the app."
+en.usual = "Arming for a scenario that arms or disarms areas. Command for lights and other commands."
+en.wrong = "Operation does not change. The scenario shows in the wrong group."
+
+[icon]
+it.what = "Il numero dell'icona, da 0 a 30, che rappresenta lo scenario."
+it.practice = "L'icona compare sulla tastiera Simplya, su Amicaweb, su Smartweb e nell'app."
+it.usual = "L'icona più vicina a quello che fa lo scenario."
+it.wrong = "Il funzionamento non cambia. L'icona può non corrispondere allo scenario."
+en.what = "The icon number, 0 to 30, that represents the scenario."
+en.practice = "The icon appears on the Simplya keypad, on Amicaweb, on Smartweb and in the app."
+en.usual = "The icon closest to what the scenario does."
+en.wrong = "Operation does not change. The icon may not fit the scenario."

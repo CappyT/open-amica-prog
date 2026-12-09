@@ -1,0 +1,121 @@
+[type]
+it.what = "Che cosa fa questa azione. Uno scenario esegue fino a 16 azioni, una dopo l'altra."
+it.practice = "Inserimento e Disinserimento: agiscono sulle aree. Attiva e Disattiva comando: accendono e spengono un'uscita. Attiva e Disattiva bypass: escludono e riammettono una zona. Attiva e Disattiva Chime: attivano il chime di una zona. Ritardo: aspetta prima dell'azione dopo. Scenario: avvia un altro scenario. Comando temporizzato: accende un'uscita per un tempo."
+it.usual = "Un solo scenario alla volta: se ne parte un altro mentre uno è in corso, la centrale lo ignora."
+it.wrong = "Un tipo sbagliato fa un'azione diversa da quella voluta, per esempio spegne una luce invece di accenderla."
+en.what = "What this action does. A scenario runs up to 16 actions, one after the other."
+en.practice = "Arm and Disarm: act on areas. Output on and off: switch an output. Bypass on and off: exclude and restore a zone. Chime on and off: turn the chime of a zone on or off. Delay: waits before the next action. Scenario: starts another scenario. Timed output on: switches an output on for a time."
+en.usual = "Only one scenario runs at a time: if another starts while one is running, the panel ignores it."
+en.wrong = "A wrong type does a different action than intended, for example it turns a light off instead of on."
+
+[forced]
+it.what = "Per l'azione Inserimento: inserisce anche se ci sono zone aperte."
+it.practice = "Le zone aperte restano escluse finché non tornano a riposo."
+it.usual = "No."
+it.wrong = "Con Sì lo scenario inserisce con una finestra aperta, che resta senza sorveglianza."
+en.what = "For the Arm action: arms even when zones are open."
+en.practice = "The open zones stay bypassed until they return to rest."
+en.usual = "No."
+en.wrong = "With Yes the scenario arms with a window open, and that window stays unsupervised."
+
+[stay]
+it.what = "Per l'azione Inserimento: inserisce in modalità resta, per chi rimane in casa."
+it.practice = "Il manuale utente descrive l'inserimento resta. La sirena può comportarsi in modo diverso, secondo le opzioni sirena."
+it.usual = "Sì per uno scenario Notte. No per uno scenario Esco di casa."
+it.wrong = "Con No lo scenario Notte inserisce come se la casa fosse vuota. Con Sì lo scenario Esco di casa inserisce in modalità resta."
+en.what = "For the Arm action: arms in stay mode, for people who stay at home."
+en.practice = "The user manual describes stay arming. The siren can act differently, depending on the siren options."
+en.usual = "Yes for a Night scenario. No for a Leaving home scenario."
+en.wrong = "With No a Night scenario arms as if the house were empty. With Yes a Leaving home scenario arms in stay mode."
+
+[areas]
+it.what = "Le aree, da 1 a 8, che l'azione inserisce o disinserisce."
+it.practice = "L'azione agisce solo sulle aree scelte."
+it.usual = "Tutte le aree per uno scenario Esco di casa. Solo le aree esterne per uno scenario Notte."
+it.wrong = "Con un'area in meno quell'area resta come era. Con un'area in più la inserisci o disinserisci senza volerlo."
+en.what = "The areas, 1 to 8, that the action arms or disarms."
+en.practice = "The action acts only on the chosen areas."
+en.usual = "All areas for a Leaving home scenario. Only the outer areas for a Night scenario."
+en.wrong = "With one area less, that area stays as it was. With one area more, you arm or disarm it by mistake."
+
+[zone]
+it.what = "La zona, da 1 a 199, su cui agisce l'azione di bypass o di chime."
+it.practice = "Attiva bypass esclude la zona in modo permanente. Disattiva bypass la riammette. Attiva e Disattiva Chime accendono e spengono il chime della zona."
+it.usual = "Una zona di passaggio per il chime. Una zona guasta o da escludere per il bypass."
+it.wrong = "Con una zona sbagliata escludi o riammetti il sensore sbagliato. Una zona esclusa resta senza sorveglianza finché non la riammetti."
+en.what = "The zone, 1 to 199, that the bypass or chime action acts on."
+en.practice = "Bypass on excludes the zone permanently. Bypass off restores it. Chime on and off turn the chime of the zone on and off."
+en.usual = "A passage zone for the chime. A faulty zone, or one to exclude, for the bypass."
+en.wrong = "With a wrong zone you exclude or restore the wrong sensor. An excluded zone stays unsupervised until you restore it."
+
+[delay]
+it.what = "Per l'azione Ritardo: l'attesa, da 1 a 240 secondi, prima dell'azione dopo."
+it.practice = "Lo scenario si ferma per questo tempo e poi esegue l'azione successiva."
+it.usual = "Il tempo che serve, per esempio il tempo di uscita dopo aver spento le luci."
+it.wrong = "Troppo corto: l'azione dopo parte subito. Troppo lungo: lo scenario resta occupato e ne ignora altri."
+en.what = "For the Delay action: the wait, 1 to 240 seconds, before the next action."
+en.practice = "The scenario pauses for this time and then runs the next action."
+en.usual = "The time you need, for example the time to leave after you turn the lights off."
+en.wrong = "Too short: the next action starts at once. Too long: the scenario stays busy and ignores others."
+
+[scenario]
+it.what = "Per l'azione Scenario: lo scenario da avviare, da 1 a 10."
+it.practice = "Questa azione avvia un altro scenario."
+it.wrong = "Con lo scenario sbagliato parte un'altra sequenza."
+en.what = "For the Scenario action: the scenario to start, 1 to 10."
+en.practice = "This action starts another scenario."
+en.wrong = "With the wrong scenario another sequence runs."
+unverified = true
+question = "The manual says the panel ignores a scenario started while another runs. Does a Scenario action inside a scenario work, and does it wait for the called scenario to finish?"
+
+[output]
+it.what = "Per le azioni di comando: l'uscita da comandare. Da 1 a 76 sono le uscite filari, della centrale e delle espansioni."
+it.practice = "Con 0 il comando va a un attuatore radio: scegli l'attuatore e il suo tasto nei campi seguenti."
+it.usual = "Un'uscita programmata come telecomando."
+it.wrong = "Con un'uscita sbagliata accendi o spegni un altro carico, per esempio la luce sbagliata."
+en.what = "For the command actions: the output to switch. 1 to 76 are wired outputs, on the panel and on the expansions."
+en.practice = "With 0 the command goes to a radio actuator: choose the actuator and its button in the next fields."
+en.usual = "An output programmed as a remote command."
+en.wrong = "With a wrong output you switch another load on or off, for example the wrong light."
+
+[radio_activator]
+it.what = "Per un comando radio: l'attuatore, da 1 a 32."
+it.practice = "È il numero dell'attuatore radio programmato nei moduli radio."
+it.usual = "L'attuatore che comanda il carico voluto."
+it.wrong = "Con un attuatore sbagliato comandi un altro carico."
+en.what = "For a radio command: the actuator, 1 to 32."
+en.practice = "It is the number of the radio actuator set up in the radio modules."
+en.usual = "The actuator that drives the wanted load."
+en.wrong = "With a wrong actuator you drive another load."
+
+[radio_button]
+it.what = "Per un comando radio: l'uscita dell'attuatore, 1 o 2."
+it.practice = "Un attuatore a due uscite ha il tasto 1 e il tasto 2. Un attuatore a una uscita usa il tasto 1."
+it.usual = "Il tasto collegato al carico voluto."
+it.wrong = "Con il tasto sbagliato comandi l'altra uscita dello stesso attuatore."
+en.what = "For a radio command: the output of the actuator, 1 or 2."
+en.practice = "A two-output actuator has button 1 and button 2. A one-output actuator uses button 1."
+en.usual = "The button wired to the wanted load."
+en.wrong = "With the wrong button you drive the other output of the same actuator."
+
+[dimmer]
+it.what = "Per un attuatore radio a una uscita dimmerabile: il livello di luce, da 1 a 7."
+it.practice = "Il livello 1 è il più basso, il 7 il più alto."
+it.usual = "7 per la luce piena. Un valore basso per una luce d'atmosfera."
+it.wrong = "Il livello sbagliato dà troppa o troppa poca luce."
+en.what = "For a one-output radio actuator set as dimmable: the light level, 1 to 7."
+en.practice = "Level 1 is the lowest, 7 the highest."
+en.usual = "7 for full light. A low value for a mood light."
+en.wrong = "A wrong level gives too much or too little light."
+
+[duration]
+it.what = "Per l'azione Comando temporizzato: per quanto tempo l'uscita resta accesa, da 1 a 240 secondi."
+it.practice = "Passato il tempo, l'uscita si spegne da sola."
+it.usual = "Il tempo che serve, per esempio 60 secondi per una luce di cortesia."
+it.wrong = "Troppo corto: il carico si spegne subito. Troppo lungo: il carico resta acceso più del necessario."
+en.what = "For the Timed output on action: how long the output stays on, 1 to 240 seconds."
+en.practice = "When the time ends, the output turns off by itself."
+en.usual = "The time you need, for example 60 seconds for a courtesy light."
+en.wrong = "Too short: the load turns off at once. Too long: the load stays on longer than needed."
+unverified = true
+question = "The manual does not list the timed output action. Does the output turn off by itself after the duration, and is 240 seconds the real maximum?"

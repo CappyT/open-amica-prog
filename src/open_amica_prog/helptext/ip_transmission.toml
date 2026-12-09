@@ -1,0 +1,135 @@
+[center_1_address]
+it.what = "L'indirizzo IP del primo ricevitore IP della vigilanza, a cui la centrale manda i report."
+it.practice = "Vale con il formato dati Combivox IP o SIA IP. Con due centri, il primo e il secondo possono essere due vigilanze diverse."
+it.usual = "L'indirizzo dato dalla vigilanza. Vuoto senza trasmissione IP."
+it.wrong = "Un indirizzo sbagliato: i report IP non arrivano alla vigilanza."
+en.what = "The IP address of the first IP receiver of the monitoring station, to which the panel sends reports."
+en.practice = "It applies with the Combivox IP or SIA IP data format. With two centers, the first and the second can be two different monitoring companies."
+en.usual = "The address given by the monitoring company. Empty without IP transmission."
+en.wrong = "A wrong address: IP reports do not reach the monitoring station."
+
+[center_1_port]
+it.what = "La porta del primo ricevitore IP della vigilanza."
+it.practice = "Il campo va da 1 a 65535. La porta deve combaciare con quella aperta sul ricevitore."
+it.usual = "La porta data dalla vigilanza."
+it.wrong = "Una porta sbagliata: la connessione non si apre e i report IP si perdono."
+en.what = "The port of the first IP receiver of the monitoring station."
+en.practice = "The field goes from 1 to 65535. The port must match the one open on the receiver."
+en.usual = "The port given by the monitoring company."
+en.wrong = "A wrong port: the connection does not open and IP reports are lost."
+
+[center_2_address]
+it.what = "L'indirizzo IP del secondo ricevitore IP, per una seconda vigilanza."
+it.practice = "Vale con il formato dati Combivox IP o SIA IP."
+it.usual = "Vuoto, se c'è una sola vigilanza."
+it.wrong = "Un indirizzo sbagliato: i report per il secondo centro non arrivano."
+en.what = "The IP address of the second IP receiver, for a second monitoring station."
+en.practice = "It applies with the Combivox IP or SIA IP data format."
+en.usual = "Empty, if there is one monitoring station."
+en.wrong = "A wrong address: reports for the second center do not arrive."
+
+[center_2_port]
+it.what = "La porta del secondo ricevitore IP."
+it.practice = "Il campo va da 1 a 65535. La porta deve combaciare con quella aperta sul ricevitore."
+it.usual = "La porta data dalla seconda vigilanza. Vuota se non c'è."
+it.wrong = "Una porta sbagliata: la connessione non si apre e i report per il secondo centro si perdono."
+en.what = "The port of the second IP receiver."
+en.practice = "The field goes from 1 to 65535. The port must match the one open on the receiver."
+en.usual = "The port given by the second monitoring company. Empty if there is none."
+en.wrong = "A wrong port: the connection does not open and reports for the second center are lost."
+
+[gprs_apn]
+it.what = "Il nome del punto di accesso dati (APN) che la SIM usa per la connessione GPRS o LTE."
+it.practice = "Se il campo è vuoto, la centrale usa l'APN predefinito del gestore. Se non è vuoto, usa sempre questo valore. Con una SIM Combivox il campo deve restare vuoto."
+it.usual = "Vuoto con i gestori noti. Si scrive l'APN del contratto solo se serve."
+it.wrong = "Un APN sbagliato: la connessione dati non parte oppure costa in modo diverso da quello previsto."
+en.what = "The name of the data access point (APN) that the SIM uses for the GPRS or LTE connection."
+en.practice = "If the field is empty, the panel uses the default APN of the operator. If it is not empty, it always uses this value. With a Combivox SIM the field must stay empty."
+en.usual = "Empty with the well-known operators. Write the contract APN only if needed."
+en.wrong = "A wrong APN: the data connection does not start or costs differently from what is planned."
+
+[cloud_address]
+it.what = "L'indirizzo del server cloud Combivox a cui la centrale si collega."
+it.practice = "Il valore è combivox.cloud. Si cambia solo se il costruttore lo comunica, dopo che la centrale non riesce più a collegarsi."
+it.usual = "combivox.cloud."
+it.wrong = "Un indirizzo diverso: la centrale non raggiunge il cloud, e l'app e il software di programmazione remota non la vedono."
+en.what = "The address of the Combivox cloud server to which the panel connects."
+en.practice = "The value is combivox.cloud. Change it only if the vendor says so, after the panel can no longer connect."
+en.usual = "combivox.cloud."
+en.wrong = "A different address: the panel does not reach the cloud, and the app and the remote programming software do not see it."
+
+[cloud_port]
+it.what = "La porta del server cloud Combivox."
+it.practice = "Il valore è 2970. Si cambia solo se il costruttore lo comunica."
+it.usual = "2970."
+it.wrong = "Una porta diversa: la centrale non si collega al cloud."
+en.what = "The port of the Combivox cloud server."
+en.practice = "The value is 2970. Change it only if the vendor says so."
+en.usual = "2970."
+en.wrong = "A different port: the panel does not connect to the cloud."
+
+[cloud_connection]
+it.what = "Il percorso con cui la centrale si collega al cloud: nessuno, modulo web su LAN, GPRS o LTE, oppure modulo web più GPRS."
+it.practice = "I valori sono 0 nessuno, 1 modulo web, 2 GPRS o LTE, 3 modulo web e GPRS. Si imposta prima di collegare la centrale. Dopo una modifica serve scollegare e ricollegare la centrale dal cloud."
+it.usual = "1 con Amicaweb Plus sul router. 2 con il solo modulo cellulare. 0 senza cloud."
+it.wrong = "Un percorso che non esiste sull'impianto: la centrale non si collega e l'app Simplya Cloud non la vede."
+en.what = "The path by which the panel connects to the cloud: none, web module over LAN, GPRS or LTE, or web module plus GPRS."
+en.practice = "The values are 0 none, 1 web module, 2 GPRS or LTE, 3 web module and GPRS. Set it before connecting the panel. After a change, disconnect and reconnect the panel from the cloud."
+en.usual = "1 with Amicaweb Plus on the router. 2 with the cellular module only. 0 without cloud."
+en.wrong = "A path that does not exist on the installation: the panel does not connect and the Simplya Cloud app does not see it."
+unverified = true
+question = "What do the raw values 4 to 15 of the cloud connection type mean? The vendor program shows only 0 to 3."
+
+[cloud_user_password]
+it.what = "La parola d'ordine che la centrale manda al cloud per riconoscere l'utente principale. Al massimo 16 caratteri."
+it.practice = "L'utente la scrive quando si registra su combivoxcloud.com come utente master. Con la stessa password il cloud riconosce anche gli altri utenti dell'app."
+it.usual = "Una parola d'ordine scelta dall'installatore e consegnata all'utente. Il valore non va scritto qui."
+it.wrong = "Una password diversa da quella digitata nella registrazione: la registrazione dell'utente fallisce."
+en.what = "The password that the panel sends to the cloud to recognise the main user. At most 16 characters."
+en.practice = "The user types it when registering on combivoxcloud.com as the master user. With the same password the cloud also recognises the other app users."
+en.usual = "A password chosen by the installer and handed to the user. The value must not be written here."
+en.wrong = "A password different from the one typed at registration: the user registration fails."
+
+[cloud_technician_password]
+it.what = "La parola d'ordine che la centrale manda al cloud per riconoscere l'installatore. Al massimo 16 caratteri."
+it.practice = "L'installatore la scrive quando aggiunge la centrale per la manutenzione via cloud. A ogni accesso il cloud controlla che coincida con quella ora programmata sulla centrale."
+it.usual = "Una parola d'ordine scelta dall'installatore. Il valore non va scritto qui."
+it.wrong = "Se si cambia dopo la registrazione, l'accesso via cloud dell'installatore viene rifiutato."
+en.what = "The password that the panel sends to the cloud to recognise the installer. At most 16 characters."
+en.practice = "The installer types it when adding the panel for maintenance over the cloud. At each access the cloud checks that it matches the one now programmed on the panel."
+en.usual = "A password chosen by the installer. The value must not be written here."
+en.wrong = "If it is changed after registration, the installer's cloud access is refused."
+
+[cloud_voice_delay]
+it.what = "I secondi che la centrale aspetta prima di iniziare le chiamate vocali e gli SMS in caso di allarme, quando il cloud è collegato."
+it.practice = "Nel frattempo il cloud manda la notifica push all'app. Le chiamate fanno da riserva se la notifica non arriva. Con il modulo 2G la centrale si scollega dal cloud durante il giro di chiamate."
+it.usual = "15 secondi (valore di fabbrica). Il valore 0 non aggiunge attese. Il campo va da 0 a 255."
+it.wrong = "Troppo alto: chi non ha l'app riceve la chiamata in ritardo."
+en.what = "The seconds the panel waits before it starts voice calls and SMS on an alarm, when the cloud is connected."
+en.practice = "In the meantime the cloud sends the push notification to the app. The calls act as a backup if the notification does not arrive. With the 2G module the panel disconnects from the cloud during the round of calls."
+en.usual = "15 seconds (factory value). The value 0 adds no wait. The field goes from 0 to 255."
+en.wrong = "Too high: people without the app get the call late."
+
+[cloud_disconnect_on_lte_voice]
+it.what = "Scollega il cloud mentre la chiamata vocale usa la rete LTE, e lo ricollega a fine chiamata."
+it.practice = "Il manuale descrive lo scollegamento per il modulo 2G. Per LTE il testo non dice niente. Durante la chiamata l'app non raggiunge la centrale."
+it.usual = "Il manuale non dà un valore. Il programma del costruttore parte con la casella spenta."
+it.wrong = "Attivo senza bisogno: l'app perde la centrale a ogni giro di chiamate."
+en.what = "Disconnects the cloud while the voice call uses the LTE network, and reconnects it at the end of the call."
+en.practice = "The manual describes the disconnect for the 2G module. For LTE the text says nothing. During the call the app cannot reach the panel."
+en.usual = "The manual gives no value. The vendor program starts with the box off."
+en.wrong = "On without need: the app loses the panel at every round of calls."
+unverified = true
+question = "On which cellular modules does the panel need the cloud disconnected during a voice call, and does the LTE module need it? The manual states it only for the 2G module."
+
+[cloud_disconnect_timeout]
+it.what = "Dopo quanti minuti senza collegamento al cloud la centrale segnala la disconnessione."
+it.practice = "Il campo va da 1 a 30 minuti. Il manuale non descrive il parametro."
+it.usual = "Il valore di fabbrica. Il manuale non lo indica."
+it.wrong = "Troppo basso: ogni breve interruzione di rete dà un avviso. Troppo alto: una disconnessione vera resta nascosta."
+en.what = "After how many minutes without a cloud link the panel reports the disconnection."
+en.practice = "The field goes from 1 to 30 minutes. The manual does not describe the parameter."
+en.usual = "The factory value. The manual does not state it."
+en.wrong = "Too low: every short network drop gives a warning. Too high: a real disconnection stays hidden."
+unverified = true
+question = "What does the panel do when the cloud disconnect timeout expires (event log entry, SMS, keypad warning), and what is the factory value?"

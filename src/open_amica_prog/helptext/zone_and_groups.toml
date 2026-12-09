@@ -1,0 +1,41 @@
+[first_zone]
+it.what = "La prima zona della coppia, da 1 a 199. Con 0 il gruppo è spento."
+it.practice = "L'allarme del gruppo parte solo quando scattano entrambe le zone entro la durata. Il numero è quello della zona, non della zona software."
+it.usual = "Due sensori che coprono lo stesso locale, per evitare falsi allarmi."
+it.wrong = "Con una zona sbagliata la coppia non scatta mai, oppure scatta con sensori che non c'entrano. Con 0 il gruppo non fa niente."
+en.what = "The first zone of the pair, 1 to 199. With 0 the group is off."
+en.practice = "The group alarm starts only when both zones trip inside the duration. The number is the zone number, not the software zone."
+en.usual = "Two sensors that cover the same room, to avoid false alarms."
+en.wrong = "With a wrong zone the pair never trips, or trips with unrelated sensors. With 0 the group does nothing."
+unverified = true
+question = "Does a zone that is in an AND group still alarm alone, or only as part of the pair?"
+
+[second_zone]
+it.what = "La seconda zona della coppia, da 1 a 199. Con 0 il gruppo è spento. Con 200 vale una qualsiasi altra zona."
+it.practice = "Con 200 l'allarme parte quando scatta la prima zona e una zona qualsiasi della centrale, entro la durata."
+it.usual = "Il secondo sensore dello stesso locale."
+it.wrong = "Con una zona sbagliata la coppia non scatta mai. Con 200 un altro sensore qualsiasi completa la coppia."
+en.what = "The second zone of the pair, 1 to 199. With 0 the group is off. With 200 it means any other zone."
+en.practice = "With 200 the alarm starts when the first zone and any other zone of the panel trip, inside the duration."
+en.usual = "The second sensor of the same room."
+en.wrong = "With a wrong zone the pair never trips. With 200 any other sensor completes the pair."
+
+[duration]
+it.what = "L'intervallo massimo, da 1 a 240 secondi, tra lo scatto di una zona e lo scatto dell'altra."
+it.practice = "Se la seconda zona non scatta entro l'intervallo, la centrale dimentica la prima. La prima zona deve tornare a riposo prima di ripartire."
+it.usual = "Da 10 a 30 secondi, secondo la grandezza del locale. Il manuale mostra 10 come esempio."
+it.wrong = "Troppo corto: un intruso lento non completa la coppia. Troppo lungo: due falsi scatti lontani nel tempo danno allarme."
+en.what = "The maximum interval, 1 to 240 seconds, between the trip of one zone and the trip of the other."
+en.practice = "If the second zone does not trip inside the interval, the panel forgets the first. The first zone must return to rest before it can restart."
+en.usual = "10 to 30 seconds, depending on the room size. The manual shows 10 as an example."
+en.wrong = "Too short: a slow intruder does not complete the pair. Too long: two false trips far apart raise an alarm."
+
+[directional]
+it.what = "Dice se conta l'ordine di scatto delle due zone."
+it.practice = "Sì: deve scattare prima la prima zona, poi la seconda. No: vale qualsiasi ordine."
+it.usual = "No. Sì serve per un percorso con un verso obbligato, per esempio dall'esterno verso l'interno."
+it.wrong = "Con Sì e le zone in ordine inverso l'allarme non parte. Con No l'ordine non conta."
+en.what = "Says whether the order in which the two zones trip counts."
+en.practice = "Yes: the first zone must trip first, then the second. No: any order works."
+en.usual = "No. Yes fits a path with a fixed direction, for example from outside to inside."
+en.wrong = "With Yes and the zones in reverse order the alarm does not start. With No the order does not matter."

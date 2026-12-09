@@ -1,0 +1,133 @@
+[siren_duration]
+it.what = "Per quanti minuti suona la sirena in caso di allarme."
+it.practice = "Il tempo vale per la sirena sulla scheda e per tutte le altre sirene dell'impianto: sirene BUS sui relè degli alimentatori e sirena radio. Il campo va da 1 a 9."
+it.usual = "3 minuti (valore di fabbrica)."
+it.wrong = "Troppo corto: l'allarme passa inosservato. Troppo lungo: disturba il vicinato più del necessario."
+en.what = "For how many minutes the siren sounds on an alarm."
+en.practice = "The time applies to the siren on the board and to all other sirens of the system: BUS sirens on the power supply relays and the radio siren. The field goes from 1 to 9."
+en.usual = "3 minutes (factory value)."
+en.wrong = "Too short: the alarm goes unnoticed. Too long: it disturbs the neighbours more than needed."
+
+[siren_on_stay_arm]
+it.what = "Il relè della sirena sulla centrale scatta anche se l'allarme avviene con l'inserimento Resta."
+it.practice = "Resta è l'inserimento con le persone in casa. Il campo riguarda solo il relè sulla scheda."
+it.usual = "Attivo, se anche l'allarme con le persone in casa deve suonare."
+it.wrong = "Disattivo: con l'inserimento Resta un'intrusione non fa suonare la sirena sulla scheda."
+en.what = "The siren relay on the panel triggers even when the alarm happens with Stay arming."
+en.practice = "Stay is arming with people at home. The field concerns only the relay on the board."
+en.usual = "On, if an alarm with people at home must also sound."
+en.wrong = "Off: with Stay arming, an intrusion does not sound the siren on the board."
+
+[siren_on_arm_disarm]
+it.what = "La sirena dà un breve segnale a ogni inserimento e disinserimento."
+it.practice = "Un impulso di circa 1 secondo all'inserimento e due impulsi al disinserimento. Funziona con il comando esterno su ingresso chiave o con un radiocomando 868 sul ricevitore BUS, se programmati."
+it.usual = "Attivo, se si vuole una conferma sonora da fuori casa."
+it.wrong = "Disattivo: nessun segnale sonoro all'inserimento e al disinserimento da chiave o radiocomando."
+en.what = "The siren gives a short signal at every arm and disarm."
+en.practice = "One pulse of about 1 second on arm and two pulses on disarm. It works with an external command on the key input or with an 868 remote on the BUS receiver, if programmed."
+en.usual = "On, if you want sound confirmation from outside the house."
+en.wrong = "Off: no sound signal on arm and disarm from a key or a remote."
+
+[siren_areas]
+it.what = "Le aree, da 1 a 8, che fanno suonare il relè della sirena sulla centrale."
+it.practice = "Il relè scatta solo se va in allarme un'area di questa lista, a causa di una sua zona."
+it.usual = "Tutte le aree."
+it.wrong = "Un'area non spuntata: un allarme in quell'area non fa suonare la sirena sulla scheda."
+en.what = "The areas, from 1 to 8, that sound the siren relay on the panel."
+en.practice = "The relay triggers only if an area of this list goes into alarm, because of one of its zones."
+en.usual = "All areas."
+en.wrong = "An area not ticked: an alarm in that area does not sound the siren on the board."
+
+[code_attempts]
+it.what = "Quanti codici sbagliati di fila bloccano la tastiera."
+it.practice = "Durante il blocco i tasti non fanno nulla. Il valore 0 spegne il blocco. Il campo va da 0 a 99."
+it.usual = "0 (valore di fabbrica). Un valore basso rende più difficile indovinare un codice."
+it.wrong = "Troppo basso: un utente distratto blocca la tastiera. 0: nessun freno a chi prova codici a caso."
+en.what = "How many wrong codes in a row lock the keypad."
+en.practice = "During the lock the keys do nothing. The value 0 turns the lock off. The field goes from 0 to 99."
+en.usual = "0 (factory value). A low value makes guessing a code harder."
+en.wrong = "Too low: a careless user locks the keypad. 0: nothing slows down someone who tries random codes."
+
+[keypad_lock_minutes]
+it.what = "Per quanti minuti la tastiera resta bloccata dopo troppi codici sbagliati."
+it.practice = "Vale solo se i tentativi sono diversi da 0. Il campo va da 1 a 240 minuti."
+it.usual = "10 minuti (valore di fabbrica)."
+it.wrong = "Troppo lungo: un utente legittimo aspetta a lungo. Troppo corto: il blocco frena poco."
+en.what = "For how many minutes the keypad stays locked after too many wrong codes."
+en.practice = "It applies only if the attempts are not 0. The field goes from 1 to 240 minutes."
+en.usual = "10 minutes (factory value)."
+en.wrong = "Too long: a legitimate user waits a long time. Too short: the lock slows an attacker little."
+
+[battery_central]
+it.what = "Un valore di livello della batteria della centrale, da 0 a 100."
+it.practice = "Il programma del costruttore nasconde il campo. Il manuale non lo descrive."
+it.usual = "0, il valore che il programma scrive di fabbrica."
+it.wrong = "Non è chiaro. Non si cambia senza conoscere l'effetto."
+en.what = "A battery level value of the panel, from 0 to 100."
+en.practice = "The vendor program hides the field. The manual does not describe it."
+en.usual = "0, the value the program writes by default."
+en.wrong = "Unclear. Do not change it without knowing the effect."
+unverified = true
+question = "What does the hidden 'panel battery' field (0 to 100) do on the panel, and may an installer change it?"
+
+[battery_system]
+it.what = "Un valore di livello della batteria del sistema, da 0 a 100."
+it.practice = "Il programma del costruttore nasconde il campo. Il manuale non lo descrive."
+it.usual = "0, il valore che il programma scrive di fabbrica."
+it.wrong = "Non è chiaro. Non si cambia senza conoscere l'effetto."
+en.what = "A battery level value of the system, from 0 to 100."
+en.practice = "The vendor program hides the field. The manual does not describe it."
+en.usual = "0, the value the program writes by default."
+en.wrong = "Unclear. Do not change it without knowing the effect."
+unverified = true
+question = "What does the hidden 'system battery' field (0 to 100) do on the panel, and may an installer change it?"
+
+[tamper_contact]
+it.what = "Il tipo di contatto dell'interruttore antisabotaggio sulla scheda della centrale: normalmente aperto o normalmente chiuso."
+it.practice = "Il valore di fabbrica è normalmente aperto. L'interruttore in dotazione va ai morsetti C e NC. Se si cambia il valore, si sposta il terminale faston da NC a NO."
+it.usual = "Normalmente aperto (valore di fabbrica)."
+it.wrong = "Il valore non corrisponde al collegamento: la centrale segnala una manomissione continua, oppure non ne segnala mai."
+en.what = "The contact type of the tamper switch on the panel board: normally open or normally closed."
+en.practice = "The factory value is normally open. The supplied switch goes to terminals C and NC. If you change the value, move the faston terminal from NC to NO."
+en.usual = "Normally open (factory value)."
+en.wrong = "The value does not match the wiring: the panel reports a permanent tamper, or never reports one."
+
+[language]
+it.what = "La lingua dei messaggi vocali e del display."
+it.practice = "Le lingue disponibili sono italiano, inglese, tedesco, francese e spagnolo."
+it.usual = "La lingua dell'utente."
+it.wrong = "Una lingua che l'utente non capisce: i messaggi vocali e il display non servono."
+en.what = "The language of the voice messages and of the display."
+en.practice = "The available languages are Italian, English, German, French and Spanish."
+en.usual = "The language of the user."
+en.wrong = "A language the user does not understand: voice messages and display are of no use."
+
+[maintenance_months]
+it.what = "Dopo quanti mesi sul display della tastiera compare l'avviso di manutenzione."
+it.practice = "L'avviso invita l'utente a chiamare il tecnico. Il valore 0 spegne l'avviso. Il conteggio riparte dopo l'azzeramento dal menu di manutenzione."
+it.usual = "12 mesi, se l'installatore offre una revisione annuale. Il manuale non indica un valore di fabbrica."
+it.wrong = "0: nessun promemoria per la manutenzione. Un valore troppo alto: la revisione salta."
+en.what = "After how many months the maintenance notice appears on the keypad display."
+en.practice = "The notice asks the user to call the technician. The value 0 turns the notice off. The count restarts after a reset from the maintenance menu."
+en.usual = "12 months, if the installer offers a yearly check. The manual gives no factory value."
+en.wrong = "0: no maintenance reminder. A value too high: the check is skipped."
+
+[maintenance_message]
+it.what = "Il testo dell'avviso di manutenzione, di al massimo 50 caratteri."
+it.practice = "Compare sul display della tastiera alla scadenza del periodo di manutenzione."
+it.usual = "Un invito breve a chiamare il tecnico, con un riferimento di contatto."
+it.wrong = "Un testo troppo lungo viene tagliato. Un testo vuoto lascia l'utente senza istruzioni."
+en.what = "The text of the maintenance notice, at most 50 characters."
+en.practice = "It appears on the keypad display when the maintenance period ends."
+en.usual = "A short request to call the technician, with a contact reference."
+en.wrong = "A text that is too long is cut. An empty text leaves the user without instructions."
+
+[keypad_message]
+it.what = "Un messaggio personalizzato, di al massimo 48 caratteri, mostrato sul primo rigo delle tastiere UNICA al posto del tipo di centrale."
+it.practice = "Si vede in stato di riposo. Serve per mettere un nome o un avviso sull'impianto."
+it.usual = "Il nome del sito o vuoto."
+it.wrong = "Dati personali o sensibili: chiunque passa davanti alla tastiera li legge."
+en.what = "A custom message, at most 48 characters, shown on the first line of UNICA keypads in place of the panel type."
+en.practice = "It shows at rest. Use it to put a name or a notice on the system."
+en.usual = "The site name, or empty."
+en.wrong = "Personal or sensitive data: anyone who passes the keypad can read it."

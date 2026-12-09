@@ -1,0 +1,9 @@
+[number]
+it.what = "Un numero che può chiedere alla centrale di mandare subito il test periodico alla vigilanza. Si chiama il numero della SIM della centrale. Ci sono 3 memorie."
+it.practice = "La centrale riconosce il numero, rifiuta la chiamata senza costi e manda il report. Serve il modulo cellulare."
+it.usual = "Il numero dell'installatore o della vigilanza, per verificare la linea senza aspettare il test."
+it.wrong = "Un numero estraneo: chiunque lo usi può far partire il test, anche se non fa danni."
+en.what = "A number that can ask the panel to send the periodic test to the monitoring station at once. You call the panel's SIM number. There are 3 memories."
+en.practice = "The panel recognises the number, rejects the call at no cost and sends the report. It needs the cellular module."
+en.usual = "The number of the installer or of the monitoring company, to check the line without waiting for the test."
+en.wrong = "A stranger's number: whoever uses it can trigger the test, although it does no harm."

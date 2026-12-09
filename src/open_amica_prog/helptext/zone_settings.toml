@@ -1,0 +1,39 @@
+[pulse_window]
+it.what = "Il tempo, da 1 a 240 secondi, entro cui devono arrivare gli scatti contati da una zona."
+it.practice = "Vale per le zone con più di un impulso, sia contaimpulsi sia sensori normali. Se gli scatti non arrivano entro il tempo, la zona non dà allarme."
+it.usual = "30 secondi, il valore di fabbrica."
+it.wrong = "Troppo corto: una raffica lenta non viene contata. Troppo lungo: scatti isolati si sommano e danno allarme."
+en.what = "The time, 1 to 240 seconds, inside which the trips counted by a zone must arrive."
+en.practice = "It applies to zones with more than one pulse, shutter-cord or normal sensors. If the trips do not arrive inside the time, the zone raises no alarm."
+en.usual = "30 seconds, the factory value."
+en.wrong = "Too short: a slow burst is not counted. Too long: isolated trips add up and raise an alarm."
+
+[chime_buzzer_duration]
+it.what = "Per quanto tempo, da 1 a 240 secondi, le tastiere fanno un bip intermittente quando si apre una zona chime."
+it.practice = "Vale per le zone chime senza chime audio. Con il chime audio vale il numero di ripetizioni."
+it.usual = "2 secondi, il valore di fabbrica."
+it.wrong = "Troppo corto: il bip si sente appena. Troppo lungo: il bip disturba."
+en.what = "For how long, 1 to 240 seconds, the keypads beep intermittently when a chime zone opens."
+en.practice = "It applies to chime zones without audio chime. With audio chime the number of repeats applies."
+en.usual = "2 seconds, the factory value."
+en.wrong = "Too short: the beep is barely heard. Too long: the beep is a nuisance."
+
+[chime_audio_repeats]
+it.what = "Quante volte, da 1 a 9, la tastiera ripete il messaggio vocale del chime audio."
+it.practice = "Il messaggio dice il numero o la descrizione della zona aperta."
+it.usual = "1, il valore di fabbrica."
+it.wrong = "Un numero alto fa parlare la tastiera a lungo a ogni apertura."
+en.what = "How many times, 1 to 9, the keypad repeats the voice message of the audio chime."
+en.practice = "The message says the number or the description of the open zone."
+en.usual = "1, the factory value."
+en.wrong = "A high number makes the keypad talk for a long time at each opening."
+
+[patrol_duration]
+it.what = "Il tempo di ronda, da 1 a 240 minuti."
+it.practice = "Un codice utente o una chiave su inseritore BUS con l'opzione ronda disinserisce le aree. Allo scadere del tempo la centrale le reinserisce da sola."
+it.usual = "10 minuti, il valore di fabbrica."
+it.wrong = "Troppo corto: la centrale reinserisce mentre il giro non è finito. Troppo lungo: le aree restano scoperte."
+en.what = "The patrol time, 1 to 240 minutes."
+en.practice = "A user code or a key on a BUS reader with the patrol option disarms the areas. When the time ends, the panel arms them again by itself."
+en.usual = "10 minutes, the factory value."
+en.wrong = "Too short: the panel arms again before the round is over. Too long: the areas stay uncovered."

@@ -1,0 +1,41 @@
+[name]
+it.what = "Il testo che la centrale mostra per questa area. Al massimo 16 caratteri."
+it.practice = "Compare sulle tastiere, negli SMS e nell'archivio eventi."
+it.usual = "La parte della casa, per esempio Giorno, Notte o Garage."
+it.wrong = "Il funzionamento non cambia. Diventa difficile capire quale area è inserita."
+en.what = "The text the panel shows for this area. At most 16 characters."
+en.practice = "It appears on the keypads, in SMS messages and in the event log."
+en.usual = "The part of the house, for example Day, Night or Garage."
+en.wrong = "Operation does not change. It becomes hard to tell which area is armed."
+
+[quick_arming]
+it.what = "Permette di inserire questa area dalla tastiera senza digitare il codice."
+it.practice = "Il manuale rimanda al manuale della tastiera per il modo di usarlo."
+it.usual = "Sì. È il valore di un'area nuova nel programmatore del vendor."
+it.wrong = "Con Sì chiunque sia alla tastiera può inserire l'area. Con No serve il codice."
+en.what = "Lets users arm this area from the keypad without entering a code."
+en.practice = "The manual refers to the keypad manual for how to use it."
+en.usual = "Yes. It is the value of a new area in the vendor tool."
+en.wrong = "With Yes anyone at the keypad can arm the area. With No the code is needed."
+unverified = true
+question = "Does quick arming work without a code on every keypad type, and does disarming still need a code?"
+
+[sms_on_arm]
+it.what = "Invia un SMS di conferma quando questa area viene inserita o disinserita."
+it.practice = "L'SMS dice se è un inserimento o un disinserimento, quali aree e chi lo ha fatto. Servono anche numeri abilitati a riceverlo e utenti, chiavi o radiocomandi abilitati all'SMS."
+it.usual = "Sì. È il valore di un'area nuova nel programmatore del vendor."
+it.wrong = "Con No nessun SMS parte per questa area. Il codice Master non fa mai partire l'SMS."
+en.what = "Sends a confirmation SMS when this area is armed or disarmed."
+en.practice = "The SMS says arm or disarm, which areas and who did it. It also needs phone numbers enabled to receive it and users, keys or remotes enabled for SMS."
+en.usual = "Yes. It is the value of a new area in the vendor tool."
+en.wrong = "With No no SMS goes out for this area. The Master code never sends the SMS."
+
+[sms_quick_arming]
+it.what = "Invia l'SMS anche quando l'area viene inserita con l'inserimento rapido."
+it.practice = "Serve perché l'inserimento rapido non ha un codice utente che abiliti l'SMS."
+it.usual = "Sì. È il valore di un'area nuova nel programmatore del vendor."
+it.wrong = "Con No l'inserimento rapido di questa area non invia nessun SMS."
+en.what = "Sends the SMS also when the area is armed with quick arming."
+en.practice = "It is needed because quick arming has no user code to enable the SMS."
+en.usual = "Yes. It is the value of a new area in the vendor tool."
+en.wrong = "With No quick arming of this area sends no SMS."

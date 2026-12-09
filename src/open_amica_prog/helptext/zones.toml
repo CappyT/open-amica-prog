@@ -1,0 +1,351 @@
+[name]
+it.what = "Il testo che la centrale mostra per questa zona. Al massimo 16 caratteri."
+it.practice = "Compare sulle tastiere e nell'archivio eventi."
+it.usual = "Il posto del sensore, per esempio Finestra cucina."
+it.wrong = "Il funzionamento non cambia. Diventa difficile capire quale sensore ha dato l'allarme."
+en.what = "The text the panel shows for this zone. At most 16 characters."
+en.practice = "It appears on the keypads and in the event log."
+en.usual = "The place of the sensor, for example Kitchen window."
+en.wrong = "Operation does not change. It becomes hard to tell which sensor raised the alarm."
+
+[zone_type]
+it.what = "Il comportamento della zona quando il sensore scatta."
+it.practice = "Istantanea: allarme subito, a centrale inserita. Ritardata: parte il ritardo di ingresso e l'allarme scatta se non digiti il codice in tempo. A seguire: istantanea, ma si comporta da ritardata se prima è scattata una zona ritardata con lo stesso ritardo. H24, Manomissione e Rapina: allarme sempre, anche a centrale disinserita. Incendio: come H24, ma per circa un minuto dopo l'accensione la centrale non la sorveglia. I tipi con preallarme avviano un tempo di preallarme prima dell'allarme. Chiave: inserisce e disinserisce la centrale. Comando e Scenario: eseguono un comando o uno scenario."
+it.usual = "Ritardata per la porta da cui entri. Istantanea per finestre e sensori interni."
+it.wrong = "Una porta di ingresso istantanea dà allarme appena entri. Una finestra ritardata lascia a chi entra il tempo del ritardo."
+en.what = "How the zone behaves when its sensor trips."
+en.practice = "Instant: alarm at once, when the panel is armed. Delayed: the entry delay starts, and the alarm sounds if you do not enter the code in time. Follower: instant, but it acts as delayed when a delayed zone with the same delay tripped first. 24 hours, Tamper and Panic: alarm always, even when the panel is disarmed. Fire: like 24 hours, but the panel does not supervise it for about one minute after power-up. The pre-alarm types start a pre-alarm time before the alarm. Key: arms and disarms the panel. Command and Scenario: run a command or a scenario."
+en.usual = "Delayed for the door you enter through. Instant for windows and indoor sensors."
+en.wrong = "An instant entry door raises the alarm as soon as you walk in. A delayed window gives an intruder the delay time."
+
+[delay_set]
+it.what = "Il gruppo di ritardi, da 1 a 4, che la zona usa. Vale per i tipi ritardata, a seguire, H24 ritardata, H24 preallarme e istantanea preallarme."
+it.practice = "Il gruppo fissa il ritardo di ingresso, o di preallarme, e il ritardo di uscita. I valori sono nella tabella Ritardi zone. Una zona A seguire e la zona ritardata che la precede usano lo stesso gruppo."
+it.usual = "Il gruppo 1, se basta un solo ritardo. Un secondo gruppo serve per una porta con un percorso più lungo fino alla tastiera."
+it.wrong = "Con un ritardo troppo corto non fai in tempo a digitare il codice. Con uno troppo lungo l'intruso ha più tempo."
+en.what = "The delay group, 1 to 4, that the zone uses. It applies to the types delayed, follower, 24 hours delayed, 24 hours pre-alarm and instant pre-alarm."
+en.practice = "The group sets the entry (or pre-alarm) delay and the exit delay. The values are in the Zone delays table. A follower zone and the delayed zone before it use the same group."
+en.usual = "Group 1, when one delay is enough. A second group fits a door with a longer walk to the keypad."
+en.wrong = "A delay that is too short leaves no time to enter the code. One that is too long gives an intruder more time."
+
+[scenario]
+it.what = "Lo scenario, da 1 a 10, che la zona avvia quando scatta."
+it.practice = "La zona di tipo Scenario non dà allarme. Esegue le azioni dello scenario scelto."
+it.wrong = "Parte lo scenario sbagliato. Controlla le azioni dello scenario prima di scrivere sulla centrale."
+en.what = "The scenario, 1 to 10, that the zone starts when it trips."
+en.practice = "A Scenario zone does not raise an alarm. It runs the actions of the chosen scenario."
+en.wrong = "The wrong scenario runs. Check the scenario actions before you write to the panel."
+
+[areas]
+it.what = "Le aree, da 1 a 8, di cui la zona fa parte. Nelle zone di tipo chiave sono le aree che la chiave inserisce e disinserisce."
+it.practice = "La zona può dare allarme quando almeno una delle sue aree è inserita."
+it.usual = "Una o due aree. Il programmatore del vendor mette una zona nuova nell'area 1 o 2."
+it.wrong = "Con un'area in più la zona può dare allarme mentre sei in casa. Senza aree la zona non risulta mai inserita."
+en.what = "The areas, 1 to 8, that the zone belongs to. On key zones they are the areas the key arms and disarms."
+en.practice = "The zone can raise an alarm when at least one of its areas is armed."
+en.usual = "One or two areas. The vendor tool puts a new zone in area 1 or 2."
+en.wrong = "An extra area lets the zone raise an alarm while you are at home. With no area the zone is never armed."
+unverified = true
+question = "What does a zone with no area do: is it never armed, or does it still alarm as a 24-hour zone?"
+
+[siren]
+it.what = "Decide se un allarme di questa zona fa suonare la sirena."
+it.practice = "La sirena suona per la durata sirena, uguale per tutte le zone. Suona solo se l'area dell'allarme è tra le aree della sirena. Sulle zone chiave la sirena conferma l'inserimento con un impulso e il disinserimento con due."
+it.usual = "Sì. È il valore di una zona nuova."
+it.wrong = "Con No l'allarme non si sente in casa."
+en.what = "Decides whether an alarm from this zone sounds the siren."
+en.practice = "The siren sounds for the siren duration, the same for all zones. It sounds only if the alarm area is among the siren areas. On key zones the siren confirms arming with one pulse and disarming with two."
+en.usual = "Yes. It is the value of a new zone."
+en.wrong = "With No the alarm is not heard in the house."
+
+[bypassable]
+it.what = "Permette di escludere questa zona dalla tastiera."
+it.practice = "Una zona esclusa non dà allarme. Serve per inserire l'allarme con un sensore guasto."
+it.usual = "Sì. È il valore di una zona nuova."
+it.wrong = "Con Sì chi ha un codice abilitato può togliere questa zona dalla sorveglianza."
+en.what = "Lets users bypass this zone from the keypad."
+en.practice = "A bypassed zone raises no alarm. It lets you arm the system with a faulty sensor."
+en.usual = "Yes. It is the value of a new zone."
+en.wrong = "With Yes, a user with an enabled code can remove this zone from supervision."
+
+[line_termination]
+it.what = "Il modo in cui il sensore è collegato al morsetto: con o senza resistenze."
+it.practice = "Norm. chiusa: senza resistenza, l'apertura dà allarme. Norm. aperta: senza resistenza, il corto circuito dà allarme. Bilanciata: una resistenza. Dopp. bilanciata: due resistenze, distingue allarme e manomissione. Triplo bilanciamento: tre resistenze, distingue anche accecamento o guasto. Con raddoppio zona: due sensori sullo stesso morsetto, il secondo è la zona doppia."
+it.usual = "Il valore scelto dall'installatore. Dipende dai fili e dal sensore."
+it.wrong = "Se non corrisponde al cablaggio, la centrale legge male il sensore. Non cambiarlo senza controllare i fili."
+en.what = "How the sensor is wired to the terminal: with or without resistors."
+en.practice = "Normally closed: no resistor, opening raises the alarm. Normally open: no resistor, a short circuit raises the alarm. Balanced: one resistor. Double balanced: two resistors, tells alarm from tamper. Triple balanced: three resistors, also tells masking or fault. With doubled zone: two sensors on the same terminal, the second one is the doubled zone."
+en.usual = "The value the installer chose. It depends on the wires and the sensor."
+en.wrong = "If it does not match the wiring, the panel reads the sensor wrongly. Do not change it without checking the wires."
+unverified = true
+question = "What does the panel report (alarm, tamper, fault) when the programmed termination does not match the sensor wiring?"
+
+[radio_tamper]
+it.what = "Per un sensore radio, quali segnalazioni la centrale ascolta: solo l'allarme, oppure anche la manomissione."
+it.practice = "No manomissione: la centrale ignora il contatto antimanomissione del sensore. Sì manomissione: la centrale gestisce anche la manomissione. Non utilizzata: il sensore non è in uso."
+it.wrong = "Con No manomissione l'apertura del sensore non dà allarme di manomissione. Con Non utilizzata la centrale ignora il sensore."
+en.what = "For a radio sensor, which signals the panel listens to: the alarm only, or the tamper as well."
+en.practice = "No tamper: the panel ignores the sensor tamper contact. With tamper: the panel handles tamper too. Not used: the sensor is not in use."
+en.wrong = "With No tamper, opening the sensor case raises no tamper alarm. With Not used the panel ignores the sensor."
+
+[input_source]
+it.what = "Dove è collegato l'ingresso della zona. Non si cambia: dipende dal numero della zona."
+it.practice = "Zone 1-8: morsetti della centrale. Zone 9-120: espansioni ingressi, 8 zone per espansione. Zone 121-128: zone doppie dei morsetti 1-8. Zone 129-192: sensori radio. Zone 193-199: ingressi delle tastiere 1-7. Un sensore su bus occupa le zone 89-120 e, se ha l'ingresso ausiliario, le zone 33-64."
+it.usual = "Segue il numero della zona."
+en.what = "Where the zone input is wired. It cannot be changed: it follows the zone number."
+en.practice = "Zones 1-8: panel terminals. Zones 9-120: input expansions, 8 zones per expansion. Zones 121-128: doubled zones of terminals 1-8. Zones 129-192: radio sensors. Zones 193-199: inputs of keypads 1-7. A bus sensor takes zones 89-120 and, with an aux input, zones 33-64."
+en.usual = "It follows the zone number."
+
+[software_zone]
+it.what = "Il numero, da 1 a 64, con cui la centrale gestisce questa zona. La centrale gestisce al massimo 64 zone."
+it.practice = "Con 0 la centrale non gestisce la zona: risulta non utilizzata. Il programmatore del vendor non accetta due zone con lo stesso numero."
+it.usual = "Uguale al numero della zona, per le prime 64 zone. È il valore di una zona nuova."
+it.wrong = "Con 0 il sensore non è più sorvegliato."
+en.what = "The number, 1 to 64, the panel uses to handle this zone. The panel handles at most 64 zones."
+en.practice = "With 0 the panel does not handle the zone: it counts as not used. The vendor tool does not accept two zones with the same number."
+en.usual = "Equal to the zone number, for the first 64 zones. It is the value of a new zone."
+en.wrong = "With 0 the sensor is no longer supervised."
+
+[count_pulses]
+it.what = "Abilita il conteggio degli impulsi. Serve per il cordino delle tapparelle."
+it.practice = "L'allarme parte dopo il numero di impulsi scelto, entro la durata di conteggio impulsi. Un'apertura più lunga di 30 secondi dà comunque allarme, come anomalia."
+it.usual = "No."
+it.wrong = "Con Sì su un sensore normale servono più scatti ravvicinati per avere l'allarme."
+en.what = "Turns on pulse counting. It is for a shutter cord."
+en.practice = "The alarm starts after the chosen number of pulses, inside the pulse counting window. An opening longer than 30 seconds still raises an alarm, as a fault."
+en.usual = "No."
+en.wrong = "With Yes on a normal sensor, the alarm needs several quick trips."
+
+[pulse_count]
+it.what = "Quanti impulsi brevi, da 1 a 30, attivano la zona."
+it.practice = "Gli impulsi devono arrivare entro la durata di conteggio impulsi."
+it.usual = "1. È il valore di una zona nuova."
+it.wrong = "Con un numero alto un'intrusione con meno scatti del numero non dà allarme."
+en.what = "How many short pulses, 1 to 30, activate the zone."
+en.practice = "The pulses must arrive inside the pulse counting window."
+en.usual = "1. It is the value of a new zone."
+en.wrong = "With a high number, an intrusion with fewer trips than that number raises no alarm."
+
+[inertial]
+it.what = "Per un sensore di urto o inerziale collegato direttamente alla zona. Abilita il livello di sensibilità."
+it.practice = "Un'apertura più lunga di 30 secondi dà comunque allarme, come anomalia."
+it.usual = "No."
+it.wrong = "Con un livello non adatto il sensore dà falsi allarmi, oppure non rileva gli urti."
+en.what = "For a shock or inertial sensor wired directly to the zone. It turns on the sensitivity level."
+en.practice = "An opening longer than 30 seconds still raises an alarm, as a fault."
+en.usual = "No."
+en.wrong = "With a wrong level the sensor gives false alarms, or it misses shocks."
+
+[inertial_level]
+it.what = "La sensibilità della zona inerziale, da 1 a 10. Il livello 1 è la sensibilità massima, il 10 la minima."
+it.practice = "Un livello basso rileva anche urti leggeri. Un livello alto vuole un urto forte."
+it.usual = "5. È il valore di una zona nuova. Si regola con una prova sul posto."
+it.wrong = "Troppo sensibile: falsi allarmi. Troppo poco sensibile: il sensore non rileva l'urto."
+en.what = "The sensitivity of the inertial zone, 1 to 10. Level 1 is the highest sensitivity, level 10 the lowest."
+en.practice = "A low level detects light knocks too. A high level needs a hard knock."
+en.usual = "5. It is the value of a new zone. Adjust it with a test on site."
+en.wrong = "Too sensitive: false alarms. Not sensitive enough: the sensor misses the shock."
+
+[open_duration]
+it.what = "Il tempo minimo in cui il sensore deve restare scattato perché la zona lo veda. Si conta in unità da 100 millisecondi, da 1 a 30."
+it.practice = "Il valore 5 vale 500 millisecondi. Il valore 20 vale 2 secondi."
+it.usual = "5, cioè 500 millisecondi. È il valore di una zona nuova."
+it.wrong = "Troppo breve: i disturbi danno falsi allarmi. Troppo lungo: uno scatto rapido non viene visto."
+en.what = "The minimum time the sensor must stay tripped for the zone to see it. It counts in units of 100 milliseconds, 1 to 30."
+en.practice = "A value of 5 is 500 milliseconds. A value of 20 is 2 seconds."
+en.usual = "5, that is 500 milliseconds. It is the value of a new zone."
+en.wrong = "Too short: noise gives false alarms. Too long: a quick trip is not seen."
+
+[eol_type]
+it.what = "Le resistenze di bilanciamento del sensore: Standard, Centrale 2012 o Personalizzata."
+it.practice = "Standard: 4k7, 4k7 e 10k, fornite con la centrale. Centrale 2012: 1k, 820 e 1k2, per impianti fatti per le centrali Combivox serie 2012 e per i sensori Timoteo con resistenze interne. Personalizzata: una sola resistenza, solo per bilanciamento singolo o doppio. Si cambia solo da PC."
+it.usual = "Standard."
+it.wrong = "Se le resistenze non corrispondono al sensore, la centrale legge male la zona."
+en.what = "The balancing resistors of the sensor: Standard, Panel 2012 or Custom."
+en.practice = "Standard: 4k7, 4k7 and 10k, supplied with the panel. Panel 2012: 1k, 820 and 1k2, for systems built for the Combivox 2012 series panels and for Timoteo sensors with internal resistors. Custom: one resistor, only for single or double balancing. It changes only from a PC."
+en.usual = "Standard."
+en.wrong = "If the resistors do not match the sensor, the panel reads the zone wrongly."
+unverified = true
+question = "What does the panel report when the programmed resistor set does not match the resistors fitted in the sensor?"
+
+[eol_custom]
+it.what = "Il valore della resistenza di bilanciamento in serie. Il manuale indica da 3k3 a 56k."
+it.practice = "La centrale non chiede l'altra resistenza, quella in parallelo al contatto. Funziona se questa vale almeno la metà della resistenza in serie. Se non conosci il valore, la centrale lo impara con l'autoapprendimento da tastiera."
+it.usual = "Il valore montato sul sensore."
+it.wrong = "Con un valore diverso da quello montato la centrale legge male la zona."
+en.what = "The value of the series balancing resistor. The manual gives 3k3 to 56k."
+en.practice = "The panel does not need the other resistor, the one in parallel with the contact. It works if that one is at least half the series resistor. If you do not know the value, the panel learns it with the auto-learn from the keypad."
+en.usual = "The value fitted in the sensor."
+en.wrong = "With a value different from the fitted one, the panel reads the zone wrongly."
+unverified = true
+question = "What does the panel report when the programmed custom resistor differs from the one fitted in the sensor?"
+
+[common_areas]
+it.what = "Cambia la regola delle aree: la zona è attiva solo se tutte le sue aree sono inserite."
+it.practice = "Senza questa opzione basta una sola area inserita. Non vale per le zone chiave."
+it.usual = "No. È il valore di una zona nuova."
+it.wrong = "Con Sì la zona resta spenta finché manca anche una sola area."
+en.what = "Changes the area rule: the zone is active only when all its areas are armed."
+en.practice = "Without this option one armed area is enough. It does not apply to key zones."
+en.usual = "No. It is the value of a new zone."
+en.wrong = "With Yes the zone stays off while even one area is missing."
+
+[auto_exclusion]
+it.what = "Dopo questo numero di allarmi nello stesso inserimento, la centrale esclude la zona da sola. Da 0 a 15."
+it.practice = "Gli allarmi successivi vanno solo nell'archivio eventi. La zona torna attiva al prossimo inserimento. Con 0 la funzione è spenta."
+it.usual = "3. È il valore di una zona nuova."
+it.wrong = "Con 1 la zona si esclude dopo il primo allarme. Con 0 un sensore difettoso fa suonare la sirena a ogni scatto."
+en.what = "After this number of alarms in the same arming, the panel bypasses the zone by itself. 0 to 15."
+en.practice = "Later alarms go only to the event log. The zone is active again at the next arming. With 0 the function is off."
+en.usual = "3. It is the value of a new zone."
+en.wrong = "With 1 the zone is bypassed after the first alarm. With 0 a faulty sensor sounds the siren on every trip."
+
+[forced_arming]
+it.what = "Permette di inserire l'allarme anche se questa zona è aperta."
+it.practice = "La zona resta esclusa finché non torna a riposo. Su una zona chiave vale per le aree associate."
+it.usual = "No. È il valore di una zona nuova. Dipende dall'impianto."
+it.wrong = "Con Sì puoi inserire con una finestra aperta: quella finestra non è sorvegliata finché resta aperta."
+en.what = "Lets you arm the system even when this zone is open."
+en.practice = "The zone stays bypassed until it returns to rest. On a key zone it applies to the linked areas."
+en.usual = "No. It is the value of a new zone. It depends on the system."
+en.wrong = "With Yes you can arm with a window open: that window is not supervised while it stays open."
+
+[permanent_forced_arming]
+it.what = "Come l'inserimento forzato, ma la zona resta esclusa per tutta la durata dell'inserimento."
+it.practice = "La zona non torna attiva quando si richiude. Torna attiva al disinserimento."
+it.usual = "No. È il valore di una zona nuova."
+it.wrong = "Con Sì una zona aperta all'inserimento resta senza sorveglianza fino al disinserimento, anche se la richiudi."
+en.what = "Like forced arming, but the zone stays bypassed for the whole arming."
+en.practice = "The zone does not become active again when it closes. It is active again after disarming."
+en.usual = "No. It is the value of a new zone."
+en.wrong = "With Yes a zone open at arming stays unsupervised until disarming, even if you close it."
+
+[beep]
+it.what = "Fa suonare il cicalino di una o più tastiere quando questa zona dà allarme. Il manuale lo chiama Buzzer."
+it.practice = "Il cicalino suona per la durata sirena, solo sulle tastiere con l'opzione Bip su allarme."
+it.usual = "No. È il valore di una zona nuova."
+it.wrong = "Con No le tastiere restano zitte. L'allarme non cambia."
+en.what = "Sounds the buzzer of one or more keypads when this zone raises an alarm. The manual calls it Buzzer."
+en.practice = "The buzzer sounds for the siren duration, only on keypads with the option Beep on alarm."
+en.usual = "No. It is the value of a new zone."
+en.wrong = "With No the keypads stay silent. The alarm does not change."
+
+[timed_output_disarmed]
+it.what = "Quando la zona scatta a impianto disinserito, la centrale attiva le uscite temporizzate legate alle zone."
+it.practice = "Le uscite si attivano per il loro tempo e poi si spengono."
+it.usual = "No."
+it.wrong = "Con Sì uno scatto della zona accende un'uscita, per esempio una luce, anche a impianto disinserito."
+en.what = "When the zone trips while the system is disarmed, the panel starts the timed outputs linked to zones."
+en.practice = "The outputs turn on for their own time, then turn off."
+en.usual = "No."
+en.wrong = "With Yes a trip of the zone turns on an output, for example a light, even when the system is disarmed."
+unverified = true
+question = "Which outputs does this option start: the ones set as timed activation from zone? How are they tied to this zone?"
+
+[timed_output_armed]
+it.what = "Quando la zona scatta a impianto inserito, la centrale attiva le uscite temporizzate legate alle zone."
+it.practice = "Le uscite si attivano per il loro tempo e poi si spengono."
+it.usual = "No."
+it.wrong = "Con Sì uno scatto della zona accende un'uscita, per esempio una luce, a impianto inserito."
+en.what = "When the zone trips while the system is armed, the panel starts the timed outputs linked to zones."
+en.practice = "The outputs turn on for their own time, then turn off."
+en.usual = "No."
+en.wrong = "With Yes a trip of the zone turns on an output, for example a light, while the system is armed."
+unverified = true
+question = "Which outputs does this option start: the ones set as timed activation from zone? How are they tied to this zone?"
+
+[voice_event]
+it.what = "Il messaggio vocale, da 1 a 8, che la centrale invia per telefono quando questa zona dà allarme."
+it.practice = "Con 0 la centrale non chiama per questa zona. Il numero chiamato deve avere questo evento associato."
+it.usual = "1. È il valore di una zona nuova."
+it.wrong = "Con 0 nessuno riceve la chiamata di allarme di questa zona."
+en.what = "The voice message, 1 to 8, that the panel sends by phone when this zone raises an alarm."
+en.practice = "With 0 the panel does not call for this zone. The phone number called must have this event linked."
+en.usual = "1. It is the value of a new zone."
+en.wrong = "With 0 nobody receives the alarm call for this zone."
+
+[sms_event]
+it.what = "Il messaggio SMS, da 1 a 8, che la centrale invia quando questa zona dà allarme."
+it.practice = "Con 0 la centrale non invia SMS per questa zona. Il numero deve avere questo evento associato."
+it.usual = "1. È il valore di una zona nuova."
+it.wrong = "Con 0 nessuno riceve l'SMS di allarme di questa zona."
+en.what = "The SMS message, 1 to 8, that the panel sends when this zone raises an alarm."
+en.practice = "With 0 the panel sends no SMS for this zone. The phone number must have this event linked."
+en.usual = "1. It is the value of a new zone."
+en.wrong = "With 0 nobody receives the alarm SMS of this zone."
+
+[sms_on_arm]
+it.what = "Invia un SMS quando la chiave inserisce o disinserisce la centrale."
+it.practice = "Vale solo per le zone di tipo chiave. Servono numeri abilitati a ricevere l'SMS di inserimento e disinserimento."
+it.usual = "No. È il valore di una zona nuova."
+it.wrong = "Con No nessun SMS parte quando questa chiave inserisce o disinserisce."
+en.what = "Sends an SMS when the key arms or disarms the panel."
+en.practice = "It applies only to key zones. The phone numbers must be enabled to receive arm and disarm SMS."
+en.usual = "No. It is the value of a new zone."
+en.wrong = "With No no SMS goes out when this key arms or disarms."
+
+[archive_restore]
+it.what = "Scrive nell'archivio eventi quando la zona, a impianto inserito, torna a riposo."
+it.practice = "Serve a sapere quanto è durato lo scatto."
+it.wrong = "L'allarme non cambia. Cambia solo quello che trovi nell'archivio."
+en.what = "Writes to the event log when the zone returns to rest while the system is armed."
+en.practice = "It shows how long the trip lasted."
+en.wrong = "The alarm does not change. Only what you find in the log changes."
+
+[archive_prealarm]
+it.what = "Scrive nell'archivio eventi quando una zona ritardata o con preallarme scatta a impianto inserito."
+it.practice = "Registra lo scatto anche se poi digiti il codice e l'allarme non parte."
+it.wrong = "L'allarme non cambia. Cambia solo quello che trovi nell'archivio."
+en.what = "Writes to the event log when a delayed or pre-alarm zone trips while the system is armed."
+en.practice = "It records the trip even when you then enter the code and no alarm starts."
+en.wrong = "The alarm does not change. Only what you find in the log changes."
+
+[archive_prealarm_restore]
+it.what = "Scrive nell'archivio eventi quando una zona ritardata o con preallarme, a impianto inserito, torna a riposo."
+it.practice = "Completa la registrazione del preallarme."
+it.wrong = "L'allarme non cambia. Cambia solo quello che trovi nell'archivio."
+en.what = "Writes to the event log when a delayed or pre-alarm zone returns to rest while the system is armed."
+en.practice = "It completes the pre-alarm record."
+en.wrong = "The alarm does not change. Only what you find in the log changes."
+
+[test]
+it.what = "Modo di prova: l'allarme e la manomissione di questa zona vanno solo nell'archivio eventi."
+it.usual = "No."
+it.wrong = "Con Sì la zona non dà più allarme. Usalo solo per provare un sensore, poi rimetti No."
+en.what = "Test mode: the alarm and the tamper of this zone go only to the event log."
+en.usual = "No."
+en.wrong = "With Yes the zone no longer raises an alarm. Use it only to try a sensor, then set No again."
+
+[test_tamper]
+it.what = "Modo di prova per la sola manomissione: va solo nell'archivio eventi. L'allarme della zona funziona normalmente."
+it.usual = "No."
+it.wrong = "Con Sì la manomissione di questa zona non fa scattare niente. Usalo solo per provare un sensore, poi rimetti No."
+en.what = "Test mode for tamper only: it goes only to the event log. The zone alarm works as usual."
+en.usual = "No."
+en.wrong = "With Yes the tamper of this zone triggers nothing. Use it only to try a sensor, then set No again."
+
+[test_blinding]
+it.what = "Modo di prova per l'accecamento, o per il guasto con triplo bilanciamento con guasto: va solo nell'archivio eventi. L'allarme funziona normalmente."
+it.usual = "No."
+it.wrong = "Con Sì un accecamento vero non dà allarme. Usalo solo per provare un sensore, poi rimetti No."
+en.what = "Test mode for masking, or for the fault with triple balancing with fault: it goes only to the event log. The alarm works as usual."
+en.usual = "No."
+en.wrong = "With Yes a real masking raises no alarm. Use it only to try a sensor, then set No again."
+
+[blinding]
+it.what = "Abilita la funzione antiaccecamento dei sensori Combivox che la prevedono."
+it.usual = "Dipende dal sensore."
+it.wrong = "Con No la centrale non gestisce l'accecamento del sensore."
+en.what = "Turns on the anti-masking function of the Combivox sensors that have it."
+en.usual = "It depends on the sensor."
+en.wrong = "With No the panel does not handle the masking of the sensor."
+
+[chime_audio]
+it.what = "Se la zona è usata come chime, la sua apertura è annunciata da un messaggio vocale sulle tastiere."
+it.practice = "Il messaggio dice il numero o la descrizione della zona. Si ripete per le ripetizioni chime audio. Senza questa opzione il chime è un bip intermittente."
+it.usual = "No. È il valore di una zona nuova."
+it.wrong = "Con No si sente solo un bip, senza il nome della zona."
+en.what = "When the zone is used as a chime, its opening is announced by a voice message on the keypads."
+en.practice = "The message says the number or the description of the zone. It repeats for the audio chime repeats. Without this option the chime is an intermittent beep."
+en.usual = "No. It is the value of a new zone."
+en.wrong = "With No you hear only a beep, without the zone name."

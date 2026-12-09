@@ -1,0 +1,9 @@
+[number]
+it.what = "Il numero di telefono del ricevitore della centrale operativa di vigilanza. La centrale lo chiama per mandare i report digitali. Ci sono 4 memorie."
+it.practice = "La memoria 2 è alternativa alla 1, la 4 alla 3. Se un tentativo fallisce, la centrale alterna le due memorie. Le memorie 1 e 3 possono servire due centrali operative diverse."
+it.usual = "Il numero dato dalla vigilanza. Vuoto se non c'è vigilanza."
+it.wrong = "Un numero sbagliato: i report non arrivano e nessuno alla vigilanza vede gli eventi."
+en.what = "The telephone number of the receiver at the monitoring station. The panel calls it to send digital reports. There are 4 memories."
+en.practice = "Memory 2 is the alternate of 1, memory 4 of 3. If an attempt fails, the panel alternates the two memories. Memories 1 and 3 can serve two different monitoring stations."
+en.usual = "The number given by the monitoring company. Empty if there is no monitoring."
+en.wrong = "A wrong number: the reports do not arrive and nobody at the monitoring station sees the events."

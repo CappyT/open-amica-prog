@@ -1,0 +1,151 @@
+[code]
+it.what = "Il codice di un utente. Ci sono 48 codici utente, per usare la centrale da tastiera locale o da remoto."
+it.practice = "Il codice ha 4 o 6 cifre, secondo la lunghezza scelta per tutta la centrale. Lo stesso codice con l'ultima cifra aumentata di uno è il codice di coercizione: disinserire con quello manda l'allarme coercizione. La cifra 9 diventa 0."
+it.usual = "Un codice diverso per ogni persona. Un codice non programmato resta vuoto."
+it.wrong = "Un codice banale o condiviso: non si sa chi ha operato. Due codici che differiscono di uno nell'ultima cifra fanno scattare l'allarme coercizione per errore."
+en.what = "The code of one user. There are 48 user codes, to use the panel from the local keypad or remotely."
+en.practice = "The code has 4 or 6 digits, according to the length chosen for the whole panel. The same code with the last digit raised by one is the duress code: disarming with it sends the duress alarm. The digit 9 becomes 0."
+en.usual = "A different code for each person. A code that is not set stays empty."
+en.wrong = "A trivial or shared code: you cannot tell who acted. Two codes that differ by one in the last digit trigger the duress alarm by mistake."
+
+[description]
+it.what = "Il nome dell'utente, di al massimo 16 caratteri."
+it.practice = "Il nome compare nell'archivio eventi e in tastiera, per sapere chi ha inserito o disinserito."
+it.usual = "Il nome o il ruolo della persona."
+it.wrong = "Vuoto o generico: nell'archivio eventi non si capisce chi ha agito."
+en.what = "The name of the user, at most 16 characters."
+en.practice = "The name appears in the event log and on the keypad, to know who armed or disarmed."
+en.usual = "The name or role of the person."
+en.wrong = "Empty or generic: the event log does not show who acted."
+
+[authority]
+it.what = "Cosa può fare il codice: Ins./Dis., Inserimento, Accesso tecnico o Comando."
+it.practice = "Ins./Dis. inserisce, disinserisce ed esclude zone nelle sue aree, e esegue comandi. Inserimento fa lo stesso senza disinserire. Accesso tecnico fa le funzioni del master da remoto e non inserisce mai. Comando esegue solo i comandi."
+it.usual = "Ins./Dis. per un utente normale. Inserimento per chi deve solo chiudere, per esempio un addetto alle pulizie che esce per ultimo."
+it.wrong = "Un livello troppo alto dà più potere del necessario. Un livello troppo basso impedisce all'utente di disinserire."
+en.what = "What the code can do: Arm/Disarm, Arm only, Technical access or Command."
+en.practice = "Arm/Disarm arms, disarms and excludes zones in its areas, and runs commands. Arm only does the same without disarming. Technical access does the master functions remotely and never arms. Command runs only commands."
+en.usual = "Arm/Disarm for a normal user. Arm only for someone who just locks up, for example a cleaner who leaves last."
+en.wrong = "A level too high gives more power than needed. A level too low stops the user from disarming."
+
+[areas]
+it.what = "Le aree, da 1 a 8, su cui il codice può agire. Vale per i livelli Ins./Dis., Inserimento e Accesso tecnico."
+it.practice = "Sono le aree in cui il codice esclude zone e, se il livello lo permette, inserisce e disinserisce."
+it.usual = "Solo le aree che la persona usa."
+it.wrong = "Un'area mancante: il codice non può comandarla. Un'area di troppo: la persona controlla zone che non la riguardano."
+en.what = "The areas, from 1 to 8, on which the code can act. It applies to the Arm/Disarm, Arm only and Technical access levels."
+en.practice = "These are the areas where the code excludes zones and, if the level allows, arms and disarms."
+en.usual = "Only the areas the person uses."
+en.wrong = "A missing area: the code cannot control it. An extra area: the person controls zones that do not concern them."
+
+[quick_arm]
+it.what = "Con questo codice la centrale inserisce o disinserisce subito tutte le aree associate."
+it.practice = "Senza questa opzione l'utente sceglie le aree una per una. Vale per i livelli Ins./Dis. e Inserimento."
+it.usual = "Attivo per chi ha una sola area o le usa sempre tutte."
+it.wrong = "Attivo per chi vuole scegliere: ogni digitazione cambia tutte le aree."
+en.what = "With this code the panel arms or disarms all associated areas at once."
+en.practice = "Without this option the user picks the areas one by one. It applies to the Arm/Disarm and Arm only levels."
+en.usual = "On for people who have one area or always use all of them."
+en.wrong = "On for someone who wants to choose: every entry changes all areas."
+
+[exclusion]
+it.what = "Il codice può escludere zone nelle sue aree."
+it.practice = "Un'esclusione tiene spenta una zona. Vale per i livelli Ins./Dis., Inserimento e Accesso tecnico."
+it.usual = "Attivo per l'utente principale. Spento per chi non sa cosa esclude."
+it.wrong = "Troppi codici con esclusione: una zona può restare spenta senza che il proprietario lo sappia."
+en.what = "The code can exclude zones in its areas."
+en.practice = "An exclusion keeps a zone off. It applies to the Arm/Disarm, Arm only and Technical access levels."
+en.usual = "On for the main user. Off for people who do not know what they exclude."
+en.wrong = "Too many codes with exclusion: a zone can stay off without the owner knowing."
+unverified = true
+question = "How long does a zone exclusion made with a user code last (until the next disarm, or until it is removed by hand)?"
+
+[forced_arm]
+it.what = "Il codice può inserire l'impianto anche con zone aperte."
+it.practice = "Vale per i livelli Ins./Dis. e Inserimento."
+it.usual = "Spento. Si attiva per chi deve chiudere anche se una finestra resta aperta."
+it.wrong = "Attivo senza criterio: l'impianto risulta inserito con una zona aperta senza che nessuno lo noti."
+en.what = "The code can arm the system even with open zones."
+en.practice = "It applies to the Arm/Disarm and Arm only levels."
+en.usual = "Off. Turn on for people who must lock up even if a window stays open."
+en.wrong = "On without care: the system is armed with an open zone and nobody notices."
+
+[double_disarm]
+it.what = "Il codice può dare l'allarme coercizione in silenzio. Se dopo il disinserimento l'utente non digita di nuovo lo stesso codice, parte l'allarme coercizione."
+it.practice = "La seconda digitazione deve avvenire entro il ritardo di segnalazione della coercizione, di fabbrica 20 secondi. Chi è minacciato non la digita. Vale per il livello Ins./Dis."
+it.usual = "Attivo per chi può subire una minaccia al rientro."
+it.wrong = "L'utente dimentica la seconda digitazione e fa partire un falso allarme coercizione."
+en.what = "The code can raise the duress alarm silently. If the user does not type the same code again after the disarm, the duress alarm goes out."
+en.practice = "The second entry must come within the duress report delay, 20 seconds at the factory. A person under threat does not type it. It applies to the Arm/Disarm level."
+en.usual = "On for people who may be threatened on entering."
+en.wrong = "The user forgets the second entry and triggers a false duress alarm."
+
+[sms_on_arm_disarm]
+it.what = "Ogni inserimento o disinserimento fatto con questo codice manda un SMS ai numeri abilitati."
+it.practice = "L'SMS dice quale codice ha operato. Serve il modulo cellulare. I numeri devono avere l'evento Ins./Dis. attivo negli SMS speciali."
+it.usual = "Attivo per i codici dei figli, del personale o di chi si vuole sorvegliare."
+it.wrong = "Attivo per tutti: l'SMS arriva a ogni apertura e consuma credito."
+en.what = "Every arm or disarm made with this code sends an SMS to the enabled numbers."
+en.practice = "The SMS says which code acted. It needs the cellular module. The numbers must have the Arm/Disarm event on in the special SMS events."
+en.usual = "On for the codes of children, staff or anyone you want to monitor."
+en.wrong = "On for everyone: an SMS arrives at every opening and uses up credit."
+
+[extraordinary_request]
+it.what = "Il codice può chiedere il lavoro straordinario, cioè prolungare l'inserimento programmato."
+it.practice = "La richiesta si fa durante l'avviso di un programma orario di inserimento. La centrale rimanda l'inserimento di alcune ore. Vale per i livelli Ins./Dis. e Inserimento."
+it.usual = "Attivo per chi può restare in ufficio oltre l'orario."
+it.wrong = "Attivo per tutti: ognuno può rimandare l'inserimento automatico."
+en.what = "The code can ask for overtime, that is extend the scheduled arming."
+en.practice = "The request is made during the notice of a time-program arming. The panel postpones the arming by some hours. It applies to the Arm/Disarm and Arm only levels."
+en.usual = "On for people who may stay at the office after hours."
+en.wrong = "On for everyone: anyone can postpone the automatic arming."
+
+[temporary]
+it.what = "Rende il codice temporaneo: la centrale lo ignora, tranne nelle fasce orarie in cui un programma orario lo abilita."
+it.practice = "Vale per tutti i livelli. Serve per i codici di ospiti o di imprese, che devono funzionare solo in certi orari."
+it.usual = "Spento. Si accende per un codice con orari limitati."
+it.wrong = "Acceso senza un programma orario che lo abilita: il codice non funziona mai."
+en.what = "Makes the code temporary: the panel ignores it, except in the time windows where a time program enables it."
+en.practice = "It applies to all levels. Use it for codes of guests or contractors, who must work only at certain times."
+en.usual = "Off. On for a code with limited hours."
+en.wrong = "On without a time program that enables it: the code never works."
+
+[patrol]
+it.what = "Dopo che questo codice disinserisce un'area, la centrale la reinserisce da sola dopo un ritardo."
+it.practice = "Il ritardo è la durata ronda, impostata nelle altre temporizzazioni. Il valore di fabbrica è 10 minuti. Vale per il livello Ins./Dis."
+it.usual = "Spento. Si accende per le guardie che fanno un giro di controllo."
+it.wrong = "Acceso per un utente normale: l'impianto si reinserisce mentre la persona è ancora dentro."
+en.what = "After this code disarms an area, the panel rearms it by itself after a delay."
+en.practice = "The delay is the patrol duration, set in the other timings. The factory value is 10 minutes. It applies to the Arm/Disarm level."
+en.usual = "Off. On for guards who do a check round."
+en.wrong = "On for a normal user: the system rearms while the person is still inside."
+
+[commands]
+it.what = "Le uscite programmate come telecomando che il codice può attivare e disattivare."
+it.practice = "Vale da tastiera e da remoto: chiamata vocale, SMS, modulo web o app. Le uscite si scorrono a gruppi di 8."
+it.usual = "Solo i comandi che la persona usa, per esempio luci o cancello."
+it.wrong = "Un comando mancante: la persona non può usarlo. Un comando di troppo: può azionare un'uscita che non le serve."
+en.what = "The outputs programmed as remote control that the code can turn on and off."
+en.practice = "It applies from the keypad and remotely: voice call, SMS, web module or app. Outputs are shown in groups of 8."
+en.usual = "Only the commands the person uses, for example lights or the gate."
+en.wrong = "A missing command: the person cannot use it. An extra command: they can operate an output they do not need."
+
+[rf_commands]
+it.what = "Gli attuatori radio o BUS, da 1 a 32, che il codice può attivare e disattivare."
+it.practice = "Vale da tastiera e da remoto. Ogni attuatore a relè ha due uscite."
+it.usual = "Solo gli attuatori che la persona usa."
+it.wrong = "Un attuatore mancante: la persona non può comandarlo. Un attuatore di troppo: può azionare un carico non suo."
+en.what = "The radio or BUS actuators, from 1 to 32, that the code can turn on and off."
+en.practice = "It applies from the keypad and remotely. Each relay actuator has two outputs."
+en.usual = "Only the actuators the person uses."
+en.wrong = "A missing actuator: the person cannot control it. An extra actuator: they can switch a load that is not theirs."
+
+[scenarios]
+it.what = "Gli scenari, da 1 a 10, che il codice può avviare."
+it.practice = "Si avviano da tastiera SIMPLYA, modulo web o app su smartphone."
+it.usual = "Solo gli scenari che la persona usa."
+it.wrong = "Uno scenario mancante: la persona non può avviarlo. Uno di troppo: può avviare azioni non sue."
+en.what = "The scenarios, from 1 to 10, that the code can start."
+en.practice = "They start from the SIMPLYA keypad, the web module or the smartphone app."
+en.usual = "Only the scenarios the person uses."
+en.wrong = "A missing scenario: the person cannot start it. An extra scenario: they can start actions that are not theirs."

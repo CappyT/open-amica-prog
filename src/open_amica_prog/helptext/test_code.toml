@@ -1,0 +1,9 @@
+[code]
+it.what = "Il codice che apre le funzioni di Test impianto, per provare sensori e dispositivi."
+it.practice = "Si digita da tastiera, come gli altri codici."
+it.usual = "Quello scelto dall'installatore. Il valore di fabbrica è 123123, oppure 1231 con codici a 4 cifre."
+it.wrong = "Se resta quello di fabbrica, chiunque lo conosca può avviare le prove sull'impianto."
+en.what = "The code that opens the System test functions, to test sensors and devices."
+en.practice = "It is typed on the keypad, like the other codes."
+en.usual = "The one chosen by the installer. The factory value is 123123, or 1231 with 4 digit codes."
+en.wrong = "If it stays at the factory value, anyone who knows it can start tests on the system."
