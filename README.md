@@ -16,3 +16,7 @@ uv run ruff check
 
 Real panel images go in `local/`. Git ignores that folder, because an image holds the codes and the
 telephone numbers of the installation.
+
+## License
+
+MIT. See [LICENSE](LICENSE). The bundled fonts are under the SIL Open Font License 1.1.
