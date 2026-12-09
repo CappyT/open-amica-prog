@@ -59,10 +59,13 @@ an old snapshot.
    sirens.
 4. The owner confirms that he read the difference.
 5. The owner unlocks writing. The lock is on by default and it locks again after a time limit.
-6. The app opens a session, reads the panel and saves an automatic backup.
-7. The app writes the changed sections, then sends the end of programming, as the vendor tool does.
-8. The app reads the written sections again and compares them with the expected values.
-9. The app closes the session and locks writing again.
+6. The app reads the whole panel in one session, saves an automatic backup and checks that the
+   panel still holds the reviewed state. Then it closes the session.
+7. In a second session the app writes the changed sections, then sends the end of programming,
+   and closes the session: the same sequence as the vendor tool.
+8. In a third session the app reads the written sections again and compares them with the
+   expected values.
+9. The app locks writing again.
 10. If the comparison finds a difference, the page shows it and offers the restore of the automatic
     backup.
 
@@ -81,6 +84,7 @@ Each state has a word and an icon. Colour is never the only signal.
 | Code refused | Codice rifiutato | Stops. Does not try again automatically. |
 | Panel not reachable | Centrale non raggiungibile | Shows the address and the error. Offers a connection test. |
 | Write interrupted | Scrittura interrotta | Stays on screen until the owner acts. Offers a verify, then the restore of the automatic backup. |
+| Written, not verified | Scritta, non verificata | Every section and the end of programming went through, but the read-back failed. Offers a verify first, then the restore of the automatic backup. |
 | Read-back different | Rilettura diversa | Lists the parameters that differ. Offers the restore of the automatic backup. |
 
 An operation always shows its steps in the same order: connection, backup or read, write, read-back,
@@ -319,3 +323,8 @@ The owner decided these points on 2026-12-09.
 21. Text in the page: keep the plain label and the vendor term (decision 12), but no descriptive
     sentences under titles, buttons or steps, and no introduction boxes. The help of a parameter
     opens only on request. Full sentences stay only for dangers and errors.
+22. A write whose sections and end of programming all went through, but whose read-back failed,
+    has its own state: "Scritta, non verificata". The page offers a verify first.
+23. A write uses three sessions, each the same sequence as an operation of the vendor tool: read
+    and compare, then write and end of programming, then read-back. Between them another client
+    can take the panel; the busy policy of decision 5 applies to each session.
