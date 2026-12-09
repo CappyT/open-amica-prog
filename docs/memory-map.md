@@ -53,3 +53,12 @@ size of the first status request and how the data is parsed.
 
 The map is validated for Amica 64 GSM firmware 6.8, web version 1. The read loop refuses any other
 firmware or web version with `UnsupportedVersionError`, before it reads memory.
+
+## Measured on a real panel
+
+Amica 64 GSM, firmware 6.8, hardware 1.0, web version 1, read over a remote network link:
+
+- A full read takes 65 s to 71 s.
+- Three consecutive full reads gave the same image. The panel did not change a byte by itself.
+- A read with the programming header (`80 07`) gives the same image as a read without it.
+- Reply byte 0 is the total frame length: 0x31 for the key frame, 0x0e for a status reply.
