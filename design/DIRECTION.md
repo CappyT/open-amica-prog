@@ -60,7 +60,7 @@ an old snapshot.
 4. The owner confirms that he read the difference.
 5. The owner unlocks writing. The lock is on by default and it locks again after a time limit.
 6. The app opens a session, reads the panel and saves an automatic backup.
-7. The app writes the changed sections.
+7. The app writes the changed sections, then sends the end of programming, as the vendor tool does.
 8. The app reads the written sections again and compares them with the expected values.
 9. The app closes the session and locks writing again.
 10. If the comparison finds a difference, the page shows it and offers the restore of the automatic
@@ -312,3 +312,7 @@ The owner decided these points on 2026-12-09.
     Assistant App, with the codes as password fields. The page shows them read-only, codes masked
     with "Mostra", and offers the connection test. A change needs an App restart. This follows the
     configuration model that Home Assistant expects from an App.
+19. End of programming: the app sends it after every changed section is written and before the
+    read-back, the same sequence as the vendor tool. After an interrupted write it is not sent.
+20. Cancel and the expiry of the write lock act only before the first write command. After it the
+    plan runs to the end, because a half-written programming is worse than either state.
