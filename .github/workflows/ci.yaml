@@ -50,6 +50,14 @@ jobs:
       # does, and run it in Chrome. The runner image has Chrome.
       - run: npm run prefix-check
       - run: npm run ui-check
+        env:
+          UI_CHECK_SHOTS: ${{ runner.temp }}/ui-check-shots
+      - if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: ui-check-shots
+          path: ${{ runner.temp }}/ui-check-shots
+          if-no-files-found: ignore
 
   # The image builds on a pull request and is not pushed. The release pushes it.
   image:

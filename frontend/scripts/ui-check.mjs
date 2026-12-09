@@ -22,7 +22,7 @@ const eq = (actual, expected, message) =>
 	ok(JSON.stringify(actual) === JSON.stringify(expected), `${message} (got ${JSON.stringify(actual)}${JSON.stringify(actual) === JSON.stringify(expected) ? '' : `, wanted ${JSON.stringify(expected)}`})`);
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const scratch = join(tmpdir(), 'oap-ui-check-' + randomBytes(4).toString('hex'));
+const scratch = process.env.UI_CHECK_SHOTS ?? join(tmpdir(), 'oap-ui-check-' + randomBytes(4).toString('hex'));
 mkdirSync(scratch, { recursive: true });
 
 // Invented codes of scripts/dev_server.py.
