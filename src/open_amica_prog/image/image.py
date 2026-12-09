@@ -9,6 +9,10 @@ from pathlib import Path
 from open_amica_prog.image.segments import IMAGE_SIZE
 
 MAGIC = b"OAPIMG1\n"
+CODES_WARNING = (
+    "This file holds the panel programming, with the access codes and telephone numbers in clear "
+    "text. Keep it private."
+)
 _HEADER_LEN_BYTES = 4
 MAX_HEADER_BYTES = 64 * 1024
 
@@ -67,6 +71,7 @@ class ProgrammingImage:
 
     def to_bytes(self) -> bytes:
         header = {
+            "warning": CODES_WARNING,
             "format": 1,
             "read_at": self.read_at.astimezone(UTC).isoformat(),
             "duration_s": self.duration_s,

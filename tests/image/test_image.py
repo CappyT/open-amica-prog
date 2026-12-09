@@ -52,3 +52,30 @@ def test_bad_container(blob):
 def test_wrong_image_size():
     with pytest.raises(ImageFormatError):
         make_image(b"\x00" * 10)
+
+
+def _without_warning(blob: bytes) -> bytes:
+    import json
+
+    from open_amica_prog.image.image import MAGIC
+
+    start = len(MAGIC) + 4
+    size = int.from_bytes(blob[len(MAGIC) : start], "big")
+    header = json.loads(blob[start : start + size])
+    del header["warning"]
+    raw = json.dumps(header, sort_keys=True).encode("ascii")
+    return MAGIC + len(raw).to_bytes(4, "big") + raw + blob[start + size :]
+
+
+def test_header_warns_that_the_file_holds_codes_and_old_files_still_load():
+    import json
+
+    from open_amica_prog.image.image import CODES_WARNING, MAGIC
+
+    img = make_image()
+    blob = img.to_bytes()
+    start = len(MAGIC) + 4
+    header = json.loads(blob[start : start + int.from_bytes(blob[len(MAGIC) : start], "big")])
+    assert header["warning"] == CODES_WARNING
+    assert "access codes" in CODES_WARNING
+    assert ProgrammingImage.from_bytes(_without_warning(blob)) == img

@@ -82,3 +82,30 @@ async def test_firmware_as_id_byte():
 async def test_short_read():
     with pytest.raises(ReadError):
         await read_image(FakeSession(short=True))
+
+
+async def test_progress_counts_blocks_and_keeps_the_data():
+    s = FakeSession()
+    seen: list[tuple[int, int]] = []
+    img = await read_image(s, progress=lambda done, total: seen.append((done, total)))
+    assert img.data == SYNTHETIC
+    assert seen[0] == (0, 92)
+    assert seen[-1] == (92, 92)
+    assert [done for done, _ in seen] == list(range(93))
+    assert s.calls[0] == (0, BLOCK_SIZE)
+    assert s.calls[-1] == (91 * BLOCK_SIZE, IMAGE_SIZE - 91 * BLOCK_SIZE)
+    assert len(s.calls) == 92
+
+
+async def test_progress_with_sections_totals_their_blocks():
+    s = FakeSession()
+    seen: list[tuple[int, int]] = []
+    await read_image(s, ["codes"], progress=lambda done, total: seen.append((done, total)))
+    codes = section("codes")
+    assert seen[-1] == (-(-codes.length // BLOCK_SIZE), seen[0][1])
+    assert sum(length for _, length in s.calls) == codes.length
+
+
+async def test_progress_read_still_checks_the_block_length():
+    with pytest.raises(ReadError):
+        await read_image(FakeSession(short=True), progress=lambda done, total: None)

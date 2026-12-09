@@ -1,16 +1,18 @@
 from __future__ import annotations
 
 import time
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from datetime import UTC, datetime
 from typing import Protocol, cast, runtime_checkable
 
 from open_amica_prog.image.image import ProgrammingImage
 from open_amica_prog.image.segments import (
+    BLOCK_SIZE,
     IMAGE_SIZE,
     SECTIONS,
     SUPPORTED_FIRMWARE,
     SUPPORTED_WEB_VERSIONS,
+    blocks_for,
     plan_ranges,
 )
 
@@ -44,12 +46,20 @@ def _firmware_text(value: object) -> str:
 
 
 async def read_image(
-    session: Session, sections: Sequence[str] | None = None, *, send_header: bool = False
+    session: Session,
+    sections: Sequence[str] | None = None,
+    *,
+    send_header: bool = False,
+    progress: Callable[[int, int], None] | None = None,
 ) -> ProgrammingImage:
     """Read the programming through the session. sections=None reads all 12 sections.
 
     send_header=True sends the programming header (80 05 or 80 07) once before the reads, as
     the vendor programmer does.
+
+    `progress(done, total)` counts read blocks of BLOCK_SIZE bytes. It is called with done=0 once
+    the range plan is known and after each block. With a callback, each range is read block by
+    block: the same requests go on the wire, but a session sees one call for each block.
     """
     keys = tuple(sections) if sections is not None else tuple(s.key for s in SECTIONS)
     ranges = plan_ranges(keys)
@@ -67,13 +77,23 @@ async def read_image(
     started = time.monotonic()
     read_at = datetime.now(UTC)
     data = bytearray(IMAGE_SIZE)
+    total = sum(blocks_for(seg.length) for seg in ranges)
+    done = 0
+    if progress is not None:
+        progress(done, total)
     for seg in ranges:
-        chunk = await session.read_memory(seg.address, seg.length)
-        if len(chunk) != seg.length:
-            raise ReadError(
-                f"read {seg.key} at {seg.address}: got {len(chunk)} bytes, expected {seg.length}"
-            )
-        data[seg.address : seg.end] = chunk
+        step = seg.length if progress is None else BLOCK_SIZE
+        for address in range(seg.address, seg.end, step):
+            length = min(step, seg.end - address)
+            chunk = await session.read_memory(address, length)
+            if len(chunk) != length:
+                raise ReadError(
+                    f"read {seg.key} at {address}: got {len(chunk)} bytes, expected {length}"
+                )
+            data[address : address + length] = chunk
+            if progress is not None:
+                done += 1
+                progress(done, total)
     return ProgrammingImage(
         data=bytes(data),
         read_at=read_at,
