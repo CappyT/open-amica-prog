@@ -49,3 +49,9 @@ def make_client(panel):
         return AmicaClient(panel.host, panel.port, **options)
 
     return factory
+
+
+@pytest.fixture
+def fast_client() -> ClientOptions:
+    """Client options with short timings, for code that builds its own AmicaClient."""
+    return dict(FAST_CLIENT)
