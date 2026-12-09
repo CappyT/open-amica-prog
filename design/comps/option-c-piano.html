@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>open-amica-prog, opzione C: Piano di modifica</title>
+<style>
+@font-face{font-family:"Atkinson Hyperlegible Next";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/atkinson-hyperlegible-next-latin.woff2") format("woff2")}@font-face{font-family:"Atkinson Hyperlegible Mono";font-style:normal;font-weight:400 600;font-display:swap;src:url("fonts/atkinson-hyperlegible-mono-latin.woff2") format("woff2")}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;background:var(--ground);color:var(--ink);font-family:var(--font);font-size:.9375rem;line-height:1.45;font-variant-numeric:tabular-nums;scrollbar-color:var(--line-strong) transparent;accent-color:var(--action)}
+h1,h2,h3,p,ul,ol,dl,dd,dt,figure{margin:0;padding:0;font-size:inherit;font-weight:inherit}
+ul,ol{list-style:none}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit;margin:0}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font-weight:600}
+::selection{background:var(--select);color:var(--select-ink)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ico{width:1.125rem;height:1.125rem;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mono{font-family:var(--mono);font-size:.92em;letter-spacing:0}
+.screen{display:none}
+.screen:target,.screen:has(:target){display:block}
+body:not(:has(.screen:target,.screen :target)) #panoramica{display:block}
+:root:has(#unlock:checked) .when-locked{display:none!important}
+:root:not(:has(#unlock:checked)) .when-unlocked{display:none!important}
+:root:has(#unlock:focus-visible) label[for=unlock],:root:has(#flip:focus-visible) label[for=flip]{outline:2px solid var(--focus);outline-offset:2px}
+label[for=unlock],label[for=flip]{cursor:pointer}
+@media (prefers-reduced-motion:no-preference){a,button,label,input,select,.sw{transition:background-color .16s ease-out,border-color .16s ease-out,color .16s ease-out}}
+
+/* Option C. World: change notation. Every state of the panel is a point on a timeline, every write is a reviewed set of minus and plus lines. */
+:root{--font:"Atkinson Hyperlegible Next",system-ui,sans-serif;--mono:"Atkinson Hyperlegible Mono",ui-monospace,monospace;--r:8px;
+--ground:#F3F2F7;--surface:#FFFFFF;--side:#E8E6F2;--line:#D6D3E3;--line-strong:#A39FBB;--ink:#191727;--ink-2:#55516B;
+--accent:#3F35C4;--accent-ink:#FFFFFF;--accent-hover:#3229A6;--accent-tint:#E7E5FA;--action:#3F35C4;
+--add:#17663A;--add-tint:#DCF1E2;--del:#A1251E;--del-tint:#FBE3E0;--mod:#7C4700;--mod-tint:#FFEDC2;--mod-solid:#E8A019;
+--focus:#3F35C4;--select:#3F35C4;--select-ink:#FFFFFF}
+:root{color-scheme:light;}
+@media (prefers-color-scheme:dark){:root:not(:has(#flip:checked)){color-scheme:dark;--ground:#0E0D14;--surface:#16151E;--side:#121019;--line:#2A2838;--line-strong:#4B4860;--ink:#EAE8F3;--ink-2:#A29FB6;--accent:#A9A4FF;--accent-ink:#100E33;--accent-hover:#C0BCFF;--accent-tint:#221F40;--add:#7AD79A;--add-tint:#11301C;--del:#F48D85;--del-tint:#3A1614;--mod:#F3C25A;--mod-tint:#332709;--mod-solid:#E8A019;--focus:#A9A4FF;--select:#A9A4FF;--select-ink:#100E33}}
+@media (prefers-color-scheme:light){:root:has(#flip:checked){color-scheme:dark;--ground:#0E0D14;--surface:#16151E;--side:#121019;--line:#2A2838;--line-strong:#4B4860;--ink:#EAE8F3;--ink-2:#A29FB6;--accent:#A9A4FF;--accent-ink:#100E33;--accent-hover:#C0BCFF;--accent-tint:#221F40;--add:#7AD79A;--add-tint:#11301C;--del:#F48D85;--del-tint:#3A1614;--mod:#F3C25A;--mod-tint:#332709;--mod-solid:#E8A019;--focus:#A9A4FF;--select:#A9A4FF;--select-ink:#100E33}}
+
+:root{--action:var(--accent)}
+html{scroll-padding-top:4.75rem}
+body{display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding:.5rem 1rem;background:var(--surface);border-bottom:1px solid var(--line)}
+:root:has(#unlock:checked) .top{box-shadow:inset 0 -3px 0 var(--mod-solid)}
+.brand{font-weight:700;font-size:1.0625rem;white-space:nowrap}
+.tabs{display:flex;gap:.125rem}
+.tabs a,.tabs .inert{display:flex;align-items:center;min-height:2.25rem;padding:0 .75rem;border-radius:var(--r);font-weight:600;color:var(--ink-2);white-space:nowrap}
+.tabs a{color:var(--ink)}
+.tabs a:hover{background:var(--ground)}
+.tabs .t-phone{display:none}
+.find{position:relative;flex:1 1 12rem;max-width:24rem}
+.find .ico{position:absolute;left:.625rem;top:50%;translate:0 -50%;color:var(--ink-2)}
+input[type=text],input[type=search],input[type=number],select{min-height:2.25rem;padding:.125rem .625rem;border:1px solid var(--line-strong);border-radius:var(--r);background:var(--surface);width:100%}
+.find input{padding-left:2.125rem;background:var(--ground)}
+input::placeholder{color:var(--ink-2);opacity:1}
+.state{margin-left:auto;display:flex;align-items:center;gap:.5rem}
+.chip{display:inline-flex;align-items:center;gap:.375rem;min-height:2.25rem;padding:0 .625rem;border:1px solid var(--line);border-radius:var(--r);font-weight:600;font-size:.875rem;white-space:nowrap;color:var(--ink-2)}
+.chip.unl{background:var(--mod-solid);border-color:var(--mod-solid);color:#1D1300}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.5rem;padding:.25rem .875rem;border:1px solid var(--line-strong);border-radius:var(--r);background:var(--surface);color:var(--ink);font-weight:600;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{background:var(--accent-hover)}
+.btn.apply{background:var(--mod-solid);border-color:var(--mod-solid);color:#1D1300}
+.btn[disabled]{background:var(--ground);border-color:var(--line);color:var(--ink-2);cursor:not-allowed}
+.btn.sm{min-height:2rem;padding:0 .625rem;font-size:.875rem}
+.frame{flex:1;display:grid;grid-template-columns:19.5rem minmax(0,1fr)}
+@media (max-width:80rem){.frame{grid-template-columns:17rem minmax(0,1fr)}}
+/* timeline */
+.tl{background:var(--side);border-right:1px solid var(--line);padding:1rem .75rem 2rem}
+.tl-in{position:sticky;top:4.25rem}
+.tlh{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:0 .25rem .75rem}
+.tlh h2{font-size:1rem;font-weight:700}
+.tl ol{position:relative}
+.tl ol::before{content:"";position:absolute;left:.9375rem;top:1.25rem;bottom:1.25rem;width:2px;background:var(--line-strong)}
+.tl li{position:relative}
+.tl li::before{content:"";position:absolute;left:.5rem;top:1rem;width:.875rem;height:.875rem;border-radius:50%;background:var(--side);border:2px solid var(--line-strong);z-index:1}
+.tl li.now::before{background:var(--accent);border-color:var(--accent)}
+.tl li.pend::before{border:2px dashed var(--mod);background:var(--mod-tint)}
+.tl li>a,.tl li>.inert{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.0625rem .5rem;padding:.625rem .625rem .625rem 2rem;border-radius:var(--r)}
+.tl li>a:hover{background:color-mix(in oklab,var(--surface) 60%,transparent)}
+.tw{font-weight:700}
+.ti{color:var(--ink-2);align-self:center}
+.tk,.tv{grid-column:1/3;font-size:.875rem;color:var(--ink-2)}
+.tv{display:flex;align-items:center;gap:.3125rem}
+.tv.ok{color:var(--add);font-weight:600}
+.tv.mod{color:var(--mod);font-weight:600}
+.tv .ico{width:1rem;height:1rem}
+main{padding:1.5rem 1.75rem 2rem;container-type:inline-size;min-width:0;display:flex;flex-direction:column}
+.wrap{max-width:66rem;flex:1}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.75rem 1.5rem;margin-bottom:1.125rem}
+h1{font-size:1.5rem;font-weight:700;line-height:1.2}
+.head p{color:var(--ink-2);margin-top:.125rem;max-width:64ch}
+main h2{font-size:1.0625rem;font-weight:700;margin:1.75rem 0 .5rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.dim{color:var(--ink-2)}
+.okv{display:inline-flex;align-items:center;gap:.3125rem;color:var(--add);font-weight:700}
+.modtag{display:inline-flex;align-items:center;height:1.5rem;padding:0 .5rem;border-radius:999px;background:var(--mod-tint);color:var(--mod);font-size:.8125rem;font-weight:700;white-space:nowrap}
+/* facts */
+.facts li{display:grid;grid-template-columns:9rem minmax(0,1fr) auto;gap:.125rem 1rem;align-items:center;padding:.6875rem 1rem;border-top:1px solid var(--line)}
+.facts li:first-child{border-top:0}
+.facts .k{color:var(--ink-2);font-weight:600}
+.facts .v{display:flex;flex-wrap:wrap;align-items:center;gap:.125rem .75rem}
+.facts .v b{display:inline-flex;align-items:center;gap:.375rem;font-weight:700}
+.facts .v .warnv{color:var(--mod)}
+.facts .v span{color:var(--ink-2);font-size:.875rem}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0 1.5rem;align-items:start}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);padding:.125rem 1rem}
+.kv dt,.kv dd{padding:.5rem 0;border-top:1px solid var(--line);min-height:2.75rem;display:flex;align-items:center}
+.kv dt{color:var(--ink-2);padding-right:1.25rem}
+.kv dt:first-of-type,.kv dd:first-of-type{border-top:0}
+.kv dd{font-family:var(--mono);justify-content:space-between;gap:.5rem}
+.secs li{display:grid;grid-template-columns:2rem minmax(0,1fr) minmax(0,1.1fr) auto;gap:.5rem;align-items:center;min-height:2.5rem;padding:.25rem 1rem;border-top:1px solid var(--line)}
+.secs li:first-child{border-top:0}
+.sn{color:var(--ink-2)}
+.snm{font-weight:600}
+.snm a{text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}
+.sc{color:var(--ink-2);font-size:.875rem}
+/* diff notation */
+.ln{display:flex;gap:.625rem;padding:.25rem .75rem;font-family:var(--mono);font-size:.9375rem}
+.ln.del{background:var(--del-tint);color:var(--del)}
+.ln.add{background:var(--add-tint);color:var(--add);font-weight:600}
+.sg{width:1ch;flex:none;font-weight:600;user-select:none}
+.hunk{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden;margin-top:.75rem}
+.hunk:first-child{margin-top:0}
+.hunk h3{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem;padding:.5rem .75rem;background:var(--ground);border-bottom:1px solid var(--line);font-size:.875rem;color:var(--ink-2)}
+.hunk h3 .ico{width:.875rem;height:.875rem}
+.hunk h3 b{color:var(--ink);font-weight:700}
+.hunk .par{padding:.5rem .75rem .3125rem;font-weight:600}
+.hunk.risky{border-color:var(--mod-solid)}
+.hwarn{display:flex;align-items:flex-start;gap:.5rem;padding:.5rem .75rem;background:var(--mod-solid);color:#1D1300;font-weight:700}
+.hwarn .ico{margin-top:.125rem}
+/* zones */
+.split{display:grid;grid-template-columns:minmax(0,1fr) 21rem;gap:1.5rem;align-items:start}
+.ztools{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.75rem}
+.ztools select{width:auto;font-weight:600}
+.ztools .find{max-width:none}
+.ztools .find input{background:var(--surface)}
+.zl li{border-top:1px solid var(--line)}
+.zl li:first-child{border-top:0}
+.zl li>a,.zl li.unused{display:grid;grid-template-columns:2.25rem minmax(0,1.4fr) minmax(0,.9fr) minmax(0,1.1fr) 7rem 5rem;gap:.125rem .75rem;align-items:center;min-height:2.5rem;padding:.3125rem .875rem}
+.za,.zs{white-space:nowrap}
+.zl li>a:hover{background:var(--ground)}
+.zl li[aria-current]>a{box-shadow:inset 0 0 0 2px var(--accent);border-radius:var(--r)}
+.zn{color:var(--ink-2);white-space:nowrap}
+.zd{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zr,.zt{white-space:nowrap}
+.zr{color:var(--ink-2)}
+.lab{color:var(--ink-2);font-size:.8125rem}
+.zl .unused{color:var(--ink-2)}
+.zl .unused .zd{grid-column:2/-1;font-weight:400}
+.inl{grid-column:2/-1;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .5rem;margin:.125rem 0 .25rem}
+.inl .par{font-size:.875rem;color:var(--ink-2)}
+.inl .ln{padding:.0625rem .5rem;border-radius:4px;font-size:.875rem}
+.detail{position:sticky;top:4.25rem}
+.dhead{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.75rem .875rem;border-bottom:1px solid var(--line)}
+.dhead h2{margin:0}
+.backlink{display:none}
+.fg{padding:.625rem .875rem;border-top:1px solid var(--line)}
+.fg:first-of-type{border-top:0}
+.fg h3{font-size:.8125rem;font-weight:700;color:var(--ink-2);margin-bottom:.25rem}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 9.5rem;align-items:center;gap:.25rem .75rem;min-height:2.625rem}
+.fl{font-size:.9375rem}
+.fc{display:grid;gap:.1875rem}
+.hint{font-size:.75rem;color:var(--ink-2)}
+input.short{width:5rem}
+.yn{display:inline-flex;align-items:center;gap:.5rem;min-height:2rem}
+input[type=checkbox]{width:1.125rem;height:1.125rem}
+.f.chg{grid-template-columns:1fr;padding:.375rem 0 .5rem}
+.f.chg .fl{font-weight:700}
+.apick{display:grid;grid-template-columns:1fr 1fr;gap:.125rem .5rem;margin-bottom:.25rem}
+.apick label{display:flex;align-items:center;gap:.5rem;min-height:2rem}
+.apick label:has(:disabled){color:var(--ink-2)}
+.f.chg .ln{border-radius:4px}
+.dfoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;padding:.75rem .875rem;border-top:1px solid var(--line)}
+/* snapshot and operation */
+.meta{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;padding:.75rem 1rem}
+.meta div{display:grid}
+.meta dt{font-size:.8125rem;color:var(--ink-2)}
+.meta dd{font-weight:600}
+.op{display:grid;gap:.5rem;padding:.75rem 1rem;margin-bottom:1rem;background:var(--mod-tint);border:1px solid var(--mod-solid);border-radius:var(--r)}
+.op-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
+.op-head strong{display:flex;align-items:center;gap:.5rem;color:var(--mod)}
+.track{display:flex;flex-wrap:wrap;gap:.25rem 0;font-size:.875rem;font-weight:600;color:var(--ink-2)}
+.track li{display:flex;align-items:center;gap:.375rem}
+.track li::before{content:"";width:.625rem;height:.625rem;border-radius:50%;border:2px solid var(--line-strong)}
+.track li+li{margin-left:1.25rem}
+.track .now{color:var(--ink)}
+.track .now::before{background:var(--mod-solid);border-color:var(--mod-solid)}
+.legend{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin:.5rem 0 .75rem;font-size:.875rem;color:var(--ink-2)}
+.legend .ln{padding:0 .5rem;border-radius:4px;font-size:.875rem}
+/* review */
+.review{display:grid;grid-template-columns:minmax(0,1fr) 20.5rem;gap:1.5rem;align-items:start}
+.plan{position:sticky;top:4.25rem;padding:1rem;display:grid;gap:.875rem}
+.plan h2{margin:0}
+.steps{counter-reset:s;display:grid;gap:.625rem}
+.steps li{counter-increment:s;display:grid;grid-template-columns:1.5rem minmax(0,1fr);gap:0 .625rem}
+.steps li::before{content:counter(s);grid-row:1/3;display:grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--ground);border:1px solid var(--line-strong);font-size:.8125rem;font-weight:700}
+.steps b{font-weight:600}
+.steps span{grid-column:2;font-size:.875rem;color:var(--ink-2)}
+.ack{display:flex;align-items:flex-start;gap:.625rem;padding-top:.875rem;border-top:1px solid var(--line);font-weight:600}
+.lockrow{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-weight:600}
+.lockrow>span{display:flex;align-items:center;gap:.5rem}
+.lockrow .when-unlocked{color:var(--mod)}
+.plan .btn{width:100%}
+.lockrow .btn{width:auto}
+.tray{position:sticky;bottom:1rem;align-self:flex-start;display:flex;align-items:center;gap:1rem;margin-top:1.5rem;padding:.5rem .5rem .5rem .875rem;background:var(--ink);color:var(--ground);border-radius:var(--r);box-shadow:0 8px 20px -8px rgb(0 0 0/.4)}
+.tray>span{display:flex;align-items:center;gap:.5rem}
+.tray b{font-weight:700}
+.tray .btn{background:var(--mod-solid);border-color:var(--mod-solid);color:#1D1300}
+body:has(#scrittura:target) .tray{display:none}
+.compnote{margin-top:2rem;font-size:.8125rem;color:var(--ink-2);max-width:72ch}
+body:not(:has(.screen:target,.screen :target)) [data-nav=panoramica],body:has(#panoramica:target) [data-nav=panoramica],body:has(#zone:target,#zona-10:target) [data-nav=zone],body:has(#backup:target) .tabs [data-nav=backup]{background:var(--accent-tint);color:var(--accent)}
+body:has(#backup:target) .tl [data-nav=backup],body:has(#scrittura:target) .tl [data-nav=scrittura],body:not(:has(.screen:target,.screen :target)) .tl [data-nav=now],body:has(#panoramica:target,#zone:target,#zona-10:target) .tl [data-nav=now]{background:var(--surface);box-shadow:inset 0 0 0 2px var(--accent)}
+@container (min-width:34rem) and (max-width:54rem){.zr{display:none}.zl li>a,.zl li.unused{grid-template-columns:2.25rem minmax(0,1fr) auto 4.5rem;padding-block:.4375rem}.zl .zn{grid-row:1/3;align-self:start}.zl .zt{grid-column:2;grid-row:2;color:var(--ink-2);font-size:.875rem}.zl .za{grid-column:3;grid-row:1/3}.zl .zs{grid-column:4;grid-row:1/3}.zl .inl{grid-column:2/-1;grid-row:3}}
+@container (max-width:54rem){.cols,.review{grid-template-columns:1fr}.plan{position:static}}
+@media (max-width:56rem){
+html{scroll-padding-top:0}
+.top{position:static;padding:.5rem .75rem;gap:.375rem .5rem}
+.state>label[for=unlock]{display:none}
+.find,.chip.sess span,.flipper{display:none}
+.tabs{order:5;flex-basis:100%;overflow-x:auto}
+.tabs a,.tabs .inert{min-height:2.75rem}
+.tabs .t-phone{display:flex}
+.tabs .inert{display:none}
+.chip,.state .btn{min-height:2.5rem}
+.frame{display:block}
+.tl{display:none;border-right:0;border-bottom:1px solid var(--line);padding:.75rem .75rem 1rem}
+body:has(#backup:target) .tl{display:block}
+.tl-in{position:static}
+.detail,.plan{top:auto}
+main{padding:1rem .75rem 6rem}
+h1{font-size:1.3125rem}
+.btn,.btn.sm{min-height:2.75rem}
+.facts li{grid-template-columns:minmax(0,1fr) auto}
+.facts .k{grid-column:1/3;font-size:.8125rem}
+.secs li{grid-template-columns:2rem minmax(0,1fr) auto;padding-block:.5rem}
+.secs .sc{grid-column:2;grid-row:2}
+.secs .ss{grid-column:3;grid-row:1/3}
+.split{display:block}
+.detail{position:static}
+#zone:not(:has(#zona-10:target)) .detail{display:none}
+#zone:has(#zona-10:target) :is(.zlist,.head,.ztools){display:none}
+.backlink{display:inline-flex}
+.zl li>a,.zl li.unused{grid-template-columns:2.25rem minmax(0,1fr) auto;padding:.5625rem .75rem}
+.zn{grid-row:1/4;align-self:start}
+.zd{grid-column:2/4}
+.zt{grid-column:2/4;color:var(--ink-2);font-size:.875rem}
+.zr{display:none}
+.za{grid-column:2}.zs{grid-column:3}
+.inl{grid-column:2/4}
+.f{grid-template-columns:minmax(0,1fr) 9.5rem;min-height:3rem}
+.fc input,.fc select{min-height:2.625rem}
+.tray{position:fixed;inset:auto .75rem .75rem .75rem;justify-content:space-between;margin:0}
+}
+</style>
+</head>
+<body>
+<input type="checkbox" id="unlock" class="sr" aria-label="Scrittura sbloccata">
+<input type="checkbox" id="flip" class="sr" aria-label="Inverti il tema">
+<header class="top">
+  <div class="brand">open-amica-prog</div>
+  <nav class="tabs" aria-label="Viste">
+    <a href="#panoramica" data-nav="panoramica">Stato</a>
+    <a href="#zone" data-nav="zone">Programmazione</a>
+    <a href="#backup" data-nav="backup" class="t-phone">Cronologia</a>
+    <span class="inert">Eventi</span>
+    <span class="inert">Test</span>
+  </nav>
+  <label class="find"><span class="sr">Cerca</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg><input type="search" placeholder="Cerca un parametro, una zona, un codice"></label>
+  <div class="state">
+    <span class="chip sess"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg> <span>Sessione</span> chiusa</span>
+    <span class="chip when-locked"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Bloccata</span>
+    <span class="chip unl when-unlocked"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg> Sbloccata, 9:41</span>
+    <label for="unlock" class="btn sm"><span class="when-locked">Sblocca</span><span class="when-unlocked">Blocca</span></label>
+    <label for="flip" class="btn sm flipper" title="Inverti tema"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2"/><path d="M12 19v2"/><path d="M3 12h2"/><path d="M19 12h2"/><path d="M5.6 5.6l1.4 1.4"/><path d="M17 17l1.4 1.4"/><path d="M5.6 18.4L7 17"/><path d="M17 7l1.4-1.4"/></svg><span class="sr">Inverti tema</span></label>
+  </div>
+</header>
+<div class="frame">
+  <aside class="tl" aria-label="Cronologia">
+    <div class="tl-in">
+      <div class="tlh"><h2>Cronologia</h2><button class="btn sm primary"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg> Leggi ora</button></div>
+      <ol>
+        <li class="pend"><a href="#scrittura" data-nav="scrittura"><span class="tw">Modifiche non scritte</span><span></span><span class="tk">4 parametri in 3 sezioni</span><span class="tv mod">Non ancora sulla centrale</span></a></li>
+        <li class="now"><a href="#panoramica" data-nav="now"><span class="tw">Centrale, adesso</span><span></span><span class="tk">Verificata oggi alle 10:42</span><span class="tv ok"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Uguale a a41f09c</span></a></li>
+        <li class="snap"><span class="inert"><span class="tw">Oggi, 10:42</span><span class="mono ti">a41f09c</span><span class="tk">Controllo di dicembre</span><span class="tv ok"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Uguale alla centrale</span></span></li>
+<li class="snap"><span class="inert"><span class="tw">2 nov 2026, 18:04</span><span class="mono ti">19b03aa</span><span class="tk">Automatico, prima della scrittura</span><span class="tv">3 parametri diversi</span></span></li>
+<li class="snap"><a href="#backup" data-nav="backup"><span class="tw">2 nov 2026, 17:51</span><span class="mono ti">e80c4f6</span><span class="tk">Dopo cambio sensore garage</span><span class="tv">3 parametri diversi</span></a></li>
+<li class="snap"><span class="inert"><span class="tw">14 giu 2026, 09:20</span><span class="mono ti">03d9a17</span><span class="tk">Primo backup</span><span class="tv">7 parametri diversi</span></span></li>
+      </ol>
+    </div>
+  </aside>
+
+  <main>
+  <div class="wrap">
+  <section class="screen" id="panoramica">
+    <div class="head">
+      <div><h1>Stato della centrale</h1><p>Amica 64 GSM su 192.0.2.40. Quello che vedi è l'ultima lettura, non una sessione aperta.</p></div>
+      <button class="btn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13"/><path d="M14 5l3 3-3 3"/><path d="M20 16H7"/><path d="M10 13l-3 3 3 3"/></svg> Verifica con la centrale</button>
+    </div>
+    <ul class="panel facts">
+      <li><span class="k">Sessione</span><span class="v"><b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg> Chiusa</b><span>La centrale è libera. Ultima sessione oggi alle 10:42, 38 s.</span></span><button class="btn sm">Prova connessione</button></li>
+      <li><span class="k">Scrittura</span><span class="v"><b class="when-locked"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Bloccata</b><b class="when-unlocked warnv"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg> Sbloccata</b><span class="when-locked">Nessuna scrittura può partire.</span><span class="when-unlocked">Si blocca da sola alle 10:54.</span></span><label for="unlock" class="btn sm"><span class="when-locked">Sblocca</span><span class="when-unlocked">Blocca</span></label></li>
+      <li><span class="k">Allineamento</span><span class="v"><b class="okv"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Uguale al backup <span class="mono" style="color:inherit">a41f09c</span></b><span>12 sezioni su 12, verificate oggi alle 10:42.</span></span><span></span></li>
+      <li><span class="k">Orologio</span><span class="v"><b class="warnv"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg> Avanti di 2 min 14 s</b><span>Rispetto a Home Assistant.</span></span><button class="btn sm">Sincronizza</button></li>
+    </ul>
+    <div class="cols">
+      <div>
+        <h2>Connessione</h2>
+        <dl class="panel kv">
+          <dt>Indirizzo IP</dt><dd>192.0.2.40</dd>
+          <dt>Porta</dt><dd>5000</dd>
+          <dt>Codice tecnico</dt><dd>Impostato <button class="btn sm">Cambia</button></dd>
+          <dt>Codice accesso remoto</dt><dd>Impostato <button class="btn sm">Cambia</button></dd>
+          <dt>Modulo</dt><dd>AmicaWEB PLUS</dd>
+        </dl>
+      </div>
+      <div>
+        <h2>Sezioni</h2>
+        <ul class="panel secs">
+          <li><span class="sn mono">01</span><span class="snm"><a href="#zone">Zone</a></span><span class="sc">16 di 64 zone</span><span class="ss"><span class="modtag">2 modifiche</span></span></li>
+<li><span class="sn mono">02</span><span class="snm">Allarmi speciali</span><span class="sc">9 allarmi</span><span class="ss"></span></li>
+<li><span class="sn mono">03</span><span class="snm">Comunicatore telefonico</span><span class="sc">3 di 16 numeri</span><span class="ss"></span></li>
+<li><span class="sn mono">04</span><span class="snm">Messaggi SMS</span><span class="sc">8 messaggi</span><span class="ss"></span></li>
+<li><span class="sn mono">05</span><span class="snm">Trasmissione digitale</span><span class="sc">Non attiva</span><span class="ss"></span></li>
+<li><span class="sn mono">06</span><span class="snm">Funzioni generali</span><span class="sc">20 parametri</span><span class="ss"><span class="modtag">1 modifica</span></span></li>
+<li><span class="sn mono">07</span><span class="snm">Codici</span><span class="sc">5 codici utente</span><span class="ss"><span class="modtag">1 modifica</span></span></li>
+<li><span class="sn mono">08</span><span class="snm">Uscite</span><span class="sc">4 di 76 uscite</span><span class="ss"></span></li>
+<li><span class="sn mono">09</span><span class="snm">Moduli su bus</span><span class="sc">2 tastiere, 1 sirena, 1 inseritore</span><span class="ss"></span></li>
+<li><span class="sn mono">10</span><span class="snm">Programmatore orario</span><span class="sc">1 di 8 programmi</span><span class="ss"></span></li>
+<li><span class="sn mono">11</span><span class="snm">Scenari</span><span class="sc">3 di 10 scenari</span><span class="ss"></span></li>
+<li><span class="sn mono">12</span><span class="snm">Ambienti</span><span class="sc">4 di 8 ambienti</span><span class="ss"></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="zone">
+    <div class="head">
+      <div><h1>Zone</h1><p>16 zone usate su 64. Le righe con il segno meno e più hanno modifiche non scritte.</p></div>
+    </div>
+    <div class="ztools">
+      <select aria-label="Sezione"><option selected>1. Zone</option><option>2. Allarmi speciali</option><option>3. Comunicatore telefonico</option><option>4. Messaggi SMS</option><option>5. Trasmissione digitale</option><option>6. Funzioni generali</option><option>7. Codici</option><option>8. Uscite</option><option>9. Moduli su bus</option><option>10. Programmatore orario</option><option>11. Scenari</option><option>12. Ambienti</option></select>
+      <label class="find"><span class="sr">Cerca zona</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg><input type="search" placeholder="Cerca per numero o descrizione"></label>
+    </div>
+    <div class="split">
+      <ul class="panel zl zlist">
+        <li><a href="#zona-10"><span class="zn mono">01</span><span class="zd">Porta ingresso</span><span class="zt">Ritardata</span><span class="zr">Bilanciata</span><span class="za"><span class="lab">Aree</span> 1</span><span class="zs"><span class="lab">Sirene</span> Sì</span></a></li>
+<li><a href="#zona-10"><span class="zn mono">02</span><span class="zd">Finestra cucina</span><span class="zt">Istantanea</span><span class="zr">Bilanciata</span><span class="za"><span class="lab">Aree</span> 1</span><span class="zs"><span class="lab">Sirene</span> Sì</span></a></li>
+<li><a href="#zona-10"><span class="zn mono">03</span><span class="zd">Finestra soggiorno</span><span class="zt">Istantanea</span><span class="zr">Bilanciata</span><span class="za"><span class="lab">Aree</span> 1</span><span class="zs"><span class="lab">Sirene</span> Sì</span></a></li>
+<li><a href="#zona-10"><span class="zn mono">04</span><span class="zd">Portafinestra sala</span><span class="zt">Istantanea</span><span class="zr">Bilanciata</span><span class="za"><span class="lab">Aree</span> 1</span><span class="zs"><span class="lab">Sirene</span> Sì</span></a></li>
+<li><a href="#zona-10"><span class="zn mono">05</span><span class="zd">Finestra camera</span><span class="zt">Istantanea</span><span class="zr">Bilanciata</span><span class="za"><span class="lab">Aree</span> 1, 3</span><span class="zs"><span class="lab">Sirene</span> Sì</span></a></li>
+<li><a href="#zona-10"><span class="zn mono">06</span><span class="zd">Finestra bagno</span><span class="zt">Istantanea</span><span class="zr">Bilanciata</span><span class="za"><span class="lab">Aree</span> 1, 3</span><span class="zs"><span class="lab">Sirene</span> Sì</span></a></li>
+<li><a href="#zona-10"><span class="zn mono">07</span><span class="zd">IR ingresso</span><span class="zt">A seguire</span><span class="zr">Dopp. bilanciata</span><span class="za"><span class="lab">Aree</span> 2</span><span class="zs"><span class="lab">Sirene</span> Sì</span></a></li>
+<li><a href="#zona-10"><span class="zn mono">08</span><span class="zd">IR soggiorno</span><span class="zt">Istantanea</span><span class="zr">Dopp. bilanciata</span><span class="za"><span class="lab">Aree</span> 2</span><span class="zs"><span class="lab">Sirene</span> Sì</span></a></li>
+<li><a href="#zona-10"><span class="zn mono">09</span><span class="zd">IR corridoio</span><span class="zt">Istantanea</span><span class="zr">Dopp. bilanciata</span><span class="za"><span class="lab">Aree</span> 2</span><span class="zs"><span class="lab">Sirene</span> Sì</span></a></li>
+<li class="mod" aria-current="true"><a href="#zona-10"><span class="zn mono">10</span><span class="zd">IR camera</span><span class="zt">Istantanea</span><span class="zr">Dopp. bilanciata</span><span class="za"><span class="lab">Aree</span> 2</span><span class="zs"><span class="lab">Sirene</span> Sì</span><div class="inl"><span class="par">Aree di appartenenza</span><span class="ln del"><span class="sg">-</span>2</span><span class="ln add"><span class="sg">+</span>2, 3</span></div></a></li>
+<li class="mod"><a href="#zona-10"><span class="zn mono">11</span><span class="zd">Basculante garage</span><span class="zt">Ritardata</span><span class="zr">Bilanciata</span><span class="za"><span class="lab">Aree</span> 4</span><span class="zs"><span class="lab">Sirene</span> Sì</span><div class="inl"><span class="par">Attiva sirene</span><span class="ln del"><span class="sg">-</span>Sì</span><span class="ln add"><span class="sg">+</span>No</span></div></a></li>
+<li><a href="#zona-10"><span class="zn mono">12</span><span class="zd">IR garage</span><span class="zt">A seguire</span><span class="zr">Dopp. bilanciata</span><span class="za"><span class="lab">Aree</span> 4</span><span class="zs"><span class="lab">Sirene</span> Sì</span></a></li>
+<li><a href="#zona-10"><span class="zn mono">13</span><span class="zd">Tamper sirena est.</span><span class="zt">Manomissione</span><span class="zr">Norm. chiusa</span><span class="za"><span class="lab">Aree</span> 1, 2, 3, 4</span><span class="zs"><span class="lab">Sirene</span> Sì</span></a></li>
+<li><a href="#zona-10"><span class="zn mono">14</span><span class="zd">Fumo cucina</span><span class="zt">Incendio</span><span class="zr">Norm. aperta</span><span class="za"><span class="lab">Aree</span> 1, 2, 3, 4</span><span class="zs"><span class="lab">Sirene</span> Sì</span></a></li>
+<li><a href="#zona-10"><span class="zn mono">15</span><span class="zd">Pulsante rapina</span><span class="zt">Rapina</span><span class="zr">Norm. chiusa</span><span class="za"><span class="lab">Aree</span> 1, 2, 3, 4</span><span class="zs"><span class="lab">Sirene</span> No</span></a></li>
+<li><a href="#zona-10"><span class="zn mono">16</span><span class="zd">Contatto cantina</span><span class="zt">Istantanea</span><span class="zr">Norm. chiusa</span><span class="za"><span class="lab">Aree</span> 4</span><span class="zs"><span class="lab">Sirene</span> Sì</span></a></li>
+<li class="unused"><span class="zn mono">17-64</span><span class="zd">Non utilizzate, 48 zone</span></li>
+      </ul>
+      <aside class="panel detail" id="zona-10" aria-label="Zona 10">
+        <div class="dhead">
+          <a class="btn sm backlink" href="#zone"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg> Zone</a>
+          <h2><span class="mono dim">10</span> IR camera</h2>
+          <span class="modtag">1 modifica</span>
+        </div>
+        <section class="fg"><h3>Identità</h3><div class="f"><label class="fl" for="f-descrizione-zona">Descrizione zona</label><div class="fc"><input id="f-descrizione-zona" type="text" class="mono" value="IR camera" maxlength="16"><span class="hint">9 di 16</span></div></div><div class="f"><label class="fl" for="f-zona-software">Zona software</label><div class="fc"><input id="f-zona-software" type="number" class="mono short" value="10"></div></div></section>
+<section class="fg"><h3>Linea</h3><div class="f"><label class="fl" for="f-tipo-zona">Tipo zona</label><div class="fc"><select id="f-tipo-zona"><option>Istantanea</option></select></div></div><div class="f"><label class="fl" for="f-terminazione">Terminazione</label><div class="fc"><select id="f-terminazione"><option>Dopp. bilanciata</option></select></div></div><div class="f"><label class="fl" for="f-numero-impulsi">Numero impulsi</label><div class="fc"><input id="f-numero-impulsi" type="number" class="mono short" value="1"></div></div></section>
+<section class="fg"><h3>Aree</h3><div class="f chg"><span class="fl">Aree di appartenenza</span><div class="fc"><span class="apick"><label><input type="checkbox"><span>1 Perimetro</span></label><label><input type="checkbox" checked><span>2 Interno</span></label><label><input type="checkbox" checked><span>3 Notte</span></label><label><input type="checkbox"><span>4 Garage</span></label><label><input type="checkbox" disabled><span>5</span></label><label><input type="checkbox" disabled><span>6</span></label><label><input type="checkbox" disabled><span>7</span></label><label><input type="checkbox" disabled><span>8</span></label></span><span class="ln del"><span class="sg">-</span>2</span><span class="ln add"><span class="sg">+</span>2, 3</span></div></div><div class="f"><span class="fl">Aree comuni</span><div class="fc"><label class="yn"><input id="f-aree-comuni" type="checkbox"><span class="mono">No</span></label></div></div></section>
+<section class="fg"><h3>Allarme</h3><div class="f"><span class="fl">Attiva sirene</span><div class="fc"><label class="yn"><input id="f-attiva-sirene" type="checkbox" checked><span class="mono">Sì</span></label></div></div><div class="f"><span class="fl">Escludibile</span><div class="fc"><label class="yn"><input id="f-escludibile" type="checkbox" checked><span class="mono">Sì</span></label></div></div><div class="f"><label class="fl" for="f-n-allarmi-per-autoesclusione">n° allarmi per autoesclusione</label><div class="fc"><input id="f-n-allarmi-per-autoesclusione" type="number" class="mono short" value="3"></div></div><div class="f"><span class="fl">Ins. forzato</span><div class="fc"><label class="yn"><input id="f-ins-forzato" type="checkbox"><span class="mono">No</span></label></div></div><div class="f"><span class="fl">Attiva bip</span><div class="fc"><label class="yn"><input id="f-attiva-bip" type="checkbox"><span class="mono">No</span></label></div></div></section>
+<section class="fg"><h3>Notifiche</h3><div class="f"><label class="fl" for="f-evento-fonia">Evento fonia</label><div class="fc"><input id="f-evento-fonia" type="number" class="mono short" value="2"></div></div><div class="f"><label class="fl" for="f-evento-sms">Evento SMS</label><div class="fc"><input id="f-evento-sms" type="number" class="mono short" value="2"></div></div><div class="f"><span class="fl">Invio SMS Ins./Dis.</span><div class="fc"><label class="yn"><input id="f-invio-sms-ins-dis" type="checkbox"><span class="mono">No</span></label></div></div></section>
+<section class="fg"><h3>Archivio e test</h3><div class="f"><span class="fl">Archivia ripristino</span><div class="fc"><label class="yn"><input id="f-archivia-ripristino" type="checkbox" checked><span class="mono">Sì</span></label></div></div><div class="f"><span class="fl">Archivia preallarme</span><div class="fc"><label class="yn"><input id="f-archivia-preallarme" type="checkbox"><span class="mono">No</span></label></div></div><div class="f"><span class="fl">Test</span><div class="fc"><label class="yn"><input id="f-test" type="checkbox"><span class="mono">No</span></label></div></div><div class="f"><span class="fl">Accecamento</span><div class="fc"><label class="yn"><input id="f-accecamento" type="checkbox"><span class="mono">No</span></label></div></div></section>
+        <div class="dfoot"><button class="btn sm">Annulla la modifica</button><a class="btn sm primary" href="#scrittura">Rivedi 4 modifiche</a></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="screen" id="backup">
+    <div class="head">
+      <div><h1>Backup <span class="mono">e80c4f6</span></h1><p>Un backup è un punto della cronologia. Ripristinarlo crea un piano di modifica: lo rivedi come ogni altra scrittura.</p></div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg> Scarica file</button><a class="btn primary" href="#scrittura"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 5v4h4"/><path d="M12 8v4l3 2"/></svg> Ripristina questo stato</a></div>
+    </div>
+    <div class="op" role="status">
+      <div class="op-head"><strong><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.5 6.5l11 11"/></svg> Centrale occupata. Lettura in attesa.</strong><button class="btn sm">Annulla</button></div>
+      <p>Un altro client tiene la sessione. La centrale ne accetta una sola. Nuovo tentativo tra 20 s, tentativo 2 di 5.</p>
+      <ol class="track"><li class="now">Connessione</li><li>Lettura di 12 sezioni</li><li>Salvataggio</li><li>Chiusura della sessione</li></ol>
+    </div>
+    <dl class="panel meta">
+      <div><dt>Letto il</dt><dd>2 nov 2026, 17:51</dd></div>
+      <div><dt>Tipo</dt><dd>Manuale</dd></div>
+      <div><dt>Sezioni</dt><dd>12 di 12</dd></div>
+      <div><dt>Nota</dt><dd>Dopo cambio sensore garage</dd></div>
+    </dl>
+    <h2>Differenze rispetto alla centrale</h2>
+    <p class="legend"><span>3 parametri in 2 sezioni, dall'ultima lettura di oggi alle 10:42.</span><span class="ln del"><span class="sg">-</span>sulla centrale</span><span class="ln add"><span class="sg">+</span>nel backup</span></p>
+    <article class="hunk"><h3><span>Zone</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><b>11, Basculante garage</b></h3><div class="par">Tipo zona</div><div class="ln del"><span class="sg" aria-hidden="true">-</span><span class="sr">Sulla centrale: </span>Ritardata</div><div class="ln add"><span class="sg" aria-hidden="true">+</span><span class="sr">Nel backup: </span>Istantanea</div><div class="par">Terminazione</div><div class="ln del"><span class="sg" aria-hidden="true">-</span><span class="sr">Sulla centrale: </span>Bilanciata</div><div class="ln add"><span class="sg" aria-hidden="true">+</span><span class="sr">Nel backup: </span>Norm. chiusa</div></article>
+<article class="hunk"><h3><span>Funzioni generali</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><b>Relè sirena</b></h3><div class="par">Durata sirena (min)</div><div class="ln del"><span class="sg" aria-hidden="true">-</span><span class="sr">Sulla centrale: </span>3</div><div class="ln add"><span class="sg" aria-hidden="true">+</span><span class="sr">Nel backup: </span>2</div></article>
+  </section>
+
+  <section class="screen" id="scrittura">
+    <div class="head">
+      <div><h1>Modifiche non scritte</h1><p>4 parametri in 3 sezioni. La centrale riceve solo le righe con il segno più.</p></div>
+    </div>
+    <div class="review">
+      <div>
+        <h2 class="sr">Differenze</h2>
+        <article class="hunk"><h3><span>Zone</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><b>10, IR camera</b></h3><div class="par">Aree di appartenenza</div><div class="ln del"><span class="sg" aria-hidden="true">-</span><span class="sr">Sulla centrale: </span>2</div><div class="ln add"><span class="sg" aria-hidden="true">+</span><span class="sr">Da scrivere: </span>2, 3</div></article>
+<article class="hunk risky"><h3><span>Zone</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><b>11, Basculante garage</b></h3><div class="par">Attiva sirene</div><div class="ln del"><span class="sg" aria-hidden="true">-</span><span class="sr">Sulla centrale: </span>Sì</div><div class="ln add"><span class="sg" aria-hidden="true">+</span><span class="sr">Da scrivere: </span>No</div><p class="hwarn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v5"/><path d="M12 17.6v.1"/></svg> <span>Con questo valore la zona 11 non attiva le sirene quando va in allarme.</span></p></article>
+<article class="hunk"><h3><span>Funzioni generali</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><b>Relè sirena</b></h3><div class="par">Durata sirena (min)</div><div class="ln del"><span class="sg" aria-hidden="true">-</span><span class="sr">Sulla centrale: </span>3</div><div class="ln add"><span class="sg" aria-hidden="true">+</span><span class="sr">Da scrivere: </span>5</div></article>
+<article class="hunk"><h3><span>Codici</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><b>Codice utente 04</b></h3><div class="par">Abilitato ad escludere zone</div><div class="ln del"><span class="sg" aria-hidden="true">-</span><span class="sr">Sulla centrale: </span>No</div><div class="ln add"><span class="sg" aria-hidden="true">+</span><span class="sr">Da scrivere: </span>Sì</div></article>
+      </div>
+      <aside class="panel plan" aria-label="Piano di scrittura">
+        <h2>Piano di scrittura</h2>
+        <ol class="steps">
+          <li><b>Backup della centrale</b><span>Automatico. L'app legge la centrale e salva un backup.</span></li>
+          <li><b>Scrittura di 4 parametri</b><span>In 3 sezioni: Zone, Funzioni generali, Codici.</span></li>
+          <li><b>Rilettura e confronto</b><span>Con una differenza, l'app propone il ripristino del backup.</span></li>
+          <li><b>Chiusura e blocco</b><span>La sessione si chiude e la scrittura si blocca.</span></li>
+        </ol>
+        <label class="ack"><input type="checkbox"> <span>Ho rivisto le 4 differenze e l'avviso sulle sirene</span></label>
+        <div class="lockrow">
+          <span class="when-locked"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Scrittura bloccata</span><span class="when-unlocked"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg> Sbloccata fino alle 10:54</span>
+          <label for="unlock" class="btn sm"><span class="when-locked">Sblocca</span><span class="when-unlocked">Blocca</span></label>
+        </div>
+        <button class="btn when-locked" disabled><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Applica 4 modifiche</button>
+        <button class="btn apply when-unlocked"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V9"/><path d="M7 13l5-5 5 5"/><path d="M5 4h14"/></svg> Applica 4 modifiche</button>
+        <button class="btn">Scarta tutto</button>
+      </aside>
+    </div>
+  </section>
+
+  <p class="compnote">Comp statico, opzione C. Dati sintetici: non descrivono un impianto reale. Le voci senza schermata sono inerti. L'interruttore di scrittura funziona. <label for="flip" style="text-decoration:underline">Inverti il tema</label>.</p>
+  </div>
+  <div class="tray" role="status"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V9"/><path d="M7 13l5-5 5 5"/><path d="M5 4h14"/></svg> <span><b>4 modifiche non scritte</b> in 3 sezioni</span></span><a class="btn sm" href="#scrittura">Rivedi</a></div>
+  </main>
+</div>
+</body>
+</html>
