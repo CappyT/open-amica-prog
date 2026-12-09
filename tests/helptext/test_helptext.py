@@ -20,3 +20,9 @@ def test_no_help_for_an_unknown_parameter(table):
     params = {p.key for p in table.params}
     extra = set(helptext.load(table.key)) - params
     assert not extra, f"{table.key}: help for unknown parameters {sorted(extra)}"
+
+
+@pytest.mark.parametrize("table", TABLES, ids=lambda t: t.key)
+def test_an_unverified_entry_has_a_question_for_the_installer(table):
+    for key, entry in helptext.load(table.key).items():
+        assert not entry.unverified or entry.question, f"{table.key}.{key}"

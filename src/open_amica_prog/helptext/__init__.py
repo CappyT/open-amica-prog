@@ -9,6 +9,7 @@ Each file holds one table per parameter key:
     it.wrong = "..."     # Se e sbagliato
     en.what = "..."      # the same four parts in English
     unverified = true    # the statement is not confirmed by the manual or the vendor code
+    question = "..."     # what to ask the installer when it stays unverified (English)
 """
 
 import tomllib
@@ -23,6 +24,7 @@ LANGUAGES = ("it", "en")
 class Help:
     text: dict[str, dict[str, str]]
     unverified: bool = False
+    question: str | None = None
 
 
 def load(table_key: str) -> dict[str, Help]:
@@ -38,5 +40,9 @@ def load(table_key: str) -> dict[str, Help]:
             unknown = set(parts) - set(PARTS)
             if unknown:
                 raise ValueError(f"{table_key}.{key}.{lang}: unknown parts {sorted(unknown)}")
-        entries[key] = Help(text=text, unverified=bool(raw.get("unverified", False)))
+        entries[key] = Help(
+            text=text,
+            unverified=bool(raw.get("unverified", False)),
+            question=raw.get("question"),
+        )
     return entries
