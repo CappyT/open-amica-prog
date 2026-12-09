@@ -18,7 +18,7 @@ import os
 import re
 import secrets
 import threading
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Collection, Iterator
 from contextlib import contextmanager, suppress
 from dataclasses import dataclass, replace
 from datetime import UTC, datetime
@@ -295,13 +295,18 @@ class SnapshotStore:
         image: ProgrammingImage,
         kind: SnapshotKind = SnapshotKind.MANUAL,
         note: str = "",
+        *,
+        keep: Collection[str] = (),
     ) -> Snapshot:
-        """Store a complete image. A partial image raises SnapshotIncompleteError."""
+        """Store a complete image. A partial image raises SnapshotIncompleteError.
+
+        An automatic snapshot prunes the oldest ones above the limit, except the ids in `keep`.
+        """
         _require_complete(image)
         with self._locked():
             snapshot = self._store(image, image.to_bytes(), SnapshotKind(kind), note)
             if snapshot.kind is SnapshotKind.AUTOMATIC:
-                self._prune_automatic(keep=snapshot.id)
+                self._prune_automatic(keep={snapshot.id, *keep})
             return snapshot
 
     def import_image(self, blob: bytes, note: str = "") -> Snapshot:
@@ -375,10 +380,10 @@ class SnapshotStore:
                 path.unlink(missing_ok=True)
             _fsync_dir(self._dir)
 
-    def _prune_automatic(self, keep: str) -> None:
+    def _prune_automatic(self, keep: Collection[str]) -> None:
         automatic = [s for s in self.scan().snapshots if s.kind is SnapshotKind.AUTOMATIC]
         for snapshot in automatic[AUTOMATIC_KEEP:]:
-            if snapshot.id == keep:
+            if snapshot.id in keep:
                 continue
             with suppress(SnapshotNotFoundError):
                 self.delete(snapshot.id)

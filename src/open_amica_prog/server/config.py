@@ -7,11 +7,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from open_amica_prog.write import END_DELAY
+
 # Home Assistant ingress gateway. The loopback addresses serve the health check and local use.
 DEFAULT_PEERS = ("172.30.32.2", "127.0.0.1", "::1")
 LISTEN_PORT = 8099
 PANEL_PORT = 5000
-WRITE_LOCK_SECONDS = 600.0
 
 
 @dataclass(frozen=True, slots=True)
@@ -29,7 +30,8 @@ class Settings:
     allowed_peers: tuple[str, ...] = DEFAULT_PEERS
     busy_attempts: int = 5
     busy_interval: float = 20.0
-    write_lock_seconds: float = WRITE_LOCK_SECONDS
+    verify_after_write: bool = False
+    end_delay: float = END_DELAY
     client_options: Mapping[str, Any] = field(default_factory=dict)
 
     @property
@@ -61,4 +63,5 @@ def load_settings(environ: Mapping[str, str] = os.environ) -> Settings:
         data_dir=Path(environ.get("OAP_DATA", "/data")),
         web_dir=Path(environ.get("OAP_WEB", "/app/web")),
         listen_port=int(environ.get("OAP_PORT", LISTEN_PORT)),
+        verify_after_write=options.get("verify_after_write") is True,
     )

@@ -15,7 +15,6 @@ from server_helpers import (
 
 from open_amica_prog.image import IMAGE_SIZE, ProgrammingImage
 from open_amica_prog.sections import TABLES
-from open_amica_prog.server import create_app
 from open_amica_prog.server.app import MANAGER, _peer_allowed
 from open_amica_prog.simulator import ALWAYS, PanelSimulator
 
@@ -32,7 +31,7 @@ async def test_status_of_a_fresh_server(api):
     assert body["configured"] is True
     assert body["session"] == {"state": "closed", "busy": None, "error": None}
     assert body["operation"] is None
-    assert body["write_lock"] == {"locked": True, "expires_at": None, "expires_in": None}
+    assert "write_lock" not in body
     assert body["last_snapshot"] is None
     assert (await json_of(await api.get("/api/operation"))) == {"operation": None}
 
@@ -423,30 +422,6 @@ async def test_schema(api):
     assert await (await api.get("/api/schema")).json() == body
 
 
-async def test_write_lock_state_machine(aiohttp_client, settings):
-    now = [1000.0]
-    api = await aiohttp_client(create_app(settings, clock=lambda: now[0]))
-
-    async def lock_state():
-        return (await json_of(await api.get("/api/status")))["write_lock"]
-
-    assert (await lock_state())["locked"] is True
-    opened = await json_of(await api.post("/api/write-lock", json={"unlocked": True}))
-    assert opened["locked"] is False
-    assert opened["expires_in"] == 600.0
-    assert opened["expires_at"]
-    now[0] += 599
-    assert (await lock_state())["locked"] is False
-    now[0] += 2
-    assert await lock_state() == {"locked": True, "expires_at": None, "expires_in": None}
-
-    await api.post("/api/write-lock", json={"unlocked": True})
-    closed = await json_of(await api.post("/api/write-lock", json={"unlocked": False}))
-    assert closed == {"locked": True, "expires_at": None, "expires_in": None}
-    for bad in ({}, {"unlocked": "yes"}, {"unlocked": 1}, []):
-        assert (await api.post("/api/write-lock", json=bad)).status == 400
-
-
 def test_peer_filter():
     allowed = ("172.30.32.2", "127.0.0.1", "::1")
     assert _peer_allowed("172.30.32.2", allowed)
@@ -541,7 +516,7 @@ async def test_ingress_prefix_is_stripped_before_the_app(aiohttp_client, api):
 
 
 async def test_error_bodies_have_one_shape(api):
-    for resp in (await api.get("/api/nothing"), await api.post("/api/write-lock", data="x")):
+    for resp in (await api.get("/api/nothing"), await api.post("/api/verify", data="x")):
         body = await resp.json()
         assert set(body) == {"error"}
         assert set(body["error"]) == {"code", "message"}

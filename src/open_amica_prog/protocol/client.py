@@ -145,9 +145,17 @@ class AmicaClient:
             data += await self._read_block(block_address, block_length)
         return bytes(data)
 
-    async def write_memory(self, address: int, data: bytes) -> None:
+    async def write_memory(
+        self, address: int, data: bytes, *, allow_below_floor: bool = False
+    ) -> None:
+        """Write `data` in blocks. A write below `frames.WRITE_FLOOR` needs `allow_below_floor`."""
         data = bytes(data)
         self._check_range(address, len(data))
+        if address < frames.WRITE_FLOOR and not allow_below_floor:
+            raise ValueError(
+                f"write at {address:#06x} is below {frames.WRITE_FLOOR}, the lowest address "
+                "the vendor programmer writes"
+            )
         offset = 0
         for block_address, block_length in frames.split_write(address, len(data)):
             block = data[offset : offset + block_length]

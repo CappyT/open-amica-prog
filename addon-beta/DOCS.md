@@ -21,6 +21,7 @@ the documentation of the stable App.
 | `port` | 5000 | The TCP port of the AmicaWEB PLUS module. |
 | `technician_code` | empty | The technician code of the panel. |
 | `remote_code` | empty | The remote access code, when the connection asks for it. |
+| `verify_after_write` | off | After a write, read the written sections again and compare them. |
 
 ## Data and backup
 

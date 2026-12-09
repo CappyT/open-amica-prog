@@ -126,19 +126,19 @@ async def test_import_note_has_the_same_limit_as_the_other_notes(api):
 
 
 async def test_deeply_nested_json_is_400(api):
-    resp = await api.post("/api/write-lock", data="[" * 100_000, headers={"Content-Type": "x"})
+    resp = await api.post("/api/verify", data="[" * 100_000, headers={"Content-Type": "x"})
     assert resp.status == 400
 
 
 async def test_huge_integer_json_is_400(api):
-    resp = await api.post("/api/write-lock", data='{"unlocked": ' + "9" * 5000 + "}")
+    resp = await api.post("/api/verify", data='{"snapshot": ' + "9" * 5000 + "}")
     assert resp.status == 400
 
 
 async def test_unknown_charset_is_400(api):
     resp = await api.post(
-        "/api/write-lock",
-        data=b'{"unlocked": true}',
+        "/api/verify",
+        data=b'{"snapshot": "x"}',
         headers={"Content-Type": "application/json; charset=nope"},
     )
     assert resp.status == 400
@@ -148,23 +148,6 @@ async def test_unknown_charset_is_400(api):
 async def test_odd_frontend_paths_are_404_not_500(api, path):
     resp = await api.get(path)
     assert resp.status == 404, await resp.text()
-
-
-async def test_unlock_while_unlocked_keeps_the_first_expiry(aiohttp_client, settings):
-    now = [0.0]
-    api = await aiohttp_client(create_app(settings, clock=lambda: now[0]))
-    await api.post("/api/write-lock", json={"unlocked": True})
-    now[0] = 400.0
-    again = await (await api.post("/api/write-lock", json={"unlocked": True})).json()
-    assert again["locked"] is False
-    assert again["expires_in"] == 200.0
-    now[0] = 601.0
-    assert (await (await api.get("/api/status")).json())["write_lock"]["locked"] is True
-    await api.post("/api/write-lock", json={"unlocked": True})
-    now[0] = 700.0
-    await api.post("/api/write-lock", json={"unlocked": False})
-    reopened = await (await api.post("/api/write-lock", json={"unlocked": True})).json()
-    assert reopened["expires_in"] == 600.0
 
 
 def _header(blob: bytes) -> dict:

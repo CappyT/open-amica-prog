@@ -28,7 +28,6 @@ from open_amica_prog.image import IMAGE_SIZE, SECTIONS, ProgrammingImage
 from open_amica_prog.sections import TABLES
 from open_amica_prog.sections.model import encode
 from open_amica_prog.server import create_app, load_settings
-from open_amica_prog.server.app import LOCK
 from open_amica_prog.simulator import ALWAYS, Faults, PanelSimulator
 from open_amica_prog.snapshots import SnapshotKind, SnapshotStore
 
@@ -284,7 +283,6 @@ async def serve(args: argparse.Namespace) -> None:
             await panel.start(port=panel_port)
         state["current"] = seed(snapshots, empty=args.empty)
         panel.image[:] = state["current"]
-        app[LOCK].lock()
         return web.json_response({"ok": True})
 
     async def info(request: web.Request) -> web.Response:

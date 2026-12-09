@@ -30,6 +30,9 @@ MAX_READ_BLOCK = 238
 MAX_WRITE_BLOCK = 230
 PAGE_SIZE = 4096
 ADDRESS_LIMIT = 0x10000
+# The vendor programmer writes from address 394 (PRGMODPROG) and never below, except in the
+# key-programming mode (address 10).
+WRITE_FLOOR = 394
 
 # A write of zero bytes at this address closes the programming session.
 END_PROGRAMMING_ADDRESS = 0x0201

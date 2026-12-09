@@ -12,6 +12,7 @@ from open_amica_prog.protocol import DeviceInfo
 from open_amica_prog.sections import TABLES
 from open_amica_prog.sections.model import Param, Table, decode
 from open_amica_prog.snapshots import Snapshot
+from open_amica_prog.write import WritePlan, WriteResult
 
 from .operations import BusyInfo, Failure, Operation
 
@@ -89,6 +90,67 @@ def diff_json(result: ImageDiff, show_codes: bool) -> dict[str, Any]:
     }
 
 
+def _ranges_json(ranges: Any) -> list[dict[str, int]]:
+    return [{"address": r.address, "length": r.length} for r in ranges]
+
+
+def plan_json(base: str, target: str, plan: WritePlan, show_codes: bool) -> dict[str, Any]:
+    """The preview of a write: what is sent, the changed parameters and the danger ids.
+    `not_written` lists the bytes below address 394 where the target differs: they are not sent."""
+    return {
+        "base": base,
+        "target": target,
+        "nothing_to_write": not plan.segments,
+        "sections": list(plan.sections),
+        "segments": [
+            {"key": s.key, "address": s.address, "length": s.length} for s in plan.segments
+        ],
+        "bytes": plan.byte_count,
+        "blocks": plan.block_count,
+        "danger": list(plan.danger),
+        "not_written": _ranges_json(plan.not_written),
+        **diff_json(plan.diff, show_codes),
+    }
+
+
+def write_json(base: str, target: str, result: WriteResult, show_codes: bool) -> dict[str, Any]:
+    """The outcome of a write. `readback` is set when the read-back found a difference."""
+    readback = None
+    if result.readback_diff is not None:
+        readback = {
+            "ranges": _ranges_json(result.readback_ranges),
+            **diff_json(result.readback_diff, show_codes),
+        }
+    return {
+        "state": result.state.value,
+        "reason": result.reason,
+        "message": result.message,
+        "base": base,
+        "target": target,
+        "backup": result.backup_id,
+        "step": result.step.value,
+        "verified": result.verified,
+        "end": result.end.value,
+        "segments": [
+            {
+                "key": s.key,
+                "address": s.address,
+                "length": s.length,
+                "status": s.status.value,
+                "acked_bytes": s.acked_bytes,
+                "in_doubt": None
+                if s.in_doubt is None
+                else {"address": s.in_doubt.address, "length": s.in_doubt.length},
+            }
+            for s in result.segments
+        ],
+        "readback": readback,
+        "cancelled": result.cancelled,
+        "cancel_too_late": result.cancel_too_late,
+        "duration_s": result.duration_s,
+    }
+
+
 def _result_json(op: Operation, show_codes: bool) -> dict[str, Any] | None:
     result = op.result
     if result is None:
@@ -107,6 +169,8 @@ def _result_json(op: Operation, show_codes: bool) -> dict[str, Any] | None:
             }
         case "test":
             return {"device": device_json(result["device"])}
+        case "restore":
+            return write_json(result["base"], result["target"], result["write"], show_codes)
     raise ValueError(f"unknown operation kind {op.kind!r}")
 
 

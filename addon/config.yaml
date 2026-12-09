@@ -19,8 +19,10 @@ options:
   port: 5000
   technician_code: ""
   remote_code: ""
+  verify_after_write: false
 schema:
   host: str?
   port: int(1,65535)
   technician_code: password?
   remote_code: password?
+  verify_after_write: bool

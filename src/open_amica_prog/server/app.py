@@ -4,9 +4,7 @@ import asyncio
 import ipaddress
 import json
 import logging
-import time
 from collections.abc import Awaitable, Callable
-from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -20,6 +18,7 @@ from open_amica_prog.snapshots import (
     SnapshotNotFoundError,
     SnapshotStore,
 )
+from open_amica_prog.write import PlanError, restore_plan
 
 from .config import Settings
 from .operations import (
@@ -35,18 +34,17 @@ from .serialize import (
     failure_json,
     iso,
     operation_json,
+    plan_json,
     schema_json,
     snapshot_json,
     values_json,
 )
-from .writelock import WriteLock
 
 log = logging.getLogger(__name__)
 
 SETTINGS = web.AppKey("settings", Settings)
 STORE = web.AppKey("store", SnapshotStore)
 MANAGER = web.AppKey("manager", OperationManager)
-LOCK = web.AppKey("write_lock", WriteLock)
 SCHEMA = web.AppKey("schema", bytes)
 
 NOTE_LIMIT = 1000
@@ -153,14 +151,6 @@ def _require_configured(request: web.Request) -> None:
         )
 
 
-def _lock_json(lock: WriteLock) -> dict[str, Any]:
-    remaining = lock.remaining
-    expires_at = None
-    if remaining is not None:
-        expires_at = iso(datetime.now(UTC) + timedelta(seconds=remaining))
-    return {"locked": remaining is None, "expires_at": expires_at, "expires_in": remaining}
-
-
 @routes.get("/api/status")
 async def status(request: web.Request) -> web.Response:
     manager = request.app[MANAGER]
@@ -176,7 +166,6 @@ async def status(request: web.Request) -> web.Response:
                 "error": failure_json(manager.session_error),
             },
             "operation": operation_json(running, False) if running else None,
-            "write_lock": _lock_json(request.app[LOCK]),
             "last_snapshot": None
             if last is None
             else {
@@ -233,6 +222,38 @@ async def verify(request: web.Request) -> web.Response:
     snapshot = await asyncio.to_thread(store.get, snapshot_id)
     reference = await asyncio.to_thread(store.load, snapshot_id)
     op = request.app[MANAGER].start_verify(snapshot, reference)
+    return web.json_response({"operation": operation_json(op, False)}, status=202)
+
+
+def _ids(body: dict[str, Any]) -> tuple[str, str]:
+    base, target = body.get("base"), body.get("target")
+    if not isinstance(base, str) or not isinstance(target, str):
+        raise ApiError(400, "bad_request", "base and target must be snapshot ids")
+    return base, target
+
+
+@routes.post("/api/plan")
+async def write_plan(request: web.Request) -> web.Response:
+    """What a restore of `target` sends to a panel that holds `base`. No session opens."""
+    base, target = _ids(await _body(request))
+    try:
+        result = await asyncio.to_thread(restore_plan, request.app[STORE], base, target)
+    except PlanError as exc:
+        raise ApiError(400, exc.code, str(exc)) from None
+    return web.json_response(plan_json(base, target, result, _show_codes(request)))
+
+
+@routes.post("/api/restore")
+async def restore(request: web.Request) -> web.Response:
+    body = await _body(request)
+    base, target = _ids(body)
+    if body.get("confirmed") is not True:
+        raise ApiError(400, "confirmation_required", "confirmed must be true")
+    _require_configured(request)
+    store = request.app[STORE]
+    await asyncio.to_thread(store.get, base)
+    await asyncio.to_thread(store.get, target)
+    op = request.app[MANAGER].start_restore(base, target)
     return web.json_response({"operation": operation_json(op, False)}, status=202)
 
 
@@ -350,16 +371,6 @@ async def schema(request: web.Request) -> web.Response:
     return resp
 
 
-@routes.post("/api/write-lock")
-async def write_lock(request: web.Request) -> web.Response:
-    unlocked = (await _body(request)).get("unlocked")
-    if not isinstance(unlocked, bool):
-        raise ApiError(400, "bad_request", "unlocked must be true or false")
-    lock = request.app[LOCK]
-    lock.unlock() if unlocked else lock.lock()
-    return web.json_response(_lock_json(lock))
-
-
 def _file(path: Path) -> web.FileResponse:
     headers = {"Cache-Control": "no-cache"}
     if "/_app/immutable/" in path.as_posix():
@@ -392,7 +403,6 @@ async def frontend(request: web.Request) -> web.StreamResponse:
 def create_app(
     settings: Settings,
     *,
-    clock: Callable[[], float] = time.monotonic,
     make_client: Callable[[], AmicaClient] | None = None,
 ) -> web.Application:
     app = web.Application(middlewares=[guard, no_store, errors])
@@ -401,7 +411,6 @@ def create_app(
     app[SETTINGS] = settings
     app[STORE] = store
     app[MANAGER] = manager
-    app[LOCK] = WriteLock(settings.write_lock_seconds, clock)
     app[SCHEMA] = json.dumps(schema_json()).encode("utf-8")
     app.on_shutdown.append(manager.shutdown)
     app.add_routes(routes)

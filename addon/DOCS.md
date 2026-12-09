@@ -32,6 +32,7 @@ a home.
 | `port` | 5000 | The TCP port of the AmicaWEB PLUS module. |
 | `technician_code` | empty | The technician code of the panel. |
 | `remote_code` | empty | The remote access code, when the connection asks for it. |
+| `verify_after_write` | off | After a write, read the written sections again and compare them. |
 
 The codes are password fields. The page shows the connection parameters read-only, with the codes
 masked, and offers a connection test. A change of an option needs an App restart.
@@ -41,8 +42,8 @@ masked, and offers a connection test. A change of an option needs an App restart
 - Reads the whole programming of the panel and keeps each read as a snapshot.
 - Shows a snapshot in plain words, with the term of the panel manual next to each parameter.
 - Shows the difference between two snapshots, or between a snapshot and the panel.
-- Writes a reviewed change to the panel and reads it back to prove that the panel holds that change
-  and no other.
+- Writes a reviewed change to the panel. With the option `verify_after_write` it also reads the
+  written sections back and compares them.
 
 ## What the App does not do
 
@@ -52,13 +53,12 @@ masked, and offers a connection test. A change of an option needs an App restart
 
 ## Safety
 
-Writing is locked by default. The page shows the lock state on every screen. A write needs these
-steps, in this order:
+A write needs these steps, in this order:
 
-1. Review the difference between the snapshot and the panel.
-2. Unlock writing. It locks again after a time and after each write.
-3. The App reads the panel and saves an automatic snapshot.
-4. The App writes the changed sections, then reads them back and compares.
+1. Review the difference between the snapshots and confirm that you read it.
+2. The App reads the whole panel and saves an automatic snapshot.
+3. The App writes the changed sections and sends the end of programming, in a second session.
+4. With `verify_after_write` on, the App reads the written sections back in a third session.
 
 A wrong write to an alarm panel is worse than a slow write. Keep the technician code, stay near the
 panel for the first writes and check the result on the panel itself.

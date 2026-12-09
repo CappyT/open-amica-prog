@@ -17,3 +17,10 @@ configuration:
     name: Remote code
     description: >-
       The remote access code of the panel, if your panel connection asks for it.
+  verify_after_write:
+    name: Verify after write
+    description: >-
+      After a write, open a third session and read the written sections again
+      to compare them with the programming that was sent. It is off by
+      default. When it is off, a write ends as written, and you can compare
+      the panel with a snapshot by hand.

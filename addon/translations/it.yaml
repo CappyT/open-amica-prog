@@ -18,3 +18,10 @@ configuration:
     description: >-
       Il codice di accesso remoto della centrale, se la connessione alla
       centrale lo richiede.
+  verify_after_write:
+    name: Verifica dopo la scrittura
+    description: >-
+      Dopo una scrittura, apre una terza sessione e rilegge le sezioni scritte
+      per confrontarle con la programmazione inviata. E disattivata per
+      impostazione predefinita. Se e disattivata, la scrittura termina come
+      scritta e puoi confrontare la centrale con uno snapshot a mano.

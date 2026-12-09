@@ -27,6 +27,7 @@ def settings(tmp_path, panel, web_dir):
         web_dir=web_dir,
         busy_attempts=3,
         busy_interval=0.01,
+        end_delay=0.0,
         client_options=CLIENT_OPTIONS,
     )
 

@@ -10,10 +10,11 @@ import logging
 import secrets
 import time
 import traceback
-from collections.abc import Awaitable, Callable
-from contextlib import AsyncExitStack
+from collections.abc import AsyncIterator, Awaitable, Callable
+from contextlib import AsyncExitStack, asynccontextmanager, suppress
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
+from functools import partial
 from typing import Any
 
 from open_amica_prog.diff import diff
@@ -28,6 +29,7 @@ from open_amica_prog.protocol import (
     TechnicianCodeRefusedError,
 )
 from open_amica_prog.snapshots import Snapshot, SnapshotError, SnapshotKind, SnapshotStore
+from open_amica_prog.write import Progress, WriteResult, WriteState, restore_image
 
 from .config import Settings
 
@@ -46,6 +48,8 @@ def log_unhandled(where: str, exc: BaseException) -> None:
 
 STEP_CONNECTION = "connection"
 STEP_READ = "read"
+STEP_WRITE = "write"
+STEP_READBACK = "readback"
 STEP_CLOSE = "close"
 
 SESSION_CLOSED = "closed"
@@ -54,6 +58,9 @@ SESSION_BUSY = "busy"
 SESSION_REFUSED = "refused"
 SESSION_UNREACHABLE = "unreachable"
 SESSION_ERROR = "error"
+SESSION_WRITE_INTERRUPTED = "write_interrupted"
+SESSION_WRITTEN_NOT_VERIFIED = "written_not_verified"
+SESSION_READBACK_DIFFERENT = "readback_different"
 
 RUNNING = "running"
 DONE = "done"
@@ -109,6 +116,21 @@ def classify(exc: BaseException) -> Failure:
     return Failure(SESSION_ERROR, "internal", "internal error, see the App log")
 
 
+_WRITE_FAILURES = {
+    WriteState.BUSY: SESSION_BUSY,
+    WriteState.REFUSED: SESSION_REFUSED,
+    WriteState.UNREACHABLE: SESSION_UNREACHABLE,
+    WriteState.ERROR: SESSION_ERROR,
+    WriteState.WRITE_INTERRUPTED: SESSION_WRITE_INTERRUPTED,
+    WriteState.WRITTEN_NOT_VERIFIED: SESSION_WRITTEN_NOT_VERIFIED,
+    WriteState.READBACK_DIFFERENT: SESSION_READBACK_DIFFERENT,
+}
+
+
+def _write_failure(result: WriteResult) -> Failure:
+    return Failure(_WRITE_FAILURES[result.state], result.reason, result.message)
+
+
 @dataclass(slots=True)
 class BusyInfo:
     attempt: int
@@ -146,6 +168,7 @@ class Operation:
     finished: asyncio.Event = field(default_factory=asyncio.Event)
     task: asyncio.Task[None] | None = None
     cancellable: bool = True
+    cancel_event: asyncio.Event | None = None
 
     def __post_init__(self) -> None:
         self.step_states = {step: "pending" for step in self.steps}
@@ -233,7 +256,9 @@ class OperationManager:
         async def after(device: Any) -> dict[str, Any]:
             return {"device": device}
 
-        return self._start("test", (STEP_CONNECTION, STEP_CLOSE), inside, after)
+        return self._start(
+            "test", (STEP_CONNECTION, STEP_CLOSE), partial(self._run, inside=inside, after=after)
+        )
 
     def start_read(self, note: str = "") -> Operation:
         async def inside(op: Operation, session: AmicaClient) -> ProgrammingImage:
@@ -245,7 +270,11 @@ class OperationManager:
             )
             return {"snapshot": snapshot, "duration_s": image.duration_s}
 
-        return self._start("read", (STEP_CONNECTION, STEP_READ, STEP_CLOSE), inside, after)
+        return self._start(
+            "read",
+            (STEP_CONNECTION, STEP_READ, STEP_CLOSE),
+            partial(self._run, inside=inside, after=after),
+        )
 
     def start_verify(self, snapshot: Snapshot, reference: ProgrammingImage) -> Operation:
         async def inside(op: Operation, session: AmicaClient) -> ProgrammingImage:
@@ -255,15 +284,44 @@ class OperationManager:
             result = await asyncio.to_thread(diff, reference.data, image.data)
             return {"snapshot": snapshot.id, "diff": result, "read_at": image.read_at}
 
-        return self._start("verify", (STEP_CONNECTION, STEP_READ, STEP_CLOSE), inside, after)
+        return self._start(
+            "verify",
+            (STEP_CONNECTION, STEP_READ, STEP_CLOSE),
+            partial(self._run, inside=inside, after=after),
+        )
 
-    def _start(self, kind: str, steps: tuple[str, ...], inside: Inside, after: After) -> Operation:
+    def start_restore(self, base_id: str, target_id: str) -> Operation:
+        """Write snapshot `target_id` to the panel. `base_id` is the snapshot the owner reviewed."""
+        verify = self._settings.verify_after_write
+        steps = (
+            STEP_CONNECTION,
+            STEP_READ,
+            STEP_WRITE,
+            *((STEP_READBACK,) if verify else ()),
+            STEP_CLOSE,
+        )
+        return self._start(
+            "restore",
+            steps,
+            partial(self._run_restore, base_id=base_id, target_id=target_id, verify=verify),
+            cancel_event=asyncio.Event(),
+        )
+
+    def _start(
+        self,
+        kind: str,
+        steps: tuple[str, ...],
+        run: Callable[[Operation], Awaitable[None]],
+        cancel_event: asyncio.Event | None = None,
+    ) -> Operation:
         if self._current is not None:
             raise OperationRunningError(f"operation {self._current.id} is running")
-        op = Operation(secrets.token_hex(4), kind, steps, datetime.now(UTC))
+        op = Operation(
+            secrets.token_hex(4), kind, steps, datetime.now(UTC), cancel_event=cancel_event
+        )
         self._current = self._last = op
         self._state, self._error = SESSION_OPEN, None
-        op.task = asyncio.get_running_loop().create_task(self._run(op, inside, after))
+        op.task = asyncio.get_running_loop().create_task(run(op))
         op.task.add_done_callback(lambda task: self._task_done(op, task))
         return op
 
@@ -278,7 +336,7 @@ class OperationManager:
             failure = classify(exc) if exc else Failure(SESSION_ERROR, "internal", "task ended")
             self._end(op, FAILED, failure)
 
-    async def _run(self, op: Operation, inside: Inside, after: After) -> None:
+    async def _run(self, op: Operation, *, inside: Inside, after: After) -> None:
         try:
             async with AsyncExitStack() as stack:
                 op.begin(STEP_CONNECTION)
@@ -297,6 +355,48 @@ class OperationManager:
             self._end(op, FAILED, classify(exc))
         else:
             self._end(op, DONE)
+
+    async def _run_restore(
+        self, op: Operation, *, base_id: str, target_id: str, verify: bool
+    ) -> None:
+        def on_progress(event: Progress) -> None:
+            op.begin(event.step.value)
+            if event.step.value in (STEP_READ, STEP_WRITE, STEP_READBACK):
+                op.progress(event.done, event.total)
+
+        try:
+            result = await restore_image(
+                base_id=base_id,
+                target_id=target_id,
+                store=self._store,
+                client_factory=partial(self._session, op),
+                verify=verify,
+                end_delay=self._settings.end_delay,
+                progress=on_progress,
+                cancel=op.cancel_event,
+            )
+        except asyncio.CancelledError:
+            self._end(op, CANCELLED)
+            raise
+        except Exception as exc:
+            self._end(op, FAILED, classify(exc))
+            return
+        op.result = {"base": base_id, "target": target_id, "write": result}
+        op.cancellable = False
+        if result.state is WriteState.WRITTEN:
+            self._end(op, DONE)
+        elif result.state is WriteState.CANCELLED:
+            self._end(op, CANCELLED)
+        else:
+            self._end(op, FAILED, _write_failure(result))
+
+    @asynccontextmanager
+    async def _session(self, op: Operation) -> AsyncIterator[AmicaClient]:
+        """One session of a write, with the busy attempts of decision 5."""
+        async with AsyncExitStack() as stack:
+            client = await self._connect(op, stack)
+            self._state, op.busy = SESSION_OPEN, None
+            yield client
 
     def _end(self, op: Operation, state: str, failure: Failure | None = None) -> None:
         active = op.active_step
@@ -328,15 +428,28 @@ class OperationManager:
                 if attempt == attempts:
                     raise BusyError(f"panel busy after {attempts} attempts") from exc
                 busy.wait_for(interval)
-                await asyncio.sleep(interval)
+                await self._wait(op, interval)
                 busy.clear_wait()
         raise AssertionError("unreachable")
+
+    @staticmethod
+    async def _wait(op: Operation, seconds: float) -> None:
+        """Sleep between busy attempts. A cancel of a write ends the wait like a task cancel."""
+        if op.cancel_event is None:
+            await asyncio.sleep(seconds)
+            return
+        with suppress(TimeoutError):
+            await asyncio.wait_for(op.cancel_event.wait(), seconds)
+        if op.cancel_event.is_set():
+            raise asyncio.CancelledError
 
     async def cancel(self) -> Operation:
         op = self._current
         if op is None or op.task is None:
             raise NoOperationError("no operation is running")
-        if op.cancellable:
+        if op.cancel_event is not None:
+            op.cancel_event.set()
+        elif op.cancellable:
             op.task.cancel()
         await op.finished.wait()
         return op
