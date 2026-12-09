@@ -176,15 +176,26 @@ def decode(table: Table, image: bytes) -> list[dict[str, Any]]:
 def encode(table: Table, image: bytes, changes: Mapping[tuple[int, str], Any]) -> bytes:
     """Apply `changes` ({(element index, param key): value}); all other bytes stay as they are.
 
-    A value equal to the decoded one is not written, so an unknown raw value, an out-of-range
-    value or a label padded with 0x00 survives a re-encode byte for byte.
+    A value equal to the decoded one in `image` is not written, so an unknown raw value, an
+    out-of-range value or a label padded with 0x00 survives a re-encode byte for byte. The
+    comparison uses `image`, not the buffer in progress: two keys can share bits (a byte whose
+    meaning depends on another field), and the stale alias of a changed key must not write back.
+    Each written value must read back unchanged, else two changes overlap and the call fails.
     """
     buf = bytearray(image)
+    written: list[tuple[Param, int, Any]] = []
     for (index, key), value in changes.items():
         if not 0 <= index < table.count:
             raise IndexError(f"{table.key}: element {index} out of 0..{table.count - 1}")
         param = table.param(key)
-        if read_value(param, buf, index) == value:
+        if read_value(param, image, index) == value:
             continue
         write_value(param, buf, index, value)
+        written.append((param, index, value))
+    for param, index, value in written:
+        if read_value(param, buf, index) != value:
+            raise ValueError(
+                f"{table.key}: element {index}: {param.key} does not read back as written; "
+                "another change in the same call overlaps it"
+            )
     return bytes(buf)

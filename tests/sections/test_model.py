@@ -139,3 +139,29 @@ def test_reencoding_unchanged_values_keeps_irregular_bytes():
     values = decode(TABLE, image)[0]
     changes = {(0, k): v for k, v in values.items()}
     assert encode(TABLE, image, changes) == image
+
+
+ALIASED = Table(
+    key="aliased",
+    section="zones",
+    label_it="Alias",
+    plain_it="Alias",
+    label_en="Alias",
+    count=1,
+    params=(
+        _param("low", Kind.INT, lambda i: Bits(BASE, width=4)),
+        _param("whole", Kind.INT, lambda i: Bits(BASE)),
+    ),
+)
+
+
+def test_stale_alias_of_a_changed_key_does_not_write_back():
+    image = bytes(512)
+    values = decode(ALIASED, image)[0]
+    out = encode(ALIASED, image, {(0, "low"): 5, (0, "whole"): values["whole"]})
+    assert out[BASE] == 5
+
+
+def test_conflicting_changes_to_shared_bits_are_refused():
+    with pytest.raises(ValueError, match="overlaps"):
+        encode(ALIASED, bytes(512), {(0, "low"): 5, (0, "whole"): 0x30})
