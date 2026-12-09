@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { blockPercent, errorKeys, panelVisible, pollDelay, stepLabel } from '../src/lib/operation.ts';
+import { blockPercent, errorKeys, panelVisible, writeStarted, pollDelay, stepLabel } from '../src/lib/operation.ts';
 import type { Operation, Status } from '../src/lib/types.ts';
 
 const op = (over: Partial<Operation>): Operation => ({
@@ -22,6 +22,17 @@ describe('panelVisible', () => {
 		expect(panelVisible(op({ state: 'done' }), null, '/programmazione')).toBe(false);
 		expect(panelVisible(op({ state: 'cancelled' }), null, '/cronologia/[id]')).toBe(false);
 		expect(panelVisible(op({ state: 'failed' }), null, '/programmazione')).toBe(true);
+	});
+	it('keeps a restore result on every page until dismissed', () => {
+		const restore = op({ kind: 'restore', state: 'done' });
+		expect(panelVisible(restore, null, '/programmazione')).toBe(true);
+		expect(panelVisible(restore, restore.id, '/leggi')).toBe(false);
+	});
+	it('stops the cancel button when the write starts', () => {
+		const steps = (write: 'pending' | 'active') => [{ id: 'read' as const, state: 'done' as const }, { id: 'write' as const, state: write }];
+		expect(writeStarted(op({ kind: 'restore', steps: steps('pending') }))).toBe(false);
+		expect(writeStarted(op({ kind: 'restore', steps: steps('active') }))).toBe(true);
+		expect(writeStarted(op({ kind: 'read', steps: steps('active') }))).toBe(false);
 	});
 	it('leaves a finished connection test to the status screen', () => {
 		expect(panelVisible(op({ state: 'done', kind: 'test' }), null)).toBe(false);

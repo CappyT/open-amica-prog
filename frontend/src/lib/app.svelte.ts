@@ -3,7 +3,7 @@ import { pollDelay } from './operation.ts';
 import { indexSchema, type SchemaIndex } from './schema.ts';
 import type { SessionId } from './session.ts';
 import { readStored, writeStored } from './storage.ts';
-import type { Operation, SnapshotInfo, SnapshotList, SnapshotValues, Status } from './types.ts';
+import { isReadResult, type Operation, type SnapshotInfo, type SnapshotList, type SnapshotValues, type Status } from './types.ts';
 
 const DISMISSED_KEY = 'oap.dismissed';
 const ALIGNMENT_KEY = 'oap.alignment';
@@ -133,7 +133,7 @@ class AppState {
 
 	async #finished(op: Operation): Promise<void> {
 		if (op.state !== 'done' || !op.finished_at || this.alignment?.opId === op.id) return;
-		if (op.kind === 'read' && op.result && 'duration_s' in op.result) {
+		if (op.kind === 'read' && isReadResult(op.result)) {
 			this.#setAlignment({ opId: op.id, snapshot: op.result.snapshot.id, at: op.finished_at, identical: true, count: 0 });
 			await this.refreshSnapshots();
 		} else if (op.kind === 'verify' && op.result && 'read_at' in op.result) {
@@ -181,6 +181,10 @@ class AppState {
 
 	startVerify(snapshot: string): Promise<Operation> {
 		return this.#begin(() => api.startVerify(snapshot));
+	}
+
+	startRestore(base: string, target: string): Promise<Operation> {
+		return this.#begin(() => api.startRestore(base, target));
 	}
 
 	async cancel(): Promise<void> {

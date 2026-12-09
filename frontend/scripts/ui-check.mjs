@@ -30,7 +30,7 @@ const TECH = '482913';
 const REMOTE = '735108';
 const USER_CODE = '112233';
 
-const servers = { main: await startDevServer({ latency: 0.05 }), slow: await startDevServer({ latency: 0.15, busyInterval: 30 }), empty: await startDevServer({ empty: true }), unconfigured: await startDevServer({ unconfigured: true }) };
+const servers = { main: await startDevServer({ latency: 0.05 }), slow: await startDevServer({ latency: 0.15, busyInterval: 30 }), verify: await startDevServer({ latency: 0.05, verifyAfterWrite: true }), empty: await startDevServer({ empty: true }), unconfigured: await startDevServer({ unconfigured: true }) };
 const mounts = {};
 for (const [name, server] of Object.entries(servers)) {
 	const prefix = '/api/hassio_ingress/' + randomBytes(24).toString('base64url');
@@ -579,6 +579,162 @@ try {
 		ok((await text(`[data-param=${found.param}] .hb .todo`)) === '(da verificare)', 'unverified help is marked (da verificare)');
 	});
 
+
+	// -------------------------------------------------------------- restore
+	const restoreOpen = async (mount, id, query = '') => {
+		await open(mount, `#/cronologia/${id}${query}`);
+		if (!query) await tab.click('[data-action=restore]');
+		await waitSel('[data-testid=restore-plan], [data-testid=restore-nothing]', 15_000);
+	};
+	const confirmAndGo = async () => {
+		await tab.click('[data-testid=restore-confirm]');
+		await wait(`!${$('[data-action=restore-go]')}.disabled`);
+		await tab.click('[data-action=restore-go]');
+	};
+	const restoreResult = (state, ms = 40_000) => waitSel(`[data-testid=restore-result][data-state=${state}]`, ms);
+	const stepState = async (mount, step) => (await api(mount, 'api/operation')).operation?.steps.find((x) => x.id === step)?.state;
+	const untilStep = async (mount, step, state) => {
+		for (let i = 0; i < 600; i++) {
+			if ((await stepState(mount, step)) === state) return;
+			await sleep(25);
+		}
+		throw new Error(`step ${step} never became ${state}`);
+	};
+
+	await scenarioRun('restore: plan and gate', async () => {
+		await reset(mounts.main);
+		const [latest, garage] = await snapshots(mounts.main);
+		await restoreOpen(mounts.main, garage.id);
+		eq(await count('[data-action=restore-go]:not([disabled])'), 0, 'the write button starts disabled');
+		ok((await text('[data-testid=restore-plan]')).includes(`backup ${latest.id}, non confrontato`), 'the plan names the known state of the panel');
+		ok(/blocchi/.test(await text('[data-testid=restore-writes]')), 'the plan says what it writes');
+		eq(await text('[data-testid=restore-readback]'), 'No', 'the read-back is off by default');
+		eq(await count('[data-testid=restore-not-written]'), 0, 'no range is left unwritten');
+		ok(/Ho rivisto le 4 differenze e gli avvisi \(1\)/.test(await text('.chk')), 'the checkbox counts the differences and the warnings');
+		ok((await text('.diffview .legend')).includes('ora sulla centrale'), 'the legend names the panel state and the written state');
+		eq(await count('.diffview .danger[data-rule]'), 1, 'the plan shows the danger row');
+		await tab.click('[data-testid=restore-confirm]');
+		eq(await count('[data-action=restore-go]:not([disabled])'), 1, 'the checkbox enables the write');
+		await tab.click('[data-testid=restore-confirm]');
+		eq(await count('[data-action=restore-go]:not([disabled])'), 0, 'clearing the checkbox disables it again');
+		await audit('restore plan');
+		await contrast('restore plan');
+		const refused = await fetch(mounts.main.server.api + '/api/restore', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ base: latest.id, target: garage.id }) });
+		eq(refused.status, 400, 'the backend refuses a write without the confirmation');
+		await restoreOpen(mounts.main, latest.id);
+		await waitSel('[data-testid=restore-nothing]');
+		ok(true, 'the newest backup has nothing to write over itself');
+	});
+
+	await scenarioRun('restore: write', async () => {
+		await reset(mounts.main);
+		const before = await snapshots(mounts.main);
+		await restoreOpen(mounts.main, before[1].id);
+		await confirmAndGo();
+		await waitSel('[data-kind=restore][data-op=running]', 15_000);
+		eq(await count('[data-testid=restore-plan]'), 0, 'the plan closes when the write starts');
+		await untilStep(mounts.main, 'write', 'active');
+		await wait(`${$('[data-testid=write-runs]')} !== null`);
+		eq(await count('[data-action=cancel]'), 0, 'there is no cancel once the write has started');
+		await restoreResult('written');
+		eq(await text('.op strong'), 'Scritta', 'the result says Scritta');
+		const after = await snapshots(mounts.main);
+		eq(after.length, before.length + 1, 'the restore saves an automatic backup');
+		eq(after[0].kind, 'automatic', 'the new backup is automatic');
+		eq(await text('[data-testid=restore-backup]'), after[0].id, 'the result links the automatic backup');
+		ok((await text('.rr .ev')).includes('non fatta'), 'the result says that no read-back ran');
+		await tab.evaluate(`location.hash = '#/programmazione'`);
+		await waitSel('[data-testid=restore-result]');
+		ok(true, 'the result stays on other pages');
+		await tab.click('[data-action=restore-verify]');
+		await waitSel('[data-testid=diff-identical]', 30_000);
+		ok(true, 'Confronta finds the panel equal to the restored backup');
+	});
+
+	await scenarioRun('restore: write interrupted', async () => {
+		await reset(mounts.main);
+		const [, garage] = await snapshots(mounts.main);
+		await mounts.main.server.control('faults', { drop_after_writes: 3 });
+		await restoreOpen(mounts.main, garage.id);
+		await confirmAndGo();
+		await restoreResult('write_interrupted');
+		eq(await text('.op strong'), 'Scrittura interrotta', 'the result says Scrittura interrotta');
+		const states = await tab.evaluate(`[...document.querySelectorAll('[data-testid=restore-segments] li')].map((l) => l.dataset.status)`);
+		ok(states.includes('partial') || states.includes('not_written'), 'the result lists the segments that are partial or not written');
+		eq(await count('header [data-session=write_interrupted]'), 1, 'the top bar keeps the interrupted state');
+		const backup = await text('[data-testid=restore-backup]');
+		await mounts.main.server.control('faults', { drop_after_writes: null });
+		await audit('write interrupted');
+		await contrast('write interrupted');
+		await tab.click('[data-action=restore-backup]');
+		await waitSel('[data-testid=restore-plan]', 15_000);
+		eq(await hash(), `#/cronologia/${backup}?restore=1&base=${garage.id}`, 'the restore of the automatic backup opens on the backup page');
+		ok((await text('[data-testid=restore-plan]')).includes(`backup ${garage.id}`), 'its base is the state that the write aimed at');
+		await confirmAndGo();
+		await restoreResult('written');
+		await tab.click('[data-action=restore-verify]');
+		await waitSel('[data-testid=diff-identical]', 30_000);
+		ok(true, 'after the restore of the automatic backup the panel equals it');
+	});
+
+	await scenarioRun('restore: read-back', async () => {
+		const m = mounts.verify;
+		await reset(m);
+		const [, garage] = await snapshots(m);
+		await restoreOpen(m, garage.id);
+		eq(await text('[data-testid=restore-readback]'), 'Sì', 'the plan shows that a read-back follows');
+		await confirmAndGo();
+		await restoreResult('written');
+		ok((await text('.rr .ev')).includes('uguale a quanto scritto'), 'the read-back is equal');
+		eq(await count('[data-action=restore-verify]'), 0, 'a verified write offers no compare');
+
+		await reset(m);
+		const garage2 = (await snapshots(m))[1];
+		await restoreOpen(m, garage2.id);
+		await confirmAndGo();
+		await untilStep(m, 'readback', 'active');
+		await m.server.control('mutate', { changes: [{ table: 'zones', index: 0, param: 'name', value: 'ZZZ' }] });
+		await restoreResult('readback_different');
+		eq(await text('.op strong'), 'Rilettura diversa', 'the result says Rilettura diversa');
+		ok((await count('.rr .hunk')) >= 1, 'the result lists the parameters that differ');
+		eq(await count('[data-action=restore-backup]'), 1, 'it offers the restore of the automatic backup');
+
+		await reset(m);
+		const garage3 = (await snapshots(m))[1];
+		await restoreOpen(m, garage3.id);
+		await confirmAndGo();
+		await untilStep(m, 'write', 'active');
+		await m.server.control('faults', { no_reply: 1_000_000, no_reply_opcode: 0x30 });
+		await restoreResult('written_not_verified', 60_000);
+		eq(await text('.op strong'), 'Scritta, non verificata', 'the result says Scritta, non verificata');
+		eq(await texts('.rr .acts [data-action]').then((l) => l.length), 2, 'it offers a compare and the restore of the automatic backup');
+		eq(await tab.evaluate(`document.querySelector('.rr .acts [data-action]').dataset.action`), 'restore-verify', 'the compare comes first');
+		eq(await count('header [data-session=written_not_verified]'), 1, 'the top bar keeps the unverified state');
+		await m.server.control('faults', { no_reply: 0 });
+	});
+
+	await scenarioRun('restore: cancel before the write', async () => {
+		const m = mounts.slow;
+		await reset(m);
+		await m.server.control('faults', { busy: 0 });
+		const [, garage] = await snapshots(m);
+		await restoreOpen(m, garage.id);
+		await confirmAndGo();
+		await waitSel('[data-kind=restore][data-op=running] [data-action=cancel]', 15_000);
+		await tab.click('[data-action=cancel]');
+		await restoreResult('cancelled');
+		eq(await text('.op strong'), 'Annullata. Niente scritto.', 'the cancel before the write says that nothing was written');
+	});
+
+	await scenarioRun('area lists', async () => {
+		await open(mounts.main, '#/programmazione/codes/user_codes?e=0');
+		await waitSel('[data-param=areas]');
+		eq(await count('[data-param=areas] .area8'), 0, 'a user code lists only its areas');
+		await open(mounts.main, '#/programmazione/zones/zones?e=10');
+		await waitSel('[data-param=areas]');
+		eq(await count('[data-param=areas] .area8 li'), 8, 'the zone detail keeps all 8 areas');
+	});
+
 	// -------------------------------------------------------------- English
 	await scenarioRun('English', async () => {
 		await tab.language('en-GB');
@@ -595,7 +751,7 @@ try {
 		await open(mounts.main);
 		await tab.click('button.guide');
 		await wait(`${$('#guida')}.matches(':popover-open')`);
-		eq(await count('#guida .states li'), 8, 'the guide lists the eight session states');
+		eq(await count('#guida .states li'), 9, 'the guide lists the nine session states');
 		await tab.key('Escape');
 		await wait(`!${$('#guida')}.matches(':popover-open')`);
 		ok(true, 'Escape closes the guide');

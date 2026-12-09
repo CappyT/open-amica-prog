@@ -48,7 +48,7 @@
 	</div>
 	<section class="fg">
 		{#each common as param (param.key)}
-			<Field {param} value={row[param.key] ?? null} inactive={inactive.includes(param.key)} {ctx} group={helpGroup} {revealed} {onreveal} />
+			<Field {param} value={row[param.key] ?? null} inactive={inactive.includes(param.key)} {ctx} group={helpGroup} {revealed} {onreveal} allAreas={table.key === 'zones'} />
 		{/each}
 	</section>
 	{#if advancedCount > 0}
@@ -62,7 +62,7 @@
 				<section class="fg">
 					<h3>{groupName(raw)}</h3>
 					{#each params as param (param.key)}
-						<Field {param} value={row[param.key] ?? null} inactive={inactive.includes(param.key)} {ctx} group={helpGroup} {revealed} {onreveal} />
+						<Field {param} value={row[param.key] ?? null} inactive={inactive.includes(param.key)} {ctx} group={helpGroup} {revealed} {onreveal} allAreas={table.key === 'zones'} />
 					{/each}
 					{#if hiddenInactive(params.map((p) => p.key)) === params.length}<p class="hint pad">{t('adv.allInactive')}</p>{/if}
 				</section>

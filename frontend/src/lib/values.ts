@@ -7,6 +7,8 @@ export interface ValueTexts {
 	no: string;
 	/** An empty bitset. */
 	none: string;
+	/** An empty list of areas. */
+	noneArea: string;
 	/** An empty text. */
 	empty: string;
 	/** The tail of a long list: "+3 more". */
@@ -65,8 +67,8 @@ export function formatValue(param: SchemaParam, value: Value, ctx: FormatContext
 		}
 		case 'bitset': {
 			const bits = Array.isArray(value) ? value : [];
-			if (bits.length === 0) return plain(ctx.texts.none, null, true);
 			const area = isAreaList(param);
+			if (bits.length === 0) return plain(area ? ctx.texts.noneArea : ctx.texts.none, null, true);
 			const labels = bits.map((n) => {
 				if (area) return areaLabel(n, ctx.areaNames);
 				const choice = param.choices.find((c) => c.raw === n);

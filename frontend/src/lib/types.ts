@@ -1,6 +1,8 @@
 // Shapes of the backend API. They follow src/open_amica_prog/server/serialize.py.
 
-export type SessionStateId = 'closed' | 'open' | 'busy' | 'refused' | 'unreachable' | 'error';
+export type SessionStateId =
+	| 'closed' | 'open' | 'busy' | 'refused' | 'unreachable' | 'error'
+	| 'write_interrupted' | 'written_not_verified' | 'readback_different';
 
 export interface Failure {
 	code: string;
@@ -14,9 +16,9 @@ export interface BusyInfo {
 	next_retry_in: number | null;
 }
 
-export type StepId = 'connection' | 'read' | 'close';
+export type StepId = 'connection' | 'read' | 'write' | 'readback' | 'close';
 export type StepState = 'pending' | 'active' | 'done' | 'failed' | 'cancelled';
-export type OperationKind = 'read' | 'verify' | 'test';
+export type OperationKind = 'read' | 'verify' | 'test' | 'restore';
 export type OperationState = 'running' | 'done' | 'failed' | 'cancelled';
 
 export interface SnapshotInfo {
@@ -77,14 +79,63 @@ export interface Operation {
 	result:
 		| ({ snapshot: SnapshotInfo; duration_s: number } & Partial<DiffResult>)
 		| ({ snapshot: string; read_at: string } & DiffResult)
+		| WriteResult
 		| { device: DeviceInfo }
 		| null;
 	error: Failure | null;
 }
 
+export type WriteStateId =
+	| 'written' | 'written_not_verified' | 'readback_different' | 'write_interrupted'
+	| 'busy' | 'refused' | 'unreachable' | 'cancelled' | 'error';
+
+export interface SegmentOutcome {
+	key: string;
+	address: number;
+	length: number;
+	status: 'written' | 'partial' | 'not_written';
+	acked_bytes: number;
+	in_doubt: ByteRange | null;
+}
+
+/** The outcome of a restore. `readback` is set when the read-back found a difference. */
+export interface WriteResult {
+	state: WriteStateId;
+	reason: string;
+	message: string;
+	base: string;
+	target: string;
+	backup: string | null;
+	step: string;
+	verified: boolean;
+	end: 'acked' | 'in_doubt' | 'not_sent';
+	segments: SegmentOutcome[];
+	readback: ({ ranges: ByteRange[] } & DiffResult) | null;
+	cancelled: boolean;
+	cancel_too_late: boolean;
+	duration_s: number;
+}
+
+/** What a restore would write. It opens no session. */
+export interface Plan extends DiffResult {
+	base: string;
+	target: string;
+	nothing_to_write: boolean;
+	sections: string[];
+	segments: { key: string; address: number; length: number }[];
+	bytes: number;
+	blocks: number;
+	danger: string[];
+	not_written: ByteRange[];
+}
+
 export interface ReadResult {
 	snapshot: SnapshotInfo;
 	duration_s: number;
+}
+/** A finished read: it carries the snapshot that it saved. */
+export function isReadResult(result: Operation['result']): result is ReadResult & Partial<DiffResult> {
+	return !!result && 'snapshot' in result && typeof result.snapshot === 'object';
 }
 export interface VerifyResult extends DiffResult {
 	snapshot: string;
@@ -104,6 +155,7 @@ export interface Settings {
 	port: number;
 	technician_code: string;
 	remote_code: string;
+	verify_after_write: boolean;
 }
 
 export interface SnapshotList {

@@ -29,13 +29,13 @@ describe('dictionaries', () => {
 });
 
 describe('keys used by the data modules', () => {
-	it('cover the 8 session states, each with its own icon', () => {
-		expect(SESSION_STATES).toHaveLength(8);
+	it('cover the 9 session states, each with its own icon', () => {
+		expect(SESSION_STATES).toHaveLength(9);
 		for (const s of SESSION_STATES) {
 			expect(known(SESSION[s].label), s).toBe(true);
 			expect(known(SESSION[s].text), s).toBe(true);
 		}
-		expect(new Set(SESSION_STATES.map((s) => SESSION[s].icon)).size).toBe(8);
+		expect(new Set(SESSION_STATES.map((s) => SESSION[s].icon)).size).toBe(9);
 	});
 	it('cover the guide: 3 steps and 11 terms', () => {
 		expect(GUIDE_TERMS).toHaveLength(11);

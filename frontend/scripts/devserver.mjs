@@ -18,7 +18,7 @@ function freePort() {
 }
 
 /**
- * Options: unconfigured, empty, busyInterval (s), busyAttempts, stepDelay (s), latency (s).
+ * Options: unconfigured, empty, verifyAfterWrite, busyInterval (s), busyAttempts, stepDelay (s), latency (s).
  * Returns { api, control(path, body), close }. api is the origin of the API and the page.
  */
 export async function startDevServer(options = {}) {
@@ -32,6 +32,7 @@ export async function startDevServer(options = {}) {
 	];
 	if (options.unconfigured) args.push('--unconfigured');
 	if (options.empty) args.push('--empty');
+	if (options.verifyAfterWrite) args.push('--verify-after-write');
 	if (options.latency) args.push('--latency', String(options.latency));
 	const child = spawn(python, args, { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
 	let log = '';

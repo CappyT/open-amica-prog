@@ -386,3 +386,24 @@ h1{font-size:1.5rem}
 }
 .hint.pad{padding:.25rem 0 .5rem}
 input[type=file]::file-selector-button{margin-right:.75rem;min-height:2.25rem;padding:0 .75rem;border:1px solid var(--line-strong);border-radius:var(--r);background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+
+/* restore */
+.restore{margin-top:2rem;padding-top:.5rem;border-top:1px solid var(--line-strong)}
+.restore h2{margin-top:1rem}
+.ev{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.125rem 1.25rem;font-size:.875rem;margin:.5rem 0}
+.ev dt{color:var(--ink-2)}
+.ev dd{font-weight:600;overflow-wrap:anywhere}
+.ev.plan{margin-bottom:1.25rem}
+.gate{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;margin:1.5rem 0 1rem;padding-top:.75rem;border-top:1px solid var(--line-strong)}
+.chk{display:flex;align-items:center;gap:.625rem;min-height:2.75rem;font-weight:600;cursor:pointer}
+.chk .box{flex:none;width:1.25rem;height:1.25rem;border:2px solid var(--ink);border-radius:.1875rem;background:var(--surface)}
+.chk input:checked+.box{background:var(--ink);box-shadow:inset 0 0 0 3px var(--surface)}
+.chk input:focus-visible+.box{outline:2px solid var(--ink);outline-offset:2px}
+.op.restore .op-head .do{flex:1 1 14rem;text-align:right}
+.op.bad.restore{padding:.75rem 0 1rem;border:0;border-bottom:1px solid var(--del);border-radius:0;background:none}
+.rr{display:grid;gap:.5rem}
+.segs{display:grid;gap:.125rem;font-size:.875rem}
+.segs li{display:flex;flex-wrap:wrap;gap:.125rem 1rem;padding:.25rem 0;border-top:1px solid var(--line)}
+.segs li:first-child{border-top:0}
+.segs li[data-status=written] b{color:var(--add)}
+.segs li[data-status=partial] b,.segs li[data-status=not_written] b{color:var(--mod)}

@@ -7,11 +7,15 @@
 	import { routeQuery } from '#lib/query.ts';
 	import DiffView from '#lib/DiffView.svelte';
 	import Icon from '#lib/Icon.svelte';
+	import Restore from '#lib/Restore.svelte';
 	import { t, when } from '#lib/i18n.svelte.ts';
 	import type { DiffResult, SnapshotValues } from '#lib/types.ts';
 
 	const id = $derived(page.params.id ?? '');
 	const vs = $derived(routeQuery(page.url).get('vs') ?? '');
+	// "?restore=1&base=<id>" opens the restore of a backup over a known state: the link of a write result.
+	const restoreQuery = $derived(routeQuery(page.url).get('restore') === '1');
+	const restoreBase = $derived(routeQuery(page.url).get('base') || app.latest?.id || '');
 	const snapshot = $derived(app.snapshots.find((s) => s.id === id) ?? null);
 	const others = $derived(app.snapshots.filter((s) => s.id !== id));
 	const index = $derived(app.schema);
@@ -21,6 +25,7 @@
 	let noteSaved = $state(false);
 	let exporting = $state(false);
 	let deleting = $state(false);
+	let restoring = $state(false);
 	let actionError = $state<string | null>(null);
 	let names = $state<SnapshotValues | null>(null);
 	let revealed = $state(false);
@@ -50,6 +55,7 @@
 		void id;
 		noteSaved = false;
 		exporting = deleting = false;
+		restoring = restoreQuery;
 		revealed = false;
 		panelDiff = null;
 	});
@@ -141,6 +147,7 @@
 				<h1>{t('snap.title', { when: when(snapshot.created_at) })}</h1>
 			</div>
 			<div class="acts">
+				<button class="btn" data-action="restore" aria-expanded={restoring} onclick={() => ((restoring = !restoring), (exporting = deleting = false))}>{t('restore.open')}</button>
 				<a class="btn" href={resolve('/programmazione') + `?s=${snapshot.id}`}>{t('snap.open')}</a>
 				<button class="btn" data-action="export" aria-expanded={exporting} onclick={() => ((exporting = !exporting), (deleting = false))}>{t('snap.export')}</button>
 				<button class="btn" data-action="delete" aria-expanded={deleting} onclick={() => ((deleting = !deleting), (exporting = false))}>{t('snap.delete')}</button>
@@ -168,6 +175,16 @@
 			</div>
 		{/if}
 		{#if actionError}<p class="warnbox" role="alert">{actionError}</p>{/if}
+		{#if restoring && restoreBase}
+			<Restore
+				target={snapshot.id}
+				base={restoreBase}
+				onstarted={() => {
+					restoring = false;
+					window.scrollTo({ top: 0 });
+				}}
+			/>
+		{/if}
 
 		<dl class="panel meta">
 			<div><dt>{t('snap.meta.at')}</dt><dd>{when(snapshot.created_at)}</dd></div>

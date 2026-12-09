@@ -5,7 +5,8 @@ import type { Failure, Operation, OperationKind, Status, StepId } from './types.
 export const ERROR_CODES = [
 	'busy', 'remote_code_refused', 'technician_code_refused', 'timeout', 'connection_failed',
 	'unsupported_version', 'read_error', 'protocol_error', 'storage_error', 'internal',
-	'invalid_config', 'cancelled', 'not_configured', 'operation_running', 'network'
+	'invalid_config', 'cancelled', 'not_configured', 'operation_running', 'network',
+	'nothing_to_write', 'snapshot_unreadable'
 ] as const;
 
 export function errorKeys(failure: Failure): { what: Key; todo: Key } {
@@ -14,8 +15,8 @@ export function errorKeys(failure: Failure): { what: Key; todo: Key } {
 }
 
 export function stepLabel(kind: OperationKind, step: StepId): Key {
-	if (step === 'read') return kind === 'verify' ? 'op.step.readVerify' : 'op.step.read';
-	return step === 'connection' ? 'op.step.connection' : 'op.step.close';
+	if (step === 'read') return kind === 'verify' ? 'op.step.readVerify' : kind === 'restore' ? 'op.step.backup' : 'op.step.read';
+	return `op.step.${step}` as Key;
 }
 
 /** The routes where a finished read or comparison shows its result: where the owner starts one. */
@@ -30,7 +31,13 @@ export function panelVisible(op: Operation | null, dismissed: string | null, rou
 	if (op.state === 'running') return true;
 	// A finished connection test shows its result in the status screen.
 	if (op.kind === 'test' || op.id === dismissed) return false;
-	return op.state === 'failed' || RESULT_ROUTES.includes(route);
+	// A restore ends with a result that the owner must read, on whatever page he is.
+	return op.state === 'failed' || op.kind === 'restore' || RESULT_ROUTES.includes(route);
+}
+
+/** Cancel stops a restore until its write starts. After that the write runs to the end. */
+export function writeStarted(op: Operation): boolean {
+	return op.kind === 'restore' && op.steps.some((s) => s.id === 'write' && s.state !== 'pending');
 }
 
 /** The percentage of read blocks that are done, 0 to 100. */

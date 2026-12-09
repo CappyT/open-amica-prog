@@ -1,5 +1,5 @@
 import type {
-	DiffResponse, Operation, Schema, Settings, SnapshotInfo, SnapshotList,
+	DiffResponse, Operation, Plan, Schema, Settings, SnapshotInfo, SnapshotList,
 	SnapshotValues, Status
 } from './types.ts';
 
@@ -101,5 +101,9 @@ export const api = {
 		call<SnapshotValues>(`api/snapshots/${encodeURIComponent(id)}/values`, { query: show(codes) }),
 	diff: (from: string, to: string, codes = false) =>
 		call<DiffResponse>('api/diff', { query: { from, to, ...show(codes) } }),
+	plan: (base: string, target: string, codes = false) =>
+		call<Plan>('api/plan', { method: 'POST', json: { base, target }, query: show(codes) }),
+	startRestore: (base: string, target: string) =>
+		call<{ operation: Operation }>('api/restore', { method: 'POST', json: { base, target, confirmed: true } }),
 	schema: () => call<Schema>('api/schema')
 };

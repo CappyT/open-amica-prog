@@ -14,8 +14,10 @@
 		group: string;
 		revealed: boolean;
 		onreveal: () => void;
+		/** The zone detail lists all 8 areas. Other tables list only the areas that are set. */
+		allAreas?: boolean;
 	}
-	let { param, value, inactive, ctx, group, revealed, onreveal }: Props = $props();
+	let { param, value, inactive, ctx, group, revealed, onreveal, allAreas = false }: Props = $props();
 
 	const names = $derived(namesOf(param, ctx.locale));
 	const shown = $derived(formatValue(param, value, ctx));
@@ -23,7 +25,7 @@
 	const parts = $derived(
 		(['what', 'practice', 'usual', 'wrong'] as const).flatMap((p) => (help?.[p] ? [{ id: p, text: help[p] as string }] : []))
 	);
-	const areaList = $derived(isAreaList(param));
+	const areaList = $derived(isAreaList(param) && allAreas);
 	const stack = $derived(param.kind === 'bitset' || param.kind === 'text' || shown.main.length > 16);
 	const masked = $derived(param.sensitive && !revealed && value !== '' && value !== null);
 </script>

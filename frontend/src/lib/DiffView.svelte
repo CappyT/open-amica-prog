@@ -28,7 +28,7 @@
 	const hasSensitive = $derived(diff.changes.some((c) => c.sensitive));
 	const ctx: FormatContext = $derived({
 		locale,
-		texts: { yes: t('value.yes'), no: t('value.no'), none: t('value.none'), empty: t('value.empty'), more: (n) => t('value.more', { n }) },
+		texts: { yes: t('value.yes'), no: t('value.no'), none: t('value.none'), noneArea: t('value.noneArea'), empty: t('value.empty'), more: (n) => t('value.more', { n }) },
 		areaNames: (names?.tables.areas?.rows ?? []).map((r) => String(r.name ?? ''))
 	});
 

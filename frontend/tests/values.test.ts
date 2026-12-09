@@ -3,7 +3,7 @@ import { elementName, hasUnusedRule, isInUse, namesOf } from '../src/lib/schema.
 import type { SchemaParam } from '../src/lib/types.ts';
 import { areaLabel, formatValue, unitText, type FormatContext } from '../src/lib/values.ts';
 
-const texts = { yes: 'Si', no: 'No', none: 'Nessuno', empty: 'Vuoto', more: (n: number) => `altri ${n}` };
+const texts = { yes: 'Si', no: 'No', none: 'Nessuno', noneArea: 'Nessuna', empty: 'Vuoto', more: (n: number) => `altri ${n}` };
 const ctx = (locale: 'it' | 'en' = 'it'): FormatContext => ({ locale, texts, areaNames: ['Perimetro', 'Interno', '', 'Garage'] });
 
 function param(over: Partial<SchemaParam>): SchemaParam {
@@ -47,7 +47,7 @@ describe('formatValue', () => {
 	it('lists the areas with their names', () => {
 		const areas = param({ key: 'areas', kind: 'bitset' });
 		expect(formatValue(areas, [2, 3], ctx()).main).toBe('2 Interno, 3');
-		expect(formatValue(areas, [], ctx())).toMatchObject({ main: 'Nessuno', empty: true });
+		expect(formatValue(areas, [], ctx())).toMatchObject({ main: 'Nessuna', empty: true });
 		expect(areaLabel(4, ctx().areaNames)).toBe('4 Garage');
 	});
 	it('names a bitset from its choices and cuts a long list', () => {
