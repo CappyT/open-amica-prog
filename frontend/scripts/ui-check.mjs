@@ -583,7 +583,10 @@ try {
 	// -------------------------------------------------------------- restore
 	const restoreOpen = async (mount, id, query = '') => {
 		await open(mount, `#/cronologia/${id}${query}`);
-		if (!query) await tab.click('[data-action=restore]');
+		if (!query) {
+			await tab.click('[data-action=restore]');
+			await waitSel('[data-action=restore][aria-expanded=true]');
+		}
 		await waitSel('[data-testid=restore-plan], [data-testid=restore-nothing]', 15_000);
 	};
 	const confirmAndGo = async () => {

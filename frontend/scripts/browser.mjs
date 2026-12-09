@@ -125,9 +125,13 @@ export async function launch({ chrome = findChrome(), width = 1280, height = 900
 		async init(source) {
 			await call('Page.addScriptToEvaluateOnNewDocument', { source });
 		},
-		/** The first visible element that matches the selector and holds the text. */
+		/** The first visible element that matches the selector and holds the text. Waits up to 10 s
+		 * for it, because a route renders its data after its title. */
 		async locate(selector, text) {
-			const found = await page.evaluate(`(() => {
+			const deadline = Date.now() + 10_000;
+			let found = null;
+			while (!found && Date.now() < deadline) {
+				found = await page.evaluate(`(() => {
 				const text = ${JSON.stringify(text ?? null)};
 				const all = [...document.querySelectorAll(${JSON.stringify(selector)})].filter((e) => text === null || e.textContent.includes(text));
 				const el = all.find((e) => e.getClientRects().length > 0) ?? null;
@@ -136,6 +140,8 @@ export async function launch({ chrome = findChrome(), width = 1280, height = 900
 				const r = el.getBoundingClientRect();
 				return { x: r.x + r.width / 2, y: r.y + r.height / 2, width: r.width, height: r.height };
 			})()`);
+				if (!found) await new Promise((r) => setTimeout(r, 50));
+			}
 			if (!found) throw new Error(`no visible element for ${selector}${text ? ` with "${text}"` : ''}`);
 			return found;
 		},
