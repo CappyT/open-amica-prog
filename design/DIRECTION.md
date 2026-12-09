@@ -63,8 +63,8 @@ an old snapshot.
    panel still holds the reviewed state. Then it closes the session.
 7. In a second session the app writes the changed sections, then sends the end of programming,
    and closes the session: the same sequence as the vendor tool.
-8. In a third session the app reads the written sections again and compares them with the
-   expected values.
+8. When the App option "verify after write" is on, a third session reads the written sections
+   again and compares them with the expected values. The option is off by default.
 9. The app locks writing again.
 10. If the comparison finds a difference, the page shows it and offers the restore of the automatic
     backup.
@@ -325,6 +325,8 @@ The owner decided these points on 2026-12-09.
     opens only on request. Full sentences stay only for dangers and errors.
 22. A write whose sections and end of programming all went through, but whose read-back failed,
     has its own state: "Scritta, non verificata". The page offers a verify first.
-23. A write uses three sessions, each the same sequence as an operation of the vendor tool: read
-    and compare, then write and end of programming, then read-back. Between them another client
-    can take the panel; the busy policy of decision 5 applies to each session.
+23. A write uses separate sessions, each the same sequence as an operation of the vendor tool: read
+    and compare, then write and end of programming, then the optional read-back. Between them
+    another client can take the panel; the busy policy of decision 5 applies to each session.
+24. The read-back after a write is an App option, off by default. With it off, a successful write
+    ends in "Scritta" and the page offers "Confronta" as a manual verify.

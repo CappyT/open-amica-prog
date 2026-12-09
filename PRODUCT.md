@@ -97,7 +97,8 @@ Safety constraints. Never weaken them:
 - Writing is locked by default. The owner unlocks it with an explicit action.
 - The app makes a backup of the panel before every write.
 - The app shows the difference of every changed parameter before a write.
-- The app reads the written sections back after a write and compares them.
+- The app can read the written sections back after a write and compare them. The owner turns this
+  on in the App options; it is off by default.
 - The session state, the busy state and every error are always visible.
 - A wrong write can disable a zone or a siren with no visible sign. The interface must treat a write
   as a dangerous operation, not as a form save.
