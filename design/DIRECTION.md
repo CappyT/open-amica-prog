@@ -316,3 +316,6 @@ The owner decided these points on 2026-12-09.
     read-back, the same sequence as the vendor tool. After an interrupted write it is not sent.
 20. Cancel and the expiry of the write lock act only before the first write command. After it the
     plan runs to the end, because a half-written programming is worse than either state.
+21. Text in the page: keep the plain label and the vendor term (decision 12), but no descriptive
+    sentences under titles, buttons or steps, and no introduction boxes. The help of a parameter
+    opens only on request. Full sentences stay only for dangers and errors.
