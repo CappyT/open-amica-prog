@@ -1,0 +1,23 @@
+name: Validate
+
+on:
+  pull_request:
+  workflow_call:
+  schedule:
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        path: [addon, addon-beta]
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: frenck/action-app-linter@v2
+        with:
+          path: ./${{ matrix.path }}

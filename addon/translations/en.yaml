@@ -1,0 +1,19 @@
+configuration:
+  host:
+    name: Panel address
+    description: >-
+      The IP address or host name of the alarm panel on your LAN. The panel
+      answers on its AmicaWEB PLUS port.
+  port:
+    name: Panel port
+    description: >-
+      The TCP port of the panel. The default is 5000.
+  technician_code:
+    name: Technician code
+    description: >-
+      The technician code of the panel. It is needed to read and to write the
+      programming. Home Assistant keeps it in the options of the App.
+  remote_code:
+    name: Remote code
+    description: >-
+      The remote access code of the panel, if your panel connection asks for it.

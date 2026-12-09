@@ -1,0 +1,20 @@
+configuration:
+  host:
+    name: Indirizzo della centrale
+    description: >-
+      L'indirizzo IP o il nome host della centrale di allarme nella rete locale.
+      La centrale risponde sulla porta di AmicaWEB PLUS.
+  port:
+    name: Porta della centrale
+    description: >-
+      La porta TCP della centrale. Il valore predefinito e 5000.
+  technician_code:
+    name: Codice installatore
+    description: >-
+      Il codice installatore della centrale. Serve per leggere e scrivere la
+      programmazione. Home Assistant lo conserva nelle opzioni dell'App.
+  remote_code:
+    name: Codice remoto
+    description: >-
+      Il codice di accesso remoto della centrale, se la connessione alla
+      centrale lo richiede.
