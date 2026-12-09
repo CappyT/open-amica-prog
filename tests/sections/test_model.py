@@ -129,3 +129,13 @@ def test_unknown_enum_raw_value_still_decodes():
     image = bytearray(512)
     image[BASE] = 0x07
     assert decode(TABLE, bytes(image))[0]["mode"] == 7
+
+
+def test_reencoding_unchanged_values_keeps_irregular_bytes():
+    image = bytearray(512)
+    image[BASE] = 0x07 | 0xF0  # mode 7 is not a choice, level 15 is above its maximum
+    image[LABELS : LABELS + LABEL_LEN] = b"ab\x00\x00\x00\x00"  # padded with 0x00, not 0xFF
+    image = bytes(image)
+    values = decode(TABLE, image)[0]
+    changes = {(0, k): v for k, v in values.items()}
+    assert encode(TABLE, image, changes) == image

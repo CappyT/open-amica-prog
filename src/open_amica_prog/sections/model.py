@@ -7,6 +7,8 @@ from typing import Any
 
 TEXT_FILL = 0xFF
 
+Image = bytes | bytearray
+
 
 class Kind(StrEnum):
     INT = "int"
@@ -31,7 +33,7 @@ class Bits:
         width = self.size * 8 - self.shift if self.width is None else self.width
         return (1 << width) - 1
 
-    def read(self, image: bytes) -> int:
+    def read(self, image: Image) -> int:
         word = int.from_bytes(image[self.address : self.address + self.size], "little")
         return (word >> self.shift) & self.mask
 
@@ -52,7 +54,7 @@ class Choice:
     label_en: str
 
 
-Reader = Callable[[bytes, int], Any]
+Reader = Callable[[Image, int], Any]
 Writer = Callable[[bytearray, int, Any], None]
 
 
@@ -107,7 +109,7 @@ class Table:
         raise KeyError(f"{self.key}: no parameter {key!r}")
 
 
-def _read_text(bits: Bits, image: bytes) -> str:
+def _read_text(bits: Bits, image: Image) -> str:
     raw = image[bits.address : bits.address + bits.size]
     out = bytearray()
     for b in raw:
@@ -124,7 +126,7 @@ def _write_text(bits: Bits, buf: bytearray, value: str) -> None:
     buf[bits.address : bits.address + bits.size] = data.ljust(bits.size, bytes([TEXT_FILL]))
 
 
-def read_value(param: Param, image: bytes, index: int) -> Any:
+def read_value(param: Param, image: Image, index: int) -> Any:
     if param.read is not None:
         return param.read(image, index)
     bits = param.locate(index)
@@ -172,10 +174,17 @@ def decode(table: Table, image: bytes) -> list[dict[str, Any]]:
 
 
 def encode(table: Table, image: bytes, changes: Mapping[tuple[int, str], Any]) -> bytes:
-    """Apply `changes` ({(element index, param key): value}); all other bytes stay as they are."""
+    """Apply `changes` ({(element index, param key): value}); all other bytes stay as they are.
+
+    A value equal to the decoded one is not written, so an unknown raw value, an out-of-range
+    value or a label padded with 0x00 survives a re-encode byte for byte.
+    """
     buf = bytearray(image)
     for (index, key), value in changes.items():
         if not 0 <= index < table.count:
             raise IndexError(f"{table.key}: element {index} out of 0..{table.count - 1}")
-        write_value(table.param(key), buf, index, value)
+        param = table.param(key)
+        if read_value(param, buf, index) == value:
+            continue
+        write_value(param, buf, index, value)
     return bytes(buf)
