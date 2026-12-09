@@ -197,3 +197,12 @@ def test_accepted_values_read_back(table):
 @pytest.mark.parametrize("table", TABLES, ids=lambda t: t.key)
 def test_roundtrip_on_the_real_image(table):
     check_roundtrip(table, panel_image())
+
+
+def test_forced_and_stay_apply_only_to_an_arm_action():
+    # The vendor screen shows the two flags only for the arm action (column bInserim).
+    actions = next(t for t in TABLES if t.key == "scenario_actions")
+    for key in ("forced", "stay"):
+        applies = actions.param(key).applies
+        assert applies({"type": 1})
+        assert not applies({"type": 2})

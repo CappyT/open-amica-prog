@@ -150,7 +150,7 @@ ACTIONS_TABLE = Table(
             "Forced",
             Kind.BOOL,
             lambda i: Bits(_action(i), shift=6, width=1),
-            applies=_types(ACT_ARM, ACT_DISARM),
+            applies=_types(ACT_ARM),
         ),
         _p(
             "stay",
@@ -159,7 +159,7 @@ ACTIONS_TABLE = Table(
             "Stay",
             Kind.BOOL,
             lambda i: Bits(_action(i), shift=7, width=1),
-            applies=_types(ACT_ARM, ACT_DISARM),
+            applies=_types(ACT_ARM),
         ),
         _p(
             "areas",
