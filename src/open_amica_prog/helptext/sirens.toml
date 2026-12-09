@@ -1,0 +1,141 @@
+[installed]
+it.what = "Dice che la sirena è programmata nella centrale."
+it.practice = "La centrale gestisce solo i moduli che ha riconosciuto con la ricerca moduli. Un modulo fuori dalla lista non funziona bene."
+it.usual = "Acceso per ogni modulo collegato. Spento per gli indirizzi liberi."
+it.wrong = "Spento per un modulo collegato: la centrale non lo gestisce. Acceso per un indirizzo libero: la centrale cerca un modulo che non c'è."
+en.what = "It says that the siren is programmed in the panel."
+en.practice = "The panel manages only the modules that it recognized with the module search. A module that is not in the list does not work well."
+en.usual = "On for each module that is connected. Off for free addresses."
+en.wrong = "Off for a connected module: the panel does not manage it. On for a free address: the panel looks for a missing module."
+
+[tamper_report]
+it.what = "Dice se la centrale segnala l'apertura del contatto antimanomissione della sirena."
+it.practice = "Acceso: l'apertura genera una segnalazione di allarme, con sirena o chiamate. Spento: l'evento va solo nell'archivio eventi."
+it.usual = "Acceso."
+it.wrong = "Spento: nessuno viene avvisato se qualcuno apre il modulo."
+en.what = "It tells whether the panel reports the opening of the tamper contact of the siren."
+en.practice = "On: the opening makes an alarm report, with siren or calls. Off: the event goes only to the event log."
+en.usual = "On."
+en.wrong = "Off: nobody is told if someone opens the module."
+
+[bus_fault_report]
+it.what = "Dice se la centrale segnala che la sirena non risponde sul bus."
+it.practice = "Acceso: un taglio di fili o un guasto sul bus genera una segnalazione di allarme, con sirena o chiamate. Spento: l'evento va solo nell'archivio eventi."
+it.usual = "Acceso."
+it.wrong = "Spento: nessuno viene avvisato se il modulo si scollega."
+en.what = "It tells whether the panel reports that the siren does not answer on the bus."
+en.practice = "On: a cut wire or a bus fault makes an alarm report, with siren or calls. Off: the event goes only to the event log."
+en.usual = "On."
+en.wrong = "Off: nobody is told if the module disconnects."
+
+[arm_signal]
+it.what = "Sceglie come la sirena segnala l'inserimento e il disinserimento da chiave o da radiocomando."
+it.practice = "Nessuna: resta muta. Sirena: suona al massimo, un impulso per inserire e due per disinserire. Solo lampeggiante: lampeggia. Tono: suona più piano."
+it.usual = "Tono o solo lampeggiante, per non disturbare i vicini."
+it.wrong = "Sirena a piena potenza a ogni inserimento: disturba chi abita vicino."
+en.what = "It chooses how the siren signals arming and disarming from a key or a remote."
+en.practice = "None: silent. Siren: full power, one pulse to arm and two to disarm. Flasher only: it flashes. Tone: it sounds softer."
+en.usual = "Tone or flasher only, so that the neighbours are not disturbed."
+en.wrong = "Full power siren at each arming: it disturbs the neighbours."
+
+[alarm_when_stay_armed]
+it.what = "Dice se la sirena suona anche con un allarme durante l'inserimento parziale, detto resta."
+it.practice = "Acceso: la sirena suona in ogni tipo di inserimento. Spento: con il resta le persone in casa non sentono la sirena."
+it.usual = "Dipende dal progetto: acceso se la sirena deve avvisare anche di notte con la casa abitata."
+it.wrong = "Spento per errore: un allarme con il resta non fa suonare la sirena."
+en.what = "It says whether the siren also sounds for an alarm during partial arming, called stay."
+en.practice = "On: the siren sounds in every kind of arming. Off: with stay arming the people at home do not hear the siren."
+en.usual = "It depends on the design: on if the siren must warn at night while people are at home."
+en.wrong = "Off by mistake: an alarm with stay arming does not sound the siren."
+
+[tone]
+it.what = "Sceglie uno degli otto suoni della sirena in caso di allarme."
+it.practice = "Con la sirena collegata, il tasto chime della tastiera fa ascoltare il suono scelto mentre si programma."
+it.usual = "Il suono che l'installatore preferisce. Nessun valore è obbligatorio."
+it.wrong = "Un suono troppo simile a quello di altri impianti vicini: non si capisce da dove viene l'allarme."
+en.what = "It chooses one of the eight siren sounds for an alarm."
+en.practice = "With the siren connected, the chime key of the keypad plays the chosen sound during programming."
+en.usual = "The sound that the installer prefers. No value is required."
+en.wrong = "A sound too like that of other nearby systems: it is not clear where the alarm comes from."
+
+[armed_state_signal]
+unverified = true
+question = "What do the three armed state modes of a bus siren light exactly, and which modes does each siren model support?"
+it.what = "Sceglie come la sirena mostra che l'impianto è inserito."
+it.practice = "Nessuno: non mostra nulla. Il modo 1 accende la spia gialla al centro della sirena. I modi 2 e 3 accendono più LED."
+it.usual = "Nessuno, o il modo che l'utente vuole vedere da fuori."
+it.wrong = "Il modo sbagliato per il tipo di sirena: la segnalazione non si vede."
+en.what = "It chooses how the siren shows that the system is armed."
+en.practice = "None: it shows nothing. Mode 1 lights the yellow lamp at the centre of the siren. Modes 2 and 3 light more LEDs."
+en.usual = "None, or the mode that the user wants to see from outside."
+en.wrong = "The wrong mode for the siren type: the signal does not show."
+
+[areas]
+it.what = "Le aree che fanno suonare la sirena."
+it.practice = "La sirena suona per un allarme in una di queste aree. Segnala anche l'inserimento e il disinserimento di queste aree."
+it.usual = "Le aree in cui il modulo è installato."
+it.wrong = "Un'area mancante: il modulo non reagisce agli eventi di quell'area. Un'area in più: reagisce a eventi che non lo riguardano."
+en.what = "The areas that make the siren sound."
+en.practice = "The siren sounds for an alarm in one of these areas. It also signals arming and disarming of these areas."
+en.usual = "The areas where the module is installed."
+en.wrong = "A missing area: the module does not react to events of that area. An extra area: it reacts to events that are not its concern."
+
+[tone_2]
+unverified = true
+question = "Is the second tone and area group of a bus siren used by the panel firmware, and which alarms use it?"
+it.what = "Il suono della sirena per le aree del secondo gruppo."
+it.practice = "La sirena può usare un suono diverso per un secondo gruppo di aree. Il programmatore PC mostra questa opzione."
+it.usual = "Lo stesso suono del primo gruppo, se non serve distinguere."
+it.wrong = "Un suono diverso senza aree nel secondo gruppo: non ha effetto."
+en.what = "The siren sound for the areas of the second group."
+en.practice = "The siren can use a different sound for a second group of areas. The PC programmer shows this option."
+en.usual = "The same sound as the first group, if there is no need to tell them apart."
+en.wrong = "A different sound with no areas in the second group: it has no effect."
+
+[areas_2]
+unverified = true
+question = "Which sound plays when an area belongs to both groups of a bus siren?"
+it.what = "Le aree del secondo gruppo, che usano il secondo suono."
+it.practice = "Un allarme in queste aree fa suonare la sirena con il secondo suono."
+it.usual = "Vuoto, se non serve un secondo suono."
+it.wrong = "Aree scelte qui e nel primo gruppo: non è chiaro quale suono vale."
+en.what = "The areas of the second group, which use the second sound."
+en.practice = "An alarm in these areas makes the siren sound with the second sound."
+en.usual = "Empty, if a second sound is not needed."
+en.wrong = "Areas chosen here and in the first group: it is not clear which sound applies."
+
+[approach_regulation]
+unverified = true
+question = "What does the approach regulation of a bus siren do, and what does each value from 1 to 7 change?"
+it.what = "Un tempo da 1 a 7 secondi per la regolazione dell'avvicinamento. Zero la esclude."
+it.practice = "Il programmatore PC offre questa regolazione per la sirena. Il manuale non la descrive."
+it.usual = "Escluso."
+it.wrong = "Un valore non adatto alla sirena: l'effetto è sconosciuto."
+en.what = "A time from 1 to 7 seconds for the approach regulation. Zero turns it off."
+en.practice = "The PC programmer offers this adjustment for the siren. The manual does not describe it."
+en.usual = "Off."
+en.wrong = "A value that does not suit the siren: the effect is not known."
+
+[alarm_memory_signal]
+unverified = true
+question = "What does the alarm memory signal of a bus siren show, and for how long?"
+it.what = "Dice se la sirena mostra che c'è stato un allarme."
+it.practice = "Il programmatore PC offre questa opzione per la sirena. Il manuale non la descrive."
+it.usual = "Come da progetto."
+it.wrong = "Acceso senza che la sirena lo supporti: nessun effetto."
+en.what = "It says whether the siren shows that an alarm happened."
+en.practice = "The PC programmer offers this option for the siren. The manual does not describe it."
+en.usual = "As the design says."
+en.wrong = "On for a siren that does not support it: no effect."
+
+[standby_signal]
+unverified = true
+question = "What does the standby signal of a bus siren show, and when does it appear?"
+it.what = "Dice se la sirena mostra con un segnale che è in attesa."
+it.practice = "Il programmatore PC offre questa opzione per la sirena. Il manuale non la descrive."
+it.usual = "Come da progetto."
+it.wrong = "Acceso senza che la sirena lo supporti: nessun effetto."
+en.what = "It says whether the siren shows with a signal that it is in standby."
+en.practice = "The PC programmer offers this option for the siren. The manual does not describe it."
+en.usual = "As the design says."
+en.wrong = "On for a siren that does not support it: no effect."

@@ -1,0 +1,73 @@
+[installed]
+it.what = "Dice che il ricevitore radio è programmato nella centrale."
+it.practice = "La centrale gestisce solo i moduli che ha riconosciuto con la ricerca moduli. Un modulo fuori dalla lista non funziona bene."
+it.usual = "Acceso per ogni modulo collegato. Spento per gli indirizzi liberi."
+it.wrong = "Spento per un modulo collegato: la centrale non lo gestisce. Acceso per un indirizzo libero: la centrale cerca un modulo che non c'è."
+en.what = "It says that the radio receiver is programmed in the panel."
+en.practice = "The panel manages only the modules that it recognized with the module search. A module that is not in the list does not work well."
+en.usual = "On for each module that is connected. Off for free addresses."
+en.wrong = "Off for a connected module: the panel does not manage it. On for a free address: the panel looks for a missing module."
+
+[tamper_report]
+it.what = "Dice se la centrale segnala l'apertura del contatto antimanomissione del ricevitore."
+it.practice = "Acceso: l'apertura genera una segnalazione di allarme, con sirena o chiamate. Spento: l'evento va solo nell'archivio eventi."
+it.usual = "Acceso."
+it.wrong = "Spento: nessuno viene avvisato se qualcuno apre il ricevitore."
+en.what = "It tells whether the panel reports the opening of the tamper contact of the radio receiver."
+en.practice = "On: the opening makes an alarm report, with siren or calls. Off: the event goes only to the event log."
+en.usual = "On."
+en.wrong = "Off: nobody is told if someone opens the module."
+
+[bus_fault_report]
+it.what = "Dice se la centrale segnala che il ricevitore radio non risponde sul bus."
+it.practice = "Acceso: un taglio di fili o un guasto sul bus genera una segnalazione di allarme, con sirena o chiamate. Spento: l'evento va solo nell'archivio eventi."
+it.usual = "Acceso."
+it.wrong = "Spento: nessuno viene avvisato se il modulo si scollega."
+en.what = "It tells whether the panel reports that the radio receiver does not answer on the bus."
+en.practice = "On: a cut wire or a bus fault makes an alarm report, with siren or calls. Off: the event goes only to the event log."
+en.usual = "On."
+en.wrong = "Off: nobody is told if the module disconnects."
+
+[blinding]
+it.what = "Dice che cosa fa la centrale se un forte disturbo radio rende il ricevitore cieco."
+it.practice = "Allarme: la centrale segnala con sirena o chiamate. Archivio: la centrale scrive solo l'evento nell'archivio."
+it.usual = "Allarme, dove un disturbo radio può nascondere un'intrusione."
+it.wrong = "Archivio dove serve sicurezza: un disturbatore radio non genera allarme."
+en.what = "It tells what the panel does if a strong radio disturbance blinds the receiver."
+en.practice = "Alarm: the panel reports with siren or calls. Log only: the panel writes the event to the log."
+en.usual = "Alarm, where a radio disturbance can hide an intrusion."
+en.wrong = "Log only where security matters: a radio jammer makes no alarm."
+
+[channel]
+it.what = "La frequenza radio usata dal ricevitore: automatica o una delle tre frequenze fisse."
+it.practice = "Automatico cerca da solo la frequenza libera. Con una frequenza fissa, la verifica canale mostra il rumore radio da 1 a 8."
+it.usual = "Automatico. Una frequenza fissa separa i sensori dagli attuatori su due ricevitori."
+it.wrong = "Una frequenza fissa con molto rumore: i sensori perdono messaggi."
+en.what = "The radio frequency that the receiver uses: automatic or one of the three fixed frequencies."
+en.practice = "Automatic searches for the free frequency by itself. With a fixed frequency, the channel check shows radio noise from 1 to 8."
+en.usual = "Automatic. A fixed frequency splits sensors and actuators over two receivers."
+en.wrong = "A fixed frequency with much noise: the sensors lose messages."
+
+[node]
+unverified = true
+question = "What does the node number of a radio receiver do, and does it depend on the receiver model?"
+it.what = "Il numero di nodo del ricevitore, da 0 a 15."
+it.practice = "Il programmatore PC lo ricava dal modello del ricevitore. Il manuale non lo descrive."
+it.usual = "Il valore che il ricevitore già ha."
+it.wrong = "Un nodo diverso dal modello: il ricevitore può non comunicare con la rete radio."
+en.what = "The node number of the receiver, from 0 to 15."
+en.practice = "The PC programmer derives it from the receiver model. The manual does not describe it."
+en.usual = "The value that the receiver already has."
+en.wrong = "A node that does not match the model: the receiver may not talk to the radio network."
+
+[areas]
+unverified = true
+question = "What do the areas of a radio receiver control, since the zones carry their own areas?"
+it.what = "Le aree a cui appartiene il ricevitore."
+it.practice = "Le aree dei sensori radio si programmano nelle zone. Questo campo non le cambia."
+it.usual = "Le aree in cui il modulo è installato."
+it.wrong = "Un'area mancante: il modulo non reagisce agli eventi di quell'area. Un'area in più: reagisce a eventi che non lo riguardano."
+en.what = "The areas that the receiver belongs to."
+en.practice = "The areas of the radio sensors are set in the zones. This field does not change them."
+en.usual = "The areas where the module is installed."
+en.wrong = "A missing area: the module does not react to events of that area. An extra area: it reacts to events that are not its concern."

@@ -2,13 +2,18 @@
 
 from . import (
     areas,
+    bus_devices,
     bus_modules,
     codes,
     communicator,
     digital_transmission,
     general,
+    keys,
     outputs,
+    radio,
+    radio_outputs,
     rooms,
+    scenario_events,
     scenarios,
     sms,
     special_alarms,
@@ -32,8 +37,13 @@ TABLES: tuple[Table, ...] = tuple(
         codes,
         outputs,
         bus_modules,
+        bus_devices,
+        keys,
+        radio,
+        radio_outputs,
         time_programs,
         scenarios,
+        scenario_events,
         rooms,
     )
     for t in module.TABLES

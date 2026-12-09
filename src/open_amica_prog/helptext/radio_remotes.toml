@@ -1,0 +1,359 @@
+[serial_code]
+it.what = "Il codice a otto cifre del radiocomando."
+it.practice = "Il codice è un segreto: chi lo conosce può comandare la centrale. La tastiera può farlo imparare con la pressione di un tasto."
+it.usual = "Vuoto per una posizione libera."
+it.wrong = "Un codice sbagliato: il radiocomando non viene riconosciuto. Un codice duplicato: due posizioni rispondono allo stesso radiocomando."
+en.what = "The eight-digit code of the remote."
+en.practice = "The code is a secret: whoever knows it can control the panel. The keypad can make the panel learn it when you press a key."
+en.usual = "Empty for a free position."
+en.wrong = "A wrong code: the remote is not recognized. A duplicate code: two positions answer to the same remote."
+
+[description]
+it.what = "Il nome del radiocomando, fino a 16 caratteri."
+it.practice = "Il nome compare nell'archivio eventi e negli SMS. Serve a capire chi ha operato."
+it.usual = "Il nome della persona che usa il radiocomando."
+it.wrong = "Un nome uguale per più radiocomandi: nell'archivio non si capisce chi ha operato."
+en.what = "The name of the remote, up to 16 characters."
+en.practice = "The name appears in the event log and in the SMS. It shows who operated."
+en.usual = "The name of the person who uses the remote."
+en.wrong = "The same name for several remotes: the log does not show who operated."
+
+[sms_on_arm_disarm]
+it.what = "Dice se la centrale manda un SMS a ogni inserimento e disinserimento fatto con questo radiocomando."
+it.practice = "Serve il modulo cellulare e i numeri telefonici programmati. L'SMS nomina il radiocomando che ha operato."
+it.usual = "Acceso solo per chi richiede un controllo."
+it.wrong = "Acceso per tutti: molti SMS inutili. Acceso senza modulo cellulare: nessun messaggio parte."
+en.what = "It says whether the panel sends an SMS at each arming and disarming made with this remote."
+en.practice = "It needs the cellular module and the programmed phone numbers. The SMS names the remote that operated."
+en.usual = "On only for users who need a check."
+en.wrong = "On for all: many useless SMS. On without a cellular module: no message leaves."
+
+[temporary]
+it.what = "Rende il radiocomando temporaneo: la centrale lo ignora, salvo nelle fasce orarie di un programma orario."
+it.practice = "Un programma orario con l'azione Abilitazione radiocomando lo accende e lo spegne. Fuori fascia il radiocomando non serve."
+it.usual = "Spento per i radiocomandi sempre validi."
+it.wrong = "Acceso senza programma orario: il radiocomando non funziona mai."
+en.what = "It makes the remote temporary: the panel ignores it, except in the time slots of a time program."
+en.practice = "A time program with the Enable remote action switches it on and off. Outside the slot the remote does nothing."
+en.usual = "Off for remotes that are always valid."
+en.wrong = "On without a time program: the remote never works."
+
+[button_1_function]
+it.what = "Che cosa fa il tasto rosso."
+it.practice = "Le funzioni sono: nessuna, inserimento, disinserimento, inserimento o disinserimento alternati, interrogazione, comando, uscita attuatore, scenario e rapina."
+it.usual = "Un solo compito chiaro per tasto."
+it.wrong = "Una funzione diversa dall'uso previsto: il tasto fa un'altra azione."
+en.what = "What the red button does."
+en.practice = "The functions are: none, arm, disarm, arm or disarm in turn, query, command, actuator output, scenario and robbery."
+en.usual = "One clear job for each button."
+en.wrong = "A function other than the intended use: the button does another action."
+
+[button_1_siren_signal]
+it.what = "Dice se le sirene segnalano l'operazione del tasto rosso."
+it.practice = "Vale per inserimento, disinserimento e le due alternati. Le sirene delle aree scelte fanno la loro segnalazione di inserimento."
+it.usual = "Come da progetto."
+it.wrong = "Acceso con sirene che non vanno fatte suonare di notte: suonano a ogni operazione."
+en.what = "It says whether the sirens signal the operation of the red button."
+en.practice = "It applies to arm, disarm and the two in turn. The sirens of the chosen areas give their arming signal."
+en.usual = "As the design says."
+en.wrong = "On with sirens that must not sound at night: they sound at each operation."
+
+[button_1_robbery_siren]
+it.what = "Dice se la rapina del tasto rosso fa suonare la sirena."
+it.practice = "Acceso: la sirena suona per la durata sirena durante l'allarme di rapina. Spento: la segnalazione resta silenziosa."
+it.usual = "Spento, per una rapina silenziosa."
+it.wrong = "Acceso: la sirena avvisa anche l'aggressore."
+en.what = "It says whether the robbery of the red button sounds the siren."
+en.practice = "On: the siren sounds for the siren duration during the robbery alarm. Off: the report stays silent."
+en.usual = "Off, for a silent robbery alarm."
+en.wrong = "On: the siren also warns the attacker."
+
+[button_1_forced_arm]
+it.what = "Dice se il tasto rosso inserisce anche con zone aperte."
+it.practice = "Vale per inserimento e per inserimento o disinserimento alternati. Il LED lampeggia in rosso se ci sono zone aperte."
+it.usual = "Spento."
+it.wrong = "Acceso senza motivo: l'impianto si inserisce con una finestra aperta."
+en.what = "It says whether the red button arms even with open zones."
+en.practice = "It applies to arm and to arm or disarm in turn. The LED flashes red if there are open zones."
+en.usual = "Off."
+en.wrong = "On without reason: the system arms with a window open."
+
+[button_1_areas]
+it.what = "Le aree su cui opera il tasto rosso."
+it.practice = "Il tasto inserisce, disinserisce, interroga o dà la rapina su queste aree."
+it.usual = "Le aree in cui il modulo è installato."
+it.wrong = "Un'area mancante: il modulo non reagisce agli eventi di quell'area. Un'area in più: reagisce a eventi che non lo riguardano."
+en.what = "The areas that the red button works on."
+en.practice = "The button arms, disarms, queries or sends the robbery alarm on these areas."
+en.usual = "The areas where the module is installed."
+en.wrong = "A missing area: the module does not react to events of that area. An extra area: it reacts to events that are not its concern."
+
+[button_1_command]
+it.what = "Il numero dell'uscita, da 1 a 76, che il tasto rosso comanda."
+it.practice = "Ogni pressione accende o spegne l'uscita. Il LED del radiocomando mostra lo stato: rosso attivato, verde disattivato."
+it.usual = "L'uscita di un telecomando, come il cancello."
+it.wrong = "Un numero sbagliato: il tasto comanda un altro carico."
+en.what = "The number of the output, from 1 to 76, that the red button controls."
+en.practice = "Each press switches the output on or off. The LED of the remote shows the state: red on, green off."
+en.usual = "The output of a remote control, like the gate."
+en.wrong = "A wrong number: the button controls another load."
+
+[button_1_actuator_output]
+it.what = "Il numero dell'uscita attuatore, da 1 a 64, che il tasto rosso comanda."
+it.practice = "L'uscita è quella di un attuatore radio o su bus. Ogni pressione la accende o la spegne."
+it.usual = "L'uscita di una luce o di una tapparella."
+it.wrong = "Un numero sbagliato: il tasto comanda un altro attuatore."
+en.what = "The number of the actuator output, from 1 to 64, that the red button controls."
+en.practice = "The output belongs to a radio or bus actuator. Each press switches it on or off."
+en.usual = "The output of a light or a shutter."
+en.wrong = "A wrong number: the button controls another actuator."
+
+[button_1_scenario]
+it.what = "Il numero dello scenario, da 1 a 10, che il tasto rosso avvia."
+it.practice = "Lo scenario è una sequenza di azioni programmata nella centrale. Il LED diventa rosso quando parte."
+it.usual = "Lo scenario di cui il cliente ha bisogno."
+it.wrong = "Uno scenario vuoto: il tasto non fa nulla. Uno scenario sbagliato: il tasto fa altro."
+en.what = "The number of the scenario, from 1 to 10, that the red button runs."
+en.practice = "The scenario is a sequence of actions programmed in the panel. The LED turns red when it starts."
+en.usual = "The scenario that the customer needs."
+en.wrong = "An empty scenario: the button does nothing. A wrong scenario: the button does something else."
+
+[button_2_function]
+it.what = "Che cosa fa il tasto verde."
+it.practice = "Le funzioni sono: nessuna, inserimento, disinserimento, inserimento o disinserimento alternati, interrogazione, comando, uscita attuatore, scenario e rapina."
+it.usual = "Un solo compito chiaro per tasto."
+it.wrong = "Una funzione diversa dall'uso previsto: il tasto fa un'altra azione."
+en.what = "What the green button does."
+en.practice = "The functions are: none, arm, disarm, arm or disarm in turn, query, command, actuator output, scenario and robbery."
+en.usual = "One clear job for each button."
+en.wrong = "A function other than the intended use: the button does another action."
+
+[button_2_siren_signal]
+it.what = "Dice se le sirene segnalano l'operazione del tasto verde."
+it.practice = "Vale per inserimento, disinserimento e le due alternati. Le sirene delle aree scelte fanno la loro segnalazione di inserimento."
+it.usual = "Come da progetto."
+it.wrong = "Acceso con sirene che non vanno fatte suonare di notte: suonano a ogni operazione."
+en.what = "It says whether the sirens signal the operation of the green button."
+en.practice = "It applies to arm, disarm and the two in turn. The sirens of the chosen areas give their arming signal."
+en.usual = "As the design says."
+en.wrong = "On with sirens that must not sound at night: they sound at each operation."
+
+[button_2_robbery_siren]
+it.what = "Dice se la rapina del tasto verde fa suonare la sirena."
+it.practice = "Acceso: la sirena suona per la durata sirena durante l'allarme di rapina. Spento: la segnalazione resta silenziosa."
+it.usual = "Spento, per una rapina silenziosa."
+it.wrong = "Acceso: la sirena avvisa anche l'aggressore."
+en.what = "It says whether the robbery of the green button sounds the siren."
+en.practice = "On: the siren sounds for the siren duration during the robbery alarm. Off: the report stays silent."
+en.usual = "Off, for a silent robbery alarm."
+en.wrong = "On: the siren also warns the attacker."
+
+[button_2_forced_arm]
+it.what = "Dice se il tasto verde inserisce anche con zone aperte."
+it.practice = "Vale per inserimento e per inserimento o disinserimento alternati. Il LED lampeggia in rosso se ci sono zone aperte."
+it.usual = "Spento."
+it.wrong = "Acceso senza motivo: l'impianto si inserisce con una finestra aperta."
+en.what = "It says whether the green button arms even with open zones."
+en.practice = "It applies to arm and to arm or disarm in turn. The LED flashes red if there are open zones."
+en.usual = "Off."
+en.wrong = "On without reason: the system arms with a window open."
+
+[button_2_areas]
+it.what = "Le aree su cui opera il tasto verde."
+it.practice = "Il tasto inserisce, disinserisce, interroga o dà la rapina su queste aree."
+it.usual = "Le aree in cui il modulo è installato."
+it.wrong = "Un'area mancante: il modulo non reagisce agli eventi di quell'area. Un'area in più: reagisce a eventi che non lo riguardano."
+en.what = "The areas that the green button works on."
+en.practice = "The button arms, disarms, queries or sends the robbery alarm on these areas."
+en.usual = "The areas where the module is installed."
+en.wrong = "A missing area: the module does not react to events of that area. An extra area: it reacts to events that are not its concern."
+
+[button_2_command]
+it.what = "Il numero dell'uscita, da 1 a 76, che il tasto verde comanda."
+it.practice = "Ogni pressione accende o spegne l'uscita. Il LED del radiocomando mostra lo stato: rosso attivato, verde disattivato."
+it.usual = "L'uscita di un telecomando, come il cancello."
+it.wrong = "Un numero sbagliato: il tasto comanda un altro carico."
+en.what = "The number of the output, from 1 to 76, that the green button controls."
+en.practice = "Each press switches the output on or off. The LED of the remote shows the state: red on, green off."
+en.usual = "The output of a remote control, like the gate."
+en.wrong = "A wrong number: the button controls another load."
+
+[button_2_actuator_output]
+it.what = "Il numero dell'uscita attuatore, da 1 a 64, che il tasto verde comanda."
+it.practice = "L'uscita è quella di un attuatore radio o su bus. Ogni pressione la accende o la spegne."
+it.usual = "L'uscita di una luce o di una tapparella."
+it.wrong = "Un numero sbagliato: il tasto comanda un altro attuatore."
+en.what = "The number of the actuator output, from 1 to 64, that the green button controls."
+en.practice = "The output belongs to a radio or bus actuator. Each press switches it on or off."
+en.usual = "The output of a light or a shutter."
+en.wrong = "A wrong number: the button controls another actuator."
+
+[button_2_scenario]
+it.what = "Il numero dello scenario, da 1 a 10, che il tasto verde avvia."
+it.practice = "Lo scenario è una sequenza di azioni programmata nella centrale. Il LED diventa rosso quando parte."
+it.usual = "Lo scenario di cui il cliente ha bisogno."
+it.wrong = "Uno scenario vuoto: il tasto non fa nulla. Uno scenario sbagliato: il tasto fa altro."
+en.what = "The number of the scenario, from 1 to 10, that the green button runs."
+en.practice = "The scenario is a sequence of actions programmed in the panel. The LED turns red when it starts."
+en.usual = "The scenario that the customer needs."
+en.wrong = "An empty scenario: the button does nothing. A wrong scenario: the button does something else."
+
+[button_3_function]
+it.what = "Che cosa fa il tasto blu."
+it.practice = "Le funzioni sono: nessuna, inserimento, disinserimento, inserimento o disinserimento alternati, interrogazione, comando, uscita attuatore, scenario e rapina."
+it.usual = "Un solo compito chiaro per tasto."
+it.wrong = "Una funzione diversa dall'uso previsto: il tasto fa un'altra azione."
+en.what = "What the blue button does."
+en.practice = "The functions are: none, arm, disarm, arm or disarm in turn, query, command, actuator output, scenario and robbery."
+en.usual = "One clear job for each button."
+en.wrong = "A function other than the intended use: the button does another action."
+
+[button_3_siren_signal]
+it.what = "Dice se le sirene segnalano l'operazione del tasto blu."
+it.practice = "Vale per inserimento, disinserimento e le due alternati. Le sirene delle aree scelte fanno la loro segnalazione di inserimento."
+it.usual = "Come da progetto."
+it.wrong = "Acceso con sirene che non vanno fatte suonare di notte: suonano a ogni operazione."
+en.what = "It says whether the sirens signal the operation of the blue button."
+en.practice = "It applies to arm, disarm and the two in turn. The sirens of the chosen areas give their arming signal."
+en.usual = "As the design says."
+en.wrong = "On with sirens that must not sound at night: they sound at each operation."
+
+[button_3_robbery_siren]
+it.what = "Dice se la rapina del tasto blu fa suonare la sirena."
+it.practice = "Acceso: la sirena suona per la durata sirena durante l'allarme di rapina. Spento: la segnalazione resta silenziosa."
+it.usual = "Spento, per una rapina silenziosa."
+it.wrong = "Acceso: la sirena avvisa anche l'aggressore."
+en.what = "It says whether the robbery of the blue button sounds the siren."
+en.practice = "On: the siren sounds for the siren duration during the robbery alarm. Off: the report stays silent."
+en.usual = "Off, for a silent robbery alarm."
+en.wrong = "On: the siren also warns the attacker."
+
+[button_3_forced_arm]
+it.what = "Dice se il tasto blu inserisce anche con zone aperte."
+it.practice = "Vale per inserimento e per inserimento o disinserimento alternati. Il LED lampeggia in rosso se ci sono zone aperte."
+it.usual = "Spento."
+it.wrong = "Acceso senza motivo: l'impianto si inserisce con una finestra aperta."
+en.what = "It says whether the blue button arms even with open zones."
+en.practice = "It applies to arm and to arm or disarm in turn. The LED flashes red if there are open zones."
+en.usual = "Off."
+en.wrong = "On without reason: the system arms with a window open."
+
+[button_3_areas]
+it.what = "Le aree su cui opera il tasto blu."
+it.practice = "Il tasto inserisce, disinserisce, interroga o dà la rapina su queste aree."
+it.usual = "Le aree in cui il modulo è installato."
+it.wrong = "Un'area mancante: il modulo non reagisce agli eventi di quell'area. Un'area in più: reagisce a eventi che non lo riguardano."
+en.what = "The areas that the blue button works on."
+en.practice = "The button arms, disarms, queries or sends the robbery alarm on these areas."
+en.usual = "The areas where the module is installed."
+en.wrong = "A missing area: the module does not react to events of that area. An extra area: it reacts to events that are not its concern."
+
+[button_3_command]
+it.what = "Il numero dell'uscita, da 1 a 76, che il tasto blu comanda."
+it.practice = "Ogni pressione accende o spegne l'uscita. Il LED del radiocomando mostra lo stato: rosso attivato, verde disattivato."
+it.usual = "L'uscita di un telecomando, come il cancello."
+it.wrong = "Un numero sbagliato: il tasto comanda un altro carico."
+en.what = "The number of the output, from 1 to 76, that the blue button controls."
+en.practice = "Each press switches the output on or off. The LED of the remote shows the state: red on, green off."
+en.usual = "The output of a remote control, like the gate."
+en.wrong = "A wrong number: the button controls another load."
+
+[button_3_actuator_output]
+it.what = "Il numero dell'uscita attuatore, da 1 a 64, che il tasto blu comanda."
+it.practice = "L'uscita è quella di un attuatore radio o su bus. Ogni pressione la accende o la spegne."
+it.usual = "L'uscita di una luce o di una tapparella."
+it.wrong = "Un numero sbagliato: il tasto comanda un altro attuatore."
+en.what = "The number of the actuator output, from 1 to 64, that the blue button controls."
+en.practice = "The output belongs to a radio or bus actuator. Each press switches it on or off."
+en.usual = "The output of a light or a shutter."
+en.wrong = "A wrong number: the button controls another actuator."
+
+[button_3_scenario]
+it.what = "Il numero dello scenario, da 1 a 10, che il tasto blu avvia."
+it.practice = "Lo scenario è una sequenza di azioni programmata nella centrale. Il LED diventa rosso quando parte."
+it.usual = "Lo scenario di cui il cliente ha bisogno."
+it.wrong = "Uno scenario vuoto: il tasto non fa nulla. Uno scenario sbagliato: il tasto fa altro."
+en.what = "The number of the scenario, from 1 to 10, that the blue button runs."
+en.practice = "The scenario is a sequence of actions programmed in the panel. The LED turns red when it starts."
+en.usual = "The scenario that the customer needs."
+en.wrong = "An empty scenario: the button does nothing. A wrong scenario: the button does something else."
+
+[button_4_function]
+it.what = "Che cosa fa il tasto giallo."
+it.practice = "Le funzioni sono: nessuna, inserimento, disinserimento, inserimento o disinserimento alternati, interrogazione, comando, uscita attuatore, scenario e rapina."
+it.usual = "Un solo compito chiaro per tasto."
+it.wrong = "Una funzione diversa dall'uso previsto: il tasto fa un'altra azione."
+en.what = "What the yellow button does."
+en.practice = "The functions are: none, arm, disarm, arm or disarm in turn, query, command, actuator output, scenario and robbery."
+en.usual = "One clear job for each button."
+en.wrong = "A function other than the intended use: the button does another action."
+
+[button_4_siren_signal]
+it.what = "Dice se le sirene segnalano l'operazione del tasto giallo."
+it.practice = "Vale per inserimento, disinserimento e le due alternati. Le sirene delle aree scelte fanno la loro segnalazione di inserimento."
+it.usual = "Come da progetto."
+it.wrong = "Acceso con sirene che non vanno fatte suonare di notte: suonano a ogni operazione."
+en.what = "It says whether the sirens signal the operation of the yellow button."
+en.practice = "It applies to arm, disarm and the two in turn. The sirens of the chosen areas give their arming signal."
+en.usual = "As the design says."
+en.wrong = "On with sirens that must not sound at night: they sound at each operation."
+
+[button_4_robbery_siren]
+it.what = "Dice se la rapina del tasto giallo fa suonare la sirena."
+it.practice = "Acceso: la sirena suona per la durata sirena durante l'allarme di rapina. Spento: la segnalazione resta silenziosa."
+it.usual = "Spento, per una rapina silenziosa."
+it.wrong = "Acceso: la sirena avvisa anche l'aggressore."
+en.what = "It says whether the robbery of the yellow button sounds the siren."
+en.practice = "On: the siren sounds for the siren duration during the robbery alarm. Off: the report stays silent."
+en.usual = "Off, for a silent robbery alarm."
+en.wrong = "On: the siren also warns the attacker."
+
+[button_4_forced_arm]
+it.what = "Dice se il tasto giallo inserisce anche con zone aperte."
+it.practice = "Vale per inserimento e per inserimento o disinserimento alternati. Il LED lampeggia in rosso se ci sono zone aperte."
+it.usual = "Spento."
+it.wrong = "Acceso senza motivo: l'impianto si inserisce con una finestra aperta."
+en.what = "It says whether the yellow button arms even with open zones."
+en.practice = "It applies to arm and to arm or disarm in turn. The LED flashes red if there are open zones."
+en.usual = "Off."
+en.wrong = "On without reason: the system arms with a window open."
+
+[button_4_areas]
+it.what = "Le aree su cui opera il tasto giallo."
+it.practice = "Il tasto inserisce, disinserisce, interroga o dà la rapina su queste aree."
+it.usual = "Le aree in cui il modulo è installato."
+it.wrong = "Un'area mancante: il modulo non reagisce agli eventi di quell'area. Un'area in più: reagisce a eventi che non lo riguardano."
+en.what = "The areas that the yellow button works on."
+en.practice = "The button arms, disarms, queries or sends the robbery alarm on these areas."
+en.usual = "The areas where the module is installed."
+en.wrong = "A missing area: the module does not react to events of that area. An extra area: it reacts to events that are not its concern."
+
+[button_4_command]
+it.what = "Il numero dell'uscita, da 1 a 76, che il tasto giallo comanda."
+it.practice = "Ogni pressione accende o spegne l'uscita. Il LED del radiocomando mostra lo stato: rosso attivato, verde disattivato."
+it.usual = "L'uscita di un telecomando, come il cancello."
+it.wrong = "Un numero sbagliato: il tasto comanda un altro carico."
+en.what = "The number of the output, from 1 to 76, that the yellow button controls."
+en.practice = "Each press switches the output on or off. The LED of the remote shows the state: red on, green off."
+en.usual = "The output of a remote control, like the gate."
+en.wrong = "A wrong number: the button controls another load."
+
+[button_4_actuator_output]
+it.what = "Il numero dell'uscita attuatore, da 1 a 64, che il tasto giallo comanda."
+it.practice = "L'uscita è quella di un attuatore radio o su bus. Ogni pressione la accende o la spegne."
+it.usual = "L'uscita di una luce o di una tapparella."
+it.wrong = "Un numero sbagliato: il tasto comanda un altro attuatore."
+en.what = "The number of the actuator output, from 1 to 64, that the yellow button controls."
+en.practice = "The output belongs to a radio or bus actuator. Each press switches it on or off."
+en.usual = "The output of a light or a shutter."
+en.wrong = "A wrong number: the button controls another actuator."
+
+[button_4_scenario]
+it.what = "Il numero dello scenario, da 1 a 10, che il tasto giallo avvia."
+it.practice = "Lo scenario è una sequenza di azioni programmata nella centrale. Il LED diventa rosso quando parte."
+it.usual = "Lo scenario di cui il cliente ha bisogno."
+it.wrong = "Uno scenario vuoto: il tasto non fa nulla. Uno scenario sbagliato: il tasto fa altro."
+en.what = "The number of the scenario, from 1 to 10, that the yellow button runs."
+en.practice = "The scenario is a sequence of actions programmed in the panel. The LED turns red when it starts."
+en.usual = "The scenario that the customer needs."
+en.wrong = "An empty scenario: the button does nothing. A wrong scenario: the button does something else."

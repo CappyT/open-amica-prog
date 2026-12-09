@@ -1,0 +1,51 @@
+[power_limit]
+it.what = "Il consumo massimo dell'impianto elettrico prima che la centrale stacchi i carichi."
+it.practice = "Si conta in centinaia di watt, fino a 21 kW. La centrale somma la potenza dei carichi controllati e li stacca se supera la soglia."
+it.usual = "Sotto la soglia del contatore, che scatta di solito al 30-40% della potenza del contratto."
+it.wrong = "Troppo alta: il contatore scatta prima dei carichi. Troppo bassa: la centrale stacca i carichi senza bisogno."
+en.what = "The highest consumption of the electrical system before the panel switches off loads."
+en.practice = "It counts in hundreds of watts, up to 21 kW. The panel adds the power of the controlled loads and sheds them above the limit."
+en.usual = "Below the trip level of the meter, which usually trips at 30-40% of the contract power."
+en.wrong = "Too high: the meter trips before the loads are shed. Too low: the panel sheds loads without need."
+
+[shed_delay]
+it.what = "Quanti secondi la centrale aspetta prima di staccare un carico non prioritario dopo il superamento della soglia."
+it.practice = "In questo tempo l'utente può staccare a mano il carico che vuole. L'avviso locale suona nello stesso periodo."
+it.usual = "Un tempo breve, ma sotto quello che il contatore tollera."
+it.wrong = "Troppo lungo: il contatore scatta prima del distacco. Troppo corto: l'utente non fa in tempo a intervenire."
+en.what = "How many seconds the panel waits before it sheds a non-priority load after the limit is exceeded."
+en.practice = "In this time the user can switch off the chosen load by hand. The local alert sounds in the same period."
+en.usual = "A short time, but below what the meter tolerates."
+en.wrong = "Too long: the meter trips before the shedding. Too short: the user has no time to act."
+
+[restore_delay]
+it.what = "Quanti minuti la centrale aspetta prima di riattaccare un carico staccato."
+it.practice = "Dopo l'attesa la centrale riattacca il carico e controlla il consumo. Se la soglia è superata, lo stacca di nuovo, fino a tre volte."
+it.usual = "Alcuni minuti."
+it.wrong = "Troppo corto: il carico si stacca e si riattacca di continuo. Troppo lungo: l'utente resta senza il carico a lungo."
+en.what = "How many minutes the panel waits before it switches a shed load on again."
+en.practice = "After the wait the panel switches the load on and checks consumption. Above the limit, it sheds the load again, up to three times."
+en.usual = "A few minutes."
+en.wrong = "Too short: the load switches off and on all the time. Too long: the user stays without the load for a long time."
+
+[local_alert]
+it.what = "Dice se le tastiere sul bus fanno un bip quando il consumo supera la soglia."
+it.practice = "Il bip intermittente avvisa l'utente prima del distacco automatico. L'utente può togliere un carico a mano."
+it.usual = "Acceso."
+it.wrong = "Spento: nessuno sente l'avviso e i carichi si staccano senza preavviso."
+en.what = "It says whether the keypads on the bus beep when consumption exceeds the limit."
+en.practice = "The intermittent beep warns the user before automatic shedding. The user can switch a load off by hand."
+en.usual = "On."
+en.wrong = "Off: nobody hears the warning and the loads are shed without notice."
+
+[local_alert_duration]
+unverified = true
+question = "What is the real range of the local alert duration of the load control?"
+it.what = "La durata in secondi del bip sulla tastiera."
+it.practice = "Vale solo se l'avviso locale è acceso. Il manuale non indica il massimo; il programmatore PC accetta da 1 a 20 secondi."
+it.usual = "Alcuni secondi, entro il ritardo di distacco."
+it.wrong = "Più lungo del ritardo di distacco: il bip continua dopo il distacco."
+en.what = "The length in seconds of the beep on the keypad."
+en.practice = "It counts only if the local alert is on. The manual gives no maximum; the PC programmer accepts from 1 to 20 seconds."
+en.usual = "A few seconds, within the shed delay."
+en.wrong = "Longer than the shed delay: the beep goes on after the shedding."

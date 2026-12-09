@@ -1,0 +1,131 @@
+[event_1]
+unverified = true
+question = "Does an actuator output accept the Command event, and does it use the same event list as the wired outputs?"
+it.what = "Il primo evento che attiva questa uscita dell'attuatore."
+it.practice = "Gli eventi sono quelli delle uscite filari, tranne Comando. Ogni uscita ha tre eventi. Il Modo evento dice se basta uno o servono tutti."
+it.usual = "Inutilizzata. Quasi tutte le uscite hanno un solo evento."
+it.wrong = "Un evento in più cambia quando l'uscita si attiva. L'uscita può accendersi per un motivo che non volevi."
+en.what = "The first event that switches on this actuator output."
+en.practice = "The events are those of the wired outputs, except Command. Each output has three events. Event mode says if one or all are needed."
+en.usual = "Unused. Most outputs have one event only."
+en.wrong = "An extra event changes when the output switches on. The output can switch on for a reason that you did not want."
+
+[areas_1]
+it.what = "Le aree del primo evento."
+it.practice = "Conta solo se l'evento è un evento di area, come Inserimento o Allarme area."
+it.usual = "Le aree dove sta il dispositivo."
+it.wrong = "L'uscita non reagisce agli eventi delle aree non scelte."
+en.what = "The areas of the first event."
+en.practice = "It matters only if the event is an area event, like Arming or Area alarm."
+en.usual = "The areas where the device is."
+en.wrong = "The output does not react to the events of the areas that are not selected."
+
+[zone_1]
+it.what = "La zona del primo evento, da 0 a 199."
+it.practice = "Conta solo se l'evento è Zona o Allarme zona."
+it.usual = "La zona che l'uscita deve seguire."
+it.wrong = "L'uscita segue un altro sensore."
+en.what = "The zone of the first event, from 0 to 199."
+en.practice = "It matters only if the event is Zone or Zone alarm."
+en.usual = "The zone that the output must follow."
+en.wrong = "The output follows another sensor."
+
+[follow_output_1]
+unverified = true
+question = "Does an output with the event Follow output copy the state of the chosen output exactly, including its rest state and pulse mode?"
+it.what = "L'uscita copiata dal primo evento, da 1 a 76."
+it.practice = "Conta solo se l'evento è Segue uscita. L'uscita copia lo stato dell'altra."
+it.usual = "Quasi sempre vuoto."
+it.wrong = "L'uscita copia un'altra uscita e si attiva per motivi che non hai scelto."
+en.what = "The output copied by the first event, from 1 to 76."
+en.practice = "It matters only if the event is Follow output. The output copies the state of the other one."
+en.usual = "Almost always empty."
+en.wrong = "The output copies another output and switches on for reasons that you did not choose."
+
+[event_2]
+unverified = true
+question = "Does an actuator output accept the Command event, and does it use the same event list as the wired outputs?"
+it.what = "Il secondo evento che attiva questa uscita dell'attuatore."
+it.practice = "Gli eventi sono quelli delle uscite filari, tranne Comando. Ogni uscita ha tre eventi. Il Modo evento dice se basta uno o servono tutti."
+it.usual = "Inutilizzata. Quasi tutte le uscite hanno un solo evento."
+it.wrong = "Un evento in più cambia quando l'uscita si attiva. L'uscita può accendersi per un motivo che non volevi."
+en.what = "The second event that switches on this actuator output."
+en.practice = "The events are those of the wired outputs, except Command. Each output has three events. Event mode says if one or all are needed."
+en.usual = "Unused. Most outputs have one event only."
+en.wrong = "An extra event changes when the output switches on. The output can switch on for a reason that you did not want."
+
+[areas_2]
+it.what = "Le aree del secondo evento."
+it.practice = "Conta solo se l'evento è un evento di area, come Inserimento o Allarme area."
+it.usual = "Le aree dove sta il dispositivo."
+it.wrong = "L'uscita non reagisce agli eventi delle aree non scelte."
+en.what = "The areas of the second event."
+en.practice = "It matters only if the event is an area event, like Arming or Area alarm."
+en.usual = "The areas where the device is."
+en.wrong = "The output does not react to the events of the areas that are not selected."
+
+[zone_2]
+it.what = "La zona del secondo evento, da 0 a 199."
+it.practice = "Conta solo se l'evento è Zona o Allarme zona."
+it.usual = "La zona che l'uscita deve seguire."
+it.wrong = "L'uscita segue un altro sensore."
+en.what = "The zone of the second event, from 0 to 199."
+en.practice = "It matters only if the event is Zone or Zone alarm."
+en.usual = "The zone that the output must follow."
+en.wrong = "The output follows another sensor."
+
+[follow_output_2]
+unverified = true
+question = "Does an output with the event Follow output copy the state of the chosen output exactly, including its rest state and pulse mode?"
+it.what = "L'uscita copiata dal secondo evento, da 1 a 76."
+it.practice = "Conta solo se l'evento è Segue uscita. L'uscita copia lo stato dell'altra."
+it.usual = "Quasi sempre vuoto."
+it.wrong = "L'uscita copia un'altra uscita e si attiva per motivi che non hai scelto."
+en.what = "The output copied by the second event, from 1 to 76."
+en.practice = "It matters only if the event is Follow output. The output copies the state of the other one."
+en.usual = "Almost always empty."
+en.wrong = "The output copies another output and switches on for reasons that you did not choose."
+
+[event_3]
+unverified = true
+question = "Does an actuator output accept the Command event, and does it use the same event list as the wired outputs?"
+it.what = "Il terzo evento che attiva questa uscita dell'attuatore."
+it.practice = "Gli eventi sono quelli delle uscite filari, tranne Comando. Ogni uscita ha tre eventi. Il Modo evento dice se basta uno o servono tutti."
+it.usual = "Inutilizzata. Quasi tutte le uscite hanno un solo evento."
+it.wrong = "Un evento in più cambia quando l'uscita si attiva. L'uscita può accendersi per un motivo che non volevi."
+en.what = "The third event that switches on this actuator output."
+en.practice = "The events are those of the wired outputs, except Command. Each output has three events. Event mode says if one or all are needed."
+en.usual = "Unused. Most outputs have one event only."
+en.wrong = "An extra event changes when the output switches on. The output can switch on for a reason that you did not want."
+
+[areas_3]
+it.what = "Le aree del terzo evento."
+it.practice = "Conta solo se l'evento è un evento di area, come Inserimento o Allarme area."
+it.usual = "Le aree dove sta il dispositivo."
+it.wrong = "L'uscita non reagisce agli eventi delle aree non scelte."
+en.what = "The areas of the third event."
+en.practice = "It matters only if the event is an area event, like Arming or Area alarm."
+en.usual = "The areas where the device is."
+en.wrong = "The output does not react to the events of the areas that are not selected."
+
+[zone_3]
+it.what = "La zona del terzo evento, da 0 a 199."
+it.practice = "Conta solo se l'evento è Zona o Allarme zona."
+it.usual = "La zona che l'uscita deve seguire."
+it.wrong = "L'uscita segue un altro sensore."
+en.what = "The zone of the third event, from 0 to 199."
+en.practice = "It matters only if the event is Zone or Zone alarm."
+en.usual = "The zone that the output must follow."
+en.wrong = "The output follows another sensor."
+
+[follow_output_3]
+unverified = true
+question = "Does an output with the event Follow output copy the state of the chosen output exactly, including its rest state and pulse mode?"
+it.what = "L'uscita copiata dal terzo evento, da 1 a 76."
+it.practice = "Conta solo se l'evento è Segue uscita. L'uscita copia lo stato dell'altra."
+it.usual = "Quasi sempre vuoto."
+it.wrong = "L'uscita copia un'altra uscita e si attiva per motivi che non hai scelto."
+en.what = "The output copied by the third event, from 1 to 76."
+en.practice = "It matters only if the event is Follow output. The output copies the state of the other one."
+en.usual = "Almost always empty."
+en.wrong = "The output copies another output and switches on for reasons that you did not choose."

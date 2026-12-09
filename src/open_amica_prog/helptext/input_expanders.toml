@@ -1,0 +1,41 @@
+[installed]
+it.what = "Dice che l'espansione degli ingressi è programmata nella centrale."
+it.practice = "La centrale gestisce solo i moduli che ha riconosciuto con la ricerca moduli. Un modulo fuori dalla lista non funziona bene."
+it.usual = "Acceso per ogni modulo collegato. Spento per gli indirizzi liberi."
+it.wrong = "Spento per un modulo collegato: la centrale non lo gestisce. Acceso per un indirizzo libero: la centrale cerca un modulo che non c'è."
+en.what = "It says that the input expander is programmed in the panel."
+en.practice = "The panel manages only the modules that it recognized with the module search. A module that is not in the list does not work well."
+en.usual = "On for each module that is connected. Off for free addresses."
+en.wrong = "Off for a connected module: the panel does not manage it. On for a free address: the panel looks for a missing module."
+
+[tamper_report]
+it.what = "Dice se la centrale segnala l'apertura del contatto antimanomissione dell'espansione."
+it.practice = "Acceso: l'apertura genera una segnalazione di allarme, con sirena o chiamate. Spento: l'evento va solo nell'archivio eventi."
+it.usual = "Acceso."
+it.wrong = "Spento: nessuno viene avvisato se qualcuno apre il modulo."
+en.what = "It tells whether the panel reports the opening of the tamper contact of the input expander."
+en.practice = "On: the opening makes an alarm report, with siren or calls. Off: the event goes only to the event log."
+en.usual = "On."
+en.wrong = "Off: nobody is told if someone opens the module."
+
+[bus_fault_report]
+it.what = "Dice se la centrale segnala che l'espansione degli ingressi non risponde sul bus."
+it.practice = "Acceso: un taglio di fili o un guasto sul bus genera una segnalazione di allarme, con sirena o chiamate. Spento: l'evento va solo nell'archivio eventi."
+it.usual = "Acceso."
+it.wrong = "Spento: nessuno viene avvisato se il modulo si scollega."
+en.what = "It tells whether the panel reports that the input expander does not answer on the bus."
+en.practice = "On: a cut wire or a bus fault makes an alarm report, with siren or calls. Off: the event goes only to the event log."
+en.usual = "On."
+en.wrong = "Off: nobody is told if the module disconnects."
+
+[areas]
+unverified = true
+question = "What do the areas of an input expander control, since the zones carry their own areas?"
+it.what = "Le aree a cui appartiene l'espansione."
+it.practice = "Le zone dell'espansione si programmano a parte, nella tabella delle zone. Questo campo non cambia le aree delle zone."
+it.usual = "Le aree in cui il modulo è installato."
+it.wrong = "Un'area mancante: il modulo non reagisce agli eventi di quell'area. Un'area in più: reagisce a eventi che non lo riguardano."
+en.what = "The areas that the expander belongs to."
+en.practice = "The zones of the expander are set apart, in the zone table. This field does not change the areas of the zones."
+en.usual = "The areas where the module is installed."
+en.wrong = "A missing area: the module does not react to events of that area. An extra area: it reacts to events that are not its concern."

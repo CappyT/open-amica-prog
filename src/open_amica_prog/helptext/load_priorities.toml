@@ -1,0 +1,41 @@
+[load]
+it.what = "L'uscita collegata al carico. Zero lascia vuota la posizione."
+it.practice = "Da 1 a 64: uscite degli attuatori. Da 101 a 176: uscite 1 a 76 della centrale, più 100. Da 65 a 100: no."
+it.usual = "Il carico con l'indice di priorità più alto si stacca per primo: il carico meno importante va nell'ultima posizione."
+it.wrong = "Un carico importante in fondo: si stacca per primo. Un'uscita sbagliata: la centrale stacca un altro carico."
+en.what = "The output connected to the load. Zero leaves the position empty."
+en.practice = "1 to 64: actuator outputs. 101 to 176: panel outputs 1 to 76, plus 100. 65 to 100: not valid."
+en.usual = "The load with the highest priority index is shed first: put the least important load in the last position."
+en.wrong = "An important load at the bottom: it is shed first. A wrong output: the panel sheds another load."
+
+[manual_only]
+unverified = true
+question = "Does this option mean that the load is never shed automatically, as the vendor name suggests?"
+it.what = "Dice che la centrale non stacca mai questo carico da sola."
+it.practice = "Solo l'utente può staccarlo, da tastiera o da app. La centrale lo tratta come carico che non si stacca da solo."
+it.usual = "Acceso per i carichi vitali, come un frigorifero o un impianto medico."
+it.wrong = "Acceso per tutti: la centrale non ha carichi da staccare e il contatore scatta."
+en.what = "It says that the panel never sheds this load by itself."
+en.practice = "Only the user can shed it, from a keypad or an app. The panel treats it as a load that does not shed itself."
+en.usual = "On for vital loads, like a fridge or a medical device."
+en.wrong = "On for all: the panel has no loads to shed and the meter trips."
+
+[count_in_total]
+it.what = "Dice se la potenza di questo carico entra nel totale per la soglia."
+it.practice = "La centrale somma la potenza dei moduli con questa opzione. Un modulo a monte di altri conta una volta sola: gli altri vanno spenti qui."
+it.usual = "Acceso per un modulo che misura da solo. Spento per un modulo a valle di un altro già contato."
+it.wrong = "Acceso per due moduli in serie: la stessa potenza conta due volte e la centrale stacca i carichi senza bisogno."
+en.what = "It says whether the power of this load counts in the total for the limit."
+en.practice = "The panel adds the power of the modules with this option. A module upstream of others counts once: switch the others off here."
+en.usual = "On for a module that measures by itself. Off for a module downstream of one already counted."
+en.wrong = "On for two modules in series: the same power counts twice and the panel sheds loads without need."
+
+[auto_restore]
+it.what = "Dice se la centrale riattacca da sola il carico dopo il tempo di ripristino."
+it.practice = "Acceso: dopo l'attesa la centrale prova a riattaccare il carico. Spento: il carico torna solo quando la potenza totale lo permette."
+it.usual = "Acceso per i carichi che restano spenti dopo il distacco, come uno scaldabagno."
+it.wrong = "Acceso per un carico che si riattiva da solo: la centrale lo riattacca due volte."
+en.what = "It says whether the panel switches the load on again by itself after the restore time."
+en.practice = "On: after the wait the panel tries to switch the load on. Off: the load returns only when the total power allows it."
+en.usual = "On for loads that stay off after shedding, like a water heater."
+en.wrong = "On for a load that restarts by itself: the panel switches it on twice."

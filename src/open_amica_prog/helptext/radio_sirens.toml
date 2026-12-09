@@ -1,0 +1,171 @@
+[serial_code]
+it.what = "Il codice a otto cifre della sirena radio."
+it.practice = "La centrale ricava il modello dalle prime cifre. Un codice vuoto libera la posizione. La centrale gestisce al massimo due sirene radio."
+it.usual = "Il codice stampato sulla sirena o sulla scatola."
+it.wrong = "Un codice sbagliato: la sirena non viene riconosciuta."
+en.what = "The eight-digit code of the radio siren."
+en.practice = "The panel derives the model from the first digits. An empty code frees the position. The panel manages at most two radio sirens."
+en.usual = "The code printed on the siren or the box."
+en.wrong = "A wrong code: the siren is not recognized."
+
+[model]
+it.what = "Il tipo di sirena, ricavato dal codice. Non si può cambiare."
+it.practice = "Il programmatore PC ricava il tipo dalle prime cifre del codice. La centrale non lo salva. Il tipo decide quali campi valgono."
+it.usual = "Nessun valore da scegliere."
+it.wrong = "Un codice sbagliato dà il tipo sbagliato: le opzioni mostrate non sono quelle del dispositivo."
+en.what = "The type of the siren, derived from the code. It cannot be changed."
+en.practice = "The PC programmer derives the type from the first digits of the code. The panel does not store it. The type decides which fields apply."
+en.usual = "No value to choose."
+en.wrong = "A wrong code gives the wrong type: the options shown are not those of the device."
+
+[receiver]
+it.what = "Il ricevitore radio, da 1 a 4, che gestisce la sirena."
+it.practice = "Il ricevitore deve essere di tipo compatibile con le sirene radio. Il livello segnale da tastiera aiuta a scegliere."
+it.usual = "Il ricevitore 1, se ce n'è uno solo e compatibile."
+it.wrong = "Un ricevitore non compatibile o lontano: la sirena non suona o non si supervisiona."
+en.what = "The radio receiver, from 1 to 4, that manages the siren."
+en.practice = "The receiver must be of a type compatible with radio sirens. The signal level on the keypad helps to choose."
+en.usual = "Receiver 1, if there is only one and it is compatible."
+en.wrong = "A receiver that is not compatible or is far: the siren does not sound or is not supervised."
+
+[tone]
+it.what = "Sceglie uno degli otto suoni della sirena in caso di allarme."
+it.practice = "Il suono vale per tutti gli allarmi. Il manuale offre la scelta nel menu della sirena."
+it.usual = "Il suono che l'installatore preferisce."
+it.wrong = "Un suono troppo simile a quello di altri impianti vicini: non si capisce da dove viene l'allarme."
+en.what = "It chooses one of the eight siren sounds for an alarm."
+en.practice = "The sound applies to all alarms. The manual offers the choice in the siren menu."
+en.usual = "The sound that the installer prefers."
+en.wrong = "A sound too like that of other nearby systems: it is not clear where the alarm comes from."
+
+[tamper_report]
+it.what = "Dice se la centrale segnala la manomissione della sirena, cioè apertura o strappo."
+it.practice = "Acceso: la manomissione genera un allarme con sirena o chiamate. Spento: l'evento va solo nell'archivio eventi."
+it.usual = "Acceso."
+it.wrong = "Spento: nessuno viene avvisato se qualcuno apre o strappa la sirena."
+en.what = "It says whether the panel reports tampering with the siren, meaning opening or tearing."
+en.practice = "On: tampering makes an alarm with siren or calls. Off: the event goes only to the event log."
+en.usual = "On."
+en.wrong = "Off: nobody is told if someone opens or tears the siren."
+
+[alarm_when_stay_armed]
+it.what = "Dice se la sirena suona anche con un allarme durante l'inserimento resta."
+it.practice = "Spento: con l'inserimento resta la sirena radio resta muta."
+it.usual = "Dipende dal progetto."
+it.wrong = "Spento per errore: un allarme con il resta non fa suonare la sirena."
+en.what = "It says whether the siren also sounds for an alarm during stay arming."
+en.practice = "Off: with stay arming the radio siren stays silent."
+en.usual = "It depends on the design."
+en.wrong = "Off by mistake: an alarm with stay arming does not sound the siren."
+
+[armed_state_signal]
+unverified = true
+question = "What do the three armed state modes of a radio siren light exactly?"
+it.what = "Sceglie come la sirena mostra che l'impianto è inserito."
+it.practice = "Nessuno: non mostra nulla. Il modo 1 accende la spia gialla al centro della sirena. I modi 2 e 3 accendono più LED."
+it.usual = "Nessuno, o il modo che l'utente vuole vedere da fuori."
+it.wrong = "Il modo sbagliato per il tipo di sirena: la segnalazione non si vede."
+en.what = "It chooses how the siren shows that the system is armed."
+en.practice = "None: it shows nothing. Mode 1 lights the yellow lamp at the centre of the siren. Modes 2 and 3 light more LEDs."
+en.usual = "None, or the mode that the user wants to see from outside."
+en.wrong = "The wrong mode for the siren type: the signal does not show."
+
+[supervision]
+it.what = "Dice se la centrale segnala un guasto quando la sirena non si fa sentire."
+it.practice = "Acceso: la mancata supervisione genera una segnalazione di guasto. Spento: l'evento va solo nell'archivio eventi."
+it.usual = "Acceso."
+it.wrong = "Spento: una sirena senza batteria o rotta non viene notata."
+en.what = "It says whether the panel reports a fault when the siren does not answer."
+en.practice = "On: a missed supervision makes a fault report. Off: the event goes only to the event log."
+en.usual = "On."
+en.wrong = "Off: a siren with a flat battery or broken is not noticed."
+
+[volume]
+unverified = true
+question = "Which siren models use this volume field and which use the PRO WT volume field?"
+it.what = "Il volume della sirena radio: basso, medio o alto."
+it.practice = "Vale per le sirene radio di tipo base. Le sirene PRO WT usano il volume della loro tabella a parte."
+it.usual = "Alto, per una sirena esterna."
+it.wrong = "Troppo basso: l'allarme non si sente. Troppo alto in casa: disturba i vicini."
+en.what = "The volume of the radio siren: low, medium or high."
+en.practice = "It applies to base type radio sirens. The PRO WT sirens use the volume of their own table."
+en.usual = "High, for an outdoor siren."
+en.wrong = "Too low: the alarm cannot be heard. Too high indoors: it disturbs the neighbours."
+
+[volume_wt]
+unverified = true
+question = "Which siren models use this volume field and which use the base volume field?"
+it.what = "Il volume della sirena radio PRO WT: basso, medio o alto."
+it.practice = "Vale per le sirene PRO WT, cioè Mini Sirya Indoor e Sirya e-Sound Outdoor."
+it.usual = "Alto, per una sirena esterna."
+it.wrong = "Troppo basso: l'allarme non si sente. Troppo alto in casa: disturba i vicini."
+en.what = "The volume of the PRO WT radio siren: low, medium or high."
+en.practice = "It applies to PRO WT sirens, meaning Mini Sirya Indoor and Sirya e-Sound Outdoor."
+en.usual = "High, for an outdoor siren."
+en.wrong = "Too low: the alarm cannot be heard. Too high indoors: it disturbs the neighbours."
+
+[supervision_hours]
+it.what = "Le ore senza segnali dopo cui la centrale segnala il guasto, da 2 a 15."
+it.practice = "Vale per le sirene radio di tipo base. Le sirene PRO WT usano il numero di ping."
+it.usual = "8 ore."
+it.wrong = "Troppo poche: segnalazioni di guasto continue e false. Troppe: un guasto resta a lungo nascosto."
+en.what = "The hours without signals after which the panel reports the fault, from 2 to 15."
+en.practice = "It applies to base type radio sirens. The PRO WT sirens use the number of pings."
+en.usual = "8 hours."
+en.wrong = "Too few: continuous false fault reports. Too many: a fault stays hidden for a long time."
+
+[missed_pings]
+it.what = "Quanti ping mancati prima che la centrale segnali la mancata connessione, da 3 a 15."
+it.practice = "Vale per le sirene PRO WT. La sirena manda un ping a intervalli."
+it.usual = "3 ping."
+it.wrong = "Pochi ping e intervallo lungo: guasti segnalati per un solo messaggio perso."
+en.what = "How many missed pings before the panel reports the lost connection, from 3 to 15."
+en.practice = "It applies to PRO WT sirens. The siren sends a ping at intervals."
+en.usual = "3 pings."
+en.wrong = "Few pings and a long interval: faults reported for a single lost message."
+
+[ping_interval]
+unverified = true
+question = "How do the ping interval and the number of missed pings change the battery life and the time to report a lost device?"
+it.what = "Ogni quanti secondi la sirena PRO WT manda un ping, da 1 a 100."
+it.practice = "La centrale conta i ping mancati. Il programmatore PC dà 25 secondi come valore iniziale."
+it.usual = "25 secondi."
+it.wrong = "Un valore non adatto: il guasto si nota tardi o la batteria si scarica presto."
+en.what = "Every how many seconds the PRO WT siren sends a ping, from 1 to 100."
+en.practice = "The panel counts the missed pings. The PC programmer gives 25 seconds as the start value."
+en.usual = "25 seconds."
+en.wrong = "An unsuitable value: a fault is noticed late or the battery runs out early."
+
+[repeater]
+unverified = true
+question = "How does a siren choose between the receiver and a repeater, and does the repeater also need its own receiver number?"
+it.what = "Dice se la sirena passa da un ripetitore radio."
+it.practice = "Vale per le sirene PRO WT. Con il ripetitore acceso, il campo Numero ripetitore dice quale. Serve se la sirena è lontana dal ricevitore."
+it.usual = "Spento."
+it.wrong = "Acceso senza ripetitore: la sirena parla a un ripetitore che non c'è."
+en.what = "It says whether the siren goes through a radio repeater."
+en.practice = "It applies to PRO WT sirens. With the repeater on, Repeater number says which. It helps if the siren is far from the receiver."
+en.usual = "Off."
+en.wrong = "On without a repeater: the siren talks to a repeater that is not there."
+
+[repeater_number]
+unverified = true
+question = "Is the repeater number the position in the repeater table, and what happens if that repeater is empty?"
+it.what = "Il ripetitore radio, da 1 a 5, che la sirena usa. Zero indica nessun ripetitore."
+it.practice = "Il numero è la posizione nella tabella dei ripetitori. Vale per le sirene PRO WT."
+it.usual = "Zero."
+it.wrong = "Un numero senza ripetitore programmato: la sirena non arriva alla centrale."
+en.what = "The radio repeater, from 1 to 5, that the siren uses. Zero means no repeater."
+en.practice = "The number is the position in the repeater table. It applies to PRO WT sirens."
+en.usual = "Zero."
+en.wrong = "A number with no repeater programmed: the siren does not reach the panel."
+
+[areas]
+it.what = "Le aree che fanno suonare la sirena."
+it.practice = "La sirena suona per un allarme in una di queste aree."
+it.usual = "Le aree in cui il modulo è installato."
+it.wrong = "Un'area mancante: il modulo non reagisce agli eventi di quell'area. Un'area in più: reagisce a eventi che non lo riguardano."
+en.what = "The areas that make the siren sound."
+en.practice = "The siren sounds for an alarm in one of these areas."
+en.usual = "The areas where the module is installed."
+en.wrong = "A missing area: the module does not react to events of that area. An extra area: it reacts to events that are not its concern."

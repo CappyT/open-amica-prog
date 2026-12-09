@@ -1,0 +1,11 @@
+[code]
+unverified = true
+question = "What are the twelve event codes at this place used for, and which events do they stand for?"
+it.what = "Un numero di 16 bit che identifica un evento nella trasmissione digitale."
+it.practice = "Il programmatore PC legge questi dodici numeri dall'immagine e li riscrive uguali. I suoi valori incorporati servono solo per una programmazione nuova."
+it.usual = "Il valore che la centrale ha già."
+it.wrong = "Un valore diverso: il centro di ricezione può capire male l'evento."
+en.what = "A 16-bit number that identifies an event in digital transmission."
+en.practice = "The PC programmer reads these twelve numbers from the image and writes them back. Its built-in values are only defaults of a new programming."
+en.usual = "The value that the panel already has."
+en.wrong = "A different value: the receiving center may misread the event."

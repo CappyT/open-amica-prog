@@ -1,0 +1,471 @@
+[serial_code]
+it.what = "Il codice a otto cifre dell'attuatore o del termostato."
+it.practice = "La centrale ricava il modello dalle prime cifre. Un codice vuoto libera la posizione. Radio e bus condividono le 32 posizioni."
+it.usual = "Il codice stampato sul modulo o sulla scatola."
+it.wrong = "Un codice sbagliato: il modulo non viene riconosciuto. Un codice duplicato: due posizioni rispondono allo stesso modulo."
+en.what = "The eight-digit code of the actuator or the thermostat."
+en.practice = "The panel derives the model from the first digits. An empty code frees the position. Radio and bus share the 32 positions."
+en.usual = "The code printed on the module or the box."
+en.wrong = "A wrong code: the module is not recognized. A duplicate code: two positions answer to the same module."
+
+[model]
+it.what = "Il tipo di modulo, ricavato dal codice. Non si può cambiare."
+it.practice = "Il programmatore PC ricava il tipo dalle prime cifre del codice. La centrale non lo salva. Il tipo decide quali campi valgono."
+it.usual = "Nessun valore da scegliere."
+it.wrong = "Un codice sbagliato dà il tipo sbagliato: le opzioni mostrate non sono quelle del dispositivo."
+en.what = "The type of the module, derived from the code. It cannot be changed."
+en.practice = "The PC programmer derives the type from the first digits of the code. The panel does not store it. The type decides which fields apply."
+en.usual = "No value to choose."
+en.wrong = "A wrong code gives the wrong type: the options shown are not those of the device."
+
+[receiver]
+it.what = "Il ricevitore radio, da 1 a 4, che gestisce l'attuatore. Zero indica un modulo su bus."
+it.practice = "Con più ricevitori, scegliere quello che raggiunge meglio l'attuatore. Un modulo su bus non usa il ricevitore."
+it.usual = "Zero per i moduli su bus. Il ricevitore 1 per un attuatore radio, se ce n'è uno solo."
+it.wrong = "Un ricevitore che non raggiunge l'attuatore: i comandi non arrivano."
+en.what = "The radio receiver, from 1 to 4, that manages the actuator. Zero means a bus module."
+en.practice = "With several receivers, choose the one that reaches the actuator best. A bus module does not use the receiver."
+en.usual = "Zero for bus modules. Receiver 1 for a radio actuator, if there is only one."
+en.wrong = "A receiver that does not reach the actuator: commands do not arrive."
+
+[two_outputs]
+it.what = "Dice se l'attuatore ha due uscite invece di una."
+it.practice = "Un attuatore a due uscite ha parametri separati per le due uscite. Un attuatore a presa ha una sola uscita."
+it.usual = "Come da modello dell'attuatore."
+it.wrong = "Il tipo sbagliato: la centrale usa un'uscita che non esiste o ne ignora una."
+en.what = "It says whether the actuator has two outputs instead of one."
+en.practice = "A two-output actuator has separate parameters for its two outputs. A socket actuator has one output."
+en.usual = "As the actuator model says."
+en.wrong = "The wrong type: the panel uses an output that does not exist or ignores one."
+
+[ping_interval]
+unverified = true
+question = "How do the ping interval and the number of missed pings change the battery life and the time to report a lost device?"
+it.what = "Ogni quanti secondi il modulo manda un ping, da 1 a 100."
+it.practice = "La centrale conta i ping mancati. Il programmatore PC dà 25 secondi come valore iniziale."
+it.usual = "25 secondi."
+it.wrong = "Un valore non adatto: il guasto si nota tardi o la batteria si scarica presto."
+en.what = "Every how many seconds the module sends a ping, from 1 to 100."
+en.practice = "The panel counts the missed pings. The PC programmer gives 25 seconds as the start value."
+en.usual = "25 seconds."
+en.wrong = "An unsuitable value: a fault is noticed late or the battery runs out early."
+
+[repeater_number]
+unverified = true
+question = "Is the repeater number the position in the repeater table, and what happens if that repeater is empty?"
+it.what = "Il ripetitore radio, da 1 a 5, che il modulo usa. Zero indica nessun ripetitore."
+it.practice = "Il numero è la posizione nella tabella dei ripetitori. Serve se il modulo è lontano dal ricevitore."
+it.usual = "Zero."
+it.wrong = "Un numero senza ripetitore programmato: il modulo non arriva alla centrale."
+en.what = "The radio repeater, from 1 to 5, that the module uses. Zero means no repeater."
+en.practice = "The number is the position in the repeater table. It helps if the module is far from the receiver."
+en.usual = "Zero."
+en.wrong = "A number with no repeater programmed: the module does not reach the panel."
+
+[function]
+unverified = true
+question = "What does each function value change for the outputs of a module, and which models use it?"
+it.what = "Che cosa comanda il modulo: tapparelle, luci o altro."
+it.practice = "Vale solo per i moduli con dimmer, barra DIN e controllo carichi. Gli altri moduli ricavano il valore dal modello. Il manuale non la descrive."
+it.usual = "Come da carico collegato."
+it.wrong = "Luci per una tapparella: le due uscite non si bloccano a vicenda e il motore può rompersi."
+en.what = "What the module controls: shutters, lights or something else."
+en.practice = "Only dimmer, DIN rail and load control modules use it. Other modules derive it from the model. The manual does not describe it."
+en.usual = "As the connected load says."
+en.wrong = "Lights for a shutter: the two outputs do not lock each other and the motor may break."
+
+[temperature_offset]
+unverified = true
+question = "In what unit is the temperature offset of the thermostat module, and is it applied to the measure or to the set point?"
+it.what = "La correzione della temperatura misurata dal termostato, da -7 a 7."
+it.practice = "Il valore si somma alla misura. Serve se la sonda legge sempre più alto o più basso della temperatura vera."
+it.usual = "Zero."
+it.wrong = "Una correzione sbagliata: il termostato accende e spegne il clima al momento sbagliato."
+en.what = "The correction of the temperature that the thermostat measures, from -7 to 7."
+en.practice = "The value is added to the reading. It helps if the probe always reads higher or lower than the true temperature."
+en.usual = "Zero."
+en.wrong = "A wrong correction: the thermostat switches the climate on and off at the wrong time."
+
+[shutter_module]
+it.what = "Dice se il modulo comanda una tapparella con le due uscite."
+it.practice = "Le due uscite diventano salita e discesa, impulsive, con la stessa durata. Il nome della tapparella finisce con _U e _D."
+it.usual = "Acceso per un modulo collegato a un motore."
+it.wrong = "Acceso per due luci: le uscite si comportano come una tapparella."
+en.what = "It says whether the module controls a shutter with its two outputs."
+en.practice = "The two outputs become up and down, pulse type, with the same duration. The shutter name ends with _U and _D."
+en.usual = "On for a module connected to a motor."
+en.wrong = "On for two lights: the outputs behave like a shutter."
+
+[dc]
+it.what = "Dice se le uscite del modulo con dimmer lavorano in corrente continua invece che alternata."
+it.practice = "Vale per tutte e due le uscite. Il tipo di corrente deve essere quello del carico."
+it.usual = "Alternata, per carichi di rete a 220 V."
+it.wrong = "Il tipo sbagliato per il carico: il carico può rompersi."
+en.what = "It says whether the outputs of the dimmer module work in direct current instead of alternating current."
+en.practice = "It applies to both outputs. The current type must match the load."
+en.usual = "Alternating, for 220 V mains loads."
+en.wrong = "The wrong type for the load: the load may break."
+
+[low_power]
+unverified = true
+question = "What does the low power option do for a shutter module, and which motors need it?"
+it.what = "Dice se il motore della tapparella lavora a bassa potenza."
+it.practice = "Vale per i moduli con funzione Tapparelle. Il nome è quello del programmatore PC. Il manuale non lo descrive."
+it.usual = "Come da motore collegato."
+it.wrong = "Acceso con un motore forte: la tapparella può non muoversi."
+en.what = "It says whether the shutter motor runs at low power."
+en.practice = "It applies to modules with the Shutters function. The name comes from the PC programmer. The manual does not describe it."
+en.usual = "As the connected motor says."
+en.wrong = "On with a strong motor: the shutter may not move."
+
+[aux_keys]
+unverified = true
+question = "Does central open and close mean that the key moves all the shutters of the installation?"
+it.what = "Che cosa fanno i due tasti ausiliari del modulo tapparella."
+it.practice = "Chiusura e apertura centralizzate comandano tutte le tapparelle. Blocco o stop ferma la tapparella in movimento."
+it.usual = "Come da cliente."
+it.wrong = "La funzione sbagliata: il tasto fa un'azione che l'utente non si aspetta."
+en.what = "What the two auxiliary keys of the shutter module do."
+en.practice = "Central open and close control all shutters. Stop halts the shutter in motion."
+en.usual = "As the customer wants."
+en.wrong = "The wrong function: the key does an action that the user does not expect."
+
+[aux_zone_1]
+unverified = true
+question = "How do the auxiliary inputs of an actuator module map to the zones of the panel?"
+it.what = "Dice se il primo ingresso ausiliario del modulo diventa una zona della centrale."
+it.practice = "Per i moduli per scatola 503. Il manuale non lo descrive."
+it.usual = "Come da collegamento dell'ingresso."
+it.wrong = "Acceso senza contatto collegato: la zona resta aperta o segnala falsi allarmi."
+en.what = "It says whether the first auxiliary input of the module becomes a zone of the panel."
+en.practice = "For modules for the 503 box. The manual does not describe it."
+en.usual = "As the input wiring says."
+en.wrong = "On with no contact connected: the zone stays open or gives false alarms."
+
+[pulse_zone_2]
+unverified = true
+question = "How do the auxiliary inputs of an actuator module map to the zones of the panel?"
+it.what = "Dice se il secondo ingresso del modulo tapparella è una zona a impulso."
+it.practice = "Per i moduli tapparella per scatola 503. Il manuale non lo descrive."
+it.usual = "Come da collegamento dell'ingresso."
+it.wrong = "Acceso senza contatto collegato: la zona segnala falsi allarmi."
+en.what = "It says whether the second input of the shutter module is a pulse zone."
+en.practice = "For shutter modules for the 503 box. The manual does not describe it."
+en.usual = "As the input wiring says."
+en.wrong = "On with no contact connected: the zone gives false alarms."
+
+[aux_zone_2]
+unverified = true
+question = "How do the auxiliary inputs of an actuator module map to the zones of the panel?"
+it.what = "Dice se il secondo ingresso ausiliario del modulo luci diventa una zona della centrale."
+it.practice = "Per i moduli luci per scatola 503. Il manuale non lo descrive."
+it.usual = "Come da collegamento dell'ingresso."
+it.wrong = "Acceso senza contatto collegato: la zona resta aperta o segnala falsi allarmi."
+en.what = "It says whether the second auxiliary input of the lights module becomes a zone of the panel."
+en.practice = "For lights modules for the 503 box. The manual does not describe it."
+en.usual = "As the input wiring says."
+en.wrong = "On with no contact connected: the zone stays open or gives false alarms."
+
+[out1_command_type]
+it.what = "Il tipo di comando dell'uscita 1, da 0 a 10."
+it.practice = "Il tipo raggruppa i comandi e sceglie l'icona su tastiera e app. Vale se l'uscita non è sotto controllo carichi."
+it.usual = "Il tipo che descrive il carico, per esempio Luce."
+it.wrong = "Il comando funziona lo stesso. Compare nel gruppo sbagliato e con l'icona sbagliata."
+en.what = "The command type of output 1, from 0 to 10."
+en.practice = "The type groups the commands and picks the icon on keypads and apps. It applies if the output is not under load control."
+en.usual = "The type that describes the load, for example Light."
+en.wrong = "The command still works. It shows in the wrong group and with the wrong icon."
+
+[out1_load_type]
+unverified = true
+question = "Does the load type only set the name and icon of the load in the apps, or does it also change how the load control sheds it?"
+it.what = "Il tipo di carico dell'uscita 1, se l'uscita è sotto controllo carichi."
+it.practice = "Descrive l'apparecchio che il modulo controlla, per esempio forno o lavatrice."
+it.usual = "Il tipo dell'apparecchio vero."
+it.wrong = "Il carico è descritto male nei programmi e nelle app."
+en.what = "The load type of output 1, if the output is under load control."
+en.practice = "It describes the appliance that the module controls, for example oven or washing machine."
+en.usual = "The type of the real appliance."
+en.wrong = "The load is described wrongly in the programs and in the apps."
+
+[out1_load_control]
+it.what = "Segna se l'uscita 1 è sotto controllo carichi. Si legge, non si cambia."
+it.practice = "Il programmatore PC azzera questo bit a ogni scrittura, quindi non resta mai acceso. Il controllo carichi dipende dal modello del modulo."
+it.usual = "Nessun valore da scegliere."
+it.wrong = "Un bit acceso in un'immagine di altra origine: il programmatore PC lo cancella alla prima scrittura."
+en.what = "It shows whether output 1 is under load control. It can be read, not changed."
+en.practice = "The PC programmer clears this bit at each write, so it never stays on. Load control depends on the model of the module."
+en.usual = "No value to choose."
+en.wrong = "A bit that is on in an image from another source: the PC programmer clears it at the first write."
+
+[out1_pulse]
+it.what = "Dice se l'uscita 1 è a impulso invece che bistabile."
+it.practice = "Bistabile: l'uscita resta come comandata. Impulsiva: si attiva per la durata e poi torna a riposo. Vale per attuatori a due uscite."
+it.usual = "Bistabile per le luci. Impulsiva per un cancello o un campanello."
+it.wrong = "Impulsiva per una luce: si spegne da sola dopo il tempo."
+en.what = "It says whether output 1 is a pulse output instead of latching."
+en.practice = "Latching: the output stays as commanded. Pulse: it activates for the duration and then returns to rest. It applies to two output actuators."
+en.usual = "Latching for lights. Pulse for a gate or a doorbell."
+en.wrong = "Pulse for a light: it switches off by itself after the time."
+
+[out1_clip]
+it.what = "Dice se l'uscita 1 si comanda con uno squillo gratuito."
+it.practice = "È la funzione clip, l'attivazione a costo zero. Servono i numeri telefonici programmati per questo comando."
+it.usual = "Spento."
+it.wrong = "Acceso senza numeri telefonici programmati: nessuna chiamata attiva l'uscita."
+en.what = "It says whether output 1 is controlled with a free ring."
+en.practice = "It is the clip function, the activation at no cost. The phone numbers programmed for this command are needed."
+en.usual = "Off."
+en.wrong = "On without programmed phone numbers: no call activates the output."
+
+[out1_climate]
+it.what = "Rende l'uscita 1 usabile solo dal termostato della tastiera Simplya."
+it.practice = "Il sistema di clima usa l'uscita per riscaldamento o condizionamento in base alla temperatura. Con questa opzione l'utente non la comanda a mano."
+it.usual = "Spento, tranne per le uscite di caldaia o condizionatore."
+it.wrong = "Acceso per errore: l'utente non comanda più l'uscita a mano."
+en.what = "It makes output 1 usable only by the thermostat of the Simplya keypad."
+en.practice = "The climate system uses the output for heating or air conditioning by temperature. With this option the user cannot control it by hand."
+en.usual = "Off, except for boiler or air conditioner outputs."
+en.wrong = "On by mistake: the user can no longer control the output by hand."
+
+[out1_event_mode]
+unverified = true
+question = "With several events on one output, does Or switch the output on when any event is active, and And only when all events are active at the same time?"
+it.what = "Il modo in cui la centrale combina gli eventi dell'uscita 1."
+it.practice = "Or: basta un evento per attivare l'uscita. And: servono tutti gli eventi insieme. Conta solo se l'uscita ha più di un evento."
+it.usual = "Or."
+it.wrong = "Con And, un evento che non si verifica insieme agli altri tiene spenta l'uscita."
+en.what = "The way the panel combines the events of output 1."
+en.practice = "Or: one event is enough to switch on the output. And: all events must be true together. It counts only with more than one event."
+en.usual = "Or."
+en.wrong = "With And, an event that does not happen together with the others keeps the output off."
+
+[out1_duration]
+it.what = "I secondi, da 1 a 240, per cui resta attiva l'uscita 1 impulsiva."
+it.practice = "Dopo questo tempo l'uscita torna a riposo. Conta solo se l'attuatore ha due uscite e l'uscita è impulsiva."
+it.usual = "Il tempo che serve al dispositivo."
+it.wrong = "Troppo breve: il dispositivo non fa in tempo a reagire. Troppo lungo: l'uscita resta attiva più del necessario."
+en.what = "The seconds, from 1 to 240, that pulse output 1 stays active."
+en.practice = "After this time the output returns to rest. It matters only if the actuator has two outputs and the output is a pulse one."
+en.usual = "The time that the device needs."
+en.wrong = "Too short: the device has no time to react. Too long: the output stays active longer than needed."
+
+[out1_dimmable]
+it.what = "Dice se la luce dell'uscita 1 si regola su più livelli."
+it.practice = "Con un carico dimmerabile l'uscita ha sette livelli di potenza. Vale per i moduli con dimmer e barra DIN, non con la funzione Tapparelle."
+it.usual = "Spento, salvo carichi dimmerabili."
+it.wrong = "Acceso con un carico non dimmerabile: la luce può sfarfallare o rompersi."
+en.what = "It says whether the light of output 1 can be set on several levels."
+en.practice = "With a dimmable load the output has seven power levels. It applies to dimmer and DIN modules, not with the Shutters function."
+en.usual = "Off, except for dimmable loads."
+en.wrong = "On with a load that is not dimmable: the light may flicker or break."
+
+[out1_remote_load_activation]
+unverified = true
+question = "What does the remote load activation option of a load control output allow, and who can use it?"
+it.what = "Dice se si può riattaccare da remoto il carico dell'uscita 1 dopo un distacco."
+it.practice = "Vale per i moduli di controllo carichi. Il nome è quello del programmatore PC. Il manuale non lo descrive."
+it.usual = "Come da progetto."
+it.wrong = "Spento: dopo un distacco il carico torna solo a mano dal posto."
+en.what = "It says whether the load of output 1 can be switched on again remotely after shedding."
+en.practice = "It applies to load control modules. The name comes from the PC programmer. The manual does not describe it."
+en.usual = "As the design says."
+en.wrong = "Off: after shedding the load returns only by hand on site."
+
+[out1_timed_by_zone]
+unverified = true
+question = "On an actuator output with timed activation by zone, which zones start the output and for how long does it stay on?"
+it.what = "Accende l'uscita 1 per il tempo di durata quando scatta una zona."
+it.practice = "Il campo Aree indica da dove arriva l'attivazione. Serve per le luci automatiche."
+it.usual = "Spento."
+it.wrong = "L'uscita si accende per un motivo che non volevi, oppure non si accende quando scatta la zona."
+en.what = "It switches on output 1 for the set duration when a zone triggers."
+en.practice = "The Areas field shows where the activation comes from. It helps with automatic lights."
+en.usual = "Off."
+en.wrong = "The output switches on for a reason that you did not want, or it does not switch on when the zone triggers."
+
+[out1_voltage]
+unverified = true
+question = "What does the voltage field of an actuator output do, and is it used by the load control?"
+it.what = "La tensione di funzionamento dell'uscita 1, da 1 a 250 volt."
+it.practice = "La centrale la usa per calcolare la potenza dei carichi controllati. Il manuale non descrive il campo."
+it.usual = "La tensione di rete, di solito 230 volt."
+it.wrong = "Un valore sbagliato: il calcolo della potenza è sbagliato."
+en.what = "The operating voltage of output 1, from 1 to 250 volts."
+en.practice = "The panel uses it to compute the power of the controlled loads. The manual does not describe the field."
+en.usual = "The mains voltage, usually 230 volts."
+en.wrong = "A wrong value: the power computation is wrong."
+
+[out1_areas]
+unverified = true
+question = "What do the areas of an actuator output control, in addition to its events?"
+it.what = "Le aree dell'uscita 1."
+it.practice = "Il programmatore PC offre questo campo per ogni uscita. Il manuale non lo descrive."
+it.usual = "Le aree in cui il modulo è installato."
+it.wrong = "Un'area mancante: il modulo non reagisce agli eventi di quell'area. Un'area in più: reagisce a eventi che non lo riguardano."
+en.what = "The areas of output 1."
+en.practice = "The PC programmer offers this field for each output. The manual does not describe it."
+en.usual = "The areas where the module is installed."
+en.wrong = "A missing area: the module does not react to events of that area. An extra area: it reacts to events that are not its concern."
+
+[out1_description]
+it.what = "Il nome dell'uscita 1, fino a 16 caratteri."
+it.practice = "Il nome compare dove l'utente sceglie un comando, per esempio sulla tastiera o nell'app."
+it.usual = "Quello che l'uscita comanda, per esempio Luce sala."
+it.wrong = "Il funzionamento non cambia. L'utente fatica a riconoscere il comando giusto."
+en.what = "The name of output 1, up to 16 characters."
+en.practice = "The name shows where the user picks a command, for example on the keypad or in the app."
+en.usual = "What the output controls, for example Living room light."
+en.wrong = "The operation does not change. The user cannot easily find the right command."
+
+[out2_command_type]
+it.what = "Il tipo di comando dell'uscita 2, da 0 a 10."
+it.practice = "Il tipo raggruppa i comandi e sceglie l'icona su tastiera e app. Vale se l'uscita non è sotto controllo carichi."
+it.usual = "Il tipo che descrive il carico, per esempio Luce."
+it.wrong = "Il comando funziona lo stesso. Compare nel gruppo sbagliato e con l'icona sbagliata."
+en.what = "The command type of output 2, from 0 to 10."
+en.practice = "The type groups the commands and picks the icon on keypads and apps. It applies if the output is not under load control."
+en.usual = "The type that describes the load, for example Light."
+en.wrong = "The command still works. It shows in the wrong group and with the wrong icon."
+
+[out2_load_type]
+unverified = true
+question = "Does the load type only set the name and icon of the load in the apps, or does it also change how the load control sheds it?"
+it.what = "Il tipo di carico dell'uscita 2, se l'uscita è sotto controllo carichi."
+it.practice = "Descrive l'apparecchio che il modulo controlla, per esempio forno o lavatrice."
+it.usual = "Il tipo dell'apparecchio vero."
+it.wrong = "Il carico è descritto male nei programmi e nelle app."
+en.what = "The load type of output 2, if the output is under load control."
+en.practice = "It describes the appliance that the module controls, for example oven or washing machine."
+en.usual = "The type of the real appliance."
+en.wrong = "The load is described wrongly in the programs and in the apps."
+
+[out2_load_control]
+it.what = "Segna se l'uscita 2 è sotto controllo carichi. Si legge, non si cambia."
+it.practice = "Il programmatore PC azzera questo bit a ogni scrittura, quindi non resta mai acceso. Il controllo carichi dipende dal modello del modulo."
+it.usual = "Nessun valore da scegliere."
+it.wrong = "Un bit acceso in un'immagine di altra origine: il programmatore PC lo cancella alla prima scrittura."
+en.what = "It shows whether output 2 is under load control. It can be read, not changed."
+en.practice = "The PC programmer clears this bit at each write, so it never stays on. Load control depends on the model of the module."
+en.usual = "No value to choose."
+en.wrong = "A bit that is on in an image from another source: the PC programmer clears it at the first write."
+
+[out2_pulse]
+it.what = "Dice se l'uscita 2 è a impulso invece che bistabile."
+it.practice = "Bistabile: l'uscita resta come comandata. Impulsiva: si attiva per la durata e poi torna a riposo. Vale per attuatori a due uscite."
+it.usual = "Bistabile per le luci. Impulsiva per un cancello o un campanello."
+it.wrong = "Impulsiva per una luce: si spegne da sola dopo il tempo."
+en.what = "It says whether output 2 is a pulse output instead of latching."
+en.practice = "Latching: the output stays as commanded. Pulse: it activates for the duration and then returns to rest. It applies to two output actuators."
+en.usual = "Latching for lights. Pulse for a gate or a doorbell."
+en.wrong = "Pulse for a light: it switches off by itself after the time."
+
+[out2_clip]
+it.what = "Dice se l'uscita 2 si comanda con uno squillo gratuito."
+it.practice = "È la funzione clip, l'attivazione a costo zero. Servono i numeri telefonici programmati per questo comando."
+it.usual = "Spento."
+it.wrong = "Acceso senza numeri telefonici programmati: nessuna chiamata attiva l'uscita."
+en.what = "It says whether output 2 is controlled with a free ring."
+en.practice = "It is the clip function, the activation at no cost. The phone numbers programmed for this command are needed."
+en.usual = "Off."
+en.wrong = "On without programmed phone numbers: no call activates the output."
+
+[out2_climate]
+it.what = "Rende l'uscita 2 usabile solo dal termostato della tastiera Simplya."
+it.practice = "Il sistema di clima usa l'uscita per riscaldamento o condizionamento in base alla temperatura. Con questa opzione l'utente non la comanda a mano."
+it.usual = "Spento, tranne per le uscite di caldaia o condizionatore."
+it.wrong = "Acceso per errore: l'utente non comanda più l'uscita a mano."
+en.what = "It makes output 2 usable only by the thermostat of the Simplya keypad."
+en.practice = "The climate system uses the output for heating or air conditioning by temperature. With this option the user cannot control it by hand."
+en.usual = "Off, except for boiler or air conditioner outputs."
+en.wrong = "On by mistake: the user can no longer control the output by hand."
+
+[out2_event_mode]
+unverified = true
+question = "With several events on one output, does Or switch the output on when any event is active, and And only when all events are active at the same time?"
+it.what = "Il modo in cui la centrale combina gli eventi dell'uscita 2."
+it.practice = "Or: basta un evento per attivare l'uscita. And: servono tutti gli eventi insieme. Conta solo se l'uscita ha più di un evento."
+it.usual = "Or."
+it.wrong = "Con And, un evento che non si verifica insieme agli altri tiene spenta l'uscita."
+en.what = "The way the panel combines the events of output 2."
+en.practice = "Or: one event is enough to switch on the output. And: all events must be true together. It counts only with more than one event."
+en.usual = "Or."
+en.wrong = "With And, an event that does not happen together with the others keeps the output off."
+
+[out2_duration]
+it.what = "I secondi, da 1 a 240, per cui resta attiva l'uscita 2 impulsiva."
+it.practice = "Dopo questo tempo l'uscita torna a riposo. Conta solo se l'attuatore ha due uscite e l'uscita è impulsiva."
+it.usual = "Il tempo che serve al dispositivo."
+it.wrong = "Troppo breve: il dispositivo non fa in tempo a reagire. Troppo lungo: l'uscita resta attiva più del necessario."
+en.what = "The seconds, from 1 to 240, that pulse output 2 stays active."
+en.practice = "After this time the output returns to rest. It matters only if the actuator has two outputs and the output is a pulse one."
+en.usual = "The time that the device needs."
+en.wrong = "Too short: the device has no time to react. Too long: the output stays active longer than needed."
+
+[out2_dimmable]
+it.what = "Dice se la luce dell'uscita 2 si regola su più livelli."
+it.practice = "Con un carico dimmerabile l'uscita ha sette livelli di potenza. Vale per i moduli con dimmer e barra DIN, non con la funzione Tapparelle."
+it.usual = "Spento, salvo carichi dimmerabili."
+it.wrong = "Acceso con un carico non dimmerabile: la luce può sfarfallare o rompersi."
+en.what = "It says whether the light of output 2 can be set on several levels."
+en.practice = "With a dimmable load the output has seven power levels. It applies to dimmer and DIN modules, not with the Shutters function."
+en.usual = "Off, except for dimmable loads."
+en.wrong = "On with a load that is not dimmable: the light may flicker or break."
+
+[out2_remote_load_activation]
+unverified = true
+question = "What does the remote load activation option of a load control output allow, and who can use it?"
+it.what = "Dice se si può riattaccare da remoto il carico dell'uscita 2 dopo un distacco."
+it.practice = "Vale per i moduli di controllo carichi. Il nome è quello del programmatore PC. Il manuale non lo descrive."
+it.usual = "Come da progetto."
+it.wrong = "Spento: dopo un distacco il carico torna solo a mano dal posto."
+en.what = "It says whether the load of output 2 can be switched on again remotely after shedding."
+en.practice = "It applies to load control modules. The name comes from the PC programmer. The manual does not describe it."
+en.usual = "As the design says."
+en.wrong = "Off: after shedding the load returns only by hand on site."
+
+[out2_timed_by_zone]
+unverified = true
+question = "On an actuator output with timed activation by zone, which zones start the output and for how long does it stay on?"
+it.what = "Accende l'uscita 2 per il tempo di durata quando scatta una zona."
+it.practice = "Il campo Aree indica da dove arriva l'attivazione. Serve per le luci automatiche."
+it.usual = "Spento."
+it.wrong = "L'uscita si accende per un motivo che non volevi, oppure non si accende quando scatta la zona."
+en.what = "It switches on output 2 for the set duration when a zone triggers."
+en.practice = "The Areas field shows where the activation comes from. It helps with automatic lights."
+en.usual = "Off."
+en.wrong = "The output switches on for a reason that you did not want, or it does not switch on when the zone triggers."
+
+[out2_voltage]
+unverified = true
+question = "What does the voltage field of an actuator output do, and is it used by the load control?"
+it.what = "La tensione di funzionamento dell'uscita 2, da 1 a 250 volt."
+it.practice = "La centrale la usa per calcolare la potenza dei carichi controllati. Il manuale non descrive il campo."
+it.usual = "La tensione di rete, di solito 230 volt."
+it.wrong = "Un valore sbagliato: il calcolo della potenza è sbagliato."
+en.what = "The operating voltage of output 2, from 1 to 250 volts."
+en.practice = "The panel uses it to compute the power of the controlled loads. The manual does not describe the field."
+en.usual = "The mains voltage, usually 230 volts."
+en.wrong = "A wrong value: the power computation is wrong."
+
+[out2_areas]
+unverified = true
+question = "What do the areas of an actuator output control, in addition to its events?"
+it.what = "Le aree dell'uscita 2."
+it.practice = "Il programmatore PC offre questo campo per ogni uscita. Il manuale non lo descrive."
+it.usual = "Le aree in cui il modulo è installato."
+it.wrong = "Un'area mancante: il modulo non reagisce agli eventi di quell'area. Un'area in più: reagisce a eventi che non lo riguardano."
+en.what = "The areas of output 2."
+en.practice = "The PC programmer offers this field for each output. The manual does not describe it."
+en.usual = "The areas where the module is installed."
+en.wrong = "A missing area: the module does not react to events of that area. An extra area: it reacts to events that are not its concern."
+
+[out2_description]
+it.what = "Il nome dell'uscita 2, fino a 16 caratteri."
+it.practice = "Il nome compare dove l'utente sceglie un comando, per esempio sulla tastiera o nell'app."
+it.usual = "Quello che l'uscita comanda, per esempio Luce sala."
+it.wrong = "Il funzionamento non cambia. L'utente fatica a riconoscere il comando giusto."
+en.what = "The name of output 2, up to 16 characters."
+en.practice = "The name shows where the user picks a command, for example on the keypad or in the app."
+en.usual = "What the output controls, for example Living room light."
+en.wrong = "The operation does not change. The user cannot easily find the right command."

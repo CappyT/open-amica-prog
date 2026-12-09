@@ -1,0 +1,335 @@
+[serial_code]
+it.what = "Il codice a otto cifre stampato sul sensore."
+it.practice = "La centrale ricava il modello dalle prime cifre. Un codice vuoto libera la posizione."
+it.usual = "Il codice della scatola o del sensore."
+it.wrong = "Un codice sbagliato: il sensore non si fa riconoscere. Un codice duplicato: due posizioni rispondono allo stesso sensore."
+en.what = "The eight-digit code printed on the sensor."
+en.practice = "The panel derives the model from the first digits. An empty code frees the position."
+en.usual = "The code of the box or of the sensor."
+en.wrong = "A wrong code: the sensor is not recognized. A duplicate code: two positions answer to the same sensor."
+
+[model]
+it.what = "Il tipo di sensore, ricavato dal codice. Non si può cambiare."
+it.practice = "Il programmatore PC ricava il tipo dalle prime cifre del codice. La centrale non lo salva. Il tipo decide quali campi valgono."
+it.usual = "Nessun valore da scegliere."
+it.wrong = "Un codice sbagliato dà il tipo sbagliato: le opzioni mostrate non sono quelle del dispositivo."
+en.what = "The type of the sensor, derived from the code. It cannot be changed."
+en.practice = "The PC programmer derives the type from the first digits of the code. The panel does not store it. The type decides which fields apply."
+en.usual = "No value to choose."
+en.wrong = "A wrong code gives the wrong type: the options shown are not those of the device."
+
+[receiver]
+it.what = "Il ricevitore radio, da 1 a 4, che gestisce il sensore."
+it.practice = "Con più ricevitori, scegliere quello che riceve meglio il sensore. Il livello segnale da tastiera aiuta a scegliere."
+it.usual = "Il ricevitore 1, se ce n'è uno solo."
+it.wrong = "Un ricevitore che non raggiunge il sensore: gli allarmi non arrivano."
+en.what = "The radio receiver, from 1 to 4, that manages the sensor."
+en.practice = "With several receivers, choose the one that receives the sensor best. The signal level on the keypad helps to choose."
+en.usual = "Receiver 1, if there is only one."
+en.wrong = "A receiver that does not reach the sensor: the alarms do not arrive."
+
+[supervision]
+it.what = "Dice se la centrale segnala un guasto quando il sensore non si fa sentire."
+it.practice = "Acceso: la mancata supervisione genera una segnalazione di guasto. Spento: l'evento va solo nell'archivio eventi."
+it.usual = "Acceso."
+it.wrong = "Spento: un sensore senza batteria o rotto non viene notato."
+en.what = "It says whether the panel reports a fault when the sensor does not answer."
+en.practice = "On: a missed supervision makes a fault report. Off: the event goes only to the event log."
+en.usual = "On."
+en.wrong = "Off: a sensor with a flat battery or broken is not noticed."
+
+[microwave_disabled]
+unverified = true
+question = "Which sensor models support the disable microwave option, and does it apply always or only in some states?"
+it.what = "Spegne la microonda del sensore."
+it.practice = "Il sensore usa solo gli altri rilevatori. Il nome è quello del programmatore PC. Il manuale non lo descrive."
+it.usual = "Spento."
+it.wrong = "Acceso senza motivo: il sensore è meno sensibile."
+en.what = "It turns off the microwave of the sensor."
+en.practice = "The sensor uses only its other detectors. The name comes from the PC programmer. The manual does not describe it."
+en.usual = "Off."
+en.wrong = "On without reason: the sensor is less sensitive."
+
+[microwave_disabled_when_disarmed]
+unverified = true
+question = "What does the disable microwave when disarmed option do exactly, and how long does the microwave need to wake up?"
+it.what = "Spegne la microonda quando l'impianto è disinserito."
+it.practice = "Il sensore risparmia batteria o evita falsi segnali con l'impianto spento. Il manuale non lo descrive."
+it.usual = "Come da progetto."
+it.wrong = "Acceso senza motivo: la microonda non è pronta subito dopo l'inserimento."
+en.what = "It turns off the microwave while the system is disarmed."
+en.practice = "The sensor saves battery or avoids false signals with the system off. The manual does not describe it."
+en.usual = "As the design says."
+en.wrong = "On without reason: the microwave is not ready right after arming."
+
+[inertial_disabled]
+unverified = true
+question = "What does the inertial anti-tear detect, and which sensor models have it?"
+it.what = "Spegne l'antistrappo inerziale del sensore."
+it.practice = "L'antistrappo segnala se qualcuno stacca o muove il sensore. Il manuale non lo descrive."
+it.usual = "Spento."
+it.wrong = "Acceso: nessuno è avvisato se il sensore viene strappato dal muro."
+en.what = "It turns off the inertial anti-tear of the sensor."
+en.practice = "The anti-tear reports if someone pulls or moves the sensor. The manual does not describe it."
+en.usual = "Off."
+en.wrong = "On: nobody is told if the sensor is torn off the wall."
+
+[supervision_hours]
+it.what = "Le ore senza segnali dopo cui la centrale segnala il guasto, da 1 a 15."
+it.practice = "Vale per i sensori con un tipo non riconosciuto. Gli altri usano il numero di ping."
+it.usual = "8 ore."
+it.wrong = "Troppo poche: segnalazioni di guasto continue e false. Troppe: un guasto resta a lungo nascosto."
+en.what = "The hours without signals after which the panel reports the fault, from 1 to 15."
+en.practice = "It applies to sensors with an unknown type. The other sensors use the number of pings."
+en.usual = "8 hours."
+en.wrong = "Too few: continuous false fault reports. Too many: a fault stays hidden for a long time."
+
+[missed_pings]
+it.what = "Quanti ping mancati prima che la centrale segnali la mancata connessione, da 3 a 15."
+it.practice = "Il sensore manda un ping a intervalli. Vale per i modelli radio più nuovi."
+it.usual = "3 ping."
+it.wrong = "Pochi ping e intervallo lungo: guasti segnalati per un solo messaggio perso."
+en.what = "How many missed pings before the panel reports the lost connection, from 3 to 15."
+en.practice = "The sensor sends a ping at intervals. It applies to the newer radio models."
+en.usual = "3 pings."
+en.wrong = "Few pings and a long interval: faults reported for a single lost message."
+
+[ping_interval]
+unverified = true
+question = "How do the ping interval and the number of missed pings change the battery life and the time to report a lost device?"
+it.what = "Ogni quanti secondi il sensore manda un ping, da 1 a 100."
+it.practice = "La centrale conta i ping mancati. Il programmatore PC dà 25 secondi come valore iniziale."
+it.usual = "25 secondi."
+it.wrong = "Un valore non adatto: il guasto si nota tardi o la batteria si scarica presto."
+en.what = "Every how many seconds the sensor sends a ping, from 1 to 100."
+en.practice = "The panel counts the missed pings. The PC programmer gives 25 seconds as the start value."
+en.usual = "25 seconds."
+en.wrong = "An unsuitable value: a fault is noticed late or the battery runs out early."
+
+[repeater]
+unverified = true
+question = "How does a sensor choose between the receiver and a repeater, and does the repeater also need its own receiver number?"
+it.what = "Dice se il sensore passa da un ripetitore radio."
+it.practice = "Con il ripetitore acceso, il campo Numero ripetitore dice quale. Serve se il sensore è lontano dal ricevitore."
+it.usual = "Spento."
+it.wrong = "Acceso senza ripetitore: il sensore parla a un ripetitore che non c'è."
+en.what = "It says whether the sensor goes through a radio repeater."
+en.practice = "With the repeater on, the Repeater number field says which. It helps if the sensor is far from the receiver."
+en.usual = "Off."
+en.wrong = "On without a repeater: the sensor talks to a repeater that is not there."
+
+[repeater_number]
+unverified = true
+question = "Is the repeater number the position in the repeater table, and what happens if that repeater is empty?"
+it.what = "Il ripetitore radio, da 1 a 5, che il sensore usa."
+it.practice = "Vale se il sensore usa un ripetitore. Il numero è la posizione nella tabella dei ripetitori."
+it.usual = "Il ripetitore più vicino al sensore."
+it.wrong = "Un numero senza ripetitore programmato: il sensore non arriva alla centrale."
+en.what = "The radio repeater, from 1 to 5, that the sensor uses."
+en.practice = "It applies if the sensor uses a repeater. The number is the position in the repeater table."
+en.usual = "The repeater closest to the sensor."
+en.wrong = "A number with no repeater programmed: the sensor does not reach the panel."
+
+[aux_zone]
+unverified = true
+question = "How does the auxiliary input zone number of a radio sensor map to the hardware zones from 129 to 192?"
+it.what = "La zona radio, da 1 a 64, per l'ingresso ausiliario. Zero usa la zona del sensore."
+it.practice = "Un contatto ausiliario del sensore può dare un allarme su una zona diversa. Il manuale non lo descrive."
+it.usual = "Zero."
+it.wrong = "Una zona sbagliata: l'allarme dell'ingresso ausiliario arriva alla zona di un altro sensore."
+en.what = "The radio zone, from 1 to 64, for the auxiliary input. Zero uses the zone of the sensor."
+en.practice = "An auxiliary contact of the sensor can raise an alarm on a different zone. The manual does not describe it."
+en.usual = "Zero."
+en.wrong = "A wrong zone: the alarm of the auxiliary input reaches the zone of another sensor."
+
+[main_input]
+unverified = true
+question = "Does this option choose between the internal reed and the external input, or does it enable both?"
+it.what = "Dice se il Tacto usa il contatto interno o l'ingresso esterno."
+it.practice = "Solo per il sensore Tacto. Il nome è quello del programmatore PC, abilita reed interno o ingresso EXT."
+it.usual = "Come da installazione del contatto."
+it.wrong = "Spento con un contatto che serve: la porta o la finestra non è sorvegliata."
+en.what = "It says whether the Tacto uses the internal contact or the external input."
+en.practice = "Only for the Tacto sensor. The name comes from the PC programmer: enable internal reed or EXT input."
+en.usual = "As the contact is installed."
+en.wrong = "Off with a contact that is needed: the door or window is not watched."
+
+[aux_input]
+it.what = "Dice se il sensore usa l'ingresso ausiliario."
+it.practice = "Per i sensori Tacto e Vibro. Il numero di impulsi e la zona dell'ingresso dipendono da questa scelta."
+it.usual = "Acceso se un contatto è collegato all'ingresso AUX."
+it.wrong = "Spento con un contatto collegato: l'ingresso non genera allarmi."
+en.what = "It says whether the sensor uses the auxiliary input."
+en.practice = "For the Tacto and Vibro sensors. The number of pulses and the zone of the input depend on this choice."
+en.usual = "On if a contact is connected to the AUX input."
+en.wrong = "Off with a contact connected: the input raises no alarms."
+
+[velar_aux_input]
+it.what = "Dice se il Velar usa l'ingresso ausiliario."
+it.practice = "Solo per il sensore Velar."
+it.usual = "Acceso se un contatto è collegato all'ingresso AUX."
+it.wrong = "Spento con un contatto collegato: l'ingresso non genera allarmi."
+en.what = "It says whether the Velar uses the auxiliary input."
+en.practice = "Only for the Velar sensor."
+en.usual = "On if a contact is connected to the AUX input."
+en.wrong = "Off with a contact connected: the input raises no alarms."
+
+[aux_pulses]
+unverified = true
+question = "Which pulse count suits a shutter sensor, and is the count taken within a fixed time window?"
+it.what = "Quanti impulsi sull'ingresso ausiliario fanno scattare l'allarme, da 1 a 15."
+it.practice = "Vale per l'ingresso ausiliario. Serve per sensori che danno impulsi, come un contatore o una tapparella."
+it.usual = "Come da progetto."
+it.wrong = "Troppo alto: l'allarme scatta tardi o mai. Troppo basso: scatta con un solo impulso casuale."
+en.what = "How many pulses on the auxiliary input make the alarm, from 1 to 15."
+en.practice = "It applies to the auxiliary input. It helps with sensors that give pulses, like a counter or a shutter."
+en.usual = "As the design says."
+en.wrong = "Too high: the alarm comes late or never. Too low: one stray pulse makes an alarm."
+
+[led_always]
+it.what = "Dice se il LED del sensore segnala sempre."
+it.practice = "Acceso: il LED segnala sempre. Spento: il LED segnala solo durante la prova di passaggio."
+it.usual = "Spento, per non far vedere il LED da fuori."
+it.wrong = "Acceso: il LED mostra che il sensore è attivo. Un intruso lo vede."
+en.what = "It says whether the LED of the sensor always signals."
+en.practice = "On: the LED always signals. Off: the LED signals only during the walk test."
+en.usual = "Off, so that the LED is not visible from outside."
+en.wrong = "On: the LED shows that the sensor is active. An intruder sees it."
+
+[led_mode]
+it.what = "Quando il LED del sensore segnala."
+it.practice = "Solo prova di passaggio: il LED segnala nella prova. Sempre: segnala sempre. Solo LED allarme: segnala solo l'allarme."
+it.usual = "Solo prova di passaggio."
+it.wrong = "Sempre acceso: il LED mostra a un intruso che il sensore è attivo."
+en.what = "When the LED of the sensor signals."
+en.practice = "Walk test only: the LED signals in the test. Always: it always signals. Alarm LED only: it signals only the alarm."
+en.usual = "Walk test only."
+en.wrong = "Always on: the LED shows an intruder that the sensor is active."
+
+[shock_sensitivity]
+it.what = "La sensibilità del Vibro all'urto: bassa, media, normale o alta."
+it.practice = "Una sensibilità alta scatta con urti leggeri. Una bassa scatta solo con colpi forti."
+it.usual = "Normale. Si regola con una prova."
+it.wrong = "Troppo alta: falsi allarmi con il vento o il traffico. Troppo bassa: un colpo vero non scatta."
+en.what = "The shock sensitivity of the Vibro: low, medium, normal or high."
+en.practice = "A high sensitivity triggers on light knocks. A low one triggers only on strong blows."
+en.usual = "Normal. Adjust it with a test."
+en.wrong = "Too high: false alarms from wind or traffic. Too low: a real blow does not trigger."
+
+[shock_pulses]
+it.what = "Quanti urti fanno scattare l'allarme del Vibro, da 1 a 8."
+it.practice = "Più urti servono, meno falsi allarmi ci sono. Un solo urto scatta subito."
+it.usual = "Come da prova sul posto."
+it.wrong = "Troppo pochi: falsi allarmi. Troppi: un tentativo di effrazione breve non scatta."
+en.what = "How many knocks make the Vibro alarm, from 1 to 8."
+en.practice = "The more knocks are needed, the fewer false alarms there are. A single knock triggers at once."
+en.usual = "As found by a test on site."
+en.wrong = "Too few: false alarms. Too many: a short break-in attempt does not trigger."
+
+[ir_high]
+it.what = "Dice se il Velar usa la sensibilità alta dell'infrarosso."
+it.practice = "Alta: rileva meglio ma può dare più falsi allarmi. Normale: meno sensibile."
+it.usual = "Normale, salvo ambienti freddi o ampi."
+it.wrong = "Alta in una stanza con fonti di calore: falsi allarmi."
+en.what = "It says whether the Velar uses the high infrared sensitivity."
+en.practice = "High: it detects better but may give more false alarms. Normal: less sensitive."
+en.usual = "Normal, except in cold or wide rooms."
+en.wrong = "High in a room with heat sources: false alarms."
+
+[tauro_ir_high]
+it.what = "Dice se il Tauro IR usa la sensibilità alta dell'infrarosso."
+it.practice = "Alta: rileva meglio ma può dare più falsi allarmi. Normale: meno sensibile."
+it.usual = "Normale, salvo ambienti freddi o ampi."
+it.wrong = "Alta in una stanza con fonti di calore: falsi allarmi."
+en.what = "It says whether the Tauro IR uses the high infrared sensitivity."
+en.practice = "High: it detects better but may give more false alarms. Normal: less sensitive."
+en.usual = "Normal, except in cold or wide rooms."
+en.wrong = "High in a room with heat sources: false alarms."
+
+[ir_upper_high]
+it.what = "Dice se il rilevatore infrarosso alto usa la sensibilità alta."
+it.practice = "Per i sensori Praesidio e Scudo, che hanno due infrarossi. Alta: più sensibile."
+it.usual = "Come da prova sul posto."
+it.wrong = "Alta con fonti di calore sopra la linea di rilevazione: falsi allarmi."
+en.what = "It says whether the upper infrared detector uses high sensitivity."
+en.practice = "For the Praesidio and Scudo sensors, which have two infrared detectors. High: more sensitive."
+en.usual = "As found by a test on site."
+en.wrong = "High with heat sources above the detection line: false alarms."
+
+[ir_lower_high]
+it.what = "Dice se il rilevatore infrarosso basso usa la sensibilità alta."
+it.practice = "Per i sensori Praesidio e Scudo, che hanno due infrarossi. Alta: più sensibile."
+it.usual = "Come da prova sul posto."
+it.wrong = "Alta con animali: falsi allarmi. In quel caso scegliere il modo PET."
+en.what = "It says whether the lower infrared detector uses high sensitivity."
+en.practice = "For the Praesidio and Scudo sensors, which have two infrared detectors. High: more sensitive."
+en.usual = "As found by a test on site."
+en.wrong = "High with pets: false alarms. In that case choose the PET mode."
+
+[microwave_range]
+unverified = true
+question = "Is the microwave range a percentage with ten steps, as the stored value suggests?"
+it.what = "La portata della microonda, da 10% a 100%."
+it.practice = "Per i sensori Praesidio e Scudo. Una portata alta guarda più lontano. Una bassa evita falsi allarmi fuori dalla stanza."
+it.usual = "Come da prova sul posto."
+it.wrong = "Troppo alta: la microonda vede oltre le pareti e dà falsi allarmi. Troppo bassa: non copre la stanza."
+en.what = "The range of the microwave, from 10% to 100%."
+en.practice = "For the Praesidio and Scudo sensors. A high range sees farther. A low one avoids false alarms outside the room."
+en.usual = "As found by a test on site."
+en.wrong = "Too high: the microwave sees through walls and gives false alarms. Too low: it does not cover the room."
+
+[alarm_mode]
+it.what = "Il modo di rilevazione: standard o PET."
+it.practice = "Il modo PET chiede che i due infrarossi e la microonda vedano l'intruso insieme. Serve in case con animali."
+it.usual = "Standard. PET dove vivono cani o gatti."
+it.wrong = "PET senza animali: un intruso si rileva con più difficoltà."
+en.what = "The detection mode: standard or PET."
+en.practice = "The PET mode needs both infrared detectors and the microwave to see the intruder together. It helps in homes with pets."
+en.usual = "Standard. PET where dogs or cats live."
+en.wrong = "PET without pets: an intruder is harder to detect."
+
+[sleep_time]
+unverified = true
+question = "What does the inhibit time do after an alarm: does the sensor stay silent for that time, and does it save battery?"
+it.what = "Il tempo di inibizione dopo un allarme: nessuno, 30, 60 o 120 secondi."
+it.practice = "Dopo un allarme il sensore resta in pausa per questo tempo. Il manuale non la descrive."
+it.usual = "Un tempo che non nasconde un secondo allarme."
+it.wrong = "Troppo lungo: un secondo passaggio dell'intruso non viene visto."
+en.what = "The inhibit time after an alarm: none, 30, 60 or 120 seconds."
+en.practice = "After an alarm the sensor pauses for this time. The manual does not describe it."
+en.usual = "A time that does not hide a second alarm."
+en.wrong = "Too long: a second pass by the intruder is not seen."
+
+[tauro_sleep_time]
+unverified = true
+question = "What does the inhibit time do after an alarm: does the sensor stay silent for that time, and does it save battery?"
+it.what = "Il tempo di inibizione del Tauro IR dopo un allarme: nessuno, 30, 60 o 120 secondi."
+it.practice = "Dopo un allarme il sensore resta in pausa per questo tempo. Il manuale non la descrive."
+it.usual = "Un tempo che non nasconde un secondo allarme."
+it.wrong = "Troppo lungo: un secondo passaggio dell'intruso non viene visto."
+en.what = "The inhibit time of the Tauro IR after an alarm: none, 30, 60 or 120 seconds."
+en.practice = "After an alarm the sensor pauses for this time. The manual does not describe it."
+en.usual = "A time that does not hide a second alarm."
+en.wrong = "Too long: a second pass by the intruder is not seen."
+
+[buzzer]
+unverified = true
+question = "When does the buzzer of the Praesidio sound, and for how long?"
+it.what = "Dice se il Praesidio emette un bip."
+it.practice = "Il programmatore PC offre questa opzione solo per il Praesidio. Il manuale non la descrive."
+it.usual = "Come da progetto."
+it.wrong = "Acceso in una stanza dove il bip disturba."
+en.what = "It says whether the Praesidio emits a beep."
+en.practice = "The PC programmer offers this option only for the Praesidio. The manual does not describe it."
+en.usual = "As the design says."
+en.wrong = "On in a room where the beep disturbs."
+
+[mask]
+it.what = "Dice se il sensore segnala che qualcuno lo copre."
+it.practice = "È la funzione antimascheramento, in italiano anche accecamento. Un sensore coperto non vede."
+it.usual = "Acceso."
+it.wrong = "Spento: un intruso copre il sensore e passa senza allarme."
+en.what = "It says whether the sensor reports that someone covers it."
+en.practice = "It is the anti-masking function, also called blinding in Italian. A covered sensor cannot see."
+en.usual = "On."
+en.wrong = "Off: an intruder covers the sensor and passes without an alarm."

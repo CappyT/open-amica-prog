@@ -1,0 +1,695 @@
+[code]
+it.what = "Il codice di 16 cifre esadecimali della chiave di prossimità."
+it.practice = "Il codice è un segreto: chi lo conosce può copiare la chiave. La tastiera può farlo imparare da un inseritore."
+it.usual = "Vuoto per una posizione libera."
+it.wrong = "Un codice sbagliato: la chiave non viene riconosciuta. Un codice duplicato: due posizioni rispondono alla stessa chiave."
+en.what = "The code of the proximity key, 16 hexadecimal digits."
+en.practice = "The code is a secret: whoever knows it can copy the key. The keypad can make the panel learn it from an inserter."
+en.usual = "Empty for a free position."
+en.wrong = "A wrong code: the key is not recognized. A duplicate code: two positions answer to the same key."
+
+[description]
+it.what = "Il nome della chiave, fino a 16 caratteri."
+it.practice = "Il nome compare nell'archivio eventi e sulla tastiera. Serve a capire chi ha inserito o disinserito."
+it.usual = "Il nome della persona che usa la chiave."
+it.wrong = "Un nome uguale per più chiavi: nell'archivio non si capisce quale chiave ha operato."
+en.what = "The name of the key, up to 16 characters."
+en.practice = "The name appears in the event log and on the keypad. It shows who armed or disarmed."
+en.usual = "The name of the person who uses the key."
+en.wrong = "The same name for several keys: the log does not show which key acted."
+
+[sms_on_arm_disarm]
+it.what = "Dice se la centrale manda un SMS a ogni inserimento e disinserimento fatto con questa chiave."
+it.practice = "Serve il modulo cellulare e i numeri telefonici programmati. L'SMS nomina la chiave che ha eseguito l'operazione."
+it.usual = "Acceso solo per chiavi che richiedono un controllo, come quella di una collaboratrice."
+it.wrong = "Acceso per tutte le chiavi: molti SMS inutili. Acceso senza modulo cellulare: nessun messaggio parte."
+en.what = "It says whether the panel sends an SMS at each arming and disarming made with this key."
+en.practice = "It needs the cellular module and the programmed phone numbers. The SMS names the key that did the operation."
+en.usual = "On only for keys that need a check, like the key of a cleaner."
+en.wrong = "On for all keys: many useless SMS. On without a cellular module: no message leaves."
+
+[temporary]
+it.what = "Rende la chiave temporanea: la centrale la ignora, salvo nelle fasce orarie di un programma orario."
+it.practice = "Un programma orario con l'azione Abilitazione chiavi accende e spegne la chiave. Fuori fascia la chiave non serve."
+it.usual = "Spento per le chiavi sempre valide."
+it.wrong = "Acceso senza programma orario: la chiave non funziona mai. Spento per una chiave temporanea: funziona sempre."
+en.what = "It makes the key temporary: the panel ignores it, except in the time slots of a time program."
+en.practice = "A time program with the Enable keys action switches the key on and off. Outside the slot the key does nothing."
+en.usual = "Off for keys that are always valid."
+en.wrong = "On without a time program: the key never works. Off for a temporary key: it always works."
+
+[inserter_1_type]
+it.what = "Che cosa fa la chiave sull'inseritore 1."
+it.practice = "Non utilizzata: nulla. Ins./Dis.: inserisce e disinserisce. Inserimento: solo inserisce. Comando: attiva un'uscita. Scenario: avvia uno scenario."
+it.usual = "Ins./Dis. sull'inseritore della porta principale."
+it.wrong = "Un tipo diverso dall'uso previsto: la chiave fa un'altra azione. Non utilizzata: la chiave non funziona su questo inseritore."
+en.what = "What the key does on inserter 1."
+en.practice = "Unused: nothing. Arm and disarm: it arms and disarms. Arm only: it only arms. Command: it switches an output. Scenario: it runs a scenario."
+en.usual = "Arm and disarm on the inserter of the main door."
+en.wrong = "A type other than the intended use: the key does another action. Unused: the key does not work on this inserter."
+
+[inserter_1_partial]
+it.what = "Dice se la chiave sull'inseritore 1 sceglie le aree da inserire con la parzializzazione."
+it.practice = "Acceso: tenendo la chiave vicina, i LED di area si accendono in sequenza. Si allontana la chiave nel momento dello stato voluto."
+it.usual = "Spento, se la chiave inserisce sempre le stesse aree."
+it.wrong = "Acceso senza LED di area sull'inseritore: la sequenza non si vede."
+en.what = "It says whether the key on inserter 1 chooses the areas to arm with partial arming."
+en.practice = "On: while the key is held close, the area LEDs light in sequence. Pull the key away at the wanted state."
+en.usual = "Off, if the key always arms the same areas."
+en.wrong = "On without area LEDs on the inserter: the sequence is not visible."
+
+[inserter_1_forced_arm]
+it.what = "Dice se la chiave sull'inseritore 1 inserisce anche con zone aperte."
+it.practice = "Con le zone aperte la centrale inserisce lo stesso, invece di rifiutare l'inserimento."
+it.usual = "Spento."
+it.wrong = "Acceso senza motivo: l'impianto si inserisce con una finestra aperta e l'utente non se ne accorge."
+en.what = "It says whether the key on inserter 1 arms even with open zones."
+en.practice = "With open zones the panel arms anyway, instead of refusing to arm."
+en.usual = "Off."
+en.wrong = "On without reason: the system arms with a window open and the user does not notice."
+
+[inserter_1_duress]
+it.what = "Dice se il disinserimento con la chiave sull'inseritore 1 manda un allarme di coercizione."
+it.practice = "Per annullarlo, avvicinare di nuovo la chiave entro il ritardo di coercizione, di solito 20 secondi. Va bene anche un codice utente."
+it.usual = "Spento, salvo richiesta del cliente."
+it.wrong = "Acceso per un utente che non conosce la regola: ogni disinserimento manda un allarme falso."
+en.what = "It says whether disarming with the key on inserter 1 sends a duress alarm."
+en.practice = "To cancel it, hold the key close again within the duress delay, usually 20 seconds. A user code also works."
+en.usual = "Off, unless the customer asks for it."
+en.wrong = "On for a user who does not know the rule: each disarming sends a false alarm."
+
+[inserter_1_patrol]
+it.what = "Dice se la centrale reinserisce da sola le aree dopo un disinserimento con la chiave sull'inseritore 1."
+it.practice = "Il tempo di attesa è il parametro Durata ronda, da 1 a 240 minuti. Usare solo se serve il reinserimento automatico."
+it.usual = "Spento."
+it.wrong = "Acceso per un utente normale: l'impianto si reinserisce mentre le persone sono in casa."
+en.what = "It says whether the panel arms the areas again by itself after disarming with the key on inserter 1."
+en.practice = "The waiting time is the patrol duration parameter, from 1 to 240 minutes. Use it only if automatic re-arming is needed."
+en.usual = "Off."
+en.wrong = "On for a normal user: the system arms again while people are at home."
+
+[inserter_1_areas]
+it.what = "Le aree che la chiave inserisce e disinserisce sull'inseritore 1."
+it.practice = "Le aree devono essere comuni a quelle dei LED dell'inseritore. Altrimenti la chiave non opera."
+it.usual = "Le aree in cui il modulo è installato."
+it.wrong = "Un'area mancante: il modulo non reagisce agli eventi di quell'area. Un'area in più: reagisce a eventi che non lo riguardano."
+en.what = "The areas that the key arms and disarms on inserter 1."
+en.practice = "The areas must be common with those of the inserter LEDs. Otherwise the key does not operate."
+en.usual = "The areas where the module is installed."
+en.wrong = "A missing area: the module does not react to events of that area. An extra area: it reacts to events that are not its concern."
+
+[inserter_1_command]
+it.what = "Il numero dell'uscita, da 1 a 76, che la chiave comanda sull'inseritore 1."
+it.practice = "Un LED dell'inseritore deve essere associato a questa uscita. Ogni passaggio della chiave accende o spegne l'uscita."
+it.usual = "L'uscita di un telecomando, come il cancello."
+it.wrong = "Un numero di uscita sbagliato: la chiave comanda un altro carico."
+en.what = "The number of the output, from 1 to 76, that the key controls on inserter 1."
+en.practice = "One LED of the inserter must be linked to this output. Each pass of the key switches the output on or off."
+en.usual = "The output of a remote control, like the gate."
+en.wrong = "A wrong output number: the key controls another load."
+
+[inserter_1_scenario]
+unverified = true
+question = "The manual says the key runs the scenario programmed on the inserter. How does an inserter link to a scenario, since its LED types have no scenario function?"
+it.what = "Il numero dello scenario, da 1 a 10, che la chiave avvia sull'inseritore 1."
+it.practice = "Lo scenario è una sequenza di azioni programmata nella centrale. La chiave avvia lo scenario con questo numero."
+it.usual = "Lo scenario di cui il cliente ha bisogno."
+it.wrong = "Uno scenario vuoto: la chiave non fa nulla. Uno scenario sbagliato: la chiave fa altro."
+en.what = "The number of the scenario, from 1 to 10, that the key runs on inserter 1."
+en.practice = "The scenario is a sequence of actions programmed in the panel. The key runs the scenario with this number."
+en.usual = "The scenario that the customer needs."
+en.wrong = "An empty scenario: the key does nothing. A wrong scenario: the key does something else."
+
+[inserter_2_type]
+it.what = "Che cosa fa la chiave sull'inseritore 2."
+it.practice = "Non utilizzata: nulla. Ins./Dis.: inserisce e disinserisce. Inserimento: solo inserisce. Comando: attiva un'uscita. Scenario: avvia uno scenario."
+it.usual = "Ins./Dis. sull'inseritore della porta principale."
+it.wrong = "Un tipo diverso dall'uso previsto: la chiave fa un'altra azione. Non utilizzata: la chiave non funziona su questo inseritore."
+en.what = "What the key does on inserter 2."
+en.practice = "Unused: nothing. Arm and disarm: it arms and disarms. Arm only: it only arms. Command: it switches an output. Scenario: it runs a scenario."
+en.usual = "Arm and disarm on the inserter of the main door."
+en.wrong = "A type other than the intended use: the key does another action. Unused: the key does not work on this inserter."
+
+[inserter_2_partial]
+it.what = "Dice se la chiave sull'inseritore 2 sceglie le aree da inserire con la parzializzazione."
+it.practice = "Acceso: tenendo la chiave vicina, i LED di area si accendono in sequenza. Si allontana la chiave nel momento dello stato voluto."
+it.usual = "Spento, se la chiave inserisce sempre le stesse aree."
+it.wrong = "Acceso senza LED di area sull'inseritore: la sequenza non si vede."
+en.what = "It says whether the key on inserter 2 chooses the areas to arm with partial arming."
+en.practice = "On: while the key is held close, the area LEDs light in sequence. Pull the key away at the wanted state."
+en.usual = "Off, if the key always arms the same areas."
+en.wrong = "On without area LEDs on the inserter: the sequence is not visible."
+
+[inserter_2_forced_arm]
+it.what = "Dice se la chiave sull'inseritore 2 inserisce anche con zone aperte."
+it.practice = "Con le zone aperte la centrale inserisce lo stesso, invece di rifiutare l'inserimento."
+it.usual = "Spento."
+it.wrong = "Acceso senza motivo: l'impianto si inserisce con una finestra aperta e l'utente non se ne accorge."
+en.what = "It says whether the key on inserter 2 arms even with open zones."
+en.practice = "With open zones the panel arms anyway, instead of refusing to arm."
+en.usual = "Off."
+en.wrong = "On without reason: the system arms with a window open and the user does not notice."
+
+[inserter_2_duress]
+it.what = "Dice se il disinserimento con la chiave sull'inseritore 2 manda un allarme di coercizione."
+it.practice = "Per annullarlo, avvicinare di nuovo la chiave entro il ritardo di coercizione, di solito 20 secondi. Va bene anche un codice utente."
+it.usual = "Spento, salvo richiesta del cliente."
+it.wrong = "Acceso per un utente che non conosce la regola: ogni disinserimento manda un allarme falso."
+en.what = "It says whether disarming with the key on inserter 2 sends a duress alarm."
+en.practice = "To cancel it, hold the key close again within the duress delay, usually 20 seconds. A user code also works."
+en.usual = "Off, unless the customer asks for it."
+en.wrong = "On for a user who does not know the rule: each disarming sends a false alarm."
+
+[inserter_2_patrol]
+it.what = "Dice se la centrale reinserisce da sola le aree dopo un disinserimento con la chiave sull'inseritore 2."
+it.practice = "Il tempo di attesa è il parametro Durata ronda, da 1 a 240 minuti. Usare solo se serve il reinserimento automatico."
+it.usual = "Spento."
+it.wrong = "Acceso per un utente normale: l'impianto si reinserisce mentre le persone sono in casa."
+en.what = "It says whether the panel arms the areas again by itself after disarming with the key on inserter 2."
+en.practice = "The waiting time is the patrol duration parameter, from 1 to 240 minutes. Use it only if automatic re-arming is needed."
+en.usual = "Off."
+en.wrong = "On for a normal user: the system arms again while people are at home."
+
+[inserter_2_areas]
+it.what = "Le aree che la chiave inserisce e disinserisce sull'inseritore 2."
+it.practice = "Le aree devono essere comuni a quelle dei LED dell'inseritore. Altrimenti la chiave non opera."
+it.usual = "Le aree in cui il modulo è installato."
+it.wrong = "Un'area mancante: il modulo non reagisce agli eventi di quell'area. Un'area in più: reagisce a eventi che non lo riguardano."
+en.what = "The areas that the key arms and disarms on inserter 2."
+en.practice = "The areas must be common with those of the inserter LEDs. Otherwise the key does not operate."
+en.usual = "The areas where the module is installed."
+en.wrong = "A missing area: the module does not react to events of that area. An extra area: it reacts to events that are not its concern."
+
+[inserter_2_command]
+it.what = "Il numero dell'uscita, da 1 a 76, che la chiave comanda sull'inseritore 2."
+it.practice = "Un LED dell'inseritore deve essere associato a questa uscita. Ogni passaggio della chiave accende o spegne l'uscita."
+it.usual = "L'uscita di un telecomando, come il cancello."
+it.wrong = "Un numero di uscita sbagliato: la chiave comanda un altro carico."
+en.what = "The number of the output, from 1 to 76, that the key controls on inserter 2."
+en.practice = "One LED of the inserter must be linked to this output. Each pass of the key switches the output on or off."
+en.usual = "The output of a remote control, like the gate."
+en.wrong = "A wrong output number: the key controls another load."
+
+[inserter_2_scenario]
+unverified = true
+question = "The manual says the key runs the scenario programmed on the inserter. How does an inserter link to a scenario, since its LED types have no scenario function?"
+it.what = "Il numero dello scenario, da 1 a 10, che la chiave avvia sull'inseritore 2."
+it.practice = "Lo scenario è una sequenza di azioni programmata nella centrale. La chiave avvia lo scenario con questo numero."
+it.usual = "Lo scenario di cui il cliente ha bisogno."
+it.wrong = "Uno scenario vuoto: la chiave non fa nulla. Uno scenario sbagliato: la chiave fa altro."
+en.what = "The number of the scenario, from 1 to 10, that the key runs on inserter 2."
+en.practice = "The scenario is a sequence of actions programmed in the panel. The key runs the scenario with this number."
+en.usual = "The scenario that the customer needs."
+en.wrong = "An empty scenario: the key does nothing. A wrong scenario: the key does something else."
+
+[inserter_3_type]
+it.what = "Che cosa fa la chiave sull'inseritore 3."
+it.practice = "Non utilizzata: nulla. Ins./Dis.: inserisce e disinserisce. Inserimento: solo inserisce. Comando: attiva un'uscita. Scenario: avvia uno scenario."
+it.usual = "Ins./Dis. sull'inseritore della porta principale."
+it.wrong = "Un tipo diverso dall'uso previsto: la chiave fa un'altra azione. Non utilizzata: la chiave non funziona su questo inseritore."
+en.what = "What the key does on inserter 3."
+en.practice = "Unused: nothing. Arm and disarm: it arms and disarms. Arm only: it only arms. Command: it switches an output. Scenario: it runs a scenario."
+en.usual = "Arm and disarm on the inserter of the main door."
+en.wrong = "A type other than the intended use: the key does another action. Unused: the key does not work on this inserter."
+
+[inserter_3_partial]
+it.what = "Dice se la chiave sull'inseritore 3 sceglie le aree da inserire con la parzializzazione."
+it.practice = "Acceso: tenendo la chiave vicina, i LED di area si accendono in sequenza. Si allontana la chiave nel momento dello stato voluto."
+it.usual = "Spento, se la chiave inserisce sempre le stesse aree."
+it.wrong = "Acceso senza LED di area sull'inseritore: la sequenza non si vede."
+en.what = "It says whether the key on inserter 3 chooses the areas to arm with partial arming."
+en.practice = "On: while the key is held close, the area LEDs light in sequence. Pull the key away at the wanted state."
+en.usual = "Off, if the key always arms the same areas."
+en.wrong = "On without area LEDs on the inserter: the sequence is not visible."
+
+[inserter_3_forced_arm]
+it.what = "Dice se la chiave sull'inseritore 3 inserisce anche con zone aperte."
+it.practice = "Con le zone aperte la centrale inserisce lo stesso, invece di rifiutare l'inserimento."
+it.usual = "Spento."
+it.wrong = "Acceso senza motivo: l'impianto si inserisce con una finestra aperta e l'utente non se ne accorge."
+en.what = "It says whether the key on inserter 3 arms even with open zones."
+en.practice = "With open zones the panel arms anyway, instead of refusing to arm."
+en.usual = "Off."
+en.wrong = "On without reason: the system arms with a window open and the user does not notice."
+
+[inserter_3_duress]
+it.what = "Dice se il disinserimento con la chiave sull'inseritore 3 manda un allarme di coercizione."
+it.practice = "Per annullarlo, avvicinare di nuovo la chiave entro il ritardo di coercizione, di solito 20 secondi. Va bene anche un codice utente."
+it.usual = "Spento, salvo richiesta del cliente."
+it.wrong = "Acceso per un utente che non conosce la regola: ogni disinserimento manda un allarme falso."
+en.what = "It says whether disarming with the key on inserter 3 sends a duress alarm."
+en.practice = "To cancel it, hold the key close again within the duress delay, usually 20 seconds. A user code also works."
+en.usual = "Off, unless the customer asks for it."
+en.wrong = "On for a user who does not know the rule: each disarming sends a false alarm."
+
+[inserter_3_patrol]
+it.what = "Dice se la centrale reinserisce da sola le aree dopo un disinserimento con la chiave sull'inseritore 3."
+it.practice = "Il tempo di attesa è il parametro Durata ronda, da 1 a 240 minuti. Usare solo se serve il reinserimento automatico."
+it.usual = "Spento."
+it.wrong = "Acceso per un utente normale: l'impianto si reinserisce mentre le persone sono in casa."
+en.what = "It says whether the panel arms the areas again by itself after disarming with the key on inserter 3."
+en.practice = "The waiting time is the patrol duration parameter, from 1 to 240 minutes. Use it only if automatic re-arming is needed."
+en.usual = "Off."
+en.wrong = "On for a normal user: the system arms again while people are at home."
+
+[inserter_3_areas]
+it.what = "Le aree che la chiave inserisce e disinserisce sull'inseritore 3."
+it.practice = "Le aree devono essere comuni a quelle dei LED dell'inseritore. Altrimenti la chiave non opera."
+it.usual = "Le aree in cui il modulo è installato."
+it.wrong = "Un'area mancante: il modulo non reagisce agli eventi di quell'area. Un'area in più: reagisce a eventi che non lo riguardano."
+en.what = "The areas that the key arms and disarms on inserter 3."
+en.practice = "The areas must be common with those of the inserter LEDs. Otherwise the key does not operate."
+en.usual = "The areas where the module is installed."
+en.wrong = "A missing area: the module does not react to events of that area. An extra area: it reacts to events that are not its concern."
+
+[inserter_3_command]
+it.what = "Il numero dell'uscita, da 1 a 76, che la chiave comanda sull'inseritore 3."
+it.practice = "Un LED dell'inseritore deve essere associato a questa uscita. Ogni passaggio della chiave accende o spegne l'uscita."
+it.usual = "L'uscita di un telecomando, come il cancello."
+it.wrong = "Un numero di uscita sbagliato: la chiave comanda un altro carico."
+en.what = "The number of the output, from 1 to 76, that the key controls on inserter 3."
+en.practice = "One LED of the inserter must be linked to this output. Each pass of the key switches the output on or off."
+en.usual = "The output of a remote control, like the gate."
+en.wrong = "A wrong output number: the key controls another load."
+
+[inserter_3_scenario]
+unverified = true
+question = "The manual says the key runs the scenario programmed on the inserter. How does an inserter link to a scenario, since its LED types have no scenario function?"
+it.what = "Il numero dello scenario, da 1 a 10, che la chiave avvia sull'inseritore 3."
+it.practice = "Lo scenario è una sequenza di azioni programmata nella centrale. La chiave avvia lo scenario con questo numero."
+it.usual = "Lo scenario di cui il cliente ha bisogno."
+it.wrong = "Uno scenario vuoto: la chiave non fa nulla. Uno scenario sbagliato: la chiave fa altro."
+en.what = "The number of the scenario, from 1 to 10, that the key runs on inserter 3."
+en.practice = "The scenario is a sequence of actions programmed in the panel. The key runs the scenario with this number."
+en.usual = "The scenario that the customer needs."
+en.wrong = "An empty scenario: the key does nothing. A wrong scenario: the key does something else."
+
+[inserter_4_type]
+it.what = "Che cosa fa la chiave sull'inseritore 4."
+it.practice = "Non utilizzata: nulla. Ins./Dis.: inserisce e disinserisce. Inserimento: solo inserisce. Comando: attiva un'uscita. Scenario: avvia uno scenario."
+it.usual = "Ins./Dis. sull'inseritore della porta principale."
+it.wrong = "Un tipo diverso dall'uso previsto: la chiave fa un'altra azione. Non utilizzata: la chiave non funziona su questo inseritore."
+en.what = "What the key does on inserter 4."
+en.practice = "Unused: nothing. Arm and disarm: it arms and disarms. Arm only: it only arms. Command: it switches an output. Scenario: it runs a scenario."
+en.usual = "Arm and disarm on the inserter of the main door."
+en.wrong = "A type other than the intended use: the key does another action. Unused: the key does not work on this inserter."
+
+[inserter_4_partial]
+it.what = "Dice se la chiave sull'inseritore 4 sceglie le aree da inserire con la parzializzazione."
+it.practice = "Acceso: tenendo la chiave vicina, i LED di area si accendono in sequenza. Si allontana la chiave nel momento dello stato voluto."
+it.usual = "Spento, se la chiave inserisce sempre le stesse aree."
+it.wrong = "Acceso senza LED di area sull'inseritore: la sequenza non si vede."
+en.what = "It says whether the key on inserter 4 chooses the areas to arm with partial arming."
+en.practice = "On: while the key is held close, the area LEDs light in sequence. Pull the key away at the wanted state."
+en.usual = "Off, if the key always arms the same areas."
+en.wrong = "On without area LEDs on the inserter: the sequence is not visible."
+
+[inserter_4_forced_arm]
+it.what = "Dice se la chiave sull'inseritore 4 inserisce anche con zone aperte."
+it.practice = "Con le zone aperte la centrale inserisce lo stesso, invece di rifiutare l'inserimento."
+it.usual = "Spento."
+it.wrong = "Acceso senza motivo: l'impianto si inserisce con una finestra aperta e l'utente non se ne accorge."
+en.what = "It says whether the key on inserter 4 arms even with open zones."
+en.practice = "With open zones the panel arms anyway, instead of refusing to arm."
+en.usual = "Off."
+en.wrong = "On without reason: the system arms with a window open and the user does not notice."
+
+[inserter_4_duress]
+it.what = "Dice se il disinserimento con la chiave sull'inseritore 4 manda un allarme di coercizione."
+it.practice = "Per annullarlo, avvicinare di nuovo la chiave entro il ritardo di coercizione, di solito 20 secondi. Va bene anche un codice utente."
+it.usual = "Spento, salvo richiesta del cliente."
+it.wrong = "Acceso per un utente che non conosce la regola: ogni disinserimento manda un allarme falso."
+en.what = "It says whether disarming with the key on inserter 4 sends a duress alarm."
+en.practice = "To cancel it, hold the key close again within the duress delay, usually 20 seconds. A user code also works."
+en.usual = "Off, unless the customer asks for it."
+en.wrong = "On for a user who does not know the rule: each disarming sends a false alarm."
+
+[inserter_4_patrol]
+it.what = "Dice se la centrale reinserisce da sola le aree dopo un disinserimento con la chiave sull'inseritore 4."
+it.practice = "Il tempo di attesa è il parametro Durata ronda, da 1 a 240 minuti. Usare solo se serve il reinserimento automatico."
+it.usual = "Spento."
+it.wrong = "Acceso per un utente normale: l'impianto si reinserisce mentre le persone sono in casa."
+en.what = "It says whether the panel arms the areas again by itself after disarming with the key on inserter 4."
+en.practice = "The waiting time is the patrol duration parameter, from 1 to 240 minutes. Use it only if automatic re-arming is needed."
+en.usual = "Off."
+en.wrong = "On for a normal user: the system arms again while people are at home."
+
+[inserter_4_areas]
+it.what = "Le aree che la chiave inserisce e disinserisce sull'inseritore 4."
+it.practice = "Le aree devono essere comuni a quelle dei LED dell'inseritore. Altrimenti la chiave non opera."
+it.usual = "Le aree in cui il modulo è installato."
+it.wrong = "Un'area mancante: il modulo non reagisce agli eventi di quell'area. Un'area in più: reagisce a eventi che non lo riguardano."
+en.what = "The areas that the key arms and disarms on inserter 4."
+en.practice = "The areas must be common with those of the inserter LEDs. Otherwise the key does not operate."
+en.usual = "The areas where the module is installed."
+en.wrong = "A missing area: the module does not react to events of that area. An extra area: it reacts to events that are not its concern."
+
+[inserter_4_command]
+it.what = "Il numero dell'uscita, da 1 a 76, che la chiave comanda sull'inseritore 4."
+it.practice = "Un LED dell'inseritore deve essere associato a questa uscita. Ogni passaggio della chiave accende o spegne l'uscita."
+it.usual = "L'uscita di un telecomando, come il cancello."
+it.wrong = "Un numero di uscita sbagliato: la chiave comanda un altro carico."
+en.what = "The number of the output, from 1 to 76, that the key controls on inserter 4."
+en.practice = "One LED of the inserter must be linked to this output. Each pass of the key switches the output on or off."
+en.usual = "The output of a remote control, like the gate."
+en.wrong = "A wrong output number: the key controls another load."
+
+[inserter_4_scenario]
+unverified = true
+question = "The manual says the key runs the scenario programmed on the inserter. How does an inserter link to a scenario, since its LED types have no scenario function?"
+it.what = "Il numero dello scenario, da 1 a 10, che la chiave avvia sull'inseritore 4."
+it.practice = "Lo scenario è una sequenza di azioni programmata nella centrale. La chiave avvia lo scenario con questo numero."
+it.usual = "Lo scenario di cui il cliente ha bisogno."
+it.wrong = "Uno scenario vuoto: la chiave non fa nulla. Uno scenario sbagliato: la chiave fa altro."
+en.what = "The number of the scenario, from 1 to 10, that the key runs on inserter 4."
+en.practice = "The scenario is a sequence of actions programmed in the panel. The key runs the scenario with this number."
+en.usual = "The scenario that the customer needs."
+en.wrong = "An empty scenario: the key does nothing. A wrong scenario: the key does something else."
+
+[inserter_5_type]
+it.what = "Che cosa fa la chiave sull'inseritore 5."
+it.practice = "Non utilizzata: nulla. Ins./Dis.: inserisce e disinserisce. Inserimento: solo inserisce. Comando: attiva un'uscita. Scenario: avvia uno scenario."
+it.usual = "Ins./Dis. sull'inseritore della porta principale."
+it.wrong = "Un tipo diverso dall'uso previsto: la chiave fa un'altra azione. Non utilizzata: la chiave non funziona su questo inseritore."
+en.what = "What the key does on inserter 5."
+en.practice = "Unused: nothing. Arm and disarm: it arms and disarms. Arm only: it only arms. Command: it switches an output. Scenario: it runs a scenario."
+en.usual = "Arm and disarm on the inserter of the main door."
+en.wrong = "A type other than the intended use: the key does another action. Unused: the key does not work on this inserter."
+
+[inserter_5_partial]
+it.what = "Dice se la chiave sull'inseritore 5 sceglie le aree da inserire con la parzializzazione."
+it.practice = "Acceso: tenendo la chiave vicina, i LED di area si accendono in sequenza. Si allontana la chiave nel momento dello stato voluto."
+it.usual = "Spento, se la chiave inserisce sempre le stesse aree."
+it.wrong = "Acceso senza LED di area sull'inseritore: la sequenza non si vede."
+en.what = "It says whether the key on inserter 5 chooses the areas to arm with partial arming."
+en.practice = "On: while the key is held close, the area LEDs light in sequence. Pull the key away at the wanted state."
+en.usual = "Off, if the key always arms the same areas."
+en.wrong = "On without area LEDs on the inserter: the sequence is not visible."
+
+[inserter_5_forced_arm]
+it.what = "Dice se la chiave sull'inseritore 5 inserisce anche con zone aperte."
+it.practice = "Con le zone aperte la centrale inserisce lo stesso, invece di rifiutare l'inserimento."
+it.usual = "Spento."
+it.wrong = "Acceso senza motivo: l'impianto si inserisce con una finestra aperta e l'utente non se ne accorge."
+en.what = "It says whether the key on inserter 5 arms even with open zones."
+en.practice = "With open zones the panel arms anyway, instead of refusing to arm."
+en.usual = "Off."
+en.wrong = "On without reason: the system arms with a window open and the user does not notice."
+
+[inserter_5_duress]
+it.what = "Dice se il disinserimento con la chiave sull'inseritore 5 manda un allarme di coercizione."
+it.practice = "Per annullarlo, avvicinare di nuovo la chiave entro il ritardo di coercizione, di solito 20 secondi. Va bene anche un codice utente."
+it.usual = "Spento, salvo richiesta del cliente."
+it.wrong = "Acceso per un utente che non conosce la regola: ogni disinserimento manda un allarme falso."
+en.what = "It says whether disarming with the key on inserter 5 sends a duress alarm."
+en.practice = "To cancel it, hold the key close again within the duress delay, usually 20 seconds. A user code also works."
+en.usual = "Off, unless the customer asks for it."
+en.wrong = "On for a user who does not know the rule: each disarming sends a false alarm."
+
+[inserter_5_patrol]
+it.what = "Dice se la centrale reinserisce da sola le aree dopo un disinserimento con la chiave sull'inseritore 5."
+it.practice = "Il tempo di attesa è il parametro Durata ronda, da 1 a 240 minuti. Usare solo se serve il reinserimento automatico."
+it.usual = "Spento."
+it.wrong = "Acceso per un utente normale: l'impianto si reinserisce mentre le persone sono in casa."
+en.what = "It says whether the panel arms the areas again by itself after disarming with the key on inserter 5."
+en.practice = "The waiting time is the patrol duration parameter, from 1 to 240 minutes. Use it only if automatic re-arming is needed."
+en.usual = "Off."
+en.wrong = "On for a normal user: the system arms again while people are at home."
+
+[inserter_5_areas]
+it.what = "Le aree che la chiave inserisce e disinserisce sull'inseritore 5."
+it.practice = "Le aree devono essere comuni a quelle dei LED dell'inseritore. Altrimenti la chiave non opera."
+it.usual = "Le aree in cui il modulo è installato."
+it.wrong = "Un'area mancante: il modulo non reagisce agli eventi di quell'area. Un'area in più: reagisce a eventi che non lo riguardano."
+en.what = "The areas that the key arms and disarms on inserter 5."
+en.practice = "The areas must be common with those of the inserter LEDs. Otherwise the key does not operate."
+en.usual = "The areas where the module is installed."
+en.wrong = "A missing area: the module does not react to events of that area. An extra area: it reacts to events that are not its concern."
+
+[inserter_5_command]
+it.what = "Il numero dell'uscita, da 1 a 76, che la chiave comanda sull'inseritore 5."
+it.practice = "Un LED dell'inseritore deve essere associato a questa uscita. Ogni passaggio della chiave accende o spegne l'uscita."
+it.usual = "L'uscita di un telecomando, come il cancello."
+it.wrong = "Un numero di uscita sbagliato: la chiave comanda un altro carico."
+en.what = "The number of the output, from 1 to 76, that the key controls on inserter 5."
+en.practice = "One LED of the inserter must be linked to this output. Each pass of the key switches the output on or off."
+en.usual = "The output of a remote control, like the gate."
+en.wrong = "A wrong output number: the key controls another load."
+
+[inserter_5_scenario]
+unverified = true
+question = "The manual says the key runs the scenario programmed on the inserter. How does an inserter link to a scenario, since its LED types have no scenario function?"
+it.what = "Il numero dello scenario, da 1 a 10, che la chiave avvia sull'inseritore 5."
+it.practice = "Lo scenario è una sequenza di azioni programmata nella centrale. La chiave avvia lo scenario con questo numero."
+it.usual = "Lo scenario di cui il cliente ha bisogno."
+it.wrong = "Uno scenario vuoto: la chiave non fa nulla. Uno scenario sbagliato: la chiave fa altro."
+en.what = "The number of the scenario, from 1 to 10, that the key runs on inserter 5."
+en.practice = "The scenario is a sequence of actions programmed in the panel. The key runs the scenario with this number."
+en.usual = "The scenario that the customer needs."
+en.wrong = "An empty scenario: the key does nothing. A wrong scenario: the key does something else."
+
+[inserter_6_type]
+it.what = "Che cosa fa la chiave sull'inseritore 6."
+it.practice = "Non utilizzata: nulla. Ins./Dis.: inserisce e disinserisce. Inserimento: solo inserisce. Comando: attiva un'uscita. Scenario: avvia uno scenario."
+it.usual = "Ins./Dis. sull'inseritore della porta principale."
+it.wrong = "Un tipo diverso dall'uso previsto: la chiave fa un'altra azione. Non utilizzata: la chiave non funziona su questo inseritore."
+en.what = "What the key does on inserter 6."
+en.practice = "Unused: nothing. Arm and disarm: it arms and disarms. Arm only: it only arms. Command: it switches an output. Scenario: it runs a scenario."
+en.usual = "Arm and disarm on the inserter of the main door."
+en.wrong = "A type other than the intended use: the key does another action. Unused: the key does not work on this inserter."
+
+[inserter_6_partial]
+it.what = "Dice se la chiave sull'inseritore 6 sceglie le aree da inserire con la parzializzazione."
+it.practice = "Acceso: tenendo la chiave vicina, i LED di area si accendono in sequenza. Si allontana la chiave nel momento dello stato voluto."
+it.usual = "Spento, se la chiave inserisce sempre le stesse aree."
+it.wrong = "Acceso senza LED di area sull'inseritore: la sequenza non si vede."
+en.what = "It says whether the key on inserter 6 chooses the areas to arm with partial arming."
+en.practice = "On: while the key is held close, the area LEDs light in sequence. Pull the key away at the wanted state."
+en.usual = "Off, if the key always arms the same areas."
+en.wrong = "On without area LEDs on the inserter: the sequence is not visible."
+
+[inserter_6_forced_arm]
+it.what = "Dice se la chiave sull'inseritore 6 inserisce anche con zone aperte."
+it.practice = "Con le zone aperte la centrale inserisce lo stesso, invece di rifiutare l'inserimento."
+it.usual = "Spento."
+it.wrong = "Acceso senza motivo: l'impianto si inserisce con una finestra aperta e l'utente non se ne accorge."
+en.what = "It says whether the key on inserter 6 arms even with open zones."
+en.practice = "With open zones the panel arms anyway, instead of refusing to arm."
+en.usual = "Off."
+en.wrong = "On without reason: the system arms with a window open and the user does not notice."
+
+[inserter_6_duress]
+it.what = "Dice se il disinserimento con la chiave sull'inseritore 6 manda un allarme di coercizione."
+it.practice = "Per annullarlo, avvicinare di nuovo la chiave entro il ritardo di coercizione, di solito 20 secondi. Va bene anche un codice utente."
+it.usual = "Spento, salvo richiesta del cliente."
+it.wrong = "Acceso per un utente che non conosce la regola: ogni disinserimento manda un allarme falso."
+en.what = "It says whether disarming with the key on inserter 6 sends a duress alarm."
+en.practice = "To cancel it, hold the key close again within the duress delay, usually 20 seconds. A user code also works."
+en.usual = "Off, unless the customer asks for it."
+en.wrong = "On for a user who does not know the rule: each disarming sends a false alarm."
+
+[inserter_6_patrol]
+it.what = "Dice se la centrale reinserisce da sola le aree dopo un disinserimento con la chiave sull'inseritore 6."
+it.practice = "Il tempo di attesa è il parametro Durata ronda, da 1 a 240 minuti. Usare solo se serve il reinserimento automatico."
+it.usual = "Spento."
+it.wrong = "Acceso per un utente normale: l'impianto si reinserisce mentre le persone sono in casa."
+en.what = "It says whether the panel arms the areas again by itself after disarming with the key on inserter 6."
+en.practice = "The waiting time is the patrol duration parameter, from 1 to 240 minutes. Use it only if automatic re-arming is needed."
+en.usual = "Off."
+en.wrong = "On for a normal user: the system arms again while people are at home."
+
+[inserter_6_areas]
+it.what = "Le aree che la chiave inserisce e disinserisce sull'inseritore 6."
+it.practice = "Le aree devono essere comuni a quelle dei LED dell'inseritore. Altrimenti la chiave non opera."
+it.usual = "Le aree in cui il modulo è installato."
+it.wrong = "Un'area mancante: il modulo non reagisce agli eventi di quell'area. Un'area in più: reagisce a eventi che non lo riguardano."
+en.what = "The areas that the key arms and disarms on inserter 6."
+en.practice = "The areas must be common with those of the inserter LEDs. Otherwise the key does not operate."
+en.usual = "The areas where the module is installed."
+en.wrong = "A missing area: the module does not react to events of that area. An extra area: it reacts to events that are not its concern."
+
+[inserter_6_command]
+it.what = "Il numero dell'uscita, da 1 a 76, che la chiave comanda sull'inseritore 6."
+it.practice = "Un LED dell'inseritore deve essere associato a questa uscita. Ogni passaggio della chiave accende o spegne l'uscita."
+it.usual = "L'uscita di un telecomando, come il cancello."
+it.wrong = "Un numero di uscita sbagliato: la chiave comanda un altro carico."
+en.what = "The number of the output, from 1 to 76, that the key controls on inserter 6."
+en.practice = "One LED of the inserter must be linked to this output. Each pass of the key switches the output on or off."
+en.usual = "The output of a remote control, like the gate."
+en.wrong = "A wrong output number: the key controls another load."
+
+[inserter_6_scenario]
+unverified = true
+question = "The manual says the key runs the scenario programmed on the inserter. How does an inserter link to a scenario, since its LED types have no scenario function?"
+it.what = "Il numero dello scenario, da 1 a 10, che la chiave avvia sull'inseritore 6."
+it.practice = "Lo scenario è una sequenza di azioni programmata nella centrale. La chiave avvia lo scenario con questo numero."
+it.usual = "Lo scenario di cui il cliente ha bisogno."
+it.wrong = "Uno scenario vuoto: la chiave non fa nulla. Uno scenario sbagliato: la chiave fa altro."
+en.what = "The number of the scenario, from 1 to 10, that the key runs on inserter 6."
+en.practice = "The scenario is a sequence of actions programmed in the panel. The key runs the scenario with this number."
+en.usual = "The scenario that the customer needs."
+en.wrong = "An empty scenario: the key does nothing. A wrong scenario: the key does something else."
+
+[inserter_7_type]
+it.what = "Che cosa fa la chiave sull'inseritore 7."
+it.practice = "Non utilizzata: nulla. Ins./Dis.: inserisce e disinserisce. Inserimento: solo inserisce. Comando: attiva un'uscita. Scenario: avvia uno scenario."
+it.usual = "Ins./Dis. sull'inseritore della porta principale."
+it.wrong = "Un tipo diverso dall'uso previsto: la chiave fa un'altra azione. Non utilizzata: la chiave non funziona su questo inseritore."
+en.what = "What the key does on inserter 7."
+en.practice = "Unused: nothing. Arm and disarm: it arms and disarms. Arm only: it only arms. Command: it switches an output. Scenario: it runs a scenario."
+en.usual = "Arm and disarm on the inserter of the main door."
+en.wrong = "A type other than the intended use: the key does another action. Unused: the key does not work on this inserter."
+
+[inserter_7_partial]
+it.what = "Dice se la chiave sull'inseritore 7 sceglie le aree da inserire con la parzializzazione."
+it.practice = "Acceso: tenendo la chiave vicina, i LED di area si accendono in sequenza. Si allontana la chiave nel momento dello stato voluto."
+it.usual = "Spento, se la chiave inserisce sempre le stesse aree."
+it.wrong = "Acceso senza LED di area sull'inseritore: la sequenza non si vede."
+en.what = "It says whether the key on inserter 7 chooses the areas to arm with partial arming."
+en.practice = "On: while the key is held close, the area LEDs light in sequence. Pull the key away at the wanted state."
+en.usual = "Off, if the key always arms the same areas."
+en.wrong = "On without area LEDs on the inserter: the sequence is not visible."
+
+[inserter_7_forced_arm]
+it.what = "Dice se la chiave sull'inseritore 7 inserisce anche con zone aperte."
+it.practice = "Con le zone aperte la centrale inserisce lo stesso, invece di rifiutare l'inserimento."
+it.usual = "Spento."
+it.wrong = "Acceso senza motivo: l'impianto si inserisce con una finestra aperta e l'utente non se ne accorge."
+en.what = "It says whether the key on inserter 7 arms even with open zones."
+en.practice = "With open zones the panel arms anyway, instead of refusing to arm."
+en.usual = "Off."
+en.wrong = "On without reason: the system arms with a window open and the user does not notice."
+
+[inserter_7_duress]
+it.what = "Dice se il disinserimento con la chiave sull'inseritore 7 manda un allarme di coercizione."
+it.practice = "Per annullarlo, avvicinare di nuovo la chiave entro il ritardo di coercizione, di solito 20 secondi. Va bene anche un codice utente."
+it.usual = "Spento, salvo richiesta del cliente."
+it.wrong = "Acceso per un utente che non conosce la regola: ogni disinserimento manda un allarme falso."
+en.what = "It says whether disarming with the key on inserter 7 sends a duress alarm."
+en.practice = "To cancel it, hold the key close again within the duress delay, usually 20 seconds. A user code also works."
+en.usual = "Off, unless the customer asks for it."
+en.wrong = "On for a user who does not know the rule: each disarming sends a false alarm."
+
+[inserter_7_patrol]
+it.what = "Dice se la centrale reinserisce da sola le aree dopo un disinserimento con la chiave sull'inseritore 7."
+it.practice = "Il tempo di attesa è il parametro Durata ronda, da 1 a 240 minuti. Usare solo se serve il reinserimento automatico."
+it.usual = "Spento."
+it.wrong = "Acceso per un utente normale: l'impianto si reinserisce mentre le persone sono in casa."
+en.what = "It says whether the panel arms the areas again by itself after disarming with the key on inserter 7."
+en.practice = "The waiting time is the patrol duration parameter, from 1 to 240 minutes. Use it only if automatic re-arming is needed."
+en.usual = "Off."
+en.wrong = "On for a normal user: the system arms again while people are at home."
+
+[inserter_7_areas]
+it.what = "Le aree che la chiave inserisce e disinserisce sull'inseritore 7."
+it.practice = "Le aree devono essere comuni a quelle dei LED dell'inseritore. Altrimenti la chiave non opera."
+it.usual = "Le aree in cui il modulo è installato."
+it.wrong = "Un'area mancante: il modulo non reagisce agli eventi di quell'area. Un'area in più: reagisce a eventi che non lo riguardano."
+en.what = "The areas that the key arms and disarms on inserter 7."
+en.practice = "The areas must be common with those of the inserter LEDs. Otherwise the key does not operate."
+en.usual = "The areas where the module is installed."
+en.wrong = "A missing area: the module does not react to events of that area. An extra area: it reacts to events that are not its concern."
+
+[inserter_7_command]
+it.what = "Il numero dell'uscita, da 1 a 76, che la chiave comanda sull'inseritore 7."
+it.practice = "Un LED dell'inseritore deve essere associato a questa uscita. Ogni passaggio della chiave accende o spegne l'uscita."
+it.usual = "L'uscita di un telecomando, come il cancello."
+it.wrong = "Un numero di uscita sbagliato: la chiave comanda un altro carico."
+en.what = "The number of the output, from 1 to 76, that the key controls on inserter 7."
+en.practice = "One LED of the inserter must be linked to this output. Each pass of the key switches the output on or off."
+en.usual = "The output of a remote control, like the gate."
+en.wrong = "A wrong output number: the key controls another load."
+
+[inserter_7_scenario]
+unverified = true
+question = "The manual says the key runs the scenario programmed on the inserter. How does an inserter link to a scenario, since its LED types have no scenario function?"
+it.what = "Il numero dello scenario, da 1 a 10, che la chiave avvia sull'inseritore 7."
+it.practice = "Lo scenario è una sequenza di azioni programmata nella centrale. La chiave avvia lo scenario con questo numero."
+it.usual = "Lo scenario di cui il cliente ha bisogno."
+it.wrong = "Uno scenario vuoto: la chiave non fa nulla. Uno scenario sbagliato: la chiave fa altro."
+en.what = "The number of the scenario, from 1 to 10, that the key runs on inserter 7."
+en.practice = "The scenario is a sequence of actions programmed in the panel. The key runs the scenario with this number."
+en.usual = "The scenario that the customer needs."
+en.wrong = "An empty scenario: the key does nothing. A wrong scenario: the key does something else."
+
+[inserter_8_type]
+it.what = "Che cosa fa la chiave sull'inseritore 8."
+it.practice = "Non utilizzata: nulla. Ins./Dis.: inserisce e disinserisce. Inserimento: solo inserisce. Comando: attiva un'uscita. Scenario: avvia uno scenario."
+it.usual = "Ins./Dis. sull'inseritore della porta principale."
+it.wrong = "Un tipo diverso dall'uso previsto: la chiave fa un'altra azione. Non utilizzata: la chiave non funziona su questo inseritore."
+en.what = "What the key does on inserter 8."
+en.practice = "Unused: nothing. Arm and disarm: it arms and disarms. Arm only: it only arms. Command: it switches an output. Scenario: it runs a scenario."
+en.usual = "Arm and disarm on the inserter of the main door."
+en.wrong = "A type other than the intended use: the key does another action. Unused: the key does not work on this inserter."
+
+[inserter_8_partial]
+it.what = "Dice se la chiave sull'inseritore 8 sceglie le aree da inserire con la parzializzazione."
+it.practice = "Acceso: tenendo la chiave vicina, i LED di area si accendono in sequenza. Si allontana la chiave nel momento dello stato voluto."
+it.usual = "Spento, se la chiave inserisce sempre le stesse aree."
+it.wrong = "Acceso senza LED di area sull'inseritore: la sequenza non si vede."
+en.what = "It says whether the key on inserter 8 chooses the areas to arm with partial arming."
+en.practice = "On: while the key is held close, the area LEDs light in sequence. Pull the key away at the wanted state."
+en.usual = "Off, if the key always arms the same areas."
+en.wrong = "On without area LEDs on the inserter: the sequence is not visible."
+
+[inserter_8_forced_arm]
+it.what = "Dice se la chiave sull'inseritore 8 inserisce anche con zone aperte."
+it.practice = "Con le zone aperte la centrale inserisce lo stesso, invece di rifiutare l'inserimento."
+it.usual = "Spento."
+it.wrong = "Acceso senza motivo: l'impianto si inserisce con una finestra aperta e l'utente non se ne accorge."
+en.what = "It says whether the key on inserter 8 arms even with open zones."
+en.practice = "With open zones the panel arms anyway, instead of refusing to arm."
+en.usual = "Off."
+en.wrong = "On without reason: the system arms with a window open and the user does not notice."
+
+[inserter_8_duress]
+it.what = "Dice se il disinserimento con la chiave sull'inseritore 8 manda un allarme di coercizione."
+it.practice = "Per annullarlo, avvicinare di nuovo la chiave entro il ritardo di coercizione, di solito 20 secondi. Va bene anche un codice utente."
+it.usual = "Spento, salvo richiesta del cliente."
+it.wrong = "Acceso per un utente che non conosce la regola: ogni disinserimento manda un allarme falso."
+en.what = "It says whether disarming with the key on inserter 8 sends a duress alarm."
+en.practice = "To cancel it, hold the key close again within the duress delay, usually 20 seconds. A user code also works."
+en.usual = "Off, unless the customer asks for it."
+en.wrong = "On for a user who does not know the rule: each disarming sends a false alarm."
+
+[inserter_8_patrol]
+it.what = "Dice se la centrale reinserisce da sola le aree dopo un disinserimento con la chiave sull'inseritore 8."
+it.practice = "Il tempo di attesa è il parametro Durata ronda, da 1 a 240 minuti. Usare solo se serve il reinserimento automatico."
+it.usual = "Spento."
+it.wrong = "Acceso per un utente normale: l'impianto si reinserisce mentre le persone sono in casa."
+en.what = "It says whether the panel arms the areas again by itself after disarming with the key on inserter 8."
+en.practice = "The waiting time is the patrol duration parameter, from 1 to 240 minutes. Use it only if automatic re-arming is needed."
+en.usual = "Off."
+en.wrong = "On for a normal user: the system arms again while people are at home."
+
+[inserter_8_areas]
+it.what = "Le aree che la chiave inserisce e disinserisce sull'inseritore 8."
+it.practice = "Le aree devono essere comuni a quelle dei LED dell'inseritore. Altrimenti la chiave non opera."
+it.usual = "Le aree in cui il modulo è installato."
+it.wrong = "Un'area mancante: il modulo non reagisce agli eventi di quell'area. Un'area in più: reagisce a eventi che non lo riguardano."
+en.what = "The areas that the key arms and disarms on inserter 8."
+en.practice = "The areas must be common with those of the inserter LEDs. Otherwise the key does not operate."
+en.usual = "The areas where the module is installed."
+en.wrong = "A missing area: the module does not react to events of that area. An extra area: it reacts to events that are not its concern."
+
+[inserter_8_command]
+it.what = "Il numero dell'uscita, da 1 a 76, che la chiave comanda sull'inseritore 8."
+it.practice = "Un LED dell'inseritore deve essere associato a questa uscita. Ogni passaggio della chiave accende o spegne l'uscita."
+it.usual = "L'uscita di un telecomando, come il cancello."
+it.wrong = "Un numero di uscita sbagliato: la chiave comanda un altro carico."
+en.what = "The number of the output, from 1 to 76, that the key controls on inserter 8."
+en.practice = "One LED of the inserter must be linked to this output. Each pass of the key switches the output on or off."
+en.usual = "The output of a remote control, like the gate."
+en.wrong = "A wrong output number: the key controls another load."
+
+[inserter_8_scenario]
+unverified = true
+question = "The manual says the key runs the scenario programmed on the inserter. How does an inserter link to a scenario, since its LED types have no scenario function?"
+it.what = "Il numero dello scenario, da 1 a 10, che la chiave avvia sull'inseritore 8."
+it.practice = "Lo scenario è una sequenza di azioni programmata nella centrale. La chiave avvia lo scenario con questo numero."
+it.usual = "Lo scenario di cui il cliente ha bisogno."
+it.wrong = "Uno scenario vuoto: la chiave non fa nulla. Uno scenario sbagliato: la chiave fa altro."
+en.what = "The number of the scenario, from 1 to 10, that the key runs on inserter 8."
+en.practice = "The scenario is a sequence of actions programmed in the panel. The key runs the scenario with this number."
+en.usual = "The scenario that the customer needs."
+en.wrong = "An empty scenario: the key does nothing. A wrong scenario: the key does something else."
