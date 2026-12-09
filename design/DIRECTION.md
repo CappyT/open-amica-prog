@@ -289,9 +289,11 @@ The owner decided these points on 2026-12-09.
    snapshots stay until the owner deletes them.
 8. Test panel: after v1. First measure whether a session on port 5000 disturbs other clients of the
    panel, such as a Home Assistant integration that uses the web module.
-9. Danger warnings: a zone that stops the activation of the sirens or leaves all areas, a changed
-   zone type or termination, a siren time of zero, a removed telephone number, a changed
-   technician, remote or master code.
+9. Danger warnings: a zone that stops the activation of the sirens (siren flag off, or zone put in
+   test) or leaves all areas, a changed zone type, termination or EOL resistors, a siren that is
+   no longer installed or has no area left (bus sirens, radio sirens, siren areas of the general
+   functions), a siren time of zero, a removed telephone number, a changed technician, remote or
+   master code.
 10. English terms for the vendor labels: open, decided during the implementation of each section.
 11. Frontend: SvelteKit, static build served by the Python backend, with the freedo patterns
     (ingress path prefix, i18n it/en, headless Chrome checks).
