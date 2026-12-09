@@ -39,8 +39,8 @@ panel state readable first, and make a write a deliberate act.
 
 ### Information architecture
 
-- **State**: connection parameters, session state, write lock, alignment between the panel and the
-  last backup, clock difference.
+- **State**: connection parameters, session state, alignment between the panel and the last backup,
+  clock difference.
 - **Programming**: the 12 sections of the vendor tool, with the vendor names and the vendor order.
   Each section is a list of elements (zones, codes, outputs) and a detail of one element.
 - **Backups**: each complete read is a snapshot. A snapshot has a date, a short identifier, a type
@@ -58,15 +58,13 @@ an old snapshot.
 3. The page adds a warning to a dangerous change. Example: a zone that stops the activation of the
    sirens.
 4. The owner confirms that he read the difference.
-5. The owner unlocks writing. The lock is on by default and it locks again after a time limit.
-6. The app reads the whole panel in one session, saves an automatic backup and checks that the
+5. The app reads the whole panel in one session, saves an automatic backup and checks that the
    panel still holds the reviewed state. Then it closes the session.
-7. In a second session the app writes the changed sections, then sends the end of programming,
+6. In a second session the app writes the changed sections, then sends the end of programming,
    and closes the session: the same sequence as the vendor tool.
-8. When the App option "verify after write" is on, a third session reads the written sections
+7. When the App option "verify after write" is on, a third session reads the written sections
    again and compares them with the expected values. The option is off by default.
-9. The app locks writing again.
-10. If the comparison finds a difference, the page shows it and offers the restore of the automatic
+8. If the comparison finds a difference, the page shows it and offers the restore of the automatic
     backup.
 
 Each condition shows its evidence next to it: the backup identifier, the time, the number of
@@ -279,8 +277,8 @@ The owner decided these points on 2026-12-09.
 
 1. Direction: option C (Piano di modifica) for the whole app. The zone section uses the zone by area
    matrix with totals of option B, because it shows the area coverage at a glance.
-2. Write lock: a control in the page. It is locked by default. It locks again after 10 minutes or
-   after a write.
+2. Write lock: none. The vendor tool has none, and the owner wants no protection beyond the
+   vendor tool except the confirmation (3), the automatic backup (4) and the danger warnings (9).
 3. Confirmation before a write: a checkbox "Ho rivisto le N differenze e gli avvisi".
 4. Automatic backup before a write: the whole programming, so each backup is a complete restore
    point. The read time is measured in v1.
@@ -318,7 +316,7 @@ The owner decided these points on 2026-12-09.
     configuration model that Home Assistant expects from an App.
 19. End of programming: the app sends it after every changed section is written and before the
     read-back, the same sequence as the vendor tool. After an interrupted write it is not sent.
-20. Cancel and the expiry of the write lock act only before the first write command. After it the
+20. Cancel acts only before the first write command. After it the
     plan runs to the end, because a half-written programming is worse than either state.
 21. Text in the page: keep the plain label and the vendor term (decision 12), but no descriptive
     sentences under titles, buttons or steps, and no introduction boxes. The help of a parameter

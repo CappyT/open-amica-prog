@@ -94,7 +94,6 @@ Phases:
 
 Safety constraints. Never weaken them:
 
-- Writing is locked by default. The owner unlocks it with an explicit action.
 - The app makes a backup of the panel before every write.
 - The app shows the difference of every changed parameter before a write.
 - The app can read the written sections back after a write and compare them. The owner turns this
@@ -110,7 +109,6 @@ Undecided:
 
 - Frontend framework.
 - Where the snapshots live and how long they are kept.
-- How the write lock is set: a Home Assistant App option, a control in the page, or both.
 - Whether the live test panel is in v1.
 
 ## Brand Commitments
