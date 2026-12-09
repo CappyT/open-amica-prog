@@ -45,6 +45,13 @@ async def test_settings_mask_the_codes_unless_asked(api):
     assert (shown["technician_code"], shown["remote_code"]) == ("000000", "111111")
 
 
+async def test_settings_tell_whether_a_read_back_follows_a_write(make_api):
+    off = await make_api()
+    assert (await json_of(await off.get("/api/settings")))["verify_after_write"] is False
+    on = await make_api(verify_after_write=True)
+    assert (await json_of(await on.get("/api/settings")))["verify_after_write"] is True
+
+
 async def test_connection_test_identifies_the_panel(api, panel):
     started = await json_of(await api.post("/api/connection/test"), 202)
     assert started["operation"]["kind"] == "test"

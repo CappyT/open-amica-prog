@@ -523,7 +523,7 @@ class _Run:
         image = await read_image(session, progress=on_block)
         keep = [i for i in (self.base_id, self.target_id) if i]
         snapshot = await asyncio.to_thread(
-            self.store.add, image, SnapshotKind.AUTOMATIC, "before write", keep=keep
+            self.store.add, image, SnapshotKind.AUTOMATIC, "", keep=keep
         )
         self.backup_id = snapshot.id
         return image

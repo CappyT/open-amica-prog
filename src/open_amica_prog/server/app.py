@@ -192,6 +192,7 @@ async def settings(request: web.Request) -> web.Response:
             "port": s.port,
             "technician_code": code(s.technician_code),
             "remote_code": code(s.remote_code),
+            "verify_after_write": s.verify_after_write,
         }
     )
 

@@ -225,6 +225,7 @@ async def serve(args: argparse.Namespace) -> None:
                     "port": panel.port,
                     "technician_code": PANEL_TECHNICIAN_CODE,
                     "remote_code": PANEL_REMOTE_CODE,
+                    "verify_after_write": args.verify_after_write,
                 }
             )
         )
@@ -340,6 +341,7 @@ def main() -> None:
     parser.add_argument(
         "--empty", action="store_true", help="seed no snapshot: the first-use state"
     )
+    parser.add_argument("--verify-after-write", action="store_true", help="read back after a write")
     parser.add_argument("--busy-attempts", type=int, default=5)
     parser.add_argument("--busy-interval", type=float, default=20.0)
     parser.add_argument("--step-delay", type=float, default=0.03)
