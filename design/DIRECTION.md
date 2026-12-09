@@ -306,3 +306,7 @@ The owner decided these points on 2026-12-09.
 16. The siren time warning of decision 9 stays.
 17. Zone matrix: only the areas in use are columns, so the matrix stays readable on narrow screens.
     An area with no zone gets a note below the table. The zone detail always shows all 8 areas.
+18. Connection parameters (IP address, port, technician code, remote code): options of the Home
+    Assistant App, with the codes as password fields. The page shows them read-only, codes masked
+    with "Mostra", and offers the connection test. A change needs an App restart. This follows the
+    configuration model that Home Assistant expects from an App.
