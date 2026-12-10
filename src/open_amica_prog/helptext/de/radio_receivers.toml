@@ -36,6 +36,6 @@ wrong = "Ein Knoten, der nicht zum Modell passt: Der Empfänger kann eventuell n
 
 [areas]
 what = "Die Bereiche, zu denen der Empfänger gehört."
-practice = "Die Bereiche der Funkmelder werden in den Zonen programmiert. Dieses Feld ändert sie nicht."
+practice = "Laut Anleitung der Amica 324 und 128 lösen diese Bereiche bei Sabotage oder Busstörung des Empfängers Alarm aus. Die Bereiche der Funkmelder werden in den Zonen programmiert. Dieses Feld ändert sie nicht."
 usual = "Die Bereiche, in denen das Modul installiert ist."
 wrong = "Ein fehlender Bereich: Das Modul reagiert nicht auf Ereignisse dieses Bereichs. Ein zusätzlicher Bereich: Es reagiert auf Ereignisse, die es nicht betreffen."

@@ -178,13 +178,13 @@ en.wrong = "The output copies another output and switches on for reasons that yo
 
 [event_mode]
 unverified = true
-question = "With several events on one output, does Or switch the output on when any event is active, and And only when all events are active at the same time?"
+question = "Confirm on the Amica 64 GSM: does Or switch the output on for any active event, and And only when all events are active together?"
 it.what = "Il modo in cui la centrale combina gli eventi della stessa uscita."
-it.practice = "Or: basta un evento per attivare l'uscita. And: servono tutti gli eventi insieme. Conta solo se l'uscita ha più di un evento."
+it.practice = "Or: basta un evento per attivare l'uscita. And: servono tutti gli eventi insieme. Conta solo se l'uscita ha più di un evento. Il manuale della Amica Smart usa lo stesso schema per le condizioni delle macro. AND vale per stati simultanei, OR per stati singoli."
 it.usual = "Or."
 it.wrong = "Con And, un evento che non si verifica insieme agli altri tiene spenta l'uscita. Con Or l'uscita si accende per ogni evento."
 en.what = "The way the panel combines the events of one output."
-en.practice = "Or: one event is enough to switch on the output. And: all events must be true together. It matters only if the output has more than one event."
+en.practice = "Or: one event is enough to switch on the output. And: all events must be true together. It matters only if the output has more than one event. The Amica Smart manual uses the same scheme for macro conditions: AND for states that occur together, OR for states that occur singly."
 en.usual = "Or."
 en.wrong = "With And, an event that does not happen together with the others keeps the output off. With Or the output switches on for each event."
 
@@ -230,13 +230,13 @@ en.wrong = "The command still works. It shows in the wrong group and with the wr
 
 [load_type]
 unverified = true
-question = "Does the load type only set the name and icon of the load in the apps, or does it also change how the load control sheds it?"
+question = "Does the load type also change how the load control sheds the load? The 2012 guide describes the same kind of field only as a grouping and an icon."
 it.what = "Il tipo di apparecchio collegato a un'uscita di controllo carichi."
-it.practice = "I tipi sono Altro, Luce, Cancello, Riscaldamento, Condizionatore, Irrigazione, Tapparella, Serranda, Linea prese, Frigorifero, Forno, Lavatrice e Lavastoviglie. Descrive il carico che il modulo controlla."
+it.practice = "I tipi sono Altro, Luce, Cancello, Riscaldamento, Condizionatore, Irrigazione, Tapparella, Serranda, Linea prese, Frigorifero, Forno, Lavatrice e Lavastoviglie. Descrive il carico che il modulo controlla. La guida 2012 chiama il campo simile degli attuatori Tipo comando: raggruppa i comandi per tipo e dà un'icona sulle tastiere grafiche."
 it.usual = "Il tipo dell'apparecchio vero, per esempio Forno o Lavatrice."
 it.wrong = "Il carico è descritto male nei programmi e nelle app."
 en.what = "The type of appliance connected to a load control output."
-en.practice = "The types are Other, Light, Gate, Heating, Air conditioner, Irrigation, Roller shutter, Damper, Socket line, Refrigerator, Oven, Washing machine and Dishwasher. It describes the load that the module controls."
+en.practice = "The types are Other, Light, Gate, Heating, Air conditioner, Irrigation, Roller shutter, Damper, Socket line, Refrigerator, Oven, Washing machine and Dishwasher. It describes the load that the module controls. The 2012 guide calls the similar field of actuators Tipo comando: it groups commands by type and gives them an icon on graphic keypads."
 en.usual = "The type of the real appliance, for example Oven or Washing machine."
 en.wrong = "The load is described wrongly in the programs and in the apps."
 

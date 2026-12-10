@@ -18,6 +18,6 @@ wrong = "Desactivado: nadie recibe aviso si el módulo se desconecta."
 
 [areas]
 what = "Las áreas a las que pertenece el módulo de expansión."
-practice = "Las salidas del módulo de expansión se programan aparte, en la tabla de salidas. Este campo no cambia sus reglas."
+practice = "Según la guía de la Amica 324 y 128, estas áreas entran en alarma por sabotaje o avería del bus del módulo. Las salidas del módulo de expansión se programan aparte, en la tabla de salidas. Este campo no cambia sus reglas."
 usual = "Las áreas en las que está instalado el módulo."
 wrong = "Falta un área: el módulo no reacciona a los eventos de esa área. Sobra un área: reacciona a eventos que no le corresponden."

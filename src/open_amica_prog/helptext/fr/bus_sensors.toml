@@ -12,72 +12,72 @@ wrong = "La centrale ne reconnaît pas le capteur. Le capteur n'est pas géré."
 
 [pir_upper_sensitivity]
 what = "La sensibilité de l'infrarouge haut du capteur."
-practice = "Les valeurs sont Basse, Moyenne, Normale et Élevée. Plus la sensibilité est élevée, plus le capteur détecte des mouvements petits ou lointains."
+practice = "Les valeurs sont Basse, Moyenne, Normale et Élevée. Le manuel du Praesidio BUS nomme les niveaux Haute, Moyenne-haute, Moyenne et Basse. Haute est le niveau le plus réactif et le niveau initial. Avec Moyenne et Basse, le capteur compte les impulsions de l'infrarouge : une sensibilité plus basse rend la détection plus difficile."
 usual = "La valeur initiale de la centrale est Élevée."
 wrong = "Trop haute : fausses alarmes possibles. Trop basse : le capteur peut ne pas voir une personne qui passe."
 
 [pir_lower_sensitivity]
 what = "La sensibilité de l'infrarouge bas du capteur."
-practice = "Les valeurs sont Basse, Moyenne, Normale et Élevée. Cela compte seulement pour les modèles à deux infrarouges, Praesidio et Scudo."
+practice = "Les valeurs sont Basse, Moyenne, Normale et Élevée, comme pour l'infrarouge haut. L'infrarouge bas est le second étage infrarouge. Cela compte seulement pour les modèles à deux infrarouges, Praesidio et Scudo. Dans le mode PET, les trois étages doivent détecter ensemble : IR haut, IR bas et hyperfréquence."
 usual = "La valeur initiale de la centrale est Élevée."
 wrong = "Trop haute : fausses alarmes possibles. Trop basse : le capteur peut ne pas voir celui qui passe."
 
 [microwave_range]
 what = "La portée de l'hyperfréquence, de 10 % à 100 % de la portée maximale."
-practice = "Une valeur plus haute élargit la zone surveillée. Cela compte pour Timoteo, Praesidio et Tauro."
+practice = "Une valeur plus haute élargit la zone surveillée. Cela compte pour Timoteo, Praesidio et Tauro. Sur les capteurs Tauro BUS, la portée a dix niveaux en pourcentage du maximum, qui est de 12 mètres."
 usual = "La valeur initiale de la centrale est 100 %."
 wrong = "Trop haute : l'hyperfréquence peut détecter aussi hors du local. Trop basse : elle peut ne pas couvrir tout le local."
 
 [alarm_logic]
 what = "La règle avec laquelle le capteur décide de donner l'alarme."
-practice = "Le capteur a plusieurs détecteurs. Les règles sont OU/ET, OU, ET avec PIR 1, ET avec PIR 2, AAP et PET. Certaines règles existent seulement pour Praesidio."
+practice = "Le capteur a plusieurs détecteurs. Le manuel du Praesidio BUS décrit ces règles. OU/ET : au moins un IR avec l'hyperfréquence. OU : un IR ou l'hyperfréquence. ET avec PIR 1 : seulement IR haut et hyperfréquence. ET avec PIR 2 : seulement IR bas et hyperfréquence. PET : les trois étages ensemble, le capteur ignore les animaux de moins de 60 cm environ s'il est installé à 1,2 m environ. AAP est probablement le mode APA, anti-plante : comme PET, mais l'hyperfréquence dépend d'un seul des deux IR. Le manuel du Tauro BUS décrit ET (initial), OU et AHM. AHM est l'anti heat mode : ET avec un OU intelligent qui optimise la détection si un étage fonctionne mal."
 usual = "OU/ET, la valeur initiale de la centrale."
 wrong = "Avec une règle trop stricte, le capteur ne donne pas l'alarme pour une vraie intrusion. Avec une règle trop large, il donne de fausses alarmes."
 
 [inertial_disabled]
 what = "Désactive l'anti-arrachement inertiel du capteur."
-practice = "L'anti-arrachement signale si le capteur est déplacé ou détaché du support. Si vous le désactivez, le capteur ne signale plus ce mouvement. Cela compte pour Timoteo, Praesidio et Scudo."
+practice = "L'anti-arrachement du Praesidio BUS est un accéléromètre MEMS. Il signale si le capteur bouge par rapport à sa fixation. Le manuel le décrit parmi les signalements d'autoprotection. Il devient actif environ une minute après la fermeture du couvercle. Si vous le désactivez, le capteur ne signale plus ce mouvement. Cela compte pour Timoteo, Praesidio et Scudo."
 usual = "Désactivé : l'anti-arrachement reste actif."
 wrong = "Activé par erreur : personne n'est averti que le capteur est déplacé ou détaché."
 
 [microwave_disabled_when_disarmed]
 what = "Désactive l'hyperfréquence quand l'installation est désarmée."
-practice = "L'hyperfréquence cesse d'émettre installation désarmée. Elle repart à la mise en service."
+practice = "L'hyperfréquence cesse d'émettre installation désarmée. Elle repart à la mise en service. Le manuel du Tauro BUS donne la raison : éviter des rayonnements hyperfréquence indésirables dans le local quand on s'y déplace installation éteinte."
 usual = "Désactivé : l'hyperfréquence travaille aussi installation désarmée."
 wrong = "Activé : l'hyperfréquence ne travaille pas quand l'installation est désarmée. On ne peut pas utiliser le capteur pour des signalements installation désarmée."
 
 [buzzer]
 what = "Quand le capteur émet un bip."
-practice = "Les valeurs sont Jamais, Seulement installation désarmée et Toujours. Le bip signale par exemple que le capteur a détecté un mouvement. Cela compte pour Timoteo et Praesidio."
+practice = "Les valeurs sont Jamais, Seulement installation désarmée et Toujours. Le manuel du Praesidio BUS dit que le buzzer sonne pendant un signalement d'alarme et peut être désactivé installation éteinte ou allumée. En mode Test installation, il est toujours activé. Cela compte pour Timoteo et Praesidio."
 usual = "La valeur initiale de la centrale est Seulement installation désarmée."
 wrong = "Le capteur sonne quand l'utilisateur ne le veut pas, ou ne donne pas le bip nécessaire pour l'essayer."
 
 [microwave_disabled]
 what = "Désactive l'hyperfréquence du capteur."
-practice = "Le capteur travaille seulement avec les infrarouges. La portée de l'hyperfréquence ne compte plus."
+practice = "Le capteur travaille seulement avec les infrarouges. La portée de l'hyperfréquence ne compte plus. Le manuel du Tauro BUS dit que le capteur devient plus réactif au mouvement."
 usual = "Désactivé : l'hyperfréquence travaille."
 wrong = "Activé par erreur : le capteur ne détecte plus avec l'hyperfréquence."
 
 [led_armed]
 what = "La façon dont la LED du capteur s'allume installation armée."
-practice = "Les valeurs sont Éteint, Seulement en cas d'alarme et Toujours actif. Avec Seulement en cas d'alarme, la LED s'allume seulement s'il y a une alarme."
+practice = "Les valeurs sont Éteint, Seulement en cas d'alarme et Toujours actif. Le Tauro BUS a trois LED : jaune pour l'étage IR, verte pour l'hyperfréquence, rouge pour l'alarme. Éteint coupe les trois LED. Seulement en cas d'alarme laisse seulement la rouge. En mode Test installation, les LED sont toujours allumées."
 usual = "La valeur initiale de la centrale est Toujours actif."
 wrong = "La LED ne s'allume pas quand il le faut, ou s'allume quand il ne le faut pas."
 
 [led_disarmed]
 what = "La façon dont la LED du capteur s'allume installation désarmée."
-practice = "Les valeurs sont Éteint, Seulement en cas d'alarme et Toujours actif. Avec Seulement en cas d'alarme, la LED s'allume seulement s'il y a une alarme."
+practice = "Les valeurs sont Éteint, Seulement en cas d'alarme et Toujours actif. Le Tauro BUS a trois LED : jaune pour l'étage IR, verte pour l'hyperfréquence, rouge pour l'alarme. Éteint coupe les trois LED. Seulement en cas d'alarme laisse seulement la rouge. En mode Test installation, les LED sont toujours allumées."
 usual = "La valeur initiale de la centrale est Toujours actif."
 wrong = "La LED ne s'allume pas quand il le faut, ou s'allume quand il ne le faut pas."
 
 [bus_fault_report]
 what = "Indique si la centrale signale que le capteur ne répond pas sur le bus."
-practice = "Activé : une coupure de fils ou un défaut du bus génère un signalement d'alarme, avec sirène ou appels. Désactivé : l'événement va seulement dans l'historique des événements."
+practice = "Activé : une coupure de fils ou un défaut du bus génère un signalement d'alarme, avec sirène ou appels. Désactivé : l'événement va seulement dans l'historique des événements. Le manuel de l'Elisa 24 LTE dit que Guasto Bus décide si une coupure de fils ou un défaut du bus vaut autoprotection du détecteur."
 usual = "Activé."
 wrong = "Désactivé : personne n'est averti si le capteur se déconnecte. Le capteur reste sans contrôle."
 
 [aux_zone]
 what = "Utilise l'entrée auxiliaire du capteur comme zone."
-practice = "Le capteur a une entrée en plus, par exemple pour un contact. Activé : la centrale lit cette entrée comme une zone."
+practice = "Le capteur a une entrée en plus, par exemple pour un contact. Activé : la centrale lit cette entrée comme une zone. Sur le Velar BUS, les bornes AUX et GND acceptent la sortie d'un contact magnétique ou d'un capteur NF ou NO. Cela vaut seulement pour les centrales de la série Amica. L'entrée se configure avec le logiciel du fabricant."
 usual = "Désactivé. On l'active seulement si un contact est raccordé à l'entrée auxiliaire."
 wrong = "Désactivé avec un contact raccordé : le contact n'est pas surveillé. Activé sans contact : la zone reste ouverte."

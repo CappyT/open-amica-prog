@@ -30,25 +30,25 @@ en.wrong = "Off: nobody is told if the keypad disconnects."
 
 [scenarios]
 unverified = true
-question = "Does this list set the scenarios that the keypad can run, like the scenario list of a user code?"
+question = "Confirm on the Amica 64 GSM: does this list set the scenarios that the keypad shows and runs, as on the Amica 324 and 128?"
 it.what = "Gli scenari, da 1 a 10, che la tastiera può eseguire."
-it.practice = "Lo scenario è una sequenza di azioni programmata sulla centrale. La tastiera offre solo gli scenari scelti."
+it.practice = "Lo scenario è una sequenza di azioni programmata sulla centrale. La tastiera offre solo gli scenari scelti. Sulla Amica 324 e 128 la guida dice che l'opzione abilita gli scenari da 1 a 16. Si vedono e si eseguono sulle tastiere Simplya II, Flexa, Sohle o sul modulo Amicaweb o Smartweb."
 it.usual = "Tutti gli scenari che l'impianto usa."
 it.wrong = "Uno scenario non scelto non compare sulla tastiera. Uno scenario scelto per errore può essere eseguito da chi usa quella tastiera."
 en.what = "The scenarios, from 1 to 10, that the keypad can run."
-en.practice = "A scenario is a sequence of actions programmed in the panel. The keypad offers only the selected scenarios."
+en.practice = "A scenario is a sequence of actions programmed in the panel. The keypad offers only the selected scenarios. On the Amica 324 and 128 the guide says that the option enables scenarios 1 to 16. They are shown and run on the Simplya II, Flexa, Sohle keypads or on the Amicaweb or Smartweb module."
 en.usual = "All the scenarios that the installation uses."
 en.wrong = "A scenario that is not selected does not show on the keypad. A scenario selected by mistake can be run by anyone who uses that keypad."
 
 [areas]
 unverified = true
-question = "Do the areas of a keypad limit the areas that it can arm and disarm?"
+question = "Confirm on the Amica 64 GSM: do keypad areas limit what it arms, disarms and shows, and which codes can use it?"
 it.what = "Le aree che la tastiera gestisce."
-it.practice = "La tastiera inserisce, disinserisce e mostra solo queste aree."
+it.practice = "La tastiera inserisce, disinserisce e mostra solo queste aree. Sulla Amica 324 e 128 la guida dice anche: solo i codici con aree tra queste usano la tastiera, tranne i codici master. Queste aree vanno in allarme se la tastiera è manomessa o ha un guasto bus."
 it.usual = "Tutte le aree dell'impianto, per una tastiera dentro casa. Solo le aree utili per una tastiera esterna."
 it.wrong = "Una tastiera non può comandare un'area non scelta. Una tastiera esterna con troppe aree può disinserire parti che non dovrebbe."
 en.what = "The areas that the keypad manages."
-en.practice = "The keypad arms, disarms and shows only these areas."
+en.practice = "The keypad arms, disarms and shows only these areas. On the Amica 324 and 128 the guide also says that only codes with areas among these can use the keypad, except master codes. These areas go into alarm if the keypad is tampered with or has a bus fault."
 en.usual = "All areas of the installation, for a keypad inside the house. Only the useful areas for an outdoor keypad."
 en.wrong = "A keypad cannot control an area that is not selected. An outdoor keypad with too many areas can disarm parts that it should not."
 
@@ -144,12 +144,12 @@ en.wrong = "Off: you must press other keys before the code, and the entry delay 
 
 [smartweb_zones]
 unverified = true
-question = "What does the SmartWeb zones option of a keypad entry do, and does it matter for real keypads?"
+question = "Does the SmartWeb zones option of the keypad that Smartweb uses (address 6) enable the four built-in zones 49 to 52 of the Smartweb module?"
 it.what = "Rende visibili le zone in SmartWeb."
-it.practice = "L'opzione riguarda il modulo web collegato come tastiera."
+it.practice = "L'opzione riguarda il modulo web collegato come tastiera. Sulla Amica 64 la centrale vede il modulo Smartweb come una tastiera con indirizzo fisso 6. Il modulo ha 4 zone e 2 uscite relè. Sostituisce l'espansione ingressi 6, che non va programmata. Si programmano le zone HW da 49 a 52. Le zone da 53 a 57 non si usano."
 it.usual = "Spento, a meno che il modulo sia SmartWeb."
 it.wrong = "Le zone non compaiono in SmartWeb, o compaiono quando non servono."
 en.what = "It makes the zones visible in SmartWeb."
-en.practice = "The option concerns the web module connected as a keypad."
+en.practice = "The option concerns the web module connected as a keypad. On the Amica 64 the panel sees the Smartweb module as a keypad with the fixed address 6. The module has 4 zones and 2 relay outputs. It replaces input expander 6, which you must not program. You program hardware zones 49 to 52. Zones 53 to 57 are not used."
 en.usual = "Off, unless the module is SmartWeb."
 en.wrong = "The zones do not show in SmartWeb, or they show when they are not needed."

@@ -30,7 +30,7 @@ wrong = "Ein für Personen, die auswählen wollen: Jede Eingabe ändert alle Ber
 
 [exclusion]
 what = "Der Code kann Zonen in seinen Bereichen ausschließen."
-practice = "Ein Ausschluss hält eine Zone aus. Es gilt für die Stufen Schaltet scharf und unscharf, Darf nur scharf schalten und Zugang als Errichter."
+practice = "Ein Ausschluss hält eine Zone aus. Er gilt für die Stufen Schaltet scharf und unscharf, Darf nur scharf schalten und Zugang als Errichter. Das Benutzerhandbuch der Amica 2012 sagt, dass der Benutzer jede Zone von Hand am Bedienteil ausschließt und wieder einschließt. Es sagt nicht, ob der Ausschluss beim nächsten Unscharfschalten endet."
 usual = "Ein für den Hauptbenutzer. Aus für Personen, die nicht wissen, was sie ausschließen."
 wrong = "Zu viele Codes mit Ausschluss: Eine Zone kann aus bleiben, ohne dass der Eigentümer es weiß."
 

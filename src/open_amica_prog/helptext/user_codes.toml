@@ -50,15 +50,15 @@ en.wrong = "On for someone who wants to choose: every entry changes all areas."
 
 [exclusion]
 it.what = "Il codice può escludere zone nelle sue aree."
-it.practice = "Un'esclusione tiene spenta una zona. Vale per i livelli Ins./Dis., Inserimento e Accesso tecnico."
+it.practice = "Un'esclusione tiene spenta una zona. Vale per i livelli Ins./Dis., Inserimento e Accesso tecnico. Il manuale utente della Amica 2012 dice che l'utente esclude e reinclude ogni zona a mano dalla tastiera. Non dice se l'esclusione finisce al disinserimento successivo."
 it.usual = "Attivo per l'utente principale. Spento per chi non sa cosa esclude."
 it.wrong = "Troppi codici con esclusione: una zona può restare spenta senza che il proprietario lo sappia."
 en.what = "The code can exclude zones in its areas."
-en.practice = "An exclusion keeps a zone off. It applies to the Arm/Disarm, Arm only and Technical access levels."
+en.practice = "An exclusion keeps a zone off. It applies to the Arm/Disarm, Arm only and Technical access levels. The Amica 2012 user manual says that the user excludes and includes each zone by hand on the keypad. It does not say if the exclusion ends at the next disarm."
 en.usual = "On for the main user. Off for people who do not know what they exclude."
 en.wrong = "Too many codes with exclusion: a zone can stay off without the owner knowing."
 unverified = true
-question = "How long does a zone exclusion made with a user code last (until the next disarm, or until it is removed by hand)?"
+question = "Confirm on the Amica 64 GSM: does a zone exclusion by user code last until the next disarm, or until removed by hand?"
 
 [forced_arm]
 it.what = "Il codice può inserire l'impianto anche con zone aperte."

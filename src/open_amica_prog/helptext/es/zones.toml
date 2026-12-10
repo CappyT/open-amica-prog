@@ -41,7 +41,7 @@ wrong = "Con Sí quien tenga un código habilitado puede quitar esta zona de la 
 
 [line_termination]
 what = "El modo en que el sensor se conecta al borne: con o sin resistencias."
-practice = "Contacto normalmente cerrado: sin resistencia, la apertura da alarma. Contacto normalmente abierto: sin resistencia, el cortocircuito da alarma. Una resistencia: balanceo simple. Dos resistencias: distingue alarma y sabotaje. Los tipos de triple balanceo usan tres resistencias y distinguen también el enmascaramiento o la avería. Triple balanceo, con zona doble: dos sensores en el mismo borne, el segundo es la zona doble."
+practice = "Contacto normalmente cerrado: sin resistencia, la apertura da alarma. Contacto normalmente abierto: sin resistencia, el cortocircuito da alarma. Balanceo simple: una resistencia, la apertura o el cortocircuito da alarma. Doble balanceo: dos resistencias, distingue alarma y sabotaje. Triple balanceo: tres resistencias, distingue también el enmascaramiento o la avería. Con zona doble: dos sensores en el mismo borne, el segundo es la zona doble. El manual de la Amica 324 describe así el balanceo simple y doble."
 usual = "El valor elegido por el instalador. Depende de los cables y del sensor."
 wrong = "Si no corresponde al cableado, la central lee mal el sensor. No lo cambie sin comprobar los cables."
 
@@ -93,13 +93,13 @@ wrong = "Demasiado breve: las interferencias dan falsas alarmas. Demasiado largo
 
 [eol_type]
 what = "Las resistencias de balanceo del sensor: Resistencias estándar, Resistencias de la central 2012 o Resistencia personalizada."
-practice = "Resistencias estándar: 4k7, 4k7 y 10k, las resistencias suministradas con la Amica 64 LTE. Resistencias de la central 2012: 1k, 820 y 1k2, las resistencias suministradas con la Amica 64 GSM serie 2012 y las internas de los sensores Timoteo. Resistencia personalizada: una sola resistencia, solo para balanceo simple o doble. Se cambia solo desde el PC."
+practice = "Resistencias estándar: 4k7, 4k7 y 10k, las resistencias suministradas con la Amica 64 LTE. Resistencias de la central 2012: 1k, 820 y 1k2. Son las resistencias suministradas con la Amica 64 GSM serie 2012 y las internas de los sensores Timoteo. Resistencia personalizada: una sola resistencia, solo para balanceo simple o doble. Se cambia solo desde el PC. El manual de la Elisa 24 LTE dice que Resistencias estándar y Resistencias de la central 2012 sirven para balanceo simple, doble y zona doble. También sirven para el triple balanceo de los sensores Tauro y Timoteo. Con triple balanceo y las resistencias internas de un Tauro o Timoteo, use Resistencias de la central 2012."
 usual = "Resistencias estándar en la Amica 64 LTE. Resistencias de la central 2012 si el sensor usa las resistencias suministradas con la Amica 64 GSM serie 2012."
 wrong = "Si las resistencias no corresponden al sensor, la central lee mal la zona."
 
 [eol_custom]
-what = "El valor de la resistencia de balanceo en serie. El manual indica de 3k3 a 56k."
-practice = "La central no pide la otra resistencia, la que va en paralelo con el contacto. Funciona si esta vale al menos la mitad de la resistencia en serie. Si no conoce el valor, la central lo aprende con el autoaprendizaje desde el teclado."
+what = "El valor de la resistencia de balanceo en serie. El manual de la Elisa 24 LTE indica de 2k2 a 56k, el de la Amica Smart de 3k3 a 56k."
+practice = "Vale solo para balanceo simple o doble. La central no pide la otra resistencia, la que va en paralelo con el contacto. Funciona si esta vale al menos la mitad de la resistencia en serie. Si no conoce el valor, la central lo aprende con el autoaprendizaje desde el teclado."
 usual = "El valor montado en el sensor."
 wrong = "Con un valor distinto del montado la central lee mal la zona."
 

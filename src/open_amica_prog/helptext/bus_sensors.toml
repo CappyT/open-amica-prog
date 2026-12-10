@@ -21,145 +21,131 @@ en.usual = "The code of the label, copied without errors. Empty for an unused se
 en.wrong = "The panel does not recognize the sensor. The sensor is not managed."
 
 [pir_upper_sensitivity]
-unverified = true
-question = "Does a higher PIR sensitivity widen the detection range or lower the detection threshold, and which value does the vendor recommend for a normal room?"
 it.what = "La sensibilità dell'infrarosso alto del sensore."
-it.practice = "I valori sono Bassa, Media, Normale e Alta. Più alta è la sensibilità, più il sensore rileva movimenti piccoli o lontani."
+it.practice = "I valori sono Bassa, Media, Normale e Alta. Il manuale del Praesidio BUS chiama i livelli Alta, Medio-alta, Media e Bassa. Alta è il livello più reattivo ed è quello iniziale. Con Media e Bassa il sensore conta gli impulsi dell'infrarosso: una sensibilità più bassa rende più difficile la rilevazione."
 it.usual = "Il valore iniziale della centrale è Alta."
 it.wrong = "Troppo alta: possibili falsi allarmi. Troppo bassa: il sensore può non vedere una persona che passa."
 en.what = "The sensitivity of the upper infrared of the sensor."
-en.practice = "The values are Low, Medium, Normal and High. The higher the sensitivity, the more the sensor detects small or distant movement."
+en.practice = "The values are Low, Medium, Normal and High. The Praesidio BUS manual names the levels High, Medium-high, Medium and Low. High is the most reactive level and the initial one. With Medium and Low the sensor counts infrared pulses: a lower sensitivity makes detection harder."
 en.usual = "The initial value of the panel is High."
 en.wrong = "Too high: possible false alarms. Too low: the sensor may not see a person who walks past."
 
 [pir_lower_sensitivity]
-unverified = true
-question = "What does the lower infrared detect compared with the upper one?"
 it.what = "La sensibilità dell'infrarosso basso del sensore."
-it.practice = "I valori sono Bassa, Media, Normale e Alta. Conta solo per i modelli con due infrarossi, Praesidio e Scudo."
+it.practice = "I valori sono Bassa, Media, Normale e Alta, come per l'infrarosso alto. L'infrarosso basso è il secondo stadio infrarosso. Conta solo per i modelli con due infrarossi, Praesidio e Scudo. Nel modo PET devono rilevare insieme i tre stadi: IR alto, IR basso e microonda."
 it.usual = "Il valore iniziale della centrale è Alta."
 it.wrong = "Troppo alta: possibili falsi allarmi. Troppo bassa: il sensore può non vedere chi passa."
 en.what = "The sensitivity of the lower infrared of the sensor."
-en.practice = "The values are Low, Medium, Normal and High. It matters only for the models with two infrared detectors, Praesidio and Scudo."
+en.practice = "The values are Low, Medium, Normal and High, as for the upper infrared. The lower infrared is the second infrared stage. It matters only for the models with two infrared detectors, Praesidio and Scudo. In PET mode the three stages must detect together: upper IR, lower IR and microwave."
 en.usual = "The initial value of the panel is High."
 en.wrong = "Too high: possible false alarms. Too low: the sensor may not see someone who passes."
 
 [microwave_range]
-unverified = true
-question = "Does the microwave range percentage scale the detection distance?"
 it.what = "La portata della microonda, da 10% a 100% della portata massima."
-it.practice = "Un valore più alto allarga la zona sorvegliata. Conta per Timoteo, Praesidio e Tauro."
+it.practice = "Un valore più alto allarga la zona sorvegliata. Conta per Timoteo, Praesidio e Tauro. Sui sensori Tauro BUS la portata ha dieci livelli in percentuale del massimo, che è di 12 metri."
 it.usual = "Il valore iniziale della centrale è 100%."
 it.wrong = "Troppo alta: la microonda può rilevare anche fuori dal locale. Troppo bassa: può non coprire tutto il locale."
 en.what = "The range of the microwave, from 10% to 100% of the maximum range."
-en.practice = "A higher value widens the watched zone. It matters for Timoteo, Praesidio and Tauro."
+en.practice = "A higher value widens the watched zone. It matters for Timoteo, Praesidio and Tauro. On Tauro BUS sensors the range has ten levels in percent of the maximum, which is 12 metres."
 en.usual = "The initial value of the panel is 100%."
 en.wrong = "Too high: the microwave may detect outside the room. Too low: it may not cover the whole room."
 
 [alarm_logic]
-unverified = true
-question = "What does each alarm logic do: OR/AND, OR, AND PIR1, AND PIR2, AAP (what does it stand for) and PET (pet immunity)?"
 it.what = "La regola con cui il sensore decide di dare allarme."
-it.practice = "Il sensore ha più rivelatori. Le regole sono OR/AND, OR, AND PIR1, AND PIR2, AAP e PET. Alcune regole esistono solo per Praesidio."
+it.practice = "Il sensore ha più rivelatori. Il manuale del Praesidio BUS descrive queste regole. OR/AND: almeno un IR insieme alla microonda. OR: un IR o la microonda. AND PIR1: solo IR alto e microonda. AND PIR2: solo IR basso e microonda. PET: i tre stadi insieme, il sensore ignora animali sotto circa 60 cm se è installato a circa 1,2 m. AAP è probabilmente il modo APA, anti pianta: come PET, ma la microonda dipende da uno solo dei due IR. Il manuale del Tauro BUS descrive AND (iniziale), OR e AHM. AHM è anti heat mode: AND con un OR intelligente che ottimizza la rilevazione se uno stadio funziona male."
 it.usual = "OR/AND, il valore iniziale della centrale."
 it.wrong = "Con una regola troppo severa il sensore non dà allarme per una vera intrusione. Con una troppo larga dà falsi allarmi."
 en.what = "The rule that the sensor uses to decide on an alarm."
-en.practice = "The sensor has several detectors. The rules are OR/AND, OR, AND PIR1, AND PIR2, AAP and PET. Some rules exist only for Praesidio."
+en.practice = "The sensor has several detectors. The Praesidio BUS manual describes these rules. OR/AND: at least one IR together with the microwave. OR: one IR or the microwave. AND PIR1: upper IR and microwave only. AND PIR2: lower IR and microwave only. PET: the three stages together, the sensor ignores animals under about 60 cm if installed at about 1.2 m. AAP is probably the APA mode, anti-plant: like PET, but the microwave depends on only one of the two IR stages. The Tauro BUS manual describes AND (initial), OR and AHM. AHM is anti heat mode: AND with a smart OR that optimizes detection if one stage works badly."
 en.usual = "OR/AND, the initial value of the panel."
 en.wrong = "With a rule that is too strict the sensor gives no alarm for a real intrusion. With one that is too loose it gives false alarms."
 
 [inertial_disabled]
-unverified = true
-question = "Does the inertial anti-tear function report a tamper when the sensor is moved, and is it a tamper or an alarm event on the panel?"
 it.what = "Spegne l'antistrappo inerziale del sensore."
-it.practice = "L'antistrappo segnala se il sensore viene mosso o staccato dal supporto. Se lo spegni, il sensore non segnala più questo movimento. Conta per Timoteo, Praesidio e Scudo."
+it.practice = "L'antistrappo del Praesidio BUS è un accelerometro MEMS. Segnala se il sensore si sposta dal fissaggio. Il manuale lo descrive tra le segnalazioni di tamper. Si attiva circa un minuto dopo la chiusura del coperchio. Se lo spegni, il sensore non segnala più questo movimento. Conta per Timoteo, Praesidio e Scudo."
 it.usual = "Spento: l'antistrappo resta attivo."
 it.wrong = "Acceso per errore: nessuno segnala che il sensore viene mosso o staccato."
 en.what = "It switches off the inertial anti-tear function of the sensor."
-en.practice = "The anti-tear function reports if the sensor is moved or pulled off its support. If you switch it off, the sensor no longer reports this movement. It matters for Timoteo, Praesidio and Scudo."
+en.practice = "The anti-tear of the Praesidio BUS is a MEMS accelerometer. It reports if the sensor moves from its fixing. The manual lists it among the tamper signals. It becomes active about one minute after the cover is closed. If you switch it off, the sensor no longer reports this movement. It matters for Timoteo, Praesidio and Scudo."
 en.usual = "Off: the anti-tear function stays active."
 en.wrong = "On by mistake: nobody gets a report when the sensor is moved or pulled off."
 
 [microwave_disabled_when_disarmed]
 unverified = true
-question = "Why switch off the microwave when disarmed, and does the sensor need a warm-up time after arming?"
+question = "Does the sensor need a warm-up time after arming when the microwave is disabled while disarmed?"
 it.what = "Spegne la microonda quando l'impianto è disinserito."
-it.practice = "La microonda smette di trasmettere con l'impianto disinserito. Riparte all'inserimento."
+it.practice = "La microonda smette di trasmettere con l'impianto disinserito. Riparte all'inserimento. Il manuale del Tauro BUS dice lo scopo: evitare radiazioni a microonda indesiderate nel locale quando ci si muove con l'impianto spento."
 it.usual = "Spenta: la microonda lavora anche a impianto disinserito."
 it.wrong = "Accesa: la microonda non lavora quando l'impianto è disinserito. Non si può usare il sensore per segnalazioni a impianto disinserito."
 en.what = "It switches off the microwave while the system is disarmed."
-en.practice = "The microwave stops transmitting while the system is disarmed. It starts again at arming."
+en.practice = "The microwave stops transmitting while the system is disarmed. It starts again at arming. The Tauro BUS manual gives the reason: to avoid unwanted microwave radiation in the room while people move in it with the system off."
 en.usual = "Off: the microwave works also while disarmed."
 en.wrong = "On: the microwave does not work while disarmed. The sensor cannot give reports while disarmed."
 
 [buzzer]
 unverified = true
-question = "What does the sensor beep signal, and why is Disarmed the initial value?"
+question = "Why is Disarmed the initial value of the sensor buzzer?"
 it.what = "Quando il sensore emette un bip."
-it.practice = "I valori sono Mai, Disinserito e Sempre. Il bip segnala per esempio che il sensore ha rilevato movimento. Conta per Timoteo e Praesidio."
+it.practice = "I valori sono Mai, Disinserito e Sempre. Il manuale del Praesidio BUS dice che il cicalino suona durante la segnalazione di un allarme e si può disabilitare a impianto spento o acceso. In Test impianto è sempre abilitato. Conta per Timoteo e Praesidio."
 it.usual = "Il valore iniziale della centrale è Disinserito."
 it.wrong = "Il sensore suona quando l'utente non vuole, oppure non dà il bip che serve per provarlo."
 en.what = "When the sensor gives a beep."
-en.practice = "The values are Never, Disarmed and Always. The beep reports for example that the sensor detected movement. It matters for Timoteo and Praesidio."
+en.practice = "The values are Never, Disarmed and Always. The Praesidio BUS manual says that the buzzer sounds during an alarm signal and can be disabled with the system off or on. In system test mode it is always enabled. It matters for Timoteo and Praesidio."
 en.usual = "The initial value of the panel is Disarmed."
 en.wrong = "The sensor beeps when the user does not want it, or it does not give the beep that is needed to test it."
 
 [microwave_disabled]
 unverified = true
-question = "When the microwave is disabled, does the sensor still alarm on the infrared only, and does the Alarm logic still apply?"
+question = "When the microwave is disabled, does the Alarm logic setting still apply?"
 it.what = "Spegne la microonda del sensore."
-it.practice = "Il sensore lavora solo con gli infrarossi. La portata della microonda non conta più."
+it.practice = "Il sensore lavora solo con gli infrarossi. La portata della microonda non conta più. Il manuale del Tauro BUS dice che il sensore diventa più reattivo al movimento."
 it.usual = "Spenta: la microonda lavora."
 it.wrong = "Accesa per errore: il sensore non rileva più con la microonda."
 en.what = "It switches off the microwave of the sensor."
-en.practice = "The sensor works with the infrareds only. The microwave range no longer matters."
+en.practice = "The sensor works with the infrareds only. The microwave range no longer matters. The Tauro BUS manual says that the sensor becomes more reactive to movement."
 en.usual = "Off: the microwave works."
 en.wrong = "On by mistake: the sensor no longer detects with the microwave."
 
 [led_armed]
-unverified = true
-question = "What does each LED value do: No, Alarm LED only (when does it flash) and Yes (does it flash on movement)?"
 it.what = "Come si accende il LED del sensore con l'impianto inserito."
-it.practice = "I valori sono No, Solo LED allarme e Sì. Con Solo LED allarme il LED si accende solo se c'è un allarme."
+it.practice = "I valori sono No, Solo LED allarme e Sì. Il Tauro BUS ha tre LED: giallo per lo stadio IR, verde per la microonda, rosso per l'allarme. No spegne i tre LED. Solo LED allarme lascia solo il rosso. In Test impianto i LED sono sempre accesi."
 it.usual = "Il valore iniziale della centrale è Sì."
 it.wrong = "Il LED non si accende quando serve, oppure si accende quando non serve."
 en.what = "How the LED of the sensor lights with the system armed."
-en.practice = "The values are No, Alarm LED only and Yes. With Alarm LED only the LED lights only if there is an alarm."
+en.practice = "The values are No, Alarm LED only and Yes. The Tauro BUS has three LEDs: yellow for the IR stage, green for the microwave, red for the alarm. No switches the three LEDs off. Alarm LED only leaves only the red one. In system test mode the LEDs are always on."
 en.usual = "The initial value of the panel is Yes."
 en.wrong = "The LED does not light when it is needed, or it lights when it is not needed."
 
 [led_disarmed]
-unverified = true
-question = "What does each LED value do: No, Alarm LED only (when does it flash) and Yes (does it flash on movement)?"
 it.what = "Come si accende il LED del sensore con l'impianto disinserito."
-it.practice = "I valori sono No, Solo LED allarme e Sì. Con Solo LED allarme il LED si accende solo se c'è un allarme."
+it.practice = "I valori sono No, Solo LED allarme e Sì. Il Tauro BUS ha tre LED: giallo per lo stadio IR, verde per la microonda, rosso per l'allarme. No spegne i tre LED. Solo LED allarme lascia solo il rosso. In Test impianto i LED sono sempre accesi."
 it.usual = "Il valore iniziale della centrale è Sì."
 it.wrong = "Il LED non si accende quando serve, oppure si accende quando non serve."
 en.what = "How the LED of the sensor lights with the system disarmed."
-en.practice = "The values are No, Alarm LED only and Yes. With Alarm LED only the LED lights only if there is an alarm."
+en.practice = "The values are No, Alarm LED only and Yes. The Tauro BUS has three LEDs: yellow for the IR stage, green for the microwave, red for the alarm. No switches the three LEDs off. Alarm LED only leaves only the red one. In system test mode the LEDs are always on."
 en.usual = "The initial value of the panel is Yes."
 en.wrong = "The LED does not light when it is needed, or it lights when it is not needed."
 
 [bus_fault_report]
 unverified = true
-question = "Does the bus fault management of a bus sensor work like that of a keypad: siren and calls when on, event log only when off?"
+question = "Confirm on the Amica 64 GSM: does a bus fault count as a sensor tamper, with siren and calls only when the option is on?"
 it.what = "Dice se la centrale segnala che il sensore non risponde sul bus."
-it.practice = "Acceso: un taglio di fili o un guasto sul bus genera una segnalazione di allarme, con sirena o chiamate. Spento: l'evento va solo nell'archivio eventi."
+it.practice = "Acceso: un taglio di fili o un guasto sul bus genera una segnalazione di allarme, con sirena o chiamate. Spento: l'evento va solo nell'archivio eventi. Il manuale della Elisa 24 LTE dice che Guasto Bus decide se un taglio fili o un guasto bus vale come manomissione del rivelatore."
 it.usual = "Acceso."
 it.wrong = "Spento: nessuno viene avvisato se il sensore si scollega. Il sensore resta senza controllo."
 en.what = "It tells whether the panel reports that the sensor does not answer on the bus."
-en.practice = "On: a cut wire or a bus fault makes an alarm report, with siren or calls. Off: the event goes only to the event log."
+en.practice = "On: a cut wire or a bus fault makes an alarm report, with siren or calls. Off: the event goes only to the event log. The Elisa 24 LTE manual says that Guasto Bus decides whether a cut wire or a bus fault counts as a tamper of the detector."
 en.usual = "On."
 en.wrong = "Off: nobody is told if the sensor disconnects. The sensor stays unwatched."
 
 [aux_zone]
 unverified = true
-question = "Which zone number does the auxiliary input of a bus sensor use, and which sensor models have this input?"
+question = "Which zone number does the auxiliary input of a bus sensor use?"
 it.what = "Usa l'ingresso ausiliario del sensore come zona."
-it.practice = "Il sensore ha un ingresso in più, per esempio per un contatto. Acceso: la centrale legge questo ingresso come zona."
+it.practice = "Il sensore ha un ingresso in più, per esempio per un contatto. Acceso: la centrale legge questo ingresso come zona. Sul Velar BUS i morsetti AUX e GND accettano l'uscita di un contatto magnetico o di un sensore NC o NA. Vale solo per le centrali serie Amica. L'ingresso si configura con il programma."
 it.usual = "Spento. Si accende solo se un contatto è collegato all'ingresso ausiliario."
 it.wrong = "Spento con un contatto collegato: il contatto non è sorvegliato. Acceso senza contatto: la zona resta aperta."
 en.what = "It uses the auxiliary input of the sensor as a zone."
-en.practice = "The sensor has one more input, for example for a contact. On: the panel reads this input as a zone."
+en.practice = "The sensor has one more input, for example for a contact. On: the panel reads this input as a zone. On the Velar BUS the AUX and GND terminals accept the output of a magnetic contact or of an NC or NO sensor. This is for Amica series panels only. The input is configured with the vendor program."
 en.usual = "Off. Turn it on only if a contact is wired to the auxiliary input."
 en.wrong = "Off with a contact wired: the contact is not watched. On without a contact: the zone stays open."

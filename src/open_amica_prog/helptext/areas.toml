@@ -9,16 +9,14 @@ en.usual = "The part of the house, for example Day, Night or Garage."
 en.wrong = "Operation does not change. It becomes hard to tell which area is armed."
 
 [quick_arming]
-it.what = "Permette di inserire questa area dalla tastiera senza digitare il codice."
-it.practice = "Si inserisce dalla tastiera senza codice. Per disinserire serve sempre il codice."
+it.what = "Permette di inserire questa area dalla tastiera Simplya senza digitare il codice."
+it.practice = "L'installatore deve abilitare la funzione. La tastiera Simplya mostra poi la schermata Inserimento rapido con le aree da inserire. Un'area non abilitata all'inserimento rapido appare in bianco e richiede il codice utente."
 it.usual = "Sì. È il valore di un'area nuova nel programmatore del vendor."
 it.wrong = "Con Sì chiunque sia alla tastiera può inserire l'area. Con No serve il codice."
-en.what = "Lets users arm this area from the keypad without entering a code."
-en.practice = "You arm from the keypad without a code. Disarming always needs the code."
+en.what = "Lets users arm this area from a Simplya keypad without entering a code."
+en.practice = "The installer must enable the function first. The Simplya keypad then shows the Inserimento rapido screen with the areas to arm. An area not enabled for quick arming shows in white and needs the user code."
 en.usual = "Yes. It is the value of a new area in the vendor tool."
 en.wrong = "With Yes anyone at the keypad can arm the area. With No the code is needed."
-unverified = true
-question = "Does quick arming without a code work on Simplya keypads? The manual says that quick forced arming and quick disarm by code do not work on them."
 
 [sms_on_arm]
 it.what = "Invia un SMS di conferma quando questa area viene inserita o disinserita."

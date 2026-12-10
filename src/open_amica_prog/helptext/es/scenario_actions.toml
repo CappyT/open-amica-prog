@@ -36,7 +36,7 @@ wrong = "Demasiado corto: la acción siguiente arranca enseguida. Demasiado larg
 
 [scenario]
 what = "Para la acción Inicia otro escenario: el escenario que iniciar, de 1 a 10."
-practice = "Esta acción inicia otro escenario."
+practice = "Esta acción inicia otro escenario. El manual de la Elisa 24 LTE dice que la central ejecuta el escenario programado y, al terminar, vuelve a este escenario. El mismo manual dice que otro escenario activado mientras la central ejecuta uno se ignora."
 wrong = "Con el escenario equivocado, arranca otra secuencia."
 
 [output]
@@ -65,6 +65,6 @@ wrong = "El nivel equivocado da demasiada luz o demasiado poca."
 
 [duration]
 what = "Para la acción Enciende una salida durante un tiempo: cuánto tiempo queda encendida la salida, de 1 a 240 segundos."
-practice = "Pasado el tiempo, la salida se apaga sola."
+practice = "El manual de la Elisa 24 LTE dice que la acción Attivazione temporizzata activa el comando durante el tiempo fijado. Pasado el tiempo, la salida se apaga sola. Los manuales dan 240 segundos como máximo para las salidas de impulso y para la acción Retardo. Para esta acción el máximo no se da."
 usual = "El tiempo que hace falta, por ejemplo 60 segundos para una luz de cortesía."
 wrong = "Demasiado corto: la carga se apaga enseguida. Demasiado largo: la carga queda encendida más de lo necesario."

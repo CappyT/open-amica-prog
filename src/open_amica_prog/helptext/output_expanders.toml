@@ -30,12 +30,12 @@ en.wrong = "Off: nobody is told if the module disconnects."
 
 [areas]
 unverified = true
-question = "What do the areas of an output expander control, since the outputs carry their own events?"
+question = "Confirm on the Amica 64 GSM: do these areas go into alarm on tamper or bus fault of the module?"
 it.what = "Le aree a cui appartiene l'espansione."
-it.practice = "Le uscite dell'espansione si programmano a parte, nella tabella delle uscite. Questo campo non cambia le loro regole."
+it.practice = "Sulla Amica 324 e 128 la guida dice che sono le aree che vanno in allarme in caso di manomissione o guasto bus del modulo. Le uscite dell'espansione si programmano a parte, nella tabella delle uscite. Questo campo non cambia le loro regole."
 it.usual = "Le aree in cui il modulo è installato."
 it.wrong = "Un'area mancante: il modulo non reagisce agli eventi di quell'area. Un'area in più: reagisce a eventi che non lo riguardano."
 en.what = "The areas that the expander belongs to."
-en.practice = "The outputs of the expander are set apart, in the output table. This field does not change their rules."
+en.practice = "The guide for the Amica 324 and 128 says: these areas go into alarm on tamper or bus fault of the module. The outputs of the expander are set apart, in the output table. This field does not change their rules."
 en.usual = "The areas where the module is installed."
 en.wrong = "A missing area: the module does not react to events of that area. An extra area: it reacts to events that are not its concern."

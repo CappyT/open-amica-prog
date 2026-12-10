@@ -1,6 +1,6 @@
 [event_1]
 what = "Das erste Ereignis, das diesen Ausgang des Aktors aktiviert."
-practice = "Die Ereignisse sind die der verdrahteten Ausgänge, außer Befehl. Jeder Ausgang hat drei Ereignisse. Die Einstellung Wie die Ereignisse kombiniert werden gibt an, ob eines genügt oder alle nötig sind."
+practice = "Die Ereignisse sind die der verdrahteten Ausgänge, außer Befehl. Jeder Ausgang hat drei Ereignisse. Die Einstellung Wie die Ereignisse kombiniert werden gibt an, ob eines genügt oder alle nötig sind. Beim Actuo I/O CTW werden die Ausgänge als Befehl programmiert, bistabil oder Impuls, mit einer Dauer von 1 bis 240 Sekunden. Die Anleitung 2012 sagt, dass Funkaktoren dieselben Parameter wie BUS-Aktoren nutzen."
 usual = "Nicht benutzt. Fast alle Ausgänge haben nur ein Ereignis."
 wrong = "Ein zusätzliches Ereignis ändert, wann sich der Ausgang aktiviert. Der Ausgang kann sich aus einem Grund einschalten, den Sie nicht wollten."
 
@@ -24,7 +24,7 @@ wrong = "Der Ausgang kopiert einen anderen Ausgang und aktiviert sich aus Gründ
 
 [event_2]
 what = "Das zweite Ereignis, das diesen Ausgang des Aktors aktiviert."
-practice = "Die Ereignisse sind die der verdrahteten Ausgänge, außer Befehl. Jeder Ausgang hat drei Ereignisse. Die Einstellung Wie die Ereignisse kombiniert werden gibt an, ob eines genügt oder alle nötig sind."
+practice = "Die Ereignisse sind die der verdrahteten Ausgänge, außer Befehl. Jeder Ausgang hat drei Ereignisse. Die Einstellung Wie die Ereignisse kombiniert werden gibt an, ob eines genügt oder alle nötig sind. Beim Actuo I/O CTW werden die Ausgänge als Befehl programmiert, bistabil oder Impuls, mit einer Dauer von 1 bis 240 Sekunden. Die Anleitung 2012 sagt, dass Funkaktoren dieselben Parameter wie BUS-Aktoren nutzen."
 usual = "Nicht benutzt. Fast alle Ausgänge haben nur ein Ereignis."
 wrong = "Ein zusätzliches Ereignis ändert, wann sich der Ausgang aktiviert. Der Ausgang kann sich aus einem Grund einschalten, den Sie nicht wollten."
 
@@ -48,7 +48,7 @@ wrong = "Der Ausgang kopiert einen anderen Ausgang und aktiviert sich aus Gründ
 
 [event_3]
 what = "Das dritte Ereignis, das diesen Ausgang des Aktors aktiviert."
-practice = "Die Ereignisse sind die der verdrahteten Ausgänge, außer Befehl. Jeder Ausgang hat drei Ereignisse. Die Einstellung Wie die Ereignisse kombiniert werden gibt an, ob eines genügt oder alle nötig sind."
+practice = "Die Ereignisse sind die der verdrahteten Ausgänge, außer Befehl. Jeder Ausgang hat drei Ereignisse. Die Einstellung Wie die Ereignisse kombiniert werden gibt an, ob eines genügt oder alle nötig sind. Beim Actuo I/O CTW werden die Ausgänge als Befehl programmiert, bistabil oder Impuls, mit einer Dauer von 1 bis 240 Sekunden. Die Anleitung 2012 sagt, dass Funkaktoren dieselben Parameter wie BUS-Aktoren nutzen."
 usual = "Nicht benutzt. Fast alle Ausgänge haben nur ein Ereignis."
 wrong = "Ein zusätzliches Ereignis ändert, wann sich der Ausgang aktiviert. Der Ausgang kann sich aus einem Grund einschalten, den Sie nicht wollten."
 

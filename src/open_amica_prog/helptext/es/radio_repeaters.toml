@@ -1,12 +1,12 @@
 [serial_code]
 what = "El código de ocho cifras del repetidor de radio."
-practice = "Un código vacío libera la posición. El repetidor amplía el alcance de los sensores lejanos al receptor."
+practice = "Cada repetidor tiene un código de serie único de 8 cifras y se configura en la central como los demás dispositivos de radio. Un código vacío libera la posición. Cada dispositivo que usa el repetidor tiene el número del repetidor en su propia entrada. El repetidor amplía el alcance de los sensores lejanos al receptor. En los repetidores RPT-868 antiguos los sensores se memorizan también en el repetidor."
 usual = "El código impreso en el repetidor."
 wrong = "Un código erróneo: el repetidor no se reconoce."
 
 [receiver]
 what = "El receptor de radio, de 1 a 4, que gestiona el repetidor."
-practice = "El receptor recibe los mensajes que reenvía el repetidor."
+practice = "El manual del receptor dice que hasta cinco repetidores se conectan a un solo receptor. El submenú Repetidores configura los repetidores que amplían la cobertura de radio de ese receptor. Por eso el campo es probablemente el receptor que el repetidor amplía."
 usual = "El receptor 1, si solo hay uno."
 wrong = "Un receptor que no alcanza el repetidor: los dispositivos tras el repetidor no llegan."
 

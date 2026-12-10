@@ -17,10 +17,10 @@ usual = "Ein."
 wrong = "Aus: Niemand wird benachrichtigt, wenn sich der Schlüsselleser trennt."
 
 [areas]
-what = "Die Bereiche, die der Schlüsselleser verwaltet."
-practice = "Der Schlüsselleser schaltet nur diese Bereiche mit den Näherungsschlüsseln scharf und unscharf."
-usual = "Die Bereiche, die der Benutzer an der Tür mit dem Schlüsselleser steuern können muss."
-wrong = "Ein Schlüssel kann einen nicht gewählten Bereich nicht steuern. Bei zu vielen Bereichen steuert der Schlüssel Teile, die er nicht sollte."
+what = "Die Bereiche, zu denen der Schlüsselleser gehört."
+practice = "Laut Anleitung der Amica 324 und 128 lösen diese Bereiche bei Sabotage oder Busstörung des Schlüssellesers Alarm aus. Die Bereiche der LEDs stellen Sie in den LED-Feldern ein."
+usual = "Die Bereiche, in denen der Schlüsselleser installiert ist."
+wrong = "Ein fehlender Bereich: Ein sabotierter Schlüsselleser löst den Alarm dieses Bereichs nicht aus. Ein zusätzlicher Bereich: Eine Sabotage löst den Alarm von Bereichen aus, die ihn nichts angehen."
 
 [audio]
 what = "Aktiviert die Sprachführung des Schlüssellesers."

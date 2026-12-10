@@ -60,13 +60,13 @@ en.wrong = "Too short: the next action starts at once. Too long: the scenario st
 
 [scenario]
 it.what = "Per l'azione Scenario: lo scenario da avviare, da 1 a 10."
-it.practice = "Questa azione avvia un altro scenario."
+it.practice = "Questa azione avvia un altro scenario. Il manuale della Elisa 24 LTE dice che la centrale esegue lo scenario programmato e, al termine, torna a questo scenario. Lo stesso manuale dice che un altro scenario attivato mentre la centrale ne esegue uno viene ignorato."
 it.wrong = "Con lo scenario sbagliato parte un'altra sequenza."
 en.what = "For the Scenario action: the scenario to start, 1 to 10."
-en.practice = "This action starts another scenario."
+en.practice = "This action starts another scenario. The Elisa 24 LTE manual says that the panel runs the programmed scenario and, when it ends, returns to this scenario. The same manual says that another scenario activated while the panel runs one is ignored."
 en.wrong = "With the wrong scenario another sequence runs."
 unverified = true
-question = "The manual says the panel ignores a scenario started while another runs. Does a Scenario action inside a scenario work, and does it wait for the called scenario to finish?"
+question = "Confirm on the Amica 64 GSM: does the Scenario action wait for the called scenario to end before it returns?"
 
 [output]
 it.what = "Per le azioni di comando: l'uscita da comandare. Da 1 a 76 sono le uscite filari, della centrale e delle espansioni."
@@ -110,12 +110,12 @@ en.wrong = "A wrong level gives too much or too little light."
 
 [duration]
 it.what = "Per l'azione Comando temporizzato: per quanto tempo l'uscita resta accesa, da 1 a 240 secondi."
-it.practice = "Passato il tempo, l'uscita si spegne da sola."
+it.practice = "Il manuale della Elisa 24 LTE dice che l'azione Attivazione temporizzata attiva il comando per la durata impostata. Passato il tempo, l'uscita si spegne da sola. I manuali danno 240 secondi come massimo per le uscite a impulso e per l'azione Ritardo. Per questa azione il massimo non è dato."
 it.usual = "Il tempo che serve, per esempio 60 secondi per una luce di cortesia."
 it.wrong = "Troppo corto: il carico si spegne subito. Troppo lungo: il carico resta acceso più del necessario."
 en.what = "For the Timed output on action: how long the output stays on, 1 to 240 seconds."
-en.practice = "When the time ends, the output turns off by itself."
+en.practice = "The Elisa 24 LTE manual says that the Timed activation action turns the command on for the set time. When the time ends, the output turns off by itself. The manuals give 240 seconds as the maximum for pulse outputs and for the Delay action. For this action the maximum is not given."
 en.usual = "The time you need, for example 60 seconds for a courtesy light."
 en.wrong = "Too short: the load turns off at once. Too long: the load stays on longer than needed."
 unverified = true
-question = "The manual does not list the timed output action. Does the output turn off by itself after the duration, and is 240 seconds the real maximum?"
+question = "Confirm on the Amica 64 GSM: is 240 seconds the real maximum of the timed output action?"

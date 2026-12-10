@@ -5,8 +5,8 @@ usual = "La partie de la maison, par exemple Jour, Nuit ou Garage."
 wrong = "Le fonctionnement ne change pas. Il devient difficile de savoir quel secteur est armé."
 
 [quick_arming]
-what = "Permet d'armer ce secteur depuis le clavier sans saisir le code."
-practice = "On arme depuis le clavier sans code. Pour désarmer, le code est toujours nécessaire."
+what = "Permet d'armer ce secteur depuis un clavier Simplya sans saisir le code."
+practice = "L'installateur doit activer la fonction. Le clavier Simplya affiche alors l'écran Inserimento rapido avec les secteurs à armer. Un secteur non activé pour la mise en service rapide apparaît en blanc et demande le code utilisateur."
 usual = "Oui. C'est la valeur d'un nouveau secteur dans le logiciel de programmation du fabricant."
 wrong = "Avec Oui, toute personne devant le clavier peut armer le secteur. Avec Non, le code est nécessaire."
 

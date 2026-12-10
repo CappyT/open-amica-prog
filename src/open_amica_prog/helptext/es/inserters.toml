@@ -17,10 +17,10 @@ usual = "Activado."
 wrong = "Desactivado: nadie recibe aviso si el lector de llaves se desconecta."
 
 [areas]
-what = "Las áreas que gestiona el lector de llaves."
-practice = "El lector de llaves arma y desarma solo estas áreas con las llaves de proximidad."
-usual = "Las áreas que el usuario debe poder controlar desde la puerta donde está el lector de llaves."
-wrong = "Una llave no puede controlar un área no elegida. Con demasiadas áreas la llave controla partes que no debería."
+what = "Las áreas a las que pertenece el lector de llaves."
+practice = "Según la guía de la Amica 324 y 128, estas áreas entran en alarma por sabotaje o avería del bus del lector de llaves. Las áreas de los LED se fijan en los campos de los LED."
+usual = "Las áreas en las que está instalado el lector de llaves."
+wrong = "Un área que falta: un lector de llaves manipulado no hace saltar la alarma de esa área. Un área de más: el sabotaje hace saltar la alarma de áreas que no le corresponden."
 
 [audio]
 what = "Activa los mensajes de voz de guía del lector de llaves."

@@ -41,7 +41,7 @@ wrong = "Bei Ja kann jeder mit einem freigegebenen Code diese Zone aus der Über
 
 [line_termination]
 what = "Die Art, wie der Melder an die Klemme angeschlossen ist: mit oder ohne Widerstände."
-practice = "Öffner-Kontakt: ohne Widerstand, das Öffnen löst Alarm aus. Schließer-Kontakt: ohne Widerstand, der Kurzschluss löst Alarm aus. Ein Widerstand: ein Abschlusswiderstand. Zwei Widerstände: unterscheidet Alarm und Sabotage. Dreifachabschluss: drei Widerstände, unterscheidet auch Maskierung oder Störung. Dreifachabschluss, mit doppelter Zone: zwei Melder an derselben Klemme, der zweite ist die doppelte Zone."
+practice = "Öffner-Kontakt: ohne Widerstand, das Öffnen löst Alarm aus. Schließer-Kontakt: ohne Widerstand, der Kurzschluss löst Alarm aus. Ein Widerstand: Öffnen oder Kurzschluss löst Alarm aus. Zwei Widerstände: unterscheidet Alarm und Sabotage. Dreifachabschluss: drei Widerstände, unterscheidet auch Maskierung oder Störung. Mit doppelter Zone: zwei Melder an derselben Klemme, der zweite ist die doppelte Zone. Das Handbuch der Amica 324 beschreibt den Abschluss mit einem und mit zwei Widerständen so."
 usual = "Der Wert, den der Errichter wählt. Er hängt von den Leitungen und vom Melder ab."
 wrong = "Passt er nicht zur Verdrahtung, liest die Zentrale den Melder falsch. Ändern Sie ihn nicht, ohne die Leitungen zu prüfen."
 
@@ -93,13 +93,13 @@ wrong = "Zu kurz: Störungen lösen Fehlalarme aus. Zu lang: Eine schnelle Ausl�
 
 [eol_type]
 what = "Die Abschlusswiderstände des Melders: Standardwiderstände, Widerstände der Zentrale 2012 oder Eigener Widerstand."
-practice = "Standardwiderstände: 4k7, 4k7 und 10k, die mit der Amica 64 LTE gelieferten Widerstände. Widerstände der Zentrale 2012: 1k, 820 und 1k2, die mit der Amica 64 GSM Serie 2012 gelieferten Widerstände und die internen Widerstände der Timoteo-Melder. Eigener Widerstand: nur ein Widerstand, nur für Ein Widerstand und Zwei Widerstände. Sie ändern ihn nur am PC."
+practice = "Standardwiderstände: 4k7, 4k7 und 10k, die mit der Amica 64 LTE gelieferten Widerstände. Widerstände der Zentrale 2012: 1k, 820 und 1k2, die mit der Amica 64 GSM Serie 2012 gelieferten Widerstände und die internen Widerstände der Timoteo-Melder. Eigener Widerstand: nur ein Widerstand, nur für Ein Widerstand und Zwei Widerstände. Sie ändern ihn nur am PC. Das Handbuch der Elisa 24 LTE sagt, dass Standardwiderstände und Widerstände der Zentrale 2012 für Ein Widerstand, Zwei Widerstände und doppelte Zone passen. Sie passen auch für den Dreifachabschluss der Tauro- und Timoteo-Melder. Verwenden Sie bei Dreifachabschluss mit den internen Widerständen eines Tauro oder Timoteo die Widerstände der Zentrale 2012."
 usual = "Standardwiderstände bei der Amica 64 LTE. Widerstände der Zentrale 2012, wenn der Melder die mit der Amica 64 GSM Serie 2012 gelieferten Widerstände nutzt."
 wrong = "Passen die Widerstände nicht zum Melder, liest die Zentrale die Zone falsch."
 
 [eol_custom]
-what = "Der Wert des Abschlusswiderstands in Reihe. Das Handbuch nennt 3k3 bis 56k."
-practice = "Die Zentrale fragt den anderen Widerstand nicht ab, den parallel zum Kontakt. Es funktioniert, wenn dieser mindestens die Hälfte des Reihenwiderstands beträgt. Kennen Sie den Wert nicht, lernt die Zentrale ihn mit dem automatischen Einlernen vom Bedienteil."
+what = "Der Wert des Abschlusswiderstands in Reihe. Das Handbuch der Elisa 24 LTE nennt 2k2 bis 56k, das der Amica Smart 3k3 bis 56k."
+practice = "Er gilt nur für Ein Widerstand und Zwei Widerstände. Die Zentrale fragt den anderen Widerstand nicht ab, den parallel zum Kontakt. Es funktioniert, wenn dieser mindestens die Hälfte des Reihenwiderstands beträgt. Kennen Sie den Wert nicht, lernt die Zentrale ihn mit dem automatischen Einlernen vom Bedienteil."
 usual = "Der Wert, der im Melder eingebaut ist."
 wrong = "Bei einem anderen Wert als dem eingebauten liest die Zentrale die Zone falsch."
 

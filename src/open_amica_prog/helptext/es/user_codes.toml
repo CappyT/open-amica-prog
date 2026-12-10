@@ -30,7 +30,7 @@ wrong = "Activado para quien quiere elegir: cada vez que teclea cambian todas la
 
 [exclusion]
 what = "El código puede anular zonas en sus áreas."
-practice = "Una anulación mantiene apagada una zona. Vale para los niveles Arma y desarma, Solo puede armar y Acceso de instalador."
+practice = "Una anulación mantiene apagada una zona. Vale para los niveles Arma y desarma, Solo puede armar y Acceso de instalador. El manual de usuario de la Amica 2012 dice que el usuario anula y vuelve a incluir cada zona a mano desde el teclado. No dice si la anulación termina en el siguiente desarmado."
 usual = "Activado para el usuario principal. Desactivado para quien no sabe qué anula."
 wrong = "Demasiados códigos con anulación: una zona puede quedar apagada sin que el propietario lo sepa."
 

@@ -66,7 +66,7 @@ wrong = "Zu hoch: Wer die App nicht hat, erhält den Anruf verspätet."
 
 [cloud_disconnect_on_lte_voice]
 what = "Trennt die Cloud, während der Sprachanruf das LTE-Netz verwendet, und verbindet sie nach dem Anruf wieder."
-practice = "Das Handbuch beschreibt die Trennung für das 2G-Modul. Für LTE sagt der Text nichts. Während des Anrufs erreicht die App die Zentrale nicht."
+practice = "Das Handbuch der Wilma PRO behandelt die Cloud über GPRS mit dem integrierten LTE-Modul. Dabei trennt sich die Zentrale für Sprachanrufe und SMS von der Cloud. Danach verbindet sie sich wieder. Während des Zyklus erreicht die App die Zentrale nicht. Für das 4G-Plug-and-play-Modul sagt das Handbuch, dass Sprache und Cloud-Daten gleichzeitig nicht immer möglich sind."
 usual = "Das Handbuch nennt keinen Wert. Das Programm des Herstellers startet mit ausgeschaltetem Kontrollkästchen."
 wrong = "Ohne Notwendigkeit ein: Die App verliert die Zentrale bei jeder Anrufrunde."
 

@@ -24,19 +24,19 @@ wrong = "Aus: Ein Melder ohne Batterie oder defekt fällt nicht auf."
 
 [microwave_disabled]
 what = "Schaltet die Mikrowelle des Melders aus."
-practice = "Der Melder nutzt nur die anderen Melderen. Der Name stammt aus dem PC-Programm. Das Handbuch beschreibt ihn nicht."
+practice = "Der Melder nutzt nur die anderen Erfassungselemente, also das Infrarot. Die Handbücher des Tauro DT AM CTW und des Praesidio Pro CTW haben die Option Disabilita MW: Sie schaltet die Mikrowelle dauerhaft aus. Die Option Disabilita MW a impianto disinserito schaltet sie nur bei unscharfer Anlage aus."
 usual = "Aus."
 wrong = "Ohne Grund ein: Der Melder ist weniger empfindlich."
 
 [microwave_disabled_when_disarmed]
 what = "Schaltet die Mikrowelle aus, wenn die Anlage unscharf ist."
-practice = "Der Melder spart Batterie oder vermeidet falsche Signale bei ausgeschalteter Anlage. Das Handbuch beschreibt ihn nicht."
+practice = "Das Handbuch des Tauro DT AM CTW sagt, dass so unerwünschte Mikrowellenstrahlung in geschlossenen oder halbgeschlossenen Räumen vermieden wird. Außerdem spart es Batterie, wenn der Melder in einem Bereich mit viel Verkehr sitzt. Das Handbuch nennt die Aufwachzeit der Mikrowelle nicht."
 usual = "Wie im Projekt vorgesehen."
 wrong = "Ohne Grund ein: Die Mikrowelle ist direkt nach der Scharfschaltung nicht bereit."
 
 [inertial_disabled]
 what = "Schaltet den Trägheits-Abreißschutz des Melders aus."
-practice = "Der Abreißschutz meldet, wenn jemand den Melder abnimmt oder bewegt. Das Handbuch beschreibt ihn nicht."
+practice = "Der Abreißschutz ist ein MEMS-Beschleunigungssensor, der als Neigungssensor dient. Er erkennt und meldet, dass der Melder von seiner Befestigung bewegt oder entfernt wird. Der Schaltkreis ist bei geöffnetem Deckel deaktiviert. Die Handbücher des Tauro DT AM CTW und des Praesidio Pro CTW beschreiben ihn."
 usual = "Aus."
 wrong = "Ein: Niemand wird gewarnt, wenn der Melder von der Wand gerissen wird."
 
@@ -53,32 +53,32 @@ usual = "3 Pings."
 wrong = "Wenige Pings und langer Abstand: Störungen werden wegen einer einzigen verlorenen Nachricht gemeldet."
 
 [ping_interval]
-what = "Alle wie viele Sekunden der Melder einen Ping sendet, von 1 bis 100."
-practice = "Die Zentrale zählt die fehlenden Pings. Das PC-Programm gibt 25 Sekunden als Startwert."
-usual = "25 Sekunden."
+what = "Das Intervall zwischen zwei Pings des Melders, von 1 bis 100."
+practice = "Die Zentrale zählt die fehlenden Pings. Das Handbuch des Praesidio Pro CTW nennt das Intervall von 12 Sekunden bis 20 Minuten, werkseitig 300 Sekunden. Ein kürzeres Intervall meldet den Funkverbindungsverlust früher, verbraucht aber mehr Batterie. Die Mindestzahl verpasster Pings ist 3: Bei 3 Pings und 5 Minuten kommt die Meldung nach etwas mehr als 15 Minuten. Das Handbuch nennt das Intervall in Sekunden und erklärt die Skala des Felds 1-100 nicht."
+usual = "25, der Anfangswert des PC-Programms."
 wrong = "Ein ungeeigneter Wert: Die Störung fällt spät auf, oder die Batterie ist früh leer."
 
 [repeater]
 what = "Gibt an, ob der Melder über einen Funkrepeater läuft."
-practice = "Bei eingeschaltetem Repeater gibt das Feld Repeater-Nummer an, welcher. Nötig, wenn der Melder weit vom Empfänger entfernt ist."
+practice = "Standardmäßig spricht ein CTW-Melder mit dem Empfänger. Bei eingeschaltetem Repeater läuft er über den Repeater, und das Feld Repeater-Nummer gibt an, welcher, von 1 bis 5. Nötig, wenn der Melder außer Reichweite ist oder viele Hindernisse da sind. Ein Melder nutzt nur einen Repeater, und Repeater lassen sich nicht kaskadieren."
 usual = "Aus."
 wrong = "Ein ohne Repeater: Der Melder spricht mit einem Repeater, den es nicht gibt."
 
 [repeater_number]
 what = "Der Funkrepeater, von 1 bis 5, den der Melder nutzt."
-practice = "Gilt, wenn der Melder einen Repeater nutzt. Die Nummer ist der Platz in der Repeater-Tabelle."
+practice = "Gilt, wenn der Melder einen Repeater nutzt. Die Nummer ist der Platz in der Repeater-Tabelle. Das Handbuch des Praesidio Pro CTW sagt, dass sie zu einem Repeater passen muss, der in der Zentrale vorhanden und konfiguriert ist."
 usual = "Der dem Melder nächste Repeater."
 wrong = "Eine Nummer ohne programmierten Repeater: Der Melder erreicht die Zentrale nicht."
 
 [aux_zone]
 what = "Die Funkzone, von 1 bis 64, für den Zusatzeingang. Null nutzt die Zone des Melders."
-practice = "Ein Zusatzkontakt des Melders kann einen Alarm auf einer anderen Zone auslösen. Das Handbuch beschreibt ihn nicht."
+practice = "Ein Zusatzkontakt des Melders kann einen Alarm auf einer anderen Zone auslösen. Die Anleitung sagt, dass jeder Funkmelder an eine Hardwarezone gebunden ist, bei der Amica 64 von 129 bis 192. Beim Varco CTW setzen Sie das Häkchen bei Utilizzo zona radio differente per ingresso AUX. Danach geben Sie die Nummer der virtuellen Zone ein."
 usual = "Null."
 wrong = "Eine falsche Zone: Der Alarm des Zusatzeingangs kommt bei der Zone eines anderen Melders an."
 
 [main_input]
-what = "Gibt an, ob der Tacto den internen Kontakt oder den externen Eingang nutzt."
-practice = "Nur für den Melder Tacto. Der Name stammt aus dem PC-Programm: internen Reed-Kontakt oder EXT-Eingang freigeben."
+what = "Gibt den internen Reed-Kontakt und den externen Eingang EXT des Melders frei."
+practice = "Für den Melder Tacto. Beim Varco CTW liegt der Eingang EXT parallel zum internen Reed und nimmt einen externen Öffner-Kontakt auf. Beide können zusammen arbeiten. Nutzen Sie den internen Reed oder den Eingang EXT nicht, sagt das Handbuch, ihn zu deaktivieren."
 usual = "Wie bei der Installation des Kontakts."
 wrong = "Aus bei einem benötigten Kontakt: Die Tür oder das Fenster ist nicht überwacht."
 
@@ -96,7 +96,7 @@ wrong = "Aus bei angeschlossenem Kontakt: Der Eingang löst keine Alarme aus."
 
 [aux_pulses]
 what = "Wie viele Impulse am Zusatzeingang den Alarm auslösen, von 1 bis 15."
-practice = "Gilt für den Zusatzeingang. Nötig für Melder, die Impulse geben, wie ein Zähler oder ein Rollladen."
+practice = "Gilt für den Impuls-Zusatzeingang, zum Beispiel mit einer Reißleine. Das Handbuch des Varco CTW sagt, dass der Wert, 1 bis 15, die Impulse im Beobachtungsfenster zählt. Erst danach meldet der Melder die Aktivierung. Das Handbuch nennt die Länge des Fensters nicht."
 usual = "Wie im Projekt vorgesehen."
 wrong = "Zu hoch: Der Alarm löst spät oder nie aus. Zu niedrig: Er löst bei einem einzigen zufälligen Impuls aus."
 
@@ -150,7 +150,7 @@ wrong = "Hoch bei Tieren: Fehlalarme. Wählen Sie dann den PET-Modus."
 
 [microwave_range]
 what = "Die Reichweite der Mikrowelle, von 10% bis 100%."
-practice = "Für die Melder Praesidio und Scudo. Eine hohe Reichweite sieht weiter. Eine niedrige vermeidet Fehlalarme außerhalb des Raums."
+practice = "Für die Melder Praesidio und Scudo. Eine hohe Reichweite sieht weiter. Eine niedrige vermeidet Fehlalarme außerhalb des Raums. Beim Praesidio Pro CTW verengt die Mikrowelle bei hoher IR-Empfindlichkeit vor allem den Erfassungswinkel. Bei niedriger IR-Empfindlichkeit ergibt 50% eine Reichweite von etwa 6-7 Metern."
 usual = "Wie im Test vor Ort ermittelt."
 wrong = "Zu hoch: Die Mikrowelle sieht durch die Wände und gibt Fehlalarme. Zu niedrig: Sie deckt den Raum nicht ab."
 
@@ -162,19 +162,19 @@ wrong = "PET ohne Tiere: Ein Eindringling wird schwerer erkannt."
 
 [sleep_time]
 what = "Die Pause des Melders nach einem Alarm: Immer aktiv, 30, 60 oder 120 Sekunden."
-practice = "Nach einem Alarm pausiert der Melder für diese Zeit. Das Handbuch beschreibt sie nicht."
+practice = "Nach einem Alarm bleibt der Melder für diese Zeit inaktiv und sendet keine weiteren Alarme. Der Werkswert beträgt 120 Sekunden. Keine Pause bedeutet höchstens 5 Sekunden. Eine lange Zeit verringert die Übertragungen und spart Batterie an Orten mit viel Verkehr. Eine kurze Zeit macht den Melder reaktiver, verkürzt aber die Batterielaufzeit."
 usual = "Eine Zeit, die einen zweiten Alarm nicht verbirgt."
 wrong = "Zu lang: Ein zweiter Durchgang des Eindringlings wird nicht gesehen."
 
 [tauro_sleep_time]
 what = "Die Pause des Tauro IR nach einem Alarm: Immer aktiv, 30, 60 oder 120 Sekunden."
-practice = "Nach einem Alarm pausiert der Melder für diese Zeit. Das Handbuch beschreibt sie nicht."
+practice = "Nach einem Alarm bleibt der Melder für diese Zeit inaktiv und sendet keine weiteren Alarme. Der Werkswert beträgt 120 Sekunden. Keine Pause bedeutet höchstens 5 Sekunden. Eine lange Zeit verringert die Übertragungen und spart Batterie an Orten mit viel Verkehr. Eine kurze Zeit macht den Melder reaktiver, verkürzt aber die Batterielaufzeit. Das Handbuch des Tauro DT AM CTW sagt das."
 usual = "Eine Zeit, die einen zweiten Alarm nicht verbirgt."
 wrong = "Zu lang: Ein zweiter Durchgang des Eindringlings wird nicht gesehen."
 
 [buzzer]
 what = "Gibt an, ob der Praesidio einen Signalton abgibt."
-practice = "Das PC-Programm bietet diese Option nur für den Praesidio. Das Handbuch beschreibt sie nicht."
+practice = "Das PC-Programm bietet diese Option nur für den Praesidio. Der Summer gibt nach einer Alarmmeldung einen kurzen Signalton ab. Werkseitig ist er aus. Eingeschaltet kann er die Batterielaufzeit verkürzen, vor allem bei vielen Durchgängen bei unscharfer Anlage. Im Walk-Test ist er immer aktiv."
 usual = "Wie im Projekt vorgesehen."
 wrong = "Ein in einem Raum, in dem der Signalton stört."
 

@@ -23,20 +23,20 @@ usual = "Wie beim Modell des Aktors."
 wrong = "Die falsche Art: Die Zentrale nutzt einen Ausgang, den es nicht gibt, oder ignoriert einen."
 
 [ping_interval]
-what = "Alle wie viele Sekunden das Modul einen Ping sendet, von 1 bis 100."
-practice = "Die Zentrale zählt die fehlenden Pings. Das PC-Programm gibt 25 Sekunden als Startwert."
-usual = "25 Sekunden."
-wrong = "Ein ungeeigneter Wert: Die Störung fällt spät auf, oder die Batterie ist früh leer."
+what = "Das Intervall zwischen zwei Pings des Moduls, von 1 bis 100."
+practice = "Das Handbuch des Actuo I/O CTW nennt den Ping von 12 Sekunden bis 20 Minuten, werkseitig 300 Sekunden. Die Zentrale nutzt ihn derzeit nicht, um zu prüfen, ob das Modul lebt. Er hält das Modul mit der Zentrale synchron bei Frequenz, Ausgangszustand und Konfiguration. Das Handbuch nennt das Intervall in Sekunden und erklärt die Skala des Felds 1-100 nicht."
+usual = "25, der Anfangswert des PC-Programms."
+wrong = "Ein ungeeigneter Wert: Die Synchronisation mit der Zentrale erfolgt zu selten oder zu oft."
 
 [repeater_number]
 what = "Der Funkrepeater, von 1 bis 5, den das Modul nutzt. Null bedeutet keinen Repeater."
-practice = "Die Nummer ist der Platz in der Repeater-Tabelle. Nötig, wenn das Modul weit vom Empfänger entfernt ist."
+practice = "Die Nummer ist der Platz in der Repeater-Tabelle. Das Handbuch des Praesidio Pro CTW sagt: Die Nummer, 1 bis 5, muss zu einem in der Zentrale vorhandenen und konfigurierten Repeater passen. Nötig, wenn das Modul weit vom Empfänger entfernt ist."
 usual = "Null."
 wrong = "Eine Nummer ohne programmierten Repeater: Das Modul erreicht die Zentrale nicht."
 
 [function]
 what = "Was das Modul steuert: Rollläden, Lichter oder anderes."
-practice = "Gilt nur für Module mit Dimmer, Hutschiene und Laststeuerung. Die anderen Module leiten den Wert aus dem Modell ab. Das Handbuch beschreibt sie nicht."
+practice = "Gilt nur für Module mit Dimmer, Hutschiene und Laststeuerung. Die anderen Module leiten den Wert aus dem Modell ab. Das Handbuch des BUS-DIN-Aktors sagt, dass er für Rollläden konfiguriert wird, für zwei Verbraucher mit Auf- und Zu-Motoren, oder für Lichter mit vier unabhängigen Ausgängen. Werkseitig ist er für Rollläden konfiguriert."
 usual = "Wie bei der angeschlossenen Last."
 wrong = "Lichter für einen Rollladen: Die zwei Ausgänge sperren sich nicht gegenseitig, und der Motor kann kaputtgehen."
 
@@ -60,31 +60,31 @@ wrong = "Die falsche Art für die Last: Die Last kann kaputtgehen."
 
 [low_power]
 what = "Gibt an, ob der Rollladenmotor mit geringer Leistung arbeitet."
-practice = "Gilt für Module mit der Funktion Steuert Rollläden. Der Name stammt aus dem PC-Programm. Das Handbuch beschreibt ihn nicht."
+practice = "Gilt für Module mit der Funktion Steuert Rollläden. Beim BUS-DIN-Aktor senkt Low Power die Motorleistung im Dauerbetrieb auf 85% der Nennleistung, bei geringerer Geschwindigkeit. Sie verhindert das Abschalten durch Überlast, wenn mehrere Rollläden zugleich laufen. Werkseitig ist sie aus."
 usual = "Wie beim angeschlossenen Motor."
 wrong = "Ein bei einem starken Motor: Der Rollladen bewegt sich eventuell nicht."
 
 [aux_keys]
 what = "Was die zwei Zusatztasten des Rollladenmoduls bewirken."
-practice = "Öffnet und schließt alles: Die Tasten steuern alle Rollläden. Stoppt den Rollladen: Die Tasten halten den fahrenden Rollladen an."
+practice = "Beim Actuo Shutter CTW ist das zentrale Öffnen und Schließen ein verdrahteter Befehl. Zwei Taster liegen an den Klemmen P eines Aktors, parallel zu den gleichen Klemmen der anderen Aktoren. Er steuert nur die so angeschlossenen Aktoren. Die Zentrale kann denselben Befehl mit einem Szenario geben. Sperre oder Stopp: Solange der Taster gedrückt ist, bewegt sich der Rollladen nicht."
 usual = "Wie vom Kunden gewünscht."
 wrong = "Die falsche Funktion: Die Taste führt eine Aktion aus, die der Benutzer nicht erwartet."
 
 [aux_zone_1]
 what = "Gibt an, ob der erste Zusatzeingang des Moduls zu einer Zone der Zentrale wird."
-practice = "Für die Module für die Dose 503. Das Handbuch beschreibt ihn nicht."
+practice = "Für die Module für die Dose 503. Die Actuo-Handbücher nutzen die lokalen Eingänge für lokale Befehle: Taster für Lichter und Ausgänge, zentrales Öffnen und Schließen, Sperre und Sicherheit. Das Handbuch beschreibt nicht, wie diese Eingänge den Zonen der Zentrale zugeordnet werden."
 usual = "Wie beim Anschluss des Eingangs."
 wrong = "Ein ohne angeschlossenen Kontakt: Die Zone bleibt offen oder meldet Fehlalarme."
 
 [pulse_zone_2]
 what = "Gibt an, ob der zweite Eingang des Rollladenmoduls eine Impulszone ist."
-practice = "Für die Rollladenmodule für die Dose 503. Das Handbuch beschreibt ihn nicht."
+practice = "Für die Rollladenmodule für die Dose 503. Das Handbuch des Actuo Shutter CTW nutzt die AUX-Eingänge für lokale Befehle: zentrales Öffnen und Schließen, Sperre und Sicherheit. Das Handbuch beschreibt nicht, wie diese Eingänge den Zonen der Zentrale zugeordnet werden."
 usual = "Wie beim Anschluss des Eingangs."
 wrong = "Ein ohne angeschlossenen Kontakt: Die Zone meldet Fehlalarme."
 
 [aux_zone_2]
 what = "Gibt an, ob der zweite Zusatzeingang des Lichtmoduls zu einer Zone der Zentrale wird."
-practice = "Für die Lichtmodule für die Dose 503. Das Handbuch beschreibt ihn nicht."
+practice = "Für die Lichtmodule für die Dose 503. Das Handbuch des Actuo Light CTW nutzt die lokalen Eingänge für die Taster der Lichter. Das Handbuch beschreibt nicht, wie diese Eingänge den Zonen der Zentrale zugeordnet werden."
 usual = "Wie beim Anschluss des Eingangs."
 wrong = "Ein ohne angeschlossenen Kontakt: Die Zone bleibt offen oder meldet Fehlalarme."
 
@@ -96,7 +96,7 @@ wrong = "Der Befehl funktioniert trotzdem. Er erscheint in der falschen Gruppe u
 
 [out1_load_type]
 what = "Die Lastart von Ausgang 1, wenn der Ausgang unter Laststeuerung steht."
-practice = "Sie beschreibt das Gerät, das das Modul steuert, zum Beispiel Backofen oder Waschmaschine."
+practice = "Sie beschreibt das Gerät, das das Modul steuert, zum Beispiel Backofen oder Waschmaschine. Die Anleitung 2012 nennt das ähnliche Feld der Aktoren Tipo comando. Es gruppiert die Befehle nach Art und gibt ihnen ein Symbol auf dem grafischen Bedienteil Simplya II und auf Amicaweb oder Smartweb."
 usual = "Die Art des echten Geräts."
 wrong = "Die Last wird in den Programmen und Apps falsch beschrieben."
 
@@ -126,7 +126,7 @@ wrong = "Aus Versehen ein: Der Benutzer steuert den Ausgang nicht mehr von Hand.
 
 [out1_event_mode]
 what = "Die Art, wie die Zentrale die Ereignisse von Ausgang 1 kombiniert."
-practice = "Ein Ereignis genügt: Jedes Ereignis aktiviert den Ausgang. Alle Ereignisse sind nötig: Alle Ereignisse müssen zusammen eintreten. Zählt nur, wenn der Ausgang mehr als ein Ereignis hat."
+practice = "Ein Ereignis genügt: Jedes Ereignis aktiviert den Ausgang. Alle Ereignisse sind nötig: Alle Ereignisse müssen zusammen eintreten. Zählt nur, wenn der Ausgang mehr als ein Ereignis hat. Das Handbuch der Amica Smart nutzt dasselbe Schema für die Bedingungen der Makros: UND für gleichzeitige Zustände, ODER für einzeln auftretende Zustände."
 usual = "Ein Ereignis genügt."
 wrong = "Bei Alle Ereignisse sind nötig hält ein Ereignis, das nicht zusammen mit den anderen eintritt, den Ausgang 1 aus."
 
@@ -156,7 +156,7 @@ wrong = "Der Ausgang schaltet sich aus einem Grund ein, den Sie nicht wollten, o
 
 [out1_voltage]
 what = "Die Betriebsspannung von Ausgang 1, von 1 bis 250 Volt."
-practice = "Die Zentrale nutzt sie, um die Leistung der gesteuerten Lasten zu berechnen. Das Handbuch beschreibt das Feld nicht."
+practice = "Beim BUS-DIN-Aktor wird die Betriebsspannung aller Ausgänge in der Zentrale eingestellt. Bei Wechselspannung programmieren Sie den Effektivwert, werkseitig 230 Volt. Sie dient dazu, die Leistung jeder Last zu kennen: Der Aktor misst den Strom und zeigt die Scheinleistung an."
 usual = "Die Netzspannung, meist 230 Volt."
 wrong = "Ein falscher Wert: Die Leistungsberechnung ist falsch."
 
@@ -180,7 +180,7 @@ wrong = "Der Befehl funktioniert trotzdem. Er erscheint in der falschen Gruppe u
 
 [out2_load_type]
 what = "Die Lastart von Ausgang 2, wenn der Ausgang unter Laststeuerung steht."
-practice = "Sie beschreibt das Gerät, das das Modul steuert, zum Beispiel Backofen oder Waschmaschine."
+practice = "Sie beschreibt das Gerät, das das Modul steuert, zum Beispiel Backofen oder Waschmaschine. Die Anleitung 2012 nennt das ähnliche Feld der Aktoren Tipo comando. Es gruppiert die Befehle nach Art und gibt ihnen ein Symbol auf dem grafischen Bedienteil Simplya II und auf Amicaweb oder Smartweb."
 usual = "Die Art des echten Geräts."
 wrong = "Die Last wird in den Programmen und Apps falsch beschrieben."
 
@@ -210,7 +210,7 @@ wrong = "Aus Versehen ein: Der Benutzer steuert den Ausgang nicht mehr von Hand.
 
 [out2_event_mode]
 what = "Die Art, wie die Zentrale die Ereignisse von Ausgang 2 kombiniert."
-practice = "Ein Ereignis genügt: Jedes Ereignis aktiviert den Ausgang. Alle Ereignisse sind nötig: Alle Ereignisse müssen zusammen eintreten. Zählt nur, wenn der Ausgang mehr als ein Ereignis hat."
+practice = "Ein Ereignis genügt: Jedes Ereignis aktiviert den Ausgang. Alle Ereignisse sind nötig: Alle Ereignisse müssen zusammen eintreten. Zählt nur, wenn der Ausgang mehr als ein Ereignis hat. Das Handbuch der Amica Smart nutzt dasselbe Schema für die Bedingungen der Makros: UND für gleichzeitige Zustände, ODER für einzeln auftretende Zustände."
 usual = "Ein Ereignis genügt."
 wrong = "Bei Alle Ereignisse sind nötig hält ein Ereignis, das nicht zusammen mit den anderen eintritt, den Ausgang 2 aus."
 
@@ -240,7 +240,7 @@ wrong = "Der Ausgang schaltet sich aus einem Grund ein, den Sie nicht wollten, o
 
 [out2_voltage]
 what = "Die Betriebsspannung von Ausgang 2, von 1 bis 250 Volt."
-practice = "Die Zentrale nutzt sie, um die Leistung der gesteuerten Lasten zu berechnen. Das Handbuch beschreibt das Feld nicht."
+practice = "Beim BUS-DIN-Aktor wird die Betriebsspannung aller Ausgänge in der Zentrale eingestellt. Bei Wechselspannung programmieren Sie den Effektivwert, werkseitig 230 Volt. Sie dient dazu, die Leistung jeder Last zu kennen: Der Aktor misst den Strom und zeigt die Scheinleistung an."
 usual = "Die Netzspannung, meist 230 Volt."
 wrong = "Ein falscher Wert: Die Leistungsberechnung ist falsch."
 

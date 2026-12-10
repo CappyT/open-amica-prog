@@ -5,8 +5,8 @@ usual = "La parte de la casa, por ejemplo Día, Noche o Garaje."
 wrong = "El funcionamiento no cambia. Resulta difícil saber qué área está armada."
 
 [quick_arming]
-what = "Permite armar esta área desde el teclado sin teclear el código."
-practice = "Se arma desde el teclado sin código. Para desarmar, el código es siempre necesario."
+what = "Permite armar esta área desde un teclado Simplya sin teclear el código."
+practice = "El instalador debe activar la función. El teclado Simplya muestra entonces la pantalla Inserimento rapido con las áreas que se pueden armar. Un área no habilitada para el armado rápido aparece en blanco y pide el código de usuario."
 usual = "Sí. Es el valor de un área nueva en el programador del fabricante."
 wrong = "Con Sí cualquiera que esté en el teclado puede armar el área. Con No hace falta el código."
 

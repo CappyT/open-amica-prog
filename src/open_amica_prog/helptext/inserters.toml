@@ -30,15 +30,15 @@ en.wrong = "Off: nobody is told if the inserter disconnects."
 
 [areas]
 unverified = true
-question = "What do the areas of the inserter do, besides the areas set for each LED?"
-it.what = "Le aree che l'inseritore gestisce."
-it.practice = "L'inseritore inserisce e disinserisce solo queste aree con le chiavi di prossimità."
-it.usual = "Le aree che l'utente deve poter comandare dalla porta dove sta l'inseritore."
-it.wrong = "Una chiave non può comandare un'area non scelta. Con troppe aree la chiave comanda parti che non dovrebbe."
-en.what = "The areas that the inserter manages."
-en.practice = "The inserter arms and disarms only these areas with the proximity keys."
-en.usual = "The areas that the user must be able to control from the door where the inserter is."
-en.wrong = "A key cannot control an area that is not selected. With too many areas the key controls parts that it should not."
+question = "Confirm on the Amica 64 GSM: do these areas go into alarm on tamper or bus fault of the reader?"
+it.what = "Le aree a cui appartiene l'inseritore."
+it.practice = "Sulla Amica 324 e 128 la guida dice che sono le aree che vanno in allarme in caso di manomissione o guasto bus dell'inseritore. Le aree dei LED si impostano nei campi dei LED."
+it.usual = "Le aree in cui l'inseritore è installato."
+it.wrong = "Un'area mancante: l'inseritore non fa scattare l'allarme di quell'area se è manomesso. Un'area in più: la manomissione allarma aree che non c'entrano."
+en.what = "The areas that the inserter belongs to."
+en.practice = "The guide for the Amica 324 and 128 says: these areas go into alarm on tamper or bus fault of the inserter. The areas of the LEDs are set in the LED fields."
+en.usual = "The areas where the inserter is installed."
+en.wrong = "A missing area: a tampered inserter does not raise the alarm of that area. An extra area: a tamper raises the alarm of areas that are not its concern."
 
 [audio]
 it.what = "Abilita i messaggi vocali guida dell'inseritore."

@@ -40,37 +40,37 @@ en.wrong = "The wrong type: the panel uses an output that does not exist or igno
 
 [ping_interval]
 unverified = true
-question = "How do the ping interval and the number of missed pings change the battery life and the time to report a lost device?"
-it.what = "Ogni quanti secondi il modulo manda un ping, da 1 a 100."
-it.practice = "La centrale conta i ping mancati. Il programmatore PC dà 25 secondi come valore iniziale."
-it.usual = "25 secondi."
-it.wrong = "Un valore non adatto: il guasto si nota tardi o la batteria si scarica presto."
-en.what = "Every how many seconds the module sends a ping, from 1 to 100."
-en.practice = "The panel counts the missed pings. The PC programmer gives 25 seconds as the start value."
-en.usual = "25 seconds."
-en.wrong = "An unsuitable value: a fault is noticed late or the battery runs out early."
+question = "What is the unit of the ping field (1 to 100, initial 25)? The CTW manuals give the interval as 12 s to 20 min, factory 300 s: is the field a count of 12-second steps?"
+it.what = "L'intervallo tra due ping del modulo, da 1 a 100."
+it.practice = "Il manuale dell'Actuo I/O CTW dà il ping da 12 secondi a 20 minuti, di fabbrica 300 secondi. Oggi la centrale non lo usa per controllare che il modulo sia vivo. Serve a tenere il modulo sincronizzato con la centrale per frequenza, stato delle uscite e configurazione. Il manuale dà l'intervallo in secondi e non spiega la scala del campo 1-100."
+it.usual = "25, il valore iniziale del programmatore PC."
+it.wrong = "Un valore non adatto: la sincronizzazione con la centrale avviene troppo di rado o troppo spesso."
+en.what = "The interval between two pings of the module, from 1 to 100."
+en.practice = "The Actuo I/O CTW manual gives the ping from 12 seconds to 20 minutes, 300 seconds from the factory. The panel does not use it now to check that the module is alive. It keeps the module in sync with the panel for frequency, output state and configuration. The manual gives the interval in seconds and does not explain the scale of the field 1-100."
+en.usual = "25, the initial value of the PC programmer."
+en.wrong = "An unsuitable value: the synchronization with the panel happens too rarely or too often."
 
 [repeater_number]
 unverified = true
-question = "Is the repeater number the position in the repeater table, and what happens if that repeater is empty?"
+question = "What happens if the repeater entry with this number is empty?"
 it.what = "Il ripetitore radio, da 1 a 5, che il modulo usa. Zero indica nessun ripetitore."
-it.practice = "Il numero è la posizione nella tabella dei ripetitori. Serve se il modulo è lontano dal ricevitore."
+it.practice = "Il numero è la posizione nella tabella dei ripetitori. Il manuale del Praesidio Pro CTW dice che da 1 a 5 deve coincidere con un ripetitore presente e configurato in centrale. Serve se il modulo è lontano dal ricevitore."
 it.usual = "Zero."
 it.wrong = "Un numero senza ripetitore programmato: il modulo non arriva alla centrale."
 en.what = "The radio repeater, from 1 to 5, that the module uses. Zero means no repeater."
-en.practice = "The number is the position in the repeater table. It helps if the module is far from the receiver."
+en.practice = "The number is the position in the repeater table. The Praesidio Pro CTW manual says that the number, 1 to 5, must match a repeater that exists and is configured in the panel. It helps if the module is far from the receiver."
 en.usual = "Zero."
 en.wrong = "A number with no repeater programmed: the module does not reach the panel."
 
 [function]
 unverified = true
-question = "What does each function value change for the outputs of a module, and which models use it?"
+question = "What do the Function values change for the outputs of the other modules, besides the BUS DIN actuator?"
 it.what = "Che cosa comanda il modulo: tapparelle, luci o altro."
-it.practice = "Vale solo per i moduli con dimmer, barra DIN e controllo carichi. Gli altri moduli ricavano il valore dal modello. Il manuale non la descrive."
+it.practice = "Vale solo per i moduli con dimmer, barra DIN e controllo carichi. Gli altri moduli ricavano il valore dal modello. Il manuale dell'attuatore BUS DIN dice che si configura come tapparelle o come luci. Come tapparelle serve due utenze, con motori di apertura e chiusura. Come luci ha quattro uscite indipendenti. Di fabbrica è configurato come tapparelle."
 it.usual = "Come da carico collegato."
 it.wrong = "Luci per una tapparella: le due uscite non si bloccano a vicenda e il motore può rompersi."
 en.what = "What the module controls: shutters, lights or something else."
-en.practice = "Only dimmer, DIN rail and load control modules use it. Other modules derive it from the model. The manual does not describe it."
+en.practice = "It applies only to dimmer, DIN rail and load control modules. Other modules derive it from the model. The BUS DIN actuator manual says that it is configured as shutters or as lights. As shutters it serves two users, with opening and closing motors. As lights it has four independent outputs. From the factory it is configured as shutters."
 en.usual = "As the connected load says."
 en.wrong = "Lights for a shutter: the two outputs do not lock each other and the motor may break."
 
@@ -108,25 +108,23 @@ en.wrong = "The wrong type for the load: the load may break."
 
 [low_power]
 unverified = true
-question = "What does the low power option do for a shutter module, and which motors need it?"
+question = "Which motors need Low Power on the radio shutter modules? The Actuo Shutter CTW manual does not mention it."
 it.what = "Dice se il motore della tapparella lavora a bassa potenza."
-it.practice = "Vale per i moduli con funzione Tapparelle. Il nome è quello del programmatore PC. Il manuale non lo descrive."
+it.practice = "Vale per i moduli con funzione Tapparelle. Sull'attuatore BUS DIN Low Power porta la potenza ai motori all'85% della nominale a regime, con velocità minore. Evita lo scatto per sovraccarico quando più tapparelle lavorano insieme. Di fabbrica è spenta."
 it.usual = "Come da motore collegato."
 it.wrong = "Acceso con un motore forte: la tapparella può non muoversi."
 en.what = "It says whether the shutter motor runs at low power."
-en.practice = "It applies to modules with the Shutters function. The name comes from the PC programmer. The manual does not describe it."
+en.practice = "It applies to modules with the Shutters function. On the BUS DIN actuator Low Power cuts the motor power to 85% of nominal at full run, with lower speed. It avoids an overload trip when several shutters run together. It is off from the factory."
 en.usual = "As the connected motor says."
 en.wrong = "On with a strong motor: the shutter may not move."
 
 [aux_keys]
-unverified = true
-question = "Does central open and close mean that the key moves all the shutters of the installation?"
 it.what = "Che cosa fanno i due tasti ausiliari del modulo tapparella."
-it.practice = "Chiusura e apertura centralizzate comandano tutte le tapparelle. Blocco o stop ferma la tapparella in movimento."
+it.practice = "Sull'Actuo Shutter CTW la chiusura e apertura centralizzata è un comando cablato. Due pulsanti vanno ai morsetti P di un attuatore, in parallelo agli stessi morsetti degli altri attuatori. Comanda solo gli attuatori collegati così. La centrale può dare lo stesso comando con uno scenario. Blocco o stop: finché il pulsante resta premuto, la tapparella non si muove."
 it.usual = "Come da cliente."
 it.wrong = "La funzione sbagliata: il tasto fa un'azione che l'utente non si aspetta."
 en.what = "What the two auxiliary keys of the shutter module do."
-en.practice = "Central open and close control all shutters. Stop halts the shutter in motion."
+en.practice = "On the Actuo Shutter CTW the central open and close is a wired command. Two buttons go to the P terminals of one actuator, in parallel with the same terminals of the other actuators. It moves only the actuators connected in this way. The panel can give the same command with a scenario. Block or stop: while the button is pressed, the shutter does not move."
 en.usual = "As the customer wants."
 en.wrong = "The wrong function: the key does an action that the user does not expect."
 
@@ -134,11 +132,11 @@ en.wrong = "The wrong function: the key does an action that the user does not ex
 unverified = true
 question = "How do the auxiliary inputs of an actuator module map to the zones of the panel?"
 it.what = "Dice se il primo ingresso ausiliario del modulo diventa una zona della centrale."
-it.practice = "Per i moduli per scatola 503. Il manuale non lo descrive."
+it.practice = "Per i moduli per scatola 503. I manuali Actuo usano gli ingressi locali per comandi locali: pulsanti per luci e uscite, apertura e chiusura centralizzata, blocco e sicurezza. Il manuale non descrive il collegamento di questi ingressi alle zone della centrale."
 it.usual = "Come da collegamento dell'ingresso."
 it.wrong = "Acceso senza contatto collegato: la zona resta aperta o segnala falsi allarmi."
 en.what = "It says whether the first auxiliary input of the module becomes a zone of the panel."
-en.practice = "For modules for the 503 box. The manual does not describe it."
+en.practice = "For modules for the 503 box. The Actuo manuals use the local inputs for local commands: buttons for lights and outputs, central open and close, block and safety. The manual does not describe how these inputs map to panel zones."
 en.usual = "As the input wiring says."
 en.wrong = "On with no contact connected: the zone stays open or gives false alarms."
 
@@ -146,11 +144,11 @@ en.wrong = "On with no contact connected: the zone stays open or gives false ala
 unverified = true
 question = "How do the auxiliary inputs of an actuator module map to the zones of the panel?"
 it.what = "Dice se il secondo ingresso del modulo tapparella è una zona a impulso."
-it.practice = "Per i moduli tapparella per scatola 503. Il manuale non lo descrive."
+it.practice = "Per i moduli tapparella per scatola 503. Il manuale dell'Actuo Shutter CTW usa gli ingressi AUX per comandi locali: apertura e chiusura centralizzata, blocco e sicurezza. Il manuale non descrive il collegamento di questi ingressi alle zone della centrale."
 it.usual = "Come da collegamento dell'ingresso."
 it.wrong = "Acceso senza contatto collegato: la zona segnala falsi allarmi."
 en.what = "It says whether the second input of the shutter module is a pulse zone."
-en.practice = "For shutter modules for the 503 box. The manual does not describe it."
+en.practice = "For shutter modules for the 503 box. The Actuo Shutter CTW manual uses the AUX inputs for local commands: central open and close, block and safety. The manual does not describe how these inputs map to panel zones."
 en.usual = "As the input wiring says."
 en.wrong = "On with no contact connected: the zone gives false alarms."
 
@@ -158,11 +156,11 @@ en.wrong = "On with no contact connected: the zone gives false alarms."
 unverified = true
 question = "How do the auxiliary inputs of an actuator module map to the zones of the panel?"
 it.what = "Dice se il secondo ingresso ausiliario del modulo luci diventa una zona della centrale."
-it.practice = "Per i moduli luci per scatola 503. Il manuale non lo descrive."
+it.practice = "Per i moduli luci per scatola 503. Il manuale dell'Actuo Light CTW usa gli ingressi locali per i pulsanti delle luci. Il manuale non descrive il collegamento di questi ingressi alle zone della centrale."
 it.usual = "Come da collegamento dell'ingresso."
 it.wrong = "Acceso senza contatto collegato: la zona resta aperta o segnala falsi allarmi."
 en.what = "It says whether the second auxiliary input of the lights module becomes a zone of the panel."
-en.practice = "For lights modules for the 503 box. The manual does not describe it."
+en.practice = "For lights modules for the 503 box. The Actuo Light CTW manual uses the local inputs for the light buttons. The manual does not describe how these inputs map to panel zones."
 en.usual = "As the input wiring says."
 en.wrong = "On with no contact connected: the zone stays open or gives false alarms."
 
@@ -178,13 +176,13 @@ en.wrong = "The command still works. It shows in the wrong group and with the wr
 
 [out1_load_type]
 unverified = true
-question = "Does the load type only set the name and icon of the load in the apps, or does it also change how the load control sheds it?"
+question = "Does the load type also change how the load control sheds the load? The 2012 guide describes the same kind of field only as a grouping and an icon."
 it.what = "Il tipo di carico dell'uscita 1, se l'uscita è sotto controllo carichi."
-it.practice = "Descrive l'apparecchio che il modulo controlla, per esempio forno o lavatrice."
+it.practice = "Descrive l'apparecchio che il modulo controlla, per esempio forno o lavatrice. La guida 2012 chiama Tipo comando il campo simile degli attuatori. Raggruppa i comandi per tipo e dà un'icona sulle tastiere grafiche Simplya II e Amicaweb o Smartweb."
 it.usual = "Il tipo dell'apparecchio vero."
 it.wrong = "Il carico è descritto male nei programmi e nelle app."
 en.what = "The load type of output 1, if the output is under load control."
-en.practice = "It describes the appliance that the module controls, for example oven or washing machine."
+en.practice = "It describes the appliance that the module controls, for example oven or washing machine. The 2012 guide calls the similar field of actuators Tipo comando. It groups commands by type and gives them an icon on the graphic Simplya II keypad and Amicaweb or Smartweb."
 en.usual = "The type of the real appliance."
 en.wrong = "The load is described wrongly in the programs and in the apps."
 
@@ -230,13 +228,13 @@ en.wrong = "On by mistake: the user can no longer control the output by hand."
 
 [out1_event_mode]
 unverified = true
-question = "With several events on one output, does Or switch the output on when any event is active, and And only when all events are active at the same time?"
+question = "Confirm on the Amica 64 GSM: does Or switch the output on for any active event, and And only when all events are active together?"
 it.what = "Il modo in cui la centrale combina gli eventi dell'uscita 1."
-it.practice = "Or: basta un evento per attivare l'uscita. And: servono tutti gli eventi insieme. Conta solo se l'uscita ha più di un evento."
+it.practice = "Or: basta un evento per attivare l'uscita. And: servono tutti gli eventi insieme. Conta solo se l'uscita ha più di un evento. Il manuale della Amica Smart usa lo stesso schema per le condizioni delle macro. AND vale per stati simultanei, OR per stati singoli."
 it.usual = "Or."
 it.wrong = "Con And, un evento che non si verifica insieme agli altri tiene spenta l'uscita."
 en.what = "The way the panel combines the events of output 1."
-en.practice = "Or: one event is enough to switch on the output. And: all events must be true together. It counts only with more than one event."
+en.practice = "Or: one event is enough to switch on the output. And: all events must be true together. It counts only with more than one event. The Amica Smart manual uses the same scheme for macro conditions: AND for states that occur together, OR for states that occur singly."
 en.usual = "Or."
 en.wrong = "With And, an event that does not happen together with the others keeps the output off."
 
@@ -286,13 +284,13 @@ en.wrong = "The output switches on for a reason that you did not want, or it doe
 
 [out1_voltage]
 unverified = true
-question = "What does the voltage field of an actuator output do, and is it used by the load control?"
+question = "Does the load control also use this voltage?"
 it.what = "La tensione di funzionamento dell'uscita 1, da 1 a 250 volt."
-it.practice = "La centrale la usa per calcolare la potenza dei carichi controllati. Il manuale non descrive il campo."
+it.practice = "Sull'attuatore BUS DIN la tensione di funzionamento di tutte le uscite si specifica in centrale. In alternata si programma il valore efficace, di fabbrica 230 volt. Serve a conoscere la potenza di ogni carico: l'attuatore misura la corrente e mostra la potenza apparente."
 it.usual = "La tensione di rete, di solito 230 volt."
 it.wrong = "Un valore sbagliato: il calcolo della potenza è sbagliato."
 en.what = "The operating voltage of output 1, from 1 to 250 volts."
-en.practice = "The panel uses it to compute the power of the controlled loads. The manual does not describe the field."
+en.practice = "On the BUS DIN actuator the operating voltage of all outputs is set in the panel. For AC, you program the effective value, 230 volts from the factory. It is needed to know the power of each load: the actuator measures the current and shows the apparent power."
 en.usual = "The mains voltage, usually 230 volts."
 en.wrong = "A wrong value: the power computation is wrong."
 
@@ -330,13 +328,13 @@ en.wrong = "The command still works. It shows in the wrong group and with the wr
 
 [out2_load_type]
 unverified = true
-question = "Does the load type only set the name and icon of the load in the apps, or does it also change how the load control sheds it?"
+question = "Does the load type also change how the load control sheds the load? The 2012 guide describes the same kind of field only as a grouping and an icon."
 it.what = "Il tipo di carico dell'uscita 2, se l'uscita è sotto controllo carichi."
-it.practice = "Descrive l'apparecchio che il modulo controlla, per esempio forno o lavatrice."
+it.practice = "Descrive l'apparecchio che il modulo controlla, per esempio forno o lavatrice. La guida 2012 chiama Tipo comando il campo simile degli attuatori. Raggruppa i comandi per tipo e dà un'icona sulle tastiere grafiche Simplya II e Amicaweb o Smartweb."
 it.usual = "Il tipo dell'apparecchio vero."
 it.wrong = "Il carico è descritto male nei programmi e nelle app."
 en.what = "The load type of output 2, if the output is under load control."
-en.practice = "It describes the appliance that the module controls, for example oven or washing machine."
+en.practice = "It describes the appliance that the module controls, for example oven or washing machine. The 2012 guide calls the similar field of actuators Tipo comando. It groups commands by type and gives them an icon on the graphic Simplya II keypad and Amicaweb or Smartweb."
 en.usual = "The type of the real appliance."
 en.wrong = "The load is described wrongly in the programs and in the apps."
 
@@ -382,13 +380,13 @@ en.wrong = "On by mistake: the user can no longer control the output by hand."
 
 [out2_event_mode]
 unverified = true
-question = "With several events on one output, does Or switch the output on when any event is active, and And only when all events are active at the same time?"
+question = "Confirm on the Amica 64 GSM: does Or switch the output on for any active event, and And only when all events are active together?"
 it.what = "Il modo in cui la centrale combina gli eventi dell'uscita 2."
-it.practice = "Or: basta un evento per attivare l'uscita. And: servono tutti gli eventi insieme. Conta solo se l'uscita ha più di un evento."
+it.practice = "Or: basta un evento per attivare l'uscita. And: servono tutti gli eventi insieme. Conta solo se l'uscita ha più di un evento. Il manuale della Amica Smart usa lo stesso schema per le condizioni delle macro. AND vale per stati simultanei, OR per stati singoli."
 it.usual = "Or."
 it.wrong = "Con And, un evento che non si verifica insieme agli altri tiene spenta l'uscita."
 en.what = "The way the panel combines the events of output 2."
-en.practice = "Or: one event is enough to switch on the output. And: all events must be true together. It counts only with more than one event."
+en.practice = "Or: one event is enough to switch on the output. And: all events must be true together. It counts only with more than one event. The Amica Smart manual uses the same scheme for macro conditions: AND for states that occur together, OR for states that occur singly."
 en.usual = "Or."
 en.wrong = "With And, an event that does not happen together with the others keeps the output off."
 
@@ -438,13 +436,13 @@ en.wrong = "The output switches on for a reason that you did not want, or it doe
 
 [out2_voltage]
 unverified = true
-question = "What does the voltage field of an actuator output do, and is it used by the load control?"
+question = "Does the load control also use this voltage?"
 it.what = "La tensione di funzionamento dell'uscita 2, da 1 a 250 volt."
-it.practice = "La centrale la usa per calcolare la potenza dei carichi controllati. Il manuale non descrive il campo."
+it.practice = "Sull'attuatore BUS DIN la tensione di funzionamento di tutte le uscite si specifica in centrale. In alternata si programma il valore efficace, di fabbrica 230 volt. Serve a conoscere la potenza di ogni carico: l'attuatore misura la corrente e mostra la potenza apparente."
 it.usual = "La tensione di rete, di solito 230 volt."
 it.wrong = "Un valore sbagliato: il calcolo della potenza è sbagliato."
 en.what = "The operating voltage of output 2, from 1 to 250 volts."
-en.practice = "The panel uses it to compute the power of the controlled loads. The manual does not describe the field."
+en.practice = "On the BUS DIN actuator the operating voltage of all outputs is set in the panel. For AC, you program the effective value, 230 volts from the factory. It is needed to know the power of each load: the actuator measures the current and shows the apparent power."
 en.usual = "The mains voltage, usually 230 volts."
 en.wrong = "A wrong value: the power computation is wrong."
 

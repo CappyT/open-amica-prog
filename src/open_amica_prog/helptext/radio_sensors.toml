@@ -39,38 +39,34 @@ en.usual = "On."
 en.wrong = "Off: a sensor with a flat battery or broken is not noticed."
 
 [microwave_disabled]
-unverified = true
-question = "Which sensor models support the disable microwave option, and does it apply always or only in some states?"
 it.what = "Spegne la microonda del sensore."
-it.practice = "Il sensore usa solo gli altri rilevatori. Il nome è quello del programmatore PC. Il manuale non lo descrive."
+it.practice = "Il sensore usa solo gli altri rilevatori, cioè l'infrarosso. I manuali del Tauro DT AM CTW e del Praesidio Pro CTW hanno l'opzione Disabilita MW: spegne la microonda sempre. L'opzione Disabilita MW a impianto disinserito la spegne solo a impianto disinserito."
 it.usual = "Spento."
 it.wrong = "Acceso senza motivo: il sensore è meno sensibile."
 en.what = "It turns off the microwave of the sensor."
-en.practice = "The sensor uses only its other detectors. The name comes from the PC programmer. The manual does not describe it."
+en.practice = "The sensor uses only the other detectors, the infrared. The Tauro DT AM CTW and Praesidio Pro CTW manuals have the Disabilita MW option: it switches the microwave off permanently. The Disabilita MW a impianto disinserito option switches it off only while disarmed."
 en.usual = "Off."
 en.wrong = "On without reason: the sensor is less sensitive."
 
 [microwave_disabled_when_disarmed]
 unverified = true
-question = "What does the disable microwave when disarmed option do exactly, and how long does the microwave need to wake up?"
+question = "How long does the microwave need to wake up after arming?"
 it.what = "Spegne la microonda quando l'impianto è disinserito."
-it.practice = "Il sensore risparmia batteria o evita falsi segnali con l'impianto spento. Il manuale non lo descrive."
+it.practice = "Il manuale del Tauro DT AM CTW dice che così si evitano radiazioni a microonda indesiderate in ambienti chiusi o semichiusi. Si risparmia anche batteria se il sensore è in una zona di grande transito. Il manuale non dà il tempo di riattivazione della microonda."
 it.usual = "Come da progetto."
 it.wrong = "Acceso senza motivo: la microonda non è pronta subito dopo l'inserimento."
 en.what = "It turns off the microwave while the system is disarmed."
-en.practice = "The sensor saves battery or avoids false signals with the system off. The manual does not describe it."
+en.practice = "The Tauro DT AM CTW manual says that this avoids unwanted microwave radiation in closed or semi-closed rooms. It also saves battery if the sensor is in a high-traffic area. The manual does not give the wake-up time of the microwave."
 en.usual = "As the design says."
 en.wrong = "On without reason: the microwave is not ready right after arming."
 
 [inertial_disabled]
-unverified = true
-question = "What does the inertial anti-tear detect, and which sensor models have it?"
 it.what = "Spegne l'antistrappo inerziale del sensore."
-it.practice = "L'antistrappo segnala se qualcuno stacca o muove il sensore. Il manuale non lo descrive."
+it.practice = "L'antistrappo è un accelerometro MEMS usato come tilt. Rileva e segnala lo spostamento o l'asporto del sensore dal fissaggio. Il circuito è disabilitato quando il coperchio è aperto. I manuali del Tauro DT AM CTW e del Praesidio Pro CTW lo descrivono."
 it.usual = "Spento."
 it.wrong = "Acceso: nessuno è avvisato se il sensore viene strappato dal muro."
 en.what = "It turns off the inertial anti-tear of the sensor."
-en.practice = "The anti-tear reports if someone pulls or moves the sensor. The manual does not describe it."
+en.practice = "The anti-tear is a MEMS accelerometer used as a tilt sensor. It detects and reports that the sensor moves or is removed from its fixing. The circuit is disabled while the cover is open. The Tauro DT AM CTW and Praesidio Pro CTW manuals describe it."
 en.usual = "Off."
 en.wrong = "On: nobody is told if the sensor is torn off the wall."
 
@@ -96,61 +92,57 @@ en.wrong = "Few pings and a long interval: faults reported for a single lost mes
 
 [ping_interval]
 unverified = true
-question = "How do the ping interval and the number of missed pings change the battery life and the time to report a lost device?"
-it.what = "Ogni quanti secondi il sensore manda un ping, da 1 a 100."
-it.practice = "La centrale conta i ping mancati. Il programmatore PC dà 25 secondi come valore iniziale."
-it.usual = "25 secondi."
+question = "What is the unit of the ping field (1 to 100, initial 25)? The CTW manuals give the interval as 12 s to 20 min, factory 300 s: is the field a count of 12-second steps?"
+it.what = "L'intervallo tra due ping del sensore, da 1 a 100."
+it.practice = "La centrale conta i ping mancati. Il manuale del Praesidio Pro CTW dà l'intervallo da 12 secondi a 20 minuti, di fabbrica 300 secondi. Un intervallo più corto fa segnalare prima la mancata connessione radio, ma consuma più batteria. Il numero minimo di ping mancati è 3: con 3 ping e 5 minuti la segnalazione arriva dopo poco più di 15 minuti. Il manuale dà l'intervallo in secondi e non spiega la scala del campo 1-100."
+it.usual = "25, il valore iniziale del programmatore PC."
 it.wrong = "Un valore non adatto: il guasto si nota tardi o la batteria si scarica presto."
-en.what = "Every how many seconds the sensor sends a ping, from 1 to 100."
-en.practice = "The panel counts the missed pings. The PC programmer gives 25 seconds as the start value."
-en.usual = "25 seconds."
+en.what = "The interval between two pings of the sensor, from 1 to 100."
+en.practice = "The panel counts the missed pings. The Praesidio Pro CTW manual gives the interval from 12 seconds to 20 minutes, 300 seconds from the factory. A shorter interval reports the lost radio connection sooner, but uses more battery. The minimum number of missed pings is 3: with 3 pings and 5 minutes the report comes after a little over 15 minutes. The manual gives the interval in seconds and does not explain the scale of the field 1-100."
+en.usual = "25, the initial value of the PC programmer."
 en.wrong = "An unsuitable value: a fault is noticed late or the battery runs out early."
 
 [repeater]
-unverified = true
-question = "How does a sensor choose between the receiver and a repeater, and does the repeater also need its own receiver number?"
 it.what = "Dice se il sensore passa da un ripetitore radio."
-it.practice = "Con il ripetitore acceso, il campo Numero ripetitore dice quale. Serve se il sensore è lontano dal ricevitore."
+it.practice = "Di fabbrica il sensore CTW parla con il ricevitore. Con il ripetitore acceso passa dal ripetitore, e il campo Numero ripetitore dice quale, da 1 a 5. Serve se il sensore è fuori dalla copertura o ci sono molti ostacoli. Un sensore usa un solo ripetitore e i ripetitori non si collegano in cascata."
 it.usual = "Spento."
 it.wrong = "Acceso senza ripetitore: il sensore parla a un ripetitore che non c'è."
 en.what = "It says whether the sensor goes through a radio repeater."
-en.practice = "With the repeater on, the Repeater number field says which. It helps if the sensor is far from the receiver."
+en.practice = "By default a CTW sensor talks to the receiver. With the repeater on it goes through the repeater, and the Repeater number field says which, from 1 to 5. It helps if the sensor is out of range or there are many obstacles. A sensor uses only one repeater and repeaters cannot be cascaded."
 en.usual = "Off."
 en.wrong = "On without a repeater: the sensor talks to a repeater that is not there."
 
 [repeater_number]
 unverified = true
-question = "Is the repeater number the position in the repeater table, and what happens if that repeater is empty?"
+question = "What happens if the repeater entry with this number is empty?"
 it.what = "Il ripetitore radio, da 1 a 5, che il sensore usa."
-it.practice = "Vale se il sensore usa un ripetitore. Il numero è la posizione nella tabella dei ripetitori."
+it.practice = "Vale se il sensore usa un ripetitore. Il numero è la posizione nella tabella dei ripetitori. Il manuale del Praesidio Pro CTW dice che deve coincidere con un ripetitore presente e configurato in centrale."
 it.usual = "Il ripetitore più vicino al sensore."
 it.wrong = "Un numero senza ripetitore programmato: il sensore non arriva alla centrale."
 en.what = "The radio repeater, from 1 to 5, that the sensor uses."
-en.practice = "It applies if the sensor uses a repeater. The number is the position in the repeater table."
+en.practice = "It applies if the sensor uses a repeater. The number is the position in the repeater table. The Praesidio Pro CTW manual says that it must match a repeater that exists and is configured in the panel."
 en.usual = "The repeater closest to the sensor."
 en.wrong = "A number with no repeater programmed: the sensor does not reach the panel."
 
 [aux_zone]
 unverified = true
-question = "How does the auxiliary input zone number of a radio sensor map to the hardware zones from 129 to 192?"
+question = "How does the virtual zone number of the AUX input map to the hardware zones 129 to 192 of the Amica 64?"
 it.what = "La zona radio, da 1 a 64, per l'ingresso ausiliario. Zero usa la zona del sensore."
-it.practice = "Un contatto ausiliario del sensore può dare un allarme su una zona diversa. Il manuale non lo descrive."
+it.practice = "Un contatto ausiliario del sensore può dare un allarme su una zona diversa. La guida dice che ogni sensore radio è legato a una zona hardware, da 129 a 192 sulla Amica 64. Sul Varco CTW si spunta la casella Utilizzo zona radio differente per ingresso AUX. Poi si scrive il numero della zona virtuale."
 it.usual = "Zero."
 it.wrong = "Una zona sbagliata: l'allarme dell'ingresso ausiliario arriva alla zona di un altro sensore."
 en.what = "The radio zone, from 1 to 64, for the auxiliary input. Zero uses the zone of the sensor."
-en.practice = "An auxiliary contact of the sensor can raise an alarm on a different zone. The manual does not describe it."
+en.practice = "An auxiliary contact of the sensor can raise an alarm on a different zone. The guide says that each radio sensor is bound to one hardware zone, 129 to 192 on the Amica 64. On the Varco CTW, tick the box Utilizzo zona radio differente per ingresso AUX. Then type the number of the virtual zone."
 en.usual = "Zero."
 en.wrong = "A wrong zone: the alarm of the auxiliary input reaches the zone of another sensor."
 
 [main_input]
-unverified = true
-question = "Does this option choose between the internal reed and the external input, or does it enable both?"
-it.what = "Dice se il Tacto usa il contatto interno o l'ingresso esterno."
-it.practice = "Solo per il sensore Tacto. Il nome è quello del programmatore PC, abilita reed interno o ingresso EXT."
+it.what = "Abilita il contatto reed interno e l'ingresso esterno EXT del sensore."
+it.practice = "Per il sensore Tacto. Sul Varco CTW l'ingresso EXT è in parallelo al reed interno e accetta un contatto esterno NC. I due possono lavorare insieme. Se non usi il reed interno o l'ingresso EXT, il manuale dice di disabilitarlo."
 it.usual = "Come da installazione del contatto."
 it.wrong = "Spento con un contatto che serve: la porta o la finestra non è sorvegliata."
-en.what = "It says whether the Tacto uses the internal contact or the external input."
-en.practice = "Only for the Tacto sensor. The name comes from the PC programmer: enable internal reed or EXT input."
+en.what = "It enables the internal reed contact and the external EXT input of the sensor."
+en.practice = "For the Tacto sensor. On the Varco CTW the EXT input is in parallel with the internal reed and accepts an external NC contact. The two can work together. If you do not use the internal reed or the EXT input, the manual says to disable it."
 en.usual = "As the contact is installed."
 en.wrong = "Off with a contact that is needed: the door or window is not watched."
 
@@ -176,13 +168,13 @@ en.wrong = "Off with a contact connected: the input raises no alarms."
 
 [aux_pulses]
 unverified = true
-question = "Which pulse count suits a shutter sensor, and is the count taken within a fixed time window?"
+question = "How long is the observation window of the pulse count?"
 it.what = "Quanti impulsi sull'ingresso ausiliario fanno scattare l'allarme, da 1 a 15."
-it.practice = "Vale per l'ingresso ausiliario. Serve per sensori che danno impulsi, come un contatore o una tapparella."
+it.practice = "Vale per l'ingresso ausiliario impulsivo, per esempio con un cordino. Il manuale del Varco CTW dice che il valore, da 1 a 15, conta gli impulsi visti nella finestra di osservazione. Solo dopo il sensore segnala l'attivazione. Il manuale non dà la durata della finestra."
 it.usual = "Come da progetto."
 it.wrong = "Troppo alto: l'allarme scatta tardi o mai. Troppo basso: scatta con un solo impulso casuale."
 en.what = "How many pulses on the auxiliary input make the alarm, from 1 to 15."
-en.practice = "It applies to the auxiliary input. It helps with sensors that give pulses, like a counter or a shutter."
+en.practice = "It applies to the pulse auxiliary input, for example with a cord. The Varco CTW manual says that the value, 1 to 15, counts the pulses seen in the observation window. Only then does the sensor report the activation. The manual does not give the length of the window."
 en.usual = "As the design says."
 en.wrong = "Too high: the alarm comes late or never. Too low: one stray pulse makes an alarm."
 
@@ -267,14 +259,12 @@ en.usual = "As found by a test on site."
 en.wrong = "High with pets: false alarms. In that case choose the PET mode."
 
 [microwave_range]
-unverified = true
-question = "Is the microwave range a percentage with ten steps, as the stored value suggests?"
 it.what = "La portata della microonda, da 10% a 100%."
-it.practice = "Per i sensori Praesidio e Scudo. Una portata alta guarda più lontano. Una bassa evita falsi allarmi fuori dalla stanza."
+it.practice = "Per i sensori Praesidio e Scudo. Una portata alta guarda più lontano. Una bassa evita falsi allarmi fuori dalla stanza. Sul Praesidio Pro CTW con sensibilità IR alta la microonda riduce soprattutto l'ampiezza di rilevazione. Con sensibilità IR bassa, 50% dà una portata di circa 6-7 metri."
 it.usual = "Come da prova sul posto."
 it.wrong = "Troppo alta: la microonda vede oltre le pareti e dà falsi allarmi. Troppo bassa: non copre la stanza."
 en.what = "The range of the microwave, from 10% to 100%."
-en.practice = "For the Praesidio and Scudo sensors. A high range sees farther. A low one avoids false alarms outside the room."
+en.practice = "For the Praesidio and Scudo sensors. A high range sees farther. A low one avoids false alarms outside the room. On the Praesidio Pro CTW with high IR sensitivity the microwave mainly narrows the detection angle. With low IR sensitivity, 50% gives a range of about 6-7 metres."
 en.usual = "As found by a test on site."
 en.wrong = "Too high: the microwave sees through walls and gives false alarms. Too low: it does not cover the room."
 
@@ -289,38 +279,32 @@ en.usual = "Standard. PET where dogs or cats live."
 en.wrong = "PET without pets: an intruder is harder to detect."
 
 [sleep_time]
-unverified = true
-question = "What does the inhibit time do after an alarm: does the sensor stay silent for that time, and does it save battery?"
 it.what = "Il tempo di inibizione dopo un allarme: nessuno, 30, 60 o 120 secondi."
-it.practice = "Dopo un allarme il sensore resta in pausa per questo tempo. Il manuale non la descrive."
+it.practice = "Dopo un allarme il sensore resta inattivo per questo tempo e non manda altri allarmi. Di fabbrica sono 120 secondi. Nessuno vale al massimo 5 secondi. Un tempo lungo riduce le trasmissioni e risparmia batteria nei luoghi di grande transito. Un tempo corto rende il sensore più reattivo ma riduce la batteria."
 it.usual = "Un tempo che non nasconde un secondo allarme."
 it.wrong = "Troppo lungo: un secondo passaggio dell'intruso non viene visto."
 en.what = "The inhibit time after an alarm: none, 30, 60 or 120 seconds."
-en.practice = "After an alarm the sensor pauses for this time. The manual does not describe it."
+en.practice = "After an alarm the sensor stays inactive for this time and sends no further alarms. The factory value is 120 seconds. None means at most 5 seconds. A long time cuts transmissions and saves battery in high-traffic places. A short time makes the sensor more reactive but reduces the battery life."
 en.usual = "A time that does not hide a second alarm."
 en.wrong = "Too long: a second pass by the intruder is not seen."
 
 [tauro_sleep_time]
-unverified = true
-question = "What does the inhibit time do after an alarm: does the sensor stay silent for that time, and does it save battery?"
 it.what = "Il tempo di inibizione del Tauro IR dopo un allarme: nessuno, 30, 60 o 120 secondi."
-it.practice = "Dopo un allarme il sensore resta in pausa per questo tempo. Il manuale non la descrive."
+it.practice = "Dopo un allarme il sensore resta inattivo per questo tempo e non manda altri allarmi. Di fabbrica sono 120 secondi. Nessuno vale al massimo 5 secondi. Un tempo lungo riduce le trasmissioni e risparmia batteria nei luoghi di grande transito. Un tempo corto rende il sensore più reattivo ma riduce la batteria. Lo dice il manuale del Tauro DT AM CTW."
 it.usual = "Un tempo che non nasconde un secondo allarme."
 it.wrong = "Troppo lungo: un secondo passaggio dell'intruso non viene visto."
 en.what = "The inhibit time of the Tauro IR after an alarm: none, 30, 60 or 120 seconds."
-en.practice = "After an alarm the sensor pauses for this time. The manual does not describe it."
+en.practice = "After an alarm the sensor stays inactive for this time and sends no further alarms. The factory value is 120 seconds. None means at most 5 seconds. A long time cuts transmissions and saves battery in high-traffic places. A short time makes the sensor more reactive but reduces the battery life. The Tauro DT AM CTW manual says so."
 en.usual = "A time that does not hide a second alarm."
 en.wrong = "Too long: a second pass by the intruder is not seen."
 
 [buzzer]
-unverified = true
-question = "When does the buzzer of the Praesidio sound, and for how long?"
 it.what = "Dice se il Praesidio emette un bip."
-it.practice = "Il programmatore PC offre questa opzione solo per il Praesidio. Il manuale non la descrive."
+it.practice = "Il programmatore PC offre questa opzione solo per il Praesidio. Il buzzer dà un breve cicalino dopo una segnalazione di allarme. Di fabbrica è spento. Acceso può ridurre la batteria, soprattutto con molti attraversamenti a impianto disinserito. Nel walk test è sempre abilitato."
 it.usual = "Come da progetto."
 it.wrong = "Acceso in una stanza dove il bip disturba."
 en.what = "It says whether the Praesidio emits a beep."
-en.practice = "The PC programmer offers this option only for the Praesidio. The manual does not describe it."
+en.practice = "The PC programmer offers this option only for the Praesidio. The buzzer gives a short beep after an alarm signal. It is off from the factory. When on, it can reduce battery life, mostly where there are many crossings while disarmed. In walk test it is always enabled."
 en.usual = "As the design says."
 en.wrong = "On in a room where the beep disturbs."
 

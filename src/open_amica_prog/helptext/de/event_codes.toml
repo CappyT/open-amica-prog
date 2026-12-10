@@ -1,5 +1,5 @@
 [code]
 what = "Eine 16-Bit-Zahl, die ein Ereignis in der digitalen Übertragung kennzeichnet."
-practice = "Das PC-Programm liest diese zwölf Zahlen aus dem Abbild und schreibt sie unverändert zurück. Seine eingebauten Werte dienen nur für eine neue Programmierung."
+practice = "Das PC-Programm liest diese zwölf Zahlen aus dem Abbild und schreibt sie unverändert zurück. Seine eingebauten Werte dienen nur für eine neue Programmierung. Das Handbuch der Amica 324 sagt, dass die Contact-ID-Codes der Ereignisse werkseitig festgelegt sind und sich nicht per Programmierung ändern lassen. Zum Beispiel Überfall 120, Nötigung 121, Zonenalarm 130, 24-Stunden-Zone 133, Brand 110, Sabotage oder Busstörung 137, allgemeiner Alarm 140."
 usual = "Der Wert, den die Zentrale schon hat."
 wrong = "Ein anderer Wert: Die Empfangsstelle kann das Ereignis falsch verstehen."

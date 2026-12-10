@@ -68,15 +68,15 @@ en.wrong = "With Yes, a user with an enabled code can remove this zone from supe
 
 [line_termination]
 it.what = "Il modo in cui il sensore è collegato al morsetto: con o senza resistenze."
-it.practice = "Norm. chiusa: senza resistenza, l'apertura dà allarme. Norm. aperta: senza resistenza, il corto circuito dà allarme. Bilanciata: una resistenza. Dopp. bilanciata: due resistenze, distingue allarme e manomissione. Triplo bilanciamento: tre resistenze, distingue anche accecamento o guasto. Con raddoppio zona: due sensori sullo stesso morsetto, il secondo è la zona doppia."
+it.practice = "Norm. chiusa: senza resistenza, l'apertura dà allarme. Norm. aperta: senza resistenza, il corto circuito dà allarme. Bilanciata: una resistenza, l'apertura o il corto circuito danno allarme. Dopp. bilanciata: due resistenze, distingue allarme e manomissione. Triplo bilanciamento: tre resistenze, distingue anche accecamento o guasto. Con raddoppio zona: due sensori sullo stesso morsetto, il secondo è la zona doppia. Il manuale della Amica 324 descrive così il bilanciamento singolo e doppio."
 it.usual = "Il valore scelto dall'installatore. Dipende dai fili e dal sensore."
 it.wrong = "Se non corrisponde al cablaggio, la centrale legge male il sensore. Non cambiarlo senza controllare i fili."
 en.what = "How the sensor is wired to the terminal: with or without resistors."
-en.practice = "Normally closed: no resistor, opening raises the alarm. Normally open: no resistor, a short circuit raises the alarm. Balanced: one resistor. Double balanced: two resistors, tells alarm from tamper. Triple balanced: three resistors, also tells masking or fault. With doubled zone: two sensors on the same terminal, the second one is the doubled zone."
+en.practice = "Normally closed: no resistor, opening raises the alarm. Normally open: no resistor, a short circuit raises the alarm. Balanced: one resistor, opening or a short circuit raises the alarm. Double balanced: two resistors, tells alarm from tamper. Triple balanced: three resistors, also tells masking or fault. With doubled zone: two sensors on the same terminal, the second one is the doubled zone. The Amica 324 manual describes single and double balancing in this way."
 en.usual = "The value the installer chose. It depends on the wires and the sensor."
 en.wrong = "If it does not match the wiring, the panel reads the sensor wrongly. Do not change it without checking the wires."
 unverified = true
-question = "What does the panel report (alarm, tamper, fault) when the programmed termination does not match the sensor wiring?"
+question = "Confirm on the Amica 64 GSM: what does the panel report (alarm, tamper, fault) when the programmed termination does not match the sensor wiring?"
 
 [radio_tamper]
 it.what = "Per un sensore radio, quali segnalazioni la centrale ascolta: solo l'allarme, oppure anche la manomissione."
@@ -156,27 +156,27 @@ en.wrong = "Too short: noise gives false alarms. Too long: a quick trip is not s
 
 [eol_type]
 it.what = "Le resistenze di bilanciamento del sensore: Standard, Centrale 2012 o Personalizzata."
-it.practice = "Standard: 4k7, 4k7 e 10k, le resistenze fornite con la Amica 64 LTE. Centrale 2012: 1k, 820 e 1k2, le resistenze fornite con la Amica 64 GSM serie 2012 e quelle interne dei sensori Timoteo. Personalizzata: una sola resistenza, solo per bilanciamento singolo o doppio. Si cambia solo da PC."
+it.practice = "Standard: 4k7, 4k7 e 10k, le resistenze fornite con la Amica 64 LTE. Centrale 2012: 1k, 820 e 1k2, le resistenze fornite con la Amica 64 GSM serie 2012 e quelle interne dei sensori Timoteo. Personalizzata: una sola resistenza, solo per bilanciamento singolo o doppio. Si cambia solo da PC. Il manuale della Elisa 24 LTE dice che Standard e Centrale 2012 valgono per bilanciamento singolo, doppio e raddoppio zona. Valgono anche per il triplo bilanciamento dei sensori Tauro e Timoteo. Con il triplo bilanciamento e le resistenze interne di Tauro o Timoteo usa Centrale 2012."
 it.usual = "Standard sulla Amica 64 LTE. Centrale 2012 se il sensore usa le resistenze fornite con la Amica 64 GSM serie 2012."
 it.wrong = "Se le resistenze non corrispondono al sensore, la centrale legge male la zona."
 en.what = "The balancing resistors of the sensor: Standard, Panel 2012 or Custom."
-en.practice = "Standard: 4k7, 4k7 and 10k, the resistors supplied with the Amica 64 LTE. Panel 2012: 1k, 820 and 1k2, the resistors supplied with the Amica 64 GSM 2012 series and the internal ones of Timoteo sensors. Custom: one resistor, only for single or double balancing. It changes only from a PC."
+en.practice = "Standard: 4k7, 4k7 and 10k, the resistors supplied with the Amica 64 LTE. Panel 2012: 1k, 820 and 1k2, the resistors supplied with the Amica 64 GSM 2012 series and the internal ones of Timoteo sensors. Custom: one resistor, only for single or double balancing. It changes only from a PC. The Elisa 24 LTE manual says that Standard and Panel 2012 both fit single balancing, double balancing and doubled zone. They also fit triple balancing of Tauro and Timoteo sensors. With triple balancing and the internal resistors of a Tauro or Timoteo, use Panel 2012."
 en.usual = "Standard on the Amica 64 LTE. Panel 2012 if the sensor uses the resistors supplied with the Amica 64 GSM 2012 series."
 en.wrong = "If the resistors do not match the sensor, the panel reads the zone wrongly."
 unverified = true
-question = "What does the panel report when the programmed resistor set does not match the resistors fitted in the sensor?"
+question = "Confirm on the Amica 64 GSM: what does the panel report when the programmed resistor set does not match the resistors fitted in the sensor?"
 
 [eol_custom]
-it.what = "Il valore della resistenza di bilanciamento in serie. Il manuale indica da 3k3 a 56k."
-it.practice = "La centrale non chiede l'altra resistenza, quella in parallelo al contatto. Funziona se questa vale almeno la metà della resistenza in serie. Se non conosci il valore, la centrale lo impara con l'autoapprendimento da tastiera."
+it.what = "Il valore della resistenza di bilanciamento in serie. Il manuale della Elisa 24 LTE indica da 2k2 a 56k, quello della Amica Smart da 3k3 a 56k."
+it.practice = "Vale solo per il bilanciamento singolo o doppio. La centrale non chiede l'altra resistenza, quella in parallelo al contatto. Funziona se questa vale almeno la metà della resistenza in serie. Se non conosci il valore, la centrale lo impara con l'autoapprendimento da tastiera."
 it.usual = "Il valore montato sul sensore."
 it.wrong = "Con un valore diverso da quello montato la centrale legge male la zona."
-en.what = "The value of the series balancing resistor. The manual gives 3k3 to 56k."
-en.practice = "The panel does not need the other resistor, the one in parallel with the contact. It works if that one is at least half the series resistor. If you do not know the value, the panel learns it with the auto-learn from the keypad."
+en.what = "The value of the series balancing resistor. The Elisa 24 LTE manual gives 2k2 to 56k, the Amica Smart manual 3k3 to 56k."
+en.practice = "It works only with single or double balancing. The panel does not need the other resistor, the one in parallel with the contact. It works if that one is at least half the series resistor. If you do not know the value, the panel learns it with the auto-learn from the keypad."
 en.usual = "The value fitted in the sensor."
 en.wrong = "With a value different from the fitted one, the panel reads the zone wrongly."
 unverified = true
-question = "What does the panel report when the programmed custom resistor differs from the one fitted in the sensor?"
+question = "Confirm on the Amica 64 GSM: what range is allowed for the custom resistor, and what does the panel report on a mismatch?"
 
 [common_areas]
 it.what = "Cambia la regola delle aree: la zona è attiva solo se tutte le sue aree sono inserite."

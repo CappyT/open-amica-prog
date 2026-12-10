@@ -1,12 +1,12 @@
 [serial_code]
 what = "Der achtstellige Code des Funkrepeaters."
-practice = "Ein leerer Code macht den Platz frei. Der Repeater vergrößert die Reichweite von Meldern, die weit vom Empfänger entfernt sind."
+practice = "Jeder Repeater hat einen eindeutigen 8-stelligen Seriencode und wird in der Zentrale wie die anderen Funkgeräte konfiguriert. Ein leerer Code macht den Platz frei. Jedes Gerät, das den Repeater nutzt, hat die Repeater-Nummer in seinem eigenen Eintrag. Der Repeater vergrößert die Reichweite von Meldern, die weit vom Empfänger entfernt sind. Bei den älteren Repeatern RPT-868 werden die Melder auch im Repeater gespeichert."
 usual = "Der auf dem Repeater aufgedruckte Code."
 wrong = "Ein falscher Code: Der Repeater wird nicht erkannt."
 
 [receiver]
 what = "Der Funkempfänger, von 1 bis 4, der den Repeater verwaltet."
-practice = "Der Empfänger nimmt die Nachrichten an, die der Repeater weiterleitet."
+practice = "Das Handbuch des Empfängers sagt, dass bis zu fünf Repeater an einen einzigen Empfänger angeschlossen werden. Das Untermenü Repeater konfiguriert die Repeater, die die Funkabdeckung dieses Empfängers erweitern. Deshalb ist das Feld wahrscheinlich der Empfänger, den der Repeater erweitert."
 usual = "Empfänger 1, wenn es nur einen gibt."
 wrong = "Ein Empfänger, der den Repeater nicht erreicht: Die Geräte hinter dem Repeater kommen nicht an."
 

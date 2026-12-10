@@ -24,6 +24,6 @@ wrong = "Aus: Niemand hört die Warnung, und die Lasten werden ohne Vorwarnung a
 
 [local_alert_duration]
 what = "Die Dauer des Signaltons am Bedienteil in Sekunden."
-practice = "Gilt nur, wenn der lokale Hinweis eingeschaltet ist. Das Handbuch nennt kein Maximum. Das PC-Programm akzeptiert 1 bis 20 Sekunden."
+practice = "Gilt nur, wenn der lokale Hinweis eingeschaltet ist. Das Handbuch der Amica 324 beschreibt sie als Dauer des lokalen Hinweises in Sekunden. Das Handbuch nennt kein Maximum. Das PC-Programm akzeptiert 1 bis 20 Sekunden."
 usual = "Einige Sekunden, innerhalb der Abschaltverzögerung."
 wrong = "Länger als die Abschaltverzögerung: Der Signalton läuft nach dem Abschalten weiter."

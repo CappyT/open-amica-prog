@@ -17,10 +17,10 @@ usual = "Activé."
 wrong = "Désactivé : personne n'est averti si le lecteur de clés se déconnecte."
 
 [areas]
-what = "Les secteurs que le lecteur de clés gère."
-practice = "Le lecteur de clés arme et désarme seulement ces secteurs avec les clés de proximité."
-usual = "Les secteurs que l'utilisateur doit pouvoir commander depuis la porte où se trouve le lecteur de clés."
-wrong = "Une clé ne peut pas commander un secteur non choisi. Avec trop de secteurs, la clé commande des parties qu'elle ne devrait pas."
+what = "Les secteurs auxquels le lecteur de clés appartient."
+practice = "Selon le guide de l'Amica 324 et 128, ces secteurs passent en alarme en cas d'autoprotection ou de défaut du bus du lecteur de clés. Les secteurs des LED se règlent dans les champs des LED."
+usual = "Les secteurs où le lecteur de clés est installé."
+wrong = "Un secteur manquant : le lecteur de clés forcé ne déclenche pas l'alarme de ce secteur. Un secteur en trop : l'autoprotection déclenche l'alarme de secteurs qui ne le concernent pas."
 
 [audio]
 what = "Active les messages vocaux de guidage du lecteur de clés."

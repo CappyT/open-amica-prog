@@ -102,7 +102,7 @@ wrong = "La salida copia otra salida y se activa por motivos que no se han elegi
 
 [event_mode]
 what = "El modo en que la central combina los eventos de la misma salida."
-practice = "Basta uno de los eventos: un evento activa la salida. Hacen falta todos los eventos: la salida se activa solo con todos los eventos a la vez. Cuenta solo si la salida tiene más de un evento."
+practice = "Basta uno de los eventos: un evento activa la salida. Hacen falta todos los eventos: la salida se activa solo con todos los eventos a la vez. Cuenta solo si la salida tiene más de un evento. El manual de la Amica Smart usa el mismo esquema para las condiciones de las macros. Y vale para estados simultáneos, O para estados por separado."
 usual = "Basta uno de los eventos."
 wrong = "Con Hacen falta todos los eventos, un evento que no se produce junto con los demás mantiene apagada la salida. Con Basta uno de los eventos la salida se enciende con cada evento."
 
@@ -132,7 +132,7 @@ wrong = "La orden funciona igualmente. Aparece en el grupo equivocado y con el i
 
 [load_type]
 what = "El tipo de aparato conectado a una salida de control de cargas."
-practice = "Los tipos son Otro, Luz, Cancela, Calefacción, Aire acondicionado, Riego, Persiana, Cierre metálico, Línea de enchufes, Frigorífico, Horno, Lavadora y Lavavajillas. Describe la carga que controla el módulo."
+practice = "Los tipos son Otro, Luz, Cancela, Calefacción, Aire acondicionado, Riego, Persiana, Cierre metálico, Línea de enchufes, Frigorífico, Horno, Lavadora y Lavavajillas. Describe la carga que controla el módulo. La guía 2012 llama Tipo comando al campo parecido de los actuadores. Agrupa los comandos por tipo y les da un icono en el teclado gráfico Simplya II y en Amicaweb o Smartweb."
 usual = "El tipo del aparato real, por ejemplo Horno o Lavadora."
 wrong = "La carga se describe mal en los programas y en las aplicaciones."
 

@@ -62,12 +62,12 @@ en.wrong = "A node that does not match the model: the receiver may not talk to t
 
 [areas]
 unverified = true
-question = "What do the areas of a radio receiver control, since the zones carry their own areas?"
+question = "Confirm on the Amica 64 GSM: do these areas go into alarm on tamper or bus fault of the receiver?"
 it.what = "Le aree a cui appartiene il ricevitore."
-it.practice = "Le aree dei sensori radio si programmano nelle zone. Questo campo non le cambia."
+it.practice = "Sulla Amica 324 e 128 la guida dice che sono le aree che vanno in allarme in caso di manomissione o guasto bus del ricevitore. Le aree dei sensori radio si programmano nelle zone. Questo campo non le cambia."
 it.usual = "Le aree in cui il modulo è installato."
 it.wrong = "Un'area mancante: il modulo non reagisce agli eventi di quell'area. Un'area in più: reagisce a eventi che non lo riguardano."
 en.what = "The areas that the receiver belongs to."
-en.practice = "The areas of the radio sensors are set in the zones. This field does not change them."
+en.practice = "The guide for the Amica 324 and 128 says: these areas go into alarm on tamper or bus fault of the receiver. The areas of the radio sensors are set in the zones. This field does not change them."
 en.usual = "The areas where the module is installed."
 en.wrong = "A missing area: the module does not react to events of that area. An extra area: it reacts to events that are not its concern."

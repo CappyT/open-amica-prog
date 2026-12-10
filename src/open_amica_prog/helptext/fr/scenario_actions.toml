@@ -36,7 +36,7 @@ wrong = "Trop court : l'action suivante part tout de suite. Trop long : le scén
 
 [scenario]
 what = "Pour l'action Lance un autre scénario : le scénario à lancer, de 1 à 10."
-practice = "Cette action lance un autre scénario."
+practice = "Cette action lance un autre scénario. Le manuel de l'Elisa 24 LTE dit que la centrale exécute le scénario programmé et, à la fin, revient à ce scénario. Le même manuel dit qu'un autre scénario activé pendant que la centrale en exécute un est ignoré."
 wrong = "Avec un mauvais scénario, une autre séquence démarre."
 
 [output]
@@ -65,6 +65,6 @@ wrong = "Un mauvais niveau donne trop ou trop peu de lumière."
 
 [duration]
 what = "Pour l'action Allume une sortie pour une durée : durée d'activation de la sortie, de 1 à 240 secondes."
-practice = "Une fois le temps écoulé, la sortie s'éteint seule."
+practice = "Le manuel de l'Elisa 24 LTE dit que l'action Attivazione temporizzata active la commande pour la durée réglée. Une fois le temps écoulé, la sortie s'éteint seule. Les manuels donnent 240 secondes comme maximum pour les sorties impulsionnelles et pour l'action Retard. Pour cette action, le maximum n'est pas donné."
 usual = "Le temps nécessaire, par exemple 60 secondes pour une lumière de courtoisie."
 wrong = "Trop court : la charge s'éteint tout de suite. Trop long : la charge reste allumée plus que nécessaire."

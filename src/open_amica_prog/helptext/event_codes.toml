@@ -1,11 +1,11 @@
 [code]
 unverified = true
-question = "What are the twelve event codes at this place used for, and which events do they stand for?"
+question = "Confirm on the Amica 64 GSM: does the panel use the same fixed Contact ID table, and what do these twelve code fields set?"
 it.what = "Un numero di 16 bit che identifica un evento nella trasmissione digitale."
-it.practice = "Il programmatore PC legge questi dodici numeri dall'immagine e li riscrive uguali. I suoi valori incorporati servono solo per una programmazione nuova."
+it.practice = "Il programmatore PC legge questi dodici numeri dall'immagine e li riscrive uguali. I suoi valori incorporati servono solo per una programmazione nuova. Il manuale della Amica 324 dice che i codici Contact ID degli eventi sono fissi di fabbrica e non si cambiano da programmazione. Per esempio rapina 120, coercizione 121, allarme zona 130, zona 24 ore 133, incendio 110, manomissione o guasto bus 137, allarme generico 140."
 it.usual = "Il valore che la centrale ha già."
 it.wrong = "Un valore diverso: il centro di ricezione può capire male l'evento."
 en.what = "A 16-bit number that identifies an event in digital transmission."
-en.practice = "The PC programmer reads these twelve numbers from the image and writes them back. Its built-in values are only defaults of a new programming."
+en.practice = "The PC programmer reads these twelve numbers from the image and writes them back unchanged. Its built-in values are only defaults of a new programming. The Amica 324 manual says that the Contact ID codes of the events are fixed from the factory and cannot be changed by programming. For example robbery 120, duress 121, zone alarm 130, 24-hour zone 133, fire 110, tamper or bus fault 137, general alarm 140."
 en.usual = "The value that the panel already has."
 en.wrong = "A different value: the receiving center may misread the event."

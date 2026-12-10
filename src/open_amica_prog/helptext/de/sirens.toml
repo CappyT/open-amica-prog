@@ -36,7 +36,7 @@ wrong = "Ein Ton, der anderen Anlagen in der Nähe zu ähnlich ist: Man erkennt 
 
 [armed_state_signal]
 what = "Wählt, wie die Sirene anzeigt, dass die Anlage scharf ist."
-practice = "Keine Anzeige: Die Sirene zeigt nichts an. Gelbe Leuchte in der Mitte der Sirene schaltet diese Leuchte ein. Seitliche LEDs und Alle LEDs schalten mehrere LEDs ein."
+practice = "Keine Anzeige: Die Sirene zeigt nichts an. Bei der Sirene Sirya BUS ist Gelbe Leuchte in der Mitte der Sirene ein langsames Blinken der gelben Leuchte im unteren Teil. Seitliche LEDs ist ein langsames, abwechselndes Blinken der beiden seitlichen Blitzleuchten. Alle LEDs ist ein langsames Blinken der drei Teile nacheinander, unten und seitlich."
 usual = "Keine Anzeige, oder der Modus, den der Benutzer von außen sehen will."
 wrong = "Der falsche Modus für die Art der Sirene: Die Anzeige ist nicht zu sehen."
 
@@ -48,7 +48,7 @@ wrong = "Ein fehlender Bereich: Das Modul reagiert nicht auf die Ereignisse dies
 
 [tone_2]
 what = "Der Ton der Sirene für die Bereiche der zweiten Gruppe."
-practice = "Die Sirene kann für eine zweite Gruppe von Bereichen einen anderen Ton verwenden. Die PC-Programmierung zeigt diese Option an."
+practice = "Die Sirene kann für eine zweite Gruppe von Bereichen einen anderen Ton verwenden. Das Handbuch der Elisa 24 LTE sagt, dass man so Alarme verschiedener Bereiche unterscheidet. Sie wird nur im PC-Programm programmiert."
 usual = "Derselbe Ton wie bei der ersten Gruppe, wenn keine Unterscheidung nötig ist."
 wrong = "Ein anderer Ton ohne Bereiche in der zweiten Gruppe: keine Wirkung."
 
@@ -59,19 +59,19 @@ usual = "Leer, wenn kein zweiter Ton nötig ist."
 wrong = "Bereiche, die hier und in der ersten Gruppe gewählt sind: Es ist nicht klar, welcher Ton gilt."
 
 [approach_regulation]
-what = "Eine Zeit von 1 bis 7 Sekunden für die Annäherungsregelung. Null schließt sie aus."
-practice = "Die PC-Programmierung bietet diese Regelung für die Sirene an. Das Handbuch beschreibt sie nicht."
+what = "Die Annäherungszeit des Annäherungssensors der Sirene, von 1 bis 7 Sekunden. Null schaltet die Funktion aus."
+practice = "Bei der Sirya outdoor ist es die Zeit, die ein Eindringling in der Nähe der Sirene bleibt, bevor der Annäherungsalarm zur Zentrale geht. Die Zentrale erhält ihn als Sabotagemeldung. Warten Sie nach einer Meldung mindestens 30 Sekunden bis zur nächsten."
 usual = "Ausgeschlossen."
-wrong = "Ein für die Sirene ungeeigneter Wert: Die Wirkung ist unbekannt."
+wrong = "Eine kürzere Zeit erkennt die Annäherung besser, gibt aber mehr Fehlalarme durch Tiere, Regen oder Schnee. Eine längere Zeit erkennt den Eindringling schlechter."
 
 [alarm_memory_signal]
-what = "Legt fest, ob die Sirene anzeigt, dass es einen Alarm gab."
-practice = "Die PC-Programmierung bietet diese Option für die Sirene an. Das Handbuch beschreibt sie nicht."
-usual = "Wie im Projekt vorgesehen."
+what = "Legt fest, ob die Sirene zeigt, dass es einen Alarm gab, bis der Benutzer den Alarmspeicher löscht."
+practice = "Nach einem Alarm lässt die Sirene nur die untere Blitzleuchte dauerhaft leuchten. Die Sirene meldet auch einen neuen Alarm immer. Solange der Speicher angezeigt wird, kann die Sirene den Zustand scharf nicht anzeigen. Das sagt das Handbuch der Sirya BUS."
+usual = "Aus, wenn der Benutzer den Alarmspeicher nicht von außen sehen will."
 wrong = "Ein, ohne dass die Sirene es unterstützt: keine Wirkung."
 
 [standby_signal]
-what = "Legt fest, ob die Sirene mit einem Signal anzeigt, dass sie in Bereitschaft ist."
-practice = "Die PC-Programmierung bietet diese Option für die Sirene an. Das Handbuch beschreibt sie nicht."
-usual = "Wie im Projekt vorgesehen."
+what = "Legt fest, ob die Sirene mit einem kurzen Blinken zeigt, dass sie normal arbeitet, im Bereitschaftszustand."
+practice = "Im Bereitschaftszustand, bei ausgeschalteter Blitzleuchte, blinkt die gelbe Leuchte im unteren Teil etwa alle zwei Sekunden kurz. Sie muss in der Programmierung der Zentrale freigegeben werden. Das sagt das Handbuch der Sirya BUS."
+usual = "Aus, wenn Sie kein Signal für den Normalbetrieb brauchen."
 wrong = "Ein, ohne dass die Sirene es unterstützt: keine Wirkung."

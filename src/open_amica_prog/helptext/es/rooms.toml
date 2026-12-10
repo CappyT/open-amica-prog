@@ -18,7 +18,7 @@ wrong = "El funcionamiento no cambia. El icono puede no corresponder a la estanc
 
 [map]
 what = "El número del mapa al que pertenece la estancia."
-practice = "El programador del fabricante guarda el número y usa 1 para una estancia nueva."
+practice = "El programador del fabricante guarda el número y usa 1 para una estancia nueva. El manual de la Amica Smart describe los mapas gráficos. Cada estancia, hasta 32, puede tener una imagen de fondo con objetos que muestran el estado de áreas y zonas. Los usan los teclados Simplya Video Smart de 7 pulgadas, con software 2.0 o superior."
 usual = "1."
 wrong = "No se sabe qué efecto tiene un valor distinto."
 
@@ -66,7 +66,7 @@ wrong = "No se sabe qué efecto tiene una elección errónea."
 
 [areas]
 what = "Las áreas, de 1 a 32, que pertenecen a la estancia."
-practice = "El manual no explica para qué sirven. Probablemente agrupan las áreas de la estancia en las interfaces."
+practice = "El manual de la Amica 324 dice que son las áreas de la instalación antirrobo a las que pertenece la estancia. Con varias instalaciones asocia la estancia a una instalación concreta. El manual no describe ningún efecto sobre el armado."
 usual = "Las áreas que cubren la estancia."
 wrong = "No se sabe qué efecto tiene una elección errónea."
 

@@ -36,7 +36,7 @@ wrong = "Aus aus Versehen: Ein Alarm bei Teilscharfschaltung lässt die Sirene n
 
 [armed_state_signal]
 what = "Wählt, wie die Sirene anzeigt, dass die Anlage scharf ist."
-practice = "Keine Anzeige: Die Sirene zeigt nichts an. Gelbe Leuchte in der Mitte der Sirene schaltet diese Leuchte ein. Seitliche LEDs und Alle LEDs schalten mehrere LEDs ein."
+practice = "Keine Anzeige: Die Sirene zeigt nichts an. Bei der Sirya outdoor wireless ist Gelbe Leuchte in der Mitte der Sirene ein langsames Blinken der gelben Leuchte im unteren Teil. Seitliche LEDs ist ein langsames, abwechselndes Blinken der beiden seitlichen Blitzleuchten. Alle LEDs ist ein langsames Blinken der drei Teile nacheinander. Das Signal erreicht die Sirene etwa 30 Sekunden nach dem Scharf- oder Unscharfschalten. Nötig ist eine Zentrale mit passender Firmware. Das Handbuch nennt Amica 64, Elisa 24, Eva 8.24 und Wilma (Firmware 3.3 oder höher). Es nennt auch Wilma Micro (Firmware 2.4 oder höher)."
 usual = "Keine Anzeige, oder der Modus, den der Benutzer von außen sehen will."
 wrong = "Der falsche Modus für den Sirenentyp: Die Anzeige ist nicht sichtbar."
 
@@ -54,7 +54,7 @@ wrong = "Zu niedrig: Der Alarm ist nicht zu hören. Zu hoch im Haus: Er stört d
 
 [volume_wt]
 what = "Die Lautstärke der Funksirene PRO WT: niedrig, mittel oder hoch."
-practice = "Gilt für die PRO-WT-Sirenen, also Mini Sirya Indoor und Sirya e-Sound Outdoor."
+practice = "Gilt für die PRO-WT-Sirenen, also Mini Sirya Indoor und Sirya e-Sound Outdoor. Die Sirya e-Sound hat drei Schalldruckstufen im Abstand von etwa 6 dB(A). Die öffentlichen Handbücher decken die Mini Sirya Indoor nicht ab."
 usual = "Hoch, für eine Außensirene."
 wrong = "Zu niedrig: Der Alarm ist nicht zu hören. Zu hoch im Haus: Er stört die Nachbarn."
 
@@ -71,20 +71,20 @@ usual = "3 Pings."
 wrong = "Wenige Pings und langer Abstand: Störungen werden wegen einer einzigen verlorenen Nachricht gemeldet."
 
 [ping_interval]
-what = "Alle wie viele Sekunden die PRO-WT-Sirene einen Ping sendet, von 1 bis 100."
-practice = "Die Zentrale zählt die fehlenden Pings. Das PC-Programm gibt 25 Sekunden als Startwert."
-usual = "25 Sekunden."
+what = "Das Intervall zwischen zwei Pings der PRO-WT-Sirene, von 1 bis 100."
+practice = "Das Handbuch der Sirya e-Sound nennt das Intervall in Sekunden zwischen zwei Lebenszeichen-Übertragungen, werkseitig 300. Je niedriger der Wert, desto mehr verbraucht die Sirene und desto kürzer hält die Batterie. Die Zentrale meldet den Kommunikationsverlust nach der programmierten Zahl verpasster Pings. Bei eingeschalteter Verifica connessione radio ist die Meldung ein Alarm, sonst wird sie nur archiviert. Das Handbuch erklärt die Skala des Felds 1-100 nicht."
+usual = "25, der Anfangswert des PC-Programms."
 wrong = "Ein ungeeigneter Wert: Die Störung fällt spät auf, oder die Batterie ist früh leer."
 
 [repeater]
 what = "Gibt an, ob die Sirene über einen Funkrepeater läuft."
-practice = "Gilt für die PRO-WT-Sirenen. Bei eingeschaltetem Repeater gibt das Feld Repeater-Nummer an, welcher. Nötig, wenn die Sirene weit vom Empfänger entfernt ist."
+practice = "Gilt für die PRO-WT-Sirenen. Es legt fest, ob die Sirene direkt vom Empfänger empfangen wird oder über einen Repeater läuft. Bei eingeschaltetem Repeater gibt das Feld Repeater-Nummer an, welcher, und sie muss zu dem in der Anlage programmierten passen. Der Repeater ist selbst einem Empfänger in der Zentrale zugeordnet. Nötig, wenn die Sirene weit vom Empfänger entfernt ist."
 usual = "Aus."
 wrong = "Ein ohne Repeater: Die Sirene spricht mit einem Repeater, den es nicht gibt."
 
 [repeater_number]
 what = "Der Funkrepeater, von 1 bis 5, den die Sirene nutzt. Null bedeutet keinen Repeater."
-practice = "Die Nummer ist der Platz in der Repeater-Tabelle. Gilt für die PRO-WT-Sirenen."
+practice = "Die Nummer ist der Platz in der Repeater-Tabelle. Das Handbuch des Praesidio Pro CTW sagt: Die Nummer, 1 bis 5, muss zu einem in der Zentrale vorhandenen und konfigurierten Repeater passen. Gilt für die PRO-WT-Sirenen."
 usual = "Null."
 wrong = "Eine Nummer ohne programmierten Repeater: Die Sirene erreicht die Zentrale nicht."
 

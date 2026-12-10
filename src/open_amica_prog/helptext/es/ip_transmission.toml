@@ -66,7 +66,7 @@ wrong = "Demasiado alto: quien no tiene la aplicación recibe la llamada con ret
 
 [cloud_disconnect_on_lte_voice]
 what = "Desconecta la nube mientras la llamada de voz usa la red LTE, y la vuelve a conectar al terminar la llamada."
-practice = "El manual describe la desconexión para el módulo 2G. Para LTE el texto no dice nada. Durante la llamada la aplicación no llega a la central."
+practice = "El manual de la Wilma PRO trata la nube por GPRS con el módulo LTE integrado. En ese caso la central se desconecta de la nube para las llamadas de voz y los SMS. Después se vuelve a conectar. Durante el ciclo la aplicación no llega a la central. Para el módulo 4G plug and play el manual dice que voz y datos de la nube a la vez no siempre son posibles."
 usual = "El manual no da un valor. El programa del fabricante parte con la casilla apagada."
 wrong = "Activado sin necesidad: la aplicación pierde la central en cada ciclo de llamadas."
 

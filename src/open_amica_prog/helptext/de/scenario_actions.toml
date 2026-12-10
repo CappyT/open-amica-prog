@@ -36,7 +36,7 @@ wrong = "Zu kurz: Die nächste Aktion startet sofort. Zu lang: Das Szenario blei
 
 [scenario]
 what = "Für die Aktion Startet ein anderes Szenario: das zu startende Szenario, von 1 bis 10."
-practice = "Diese Aktion startet ein anderes Szenario."
+practice = "Diese Aktion startet ein anderes Szenario. Das Handbuch der Elisa 24 LTE sagt, dass die Zentrale das programmierte Szenario ausführt und nach dessen Ende zu diesem Szenario zurückkehrt. Dasselbe Handbuch sagt, dass ein anderes Szenario, das aktiviert wird, während die Zentrale eines ausführt, ignoriert wird."
 wrong = "Mit dem falschen Szenario startet eine andere Abfolge."
 
 [output]
@@ -65,6 +65,6 @@ wrong = "Die falsche Stufe gibt zu viel oder zu wenig Licht."
 
 [duration]
 what = "Für die Aktion Schaltet einen Ausgang für eine Zeit ein: wie lange der Ausgang eingeschaltet bleibt, von 1 bis 240 Sekunden."
-practice = "Nach Ablauf der Zeit schaltet sich der Ausgang selbst aus."
+practice = "Das Handbuch der Elisa 24 LTE sagt, dass die Aktion Attivazione temporizzata den Befehl für die eingestellte Dauer aktiviert. Nach Ablauf der Zeit schaltet sich der Ausgang selbst aus. Die Handbücher nennen 240 Sekunden als Maximum für Impulsausgänge und für die Aktion Verzögerung. Für diese Aktion wird das Maximum nicht genannt."
 usual = "Die nötige Zeit, zum Beispiel 60 Sekunden für ein Orientierungslicht."
 wrong = "Zu kurz: Die Last schaltet sich sofort aus. Zu lang: Die Last bleibt länger an als nötig."

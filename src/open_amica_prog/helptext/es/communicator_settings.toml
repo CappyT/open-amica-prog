@@ -126,13 +126,13 @@ wrong = "Un valor fuera del campo de 0 a 59 no se acepta."
 
 [anti_jammer]
 what = "Nivel de sensibilidad del control contra los inhibidores de frecuencia GSM, los jammer. El valor Apagado desactiva la función."
-practice = "El manual describe el control con un segundo marcador remoto Combivox. El manual no explica los niveles Alta, Media y Baja."
+practice = "En todas las centrales GSM versión 2012 la central llama solo con tono a un marcador remoto, desde cada 5 minutos hasta cada 4 horas. Si las llamadas se detienen, el marcador llama a la central hasta 9 veces. Después envía una alarma antijamming por voz y SMS. El manual no explica los niveles Alta, Media y Baja."
 usual = "El programa del fabricante parte con Alta."
 wrong = "Demasiado sensible puede dar falsas prealarmas. Poco sensible puede no ver una interferencia real."
 
 [country]
 what = "El país de la línea telefónica."
-practice = "El valor elige las reglas del país, probablemente los tonos de línea. El manual no dice qué cambia."
+practice = "El manual de la Amica Smart dice que el valor elige los tonos de línea del país. En esa central el prefijo internacional es un campo aparte, con 39 para Italia."
 usual = "Italia."
 wrong = "Un país equivocado puede hacer que se reconozcan mal los tonos de la línea fija."
 

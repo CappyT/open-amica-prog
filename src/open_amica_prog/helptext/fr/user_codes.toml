@@ -30,7 +30,7 @@ wrong = "Activé pour celui qui veut choisir : chaque saisie change tous les sec
 
 [exclusion]
 what = "Le code peut exclure des zones dans ses secteurs."
-practice = "Une exclusion garde une zone inactive. Cela s'applique aux niveaux Arme et désarme, Peut seulement armer et Accès installateur."
+practice = "Une exclusion garde une zone inactive. Cela s'applique aux niveaux Arme et désarme, Peut seulement armer et Accès installateur. Le manuel utilisateur de l'Amica 2012 dit que l'utilisateur exclut et réinclut chaque zone à la main depuis le clavier. Il ne dit pas si l'exclusion se termine au désarmement suivant."
 usual = "Activé pour l'utilisateur principal. Désactivé pour celui qui ne sait pas ce qu'il exclut."
 wrong = "Trop de codes avec exclusion : une zone peut rester inactive sans que le propriétaire le sache."
 

@@ -18,13 +18,13 @@ wrong = "Desactivado: nadie recibe aviso si el teclado se desconecta."
 
 [scenarios]
 what = "Los escenarios, de 1 a 10, que puede ejecutar el teclado."
-practice = "El escenario es una secuencia de acciones programada en la central. El teclado ofrece solo los escenarios elegidos."
+practice = "El escenario es una secuencia de acciones programada en la central. El teclado ofrece solo los escenarios elegidos. En la Amica 324 y 128 la guía dice que la opción habilita los escenarios de 1 a 16. Se ven y se ejecutan en los teclados Simplya II, Flexa, Sohle o en el módulo Amicaweb o Smartweb."
 usual = "Todos los escenarios que usa la instalación."
 wrong = "Un escenario no elegido no aparece en el teclado. Un escenario elegido por error puede ejecutarlo quien use ese teclado."
 
 [areas]
 what = "Las áreas que gestiona el teclado."
-practice = "El teclado arma, desarma y muestra solo estas áreas."
+practice = "El teclado arma, desarma y muestra solo estas áreas. En la Amica 324 y 128 la guía dice además: solo los códigos con áreas entre estas usan el teclado, salvo los códigos maestros. Estas áreas entran en alarma si el teclado sufre sabotaje o una avería del bus."
 usual = "Todas las áreas de la instalación, para un teclado dentro de casa. Solo las áreas útiles para un teclado exterior."
 wrong = "Un teclado no puede controlar un área no elegida. Un teclado exterior con demasiadas áreas puede desarmar partes que no debería."
 
@@ -84,6 +84,6 @@ wrong = "Desactivado: hay que pulsar otras teclas antes de introducir el código
 
 [smartweb_zones]
 what = "Hace visibles las zonas en SmartWeb."
-practice = "La opción afecta al módulo web conectado como teclado."
+practice = "La opción afecta al módulo web conectado como teclado. En la Amica 64 la central ve el módulo Smartweb como un teclado con dirección fija 6. El módulo tiene 4 zonas y 2 salidas de relé. Sustituye a la expansión de entradas 6, que no se debe programar. Se programan las zonas hardware de la 49 a la 52. Las zonas de la 53 a la 57 no se usan."
 usual = "Desactivado, salvo que el módulo sea SmartWeb."
 wrong = "Las zonas no aparecen en SmartWeb, o aparecen cuando no hacen falta."

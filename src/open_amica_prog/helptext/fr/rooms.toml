@@ -18,7 +18,7 @@ wrong = "Le fonctionnement ne change pas. L'icône peut ne pas correspondre à l
 
 [map]
 what = "Le numéro du plan auquel appartient la pièce."
-practice = "Le logiciel de programmation du fabricant enregistre le numéro et utilise 1 pour une nouvelle pièce."
+practice = "Le logiciel de programmation du fabricant enregistre le numéro et utilise 1 pour une nouvelle pièce. Le manuel de l'Amica Smart décrit les plans graphiques. Chaque pièce, jusqu'à 32, peut avoir une image de fond avec des objets qui montrent l'état des secteurs et des zones. Les claviers Simplya Video Smart 7 pouces les utilisent, avec le logiciel 2.0 ou supérieur."
 usual = "1."
 wrong = "L'effet d'une autre valeur est inconnu."
 
@@ -66,7 +66,7 @@ wrong = "L'effet d'un mauvais choix est inconnu."
 
 [areas]
 what = "Les secteurs, de 1 à 32, qui appartiennent à la pièce."
-practice = "Le manuel n'explique pas leur usage. Ils regroupent probablement les secteurs de la pièce dans les interfaces."
+practice = "Le manuel de l'Amica 324 dit que ce sont les secteurs de l'installation antivol auxquels la pièce appartient. Avec plusieurs installations, il relie la pièce à une installation précise. Le manuel ne décrit aucun effet sur la mise en service."
 usual = "Les secteurs qui couvrent la pièce."
 wrong = "L'effet d'un mauvais choix est inconnu."
 

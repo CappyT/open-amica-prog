@@ -18,6 +18,6 @@ wrong = "Désactivé : personne n'est averti si le module se déconnecte."
 
 [areas]
 what = "Les secteurs auxquels appartient le module d'extension."
-practice = "Les sorties du module d'extension se programment à part, dans le tableau des sorties. Ce champ ne change pas leurs règles."
+practice = "Selon le guide de l'Amica 324 et 128, ces secteurs passent en alarme en cas d'autoprotection ou de défaut du bus du module. Les sorties du module d'extension se programment à part, dans le tableau des sorties. Ce champ ne change pas leurs règles."
 usual = "Les secteurs où le module est installé."
 wrong = "Un secteur manquant : le module ne réagit pas aux événements de ce secteur. Un secteur en trop : il réagit à des événements qui ne le concernent pas."

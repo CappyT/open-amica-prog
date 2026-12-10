@@ -1,24 +1,22 @@
 [serial_code]
-unverified = true
-question = "Does the manual describe the repeater, and how do the devices learn which repeater to use?"
 it.what = "Il codice a otto cifre del ripetitore radio."
-it.practice = "Un codice vuoto libera la posizione. Il ripetitore estende la portata dei sensori lontani dal ricevitore."
+it.practice = "Ogni ripetitore ha un codice seriale univoco a 8 cifre e si configura in centrale come gli altri dispositivi radio. Un codice vuoto libera la posizione. Ogni dispositivo che usa il ripetitore ha il numero del ripetitore nella propria voce. Il ripetitore estende la portata dei sensori lontani dal ricevitore. Sui vecchi ripetitori RPT-868 i sensori si memorizzano anche nel ripetitore."
 it.usual = "Il codice stampato sul ripetitore."
 it.wrong = "Un codice sbagliato: il ripetitore non viene riconosciuto."
 en.what = "The eight-digit code of the radio repeater."
-en.practice = "An empty code frees the position. The repeater extends the range of sensors that are far from the receiver."
+en.practice = "Each repeater has a unique 8-digit serial code and is configured in the panel like the other radio devices. An empty code frees the position. Each device that uses the repeater has the repeater number in its own entry. The repeater extends the range of sensors that are far from the receiver. On the older RPT-868 repeaters the sensors are also stored in the repeater."
 en.usual = "The code printed on the repeater."
 en.wrong = "A wrong code: the repeater is not recognized."
 
 [receiver]
 unverified = true
-question = "Does a repeater use its own receiver number, or the receiver of the devices that use it?"
+question = "Is this the receiver that the repeater extends, and not the receiver of the devices that use the repeater? The manual of the RPT-868 PRO CTW is not public."
 it.what = "Il ricevitore radio, da 1 a 4, che gestisce il ripetitore."
-it.practice = "Il ricevitore riceve i messaggi che il ripetitore inoltra."
+it.practice = "Il manuale del ricevitore dice che fino a cinque ripetitori si collegano a un solo ricevitore. Il sottomenu Ripetitori configura i ripetitori che estendono la copertura radio di quel ricevitore. Per questo il campo è probabilmente il ricevitore che il ripetitore estende."
 it.usual = "Il ricevitore 1, se ce n'è uno solo."
 it.wrong = "Un ricevitore che non raggiunge il ripetitore: i dispositivi dietro il ripetitore non arrivano."
 en.what = "The radio receiver, from 1 to 4, that manages the repeater."
-en.practice = "The receiver gets the messages that the repeater forwards."
+en.practice = "The receiver manual says that up to five repeaters connect to a single receiver. The Repeaters submenu configures the repeaters that extend the radio coverage of that receiver. For this reason the field is probably the receiver that the repeater extends."
 en.usual = "Receiver 1, if there is only one."
 en.wrong = "A receiver that does not reach the repeater: the devices behind the repeater do not arrive."
 

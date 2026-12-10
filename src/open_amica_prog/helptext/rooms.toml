@@ -34,15 +34,15 @@ question = "Which picture does each icon number show, and on which devices does 
 
 [map]
 it.what = "Il numero della mappa a cui appartiene l'ambiente."
-it.practice = "Il programmatore del vendor memorizza il numero e usa 1 per un ambiente nuovo."
+it.practice = "Il programmatore del vendor memorizza il numero e usa 1 per un ambiente nuovo. Il manuale della Amica Smart descrive le mappe grafiche. Ogni ambiente, fino a 32, può avere un'immagine di sfondo con oggetti che mostrano lo stato di aree e zone. Le usano le tastiere Simplya Video Smart 7 pollici, con software 2.0 o superiore."
 it.usual = "1."
 it.wrong = "Non si sa che effetto abbia un valore diverso."
 en.what = "The number of the map the room belongs to."
-en.practice = "The vendor tool stores the number and uses 1 for a new room."
+en.practice = "The vendor tool stores the number and uses 1 for a new room. The Amica Smart manual describes graphic maps. Each room, up to 32, can have a background image with objects that show the state of areas and zones. The Simplya Video Smart 7 inch keypads use them, with software 2.0 or higher."
 en.usual = "1."
 en.wrong = "The effect of a different value is not known."
 unverified = true
-question = "What is the map number for, and which devices use it?"
+question = "Confirm on the Amica 64 GSM: does the panel with firmware 6.8 support room maps, and which devices use the map number?"
 
 [thermostat]
 it.what = "Il termostato che misura la temperatura dell'ambiente. Con 0 l'ambiente non ha termostato."
@@ -120,15 +120,15 @@ question = "What do the zones of a room do: do they only group the sensors on th
 
 [areas]
 it.what = "Le aree, da 1 a 32, che appartengono all'ambiente."
-it.practice = "Il manuale non spiega a che cosa servono. Probabilmente raggruppano le aree del locale nelle interfacce."
+it.practice = "Il manuale della Amica 324 dice che sono le aree dell'impianto antifurto a cui l'ambiente appartiene. Con più impianti collega l'ambiente a un impianto preciso. Il manuale non descrive effetti sull'inserimento."
 it.usual = "Le aree che coprono il locale."
 it.wrong = "Non si sa che effetto abbia una scelta sbagliata."
 en.what = "The areas, 1 to 32, that belong to the room."
-en.practice = "The manual does not say what they are for. They probably group the room areas in the interfaces."
+en.practice = "The Amica 324 manual says that these are the areas of the antitheft system that the room belongs to. With several systems it ties the room to one specific system. The manual describes no effect on arming."
 en.usual = "The areas that cover the room."
 en.wrong = "The effect of a wrong choice is not known."
 unverified = true
-question = "What do the areas of a room do: do they only group the areas on the keypad and in the app, or do they change arming?"
+question = "Confirm on the Amica 64 GSM: do the areas of a room change arming, or do they only tie the room to the areas?"
 
 [commands]
 it.what = "Le uscite filari, comandi e luci, che appartengono all'ambiente."

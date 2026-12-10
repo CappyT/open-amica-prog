@@ -12,72 +12,72 @@ wrong = "Die Zentrale erkennt den Melder nicht. Der Melder wird nicht verwaltet.
 
 [pir_upper_sensitivity]
 what = "Die Empfindlichkeit des oberen Infrarotsensors."
-practice = "Die Werte sind Niedrig, Mittel, Normal und Hoch. Je höher die Empfindlichkeit, desto mehr erkennt der Melder kleine oder weit entfernte Bewegungen."
+practice = "Die Werte sind Niedrig, Mittel, Normal und Hoch. Das Handbuch des Praesidio BUS nennt die Stufen Hoch, Mittelhoch, Mittel und Niedrig. Hoch ist die reaktionsschnellste und die anfängliche Stufe. Bei Mittel und Niedrig zählt der Melder die Infrarotimpulse: Eine niedrigere Empfindlichkeit macht die Erkennung schwieriger."
 usual = "Der Anfangswert der Zentrale ist Hoch."
 wrong = "Zu hoch: mögliche Fehlalarme. Zu niedrig: Der Melder sieht eine vorbeigehende Person möglicherweise nicht."
 
 [pir_lower_sensitivity]
 what = "Die Empfindlichkeit des unteren Infrarotsensors."
-practice = "Die Werte sind Niedrig, Mittel, Normal und Hoch. Es zählt nur für die Modelle mit zwei Infrarotsensoren, Praesidio und Scudo."
+practice = "Die Werte sind Niedrig, Mittel, Normal und Hoch, wie beim oberen Infrarotsensor. Der untere Infrarotsensor ist die zweite Infrarotstufe. Es zählt nur für die Modelle mit zwei Infrarotsensoren, Praesidio und Scudo. Im Modus PET müssen die drei Stufen gemeinsam erkennen: oberes IR, unteres IR und Mikrowelle."
 usual = "Der Anfangswert der Zentrale ist Hoch."
 wrong = "Zu hoch: mögliche Fehlalarme. Zu niedrig: Der Melder sieht Vorbeigehende möglicherweise nicht."
 
 [microwave_range]
 what = "Die Reichweite der Mikrowelle, von 10% bis 100% der maximalen Reichweite."
-practice = "Ein höherer Wert vergrößert den überwachten Bereich. Es zählt für Timoteo, Praesidio und Tauro."
+practice = "Ein höherer Wert vergrößert den überwachten Bereich. Es zählt für Timoteo, Praesidio und Tauro. Bei den Tauro-BUS-Meldern hat die Reichweite zehn Stufen in Prozent des Maximums, das 12 Meter beträgt."
 usual = "Der Anfangswert der Zentrale ist 100%."
 wrong = "Zu hoch: Die Mikrowelle kann auch außerhalb des Raums erkennen. Zu niedrig: Sie deckt möglicherweise nicht den ganzen Raum ab."
 
 [alarm_logic]
 what = "Die Regel, mit der der Melder entscheidet, Alarm zu geben."
-practice = "Der Melder hat mehrere Erfassungselemente. Die Regeln sind ODER/UND, ODER, UND mit PIR 1, UND mit PIR 2, AAP und PET. Einige Regeln gibt es nur für Praesidio."
+practice = "Der Melder hat mehrere Erfassungselemente. Das Handbuch des Praesidio BUS beschreibt diese Regeln. ODER/UND: mindestens ein IR zusammen mit der Mikrowelle. ODER: ein IR oder die Mikrowelle. UND mit PIR 1: nur oberes IR und Mikrowelle. UND mit PIR 2: nur unteres IR und Mikrowelle. PET: die drei Stufen zusammen, der Melder ignoriert Tiere unter etwa 60 cm bei Montage in etwa 1,2 m Höhe. AAP ist wahrscheinlich der Modus APA, Anti-Pflanze: wie PET, aber die Mikrowelle hängt nur von einem der beiden IR ab. Das Handbuch des Tauro BUS beschreibt UND (anfänglich), ODER und AHM. AHM ist der Anti Heat Mode: UND mit einem intelligenten ODER, das die Erkennung optimiert, wenn eine Stufe schlecht arbeitet."
 usual = "ODER/UND, der Anfangswert der Zentrale."
 wrong = "Bei einer zu strengen Regel löst der Melder bei einem echten Einbruch keinen Alarm aus. Bei einer zu weiten gibt er Fehlalarme."
 
 [inertial_disabled]
 what = "Schaltet den Trägheits-Abreißschutz des Melders aus."
-practice = "Der Abreißschutz meldet, wenn der Melder bewegt oder von der Halterung gelöst wird. Schalten Sie ihn aus, meldet der Melder diese Bewegung nicht mehr. Es zählt für Timoteo, Praesidio und Scudo."
+practice = "Der Abreißschutz des Praesidio BUS ist ein MEMS-Beschleunigungssensor. Er meldet, wenn sich der Melder von seiner Befestigung bewegt. Das Handbuch beschreibt ihn bei den Sabotagemeldungen. Er wird etwa eine Minute nach dem Schließen des Deckels aktiv. Schalten Sie ihn aus, meldet der Melder diese Bewegung nicht mehr. Es zählt für Timoteo, Praesidio und Scudo."
 usual = "Aus: Der Abreißschutz bleibt aktiv."
 wrong = "Versehentlich ein: Niemand meldet, dass der Melder bewegt oder gelöst wird."
 
 [microwave_disabled_when_disarmed]
 what = "Schaltet die Mikrowelle aus, wenn die Anlage unscharf ist."
-practice = "Die Mikrowelle sendet bei unscharfer Anlage nicht mehr. Sie startet bei der Scharfschaltung neu."
+practice = "Die Mikrowelle sendet bei unscharfer Anlage nicht mehr. Sie startet bei der Scharfschaltung neu. Das Handbuch des Tauro BUS nennt den Grund: unerwünschte Mikrowellenstrahlung im Raum zu vermeiden, wenn man sich bei ausgeschalteter Anlage darin bewegt."
 usual = "Aus: Die Mikrowelle arbeitet auch bei unscharfer Anlage."
 wrong = "Ein: Die Mikrowelle arbeitet bei unscharfer Anlage nicht. Sie können den Melder nicht für Meldungen bei unscharfer Anlage nutzen."
 
 [buzzer]
 what = "Wann der Melder einen Signalton ausgibt."
-practice = "Die Werte sind Nie, Nur bei unscharfer Anlage und Immer. Der Signalton meldet zum Beispiel, dass der Melder eine Bewegung erkannt hat. Es zählt für Timoteo und Praesidio."
+practice = "Die Werte sind Nie, Nur bei unscharfer Anlage und Immer. Das Handbuch des Praesidio BUS sagt, dass der Summer bei einer Alarmmeldung ertönt und bei ausgeschalteter oder eingeschalteter Anlage abgeschaltet werden kann. Im Anlagentest ist er immer aktiv. Es zählt für Timoteo und Praesidio."
 usual = "Der Anfangswert der Zentrale ist Nur bei unscharfer Anlage."
 wrong = "Der Melder piept, wenn der Benutzer es nicht will, oder gibt den zum Testen nötigen Signalton nicht aus."
 
 [microwave_disabled]
 what = "Schaltet die Mikrowelle des Melders aus."
-practice = "Der Melder arbeitet nur mit den Infrarotsensoren. Die Reichweite der Mikrowelle zählt nicht mehr."
+practice = "Der Melder arbeitet nur mit den Infrarotsensoren. Die Reichweite der Mikrowelle zählt nicht mehr. Das Handbuch des Tauro BUS sagt, dass der Melder auf Bewegung schneller reagiert."
 usual = "Aus: Die Mikrowelle arbeitet."
 wrong = "Versehentlich ein: Der Melder erkennt nicht mehr mit der Mikrowelle."
 
 [led_armed]
 what = "Wie die LED des Melders bei scharfer Anlage leuchtet."
-practice = "Die Werte sind Aus, Nur im Alarmfall und Immer aktiv. Bei Nur im Alarmfall leuchtet die LED nur, wenn es einen Alarm gibt."
+practice = "Die Werte sind Aus, Nur im Alarmfall und Immer aktiv. Der Tauro BUS hat drei LEDs: gelb für die IR-Stufe, grün für die Mikrowelle, rot für den Alarm. Aus schaltet die drei LEDs aus. Nur im Alarmfall lässt nur die rote an. Im Anlagentest leuchten die LEDs immer."
 usual = "Der Anfangswert der Zentrale ist Immer aktiv."
 wrong = "Die LED leuchtet nicht, wenn sie soll, oder leuchtet, wenn sie nicht soll."
 
 [led_disarmed]
 what = "Wie die LED des Melders bei unscharfer Anlage leuchtet."
-practice = "Die Werte sind Aus, Nur im Alarmfall und Immer aktiv. Bei Nur im Alarmfall leuchtet die LED nur, wenn es einen Alarm gibt."
+practice = "Die Werte sind Aus, Nur im Alarmfall und Immer aktiv. Der Tauro BUS hat drei LEDs: gelb für die IR-Stufe, grün für die Mikrowelle, rot für den Alarm. Aus schaltet die drei LEDs aus. Nur im Alarmfall lässt nur die rote an. Im Anlagentest leuchten die LEDs immer."
 usual = "Der Anfangswert der Zentrale ist Immer aktiv."
 wrong = "Die LED leuchtet nicht, wenn sie soll, oder leuchtet, wenn sie nicht soll."
 
 [bus_fault_report]
 what = "Legt fest, ob die Zentrale meldet, dass der Melder am Bus nicht antwortet."
-practice = "Ein: Ein Leitungsbruch oder eine Störung am Bus erzeugt eine Alarmmeldung, mit Sirene oder Anrufen. Aus: Das Ereignis geht nur ins Ereignisarchiv."
+practice = "Ein: Ein Leitungsbruch oder eine Störung am Bus erzeugt eine Alarmmeldung, mit Sirene oder Anrufen. Aus: Das Ereignis geht nur ins Ereignisarchiv. Das Handbuch der Elisa 24 LTE sagt, dass Guasto Bus festlegt, ob ein Leitungsbruch oder eine Busstörung als Sabotage des Melders gilt."
 usual = "Ein."
 wrong = "Aus: Niemand wird benachrichtigt, wenn sich der Melder trennt. Der Melder bleibt unüberwacht."
 
 [aux_zone]
 what = "Verwendet den Zusatzeingang des Melders als Zone."
-practice = "Der Melder hat einen zusätzlichen Eingang, zum Beispiel für einen Kontakt. Ein: Die Zentrale liest diesen Eingang als Zone."
+practice = "Der Melder hat einen zusätzlichen Eingang, zum Beispiel für einen Kontakt. Ein: Die Zentrale liest diesen Eingang als Zone. Beim Velar BUS nehmen die Klemmen AUX und GND den Ausgang eines Magnetkontakts oder eines Öffner- oder Schließer-Melders auf. Das gilt nur für Zentralen der Serie Amica. Der Eingang wird mit dem Programm des Herstellers konfiguriert."
 usual = "Aus. Sie schalten es nur ein, wenn ein Kontakt am Zusatzeingang angeschlossen ist."
 wrong = "Aus bei angeschlossenem Kontakt: Der Kontakt wird nicht überwacht. Ein ohne Kontakt: Die Zone bleibt offen."

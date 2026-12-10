@@ -1,6 +1,6 @@
 [event_1]
 what = "Le premier événement qui active cette sortie de l'actionneur."
-practice = "Les événements sont ceux des sorties filaires, sauf Commandée par clavier, téléphone ou scénario. Chaque sortie a trois événements. La combinaison des événements indique si Un seul des événements suffit ou si Tous les événements sont nécessaires."
+practice = "Les événements sont ceux des sorties filaires, sauf Commandée par clavier, téléphone ou scénario. Chaque sortie a trois événements. La combinaison des événements indique si Un seul des événements suffit ou si Tous les événements sont nécessaires. Sur l'Actuo I/O CTW, les sorties se programment en commande, bistable ou impulsionnelle, avec une durée de 1 à 240 secondes. Le guide 2012 dit que les actionneurs radio utilisent les mêmes paramètres que les actionneurs BUS."
 usual = "Non utilisée. Presque toutes les sorties ont un seul événement."
 wrong = "Un événement en plus change le moment où la sortie s'active. La sortie peut s'allumer pour une raison non voulue."
 
@@ -24,7 +24,7 @@ wrong = "La sortie copie une autre sortie et s'active pour des raisons non chois
 
 [event_2]
 what = "Le deuxième événement qui active cette sortie de l'actionneur."
-practice = "Les événements sont ceux des sorties filaires, sauf Commandée par clavier, téléphone ou scénario. Chaque sortie a trois événements. La combinaison des événements indique si Un seul des événements suffit ou si Tous les événements sont nécessaires."
+practice = "Les événements sont ceux des sorties filaires, sauf Commandée par clavier, téléphone ou scénario. Chaque sortie a trois événements. La combinaison des événements indique si Un seul des événements suffit ou si Tous les événements sont nécessaires. Sur l'Actuo I/O CTW, les sorties se programment en commande, bistable ou impulsionnelle, avec une durée de 1 à 240 secondes. Le guide 2012 dit que les actionneurs radio utilisent les mêmes paramètres que les actionneurs BUS."
 usual = "Non utilisée. Presque toutes les sorties ont un seul événement."
 wrong = "Un événement en plus change le moment où la sortie s'active. La sortie peut s'allumer pour une raison non voulue."
 
@@ -48,7 +48,7 @@ wrong = "La sortie copie une autre sortie et s'active pour des raisons non chois
 
 [event_3]
 what = "Le troisième événement qui active cette sortie de l'actionneur."
-practice = "Les événements sont ceux des sorties filaires, sauf Commandée par clavier, téléphone ou scénario. Chaque sortie a trois événements. La combinaison des événements indique si Un seul des événements suffit ou si Tous les événements sont nécessaires."
+practice = "Les événements sont ceux des sorties filaires, sauf Commandée par clavier, téléphone ou scénario. Chaque sortie a trois événements. La combinaison des événements indique si Un seul des événements suffit ou si Tous les événements sont nécessaires. Sur l'Actuo I/O CTW, les sorties se programment en commande, bistable ou impulsionnelle, avec une durée de 1 à 240 secondes. Le guide 2012 dit que les actionneurs radio utilisent les mêmes paramètres que les actionneurs BUS."
 usual = "Non utilisée. Presque toutes les sorties ont un seul événement."
 wrong = "Un événement en plus change le moment où la sortie s'active. La sortie peut s'allumer pour une raison non voulue."
 

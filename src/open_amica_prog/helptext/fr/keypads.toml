@@ -18,13 +18,13 @@ wrong = "Désactivé : personne n'est averti si le clavier se déconnecte."
 
 [scenarios]
 what = "Les scénarios, de 1 à 10, que le clavier peut exécuter."
-practice = "Le scénario est une séquence d'actions programmée sur la centrale. Le clavier propose seulement les scénarios choisis."
+practice = "Le scénario est une séquence d'actions programmée sur la centrale. Le clavier propose seulement les scénarios choisis. Sur l'Amica 324 et 128, le guide dit que l'option active les scénarios de 1 à 16. Ils sont visibles et exécutables sur les claviers Simplya II, Flexa, Sohle ou sur le module Amicaweb ou Smartweb."
 usual = "Tous les scénarios que l'installation utilise."
 wrong = "Un scénario non choisi n'apparaît pas sur le clavier. Un scénario choisi par erreur peut être exécuté par celui qui utilise ce clavier."
 
 [areas]
 what = "Les secteurs que le clavier gère."
-practice = "Le clavier arme, désarme et affiche seulement ces secteurs."
+practice = "Le clavier arme, désarme et affiche seulement ces secteurs. Sur l'Amica 324 et 128, le guide dit aussi : seuls les codes avec des secteurs parmi ceux-ci utilisent le clavier, sauf les codes maître. Ces secteurs passent en alarme si le clavier est forcé ou a un défaut du bus."
 usual = "Tous les secteurs de l'installation, pour un clavier à l'intérieur. Seulement les secteurs utiles pour un clavier extérieur."
 wrong = "Un clavier ne peut pas commander un secteur non choisi. Un clavier extérieur avec trop de secteurs peut désarmer des parties qu'il ne devrait pas."
 
@@ -84,6 +84,6 @@ wrong = "Désactivé : vous devez appuyer sur d'autres touches avant de saisir l
 
 [smartweb_zones]
 what = "Rend les zones visibles dans SmartWeb."
-practice = "L'option concerne le module web raccordé comme clavier."
+practice = "L'option concerne le module web raccordé comme clavier. Sur l'Amica 64, la centrale voit le module Smartweb comme un clavier à l'adresse fixe 6. Le module a 4 zones et 2 sorties relais. Il remplace le module d'extension d'entrées 6, qu'il ne faut pas programmer. On programme les zones matérielles 49 à 52. Les zones 53 à 57 ne s'utilisent pas."
 usual = "Désactivé, sauf si le module est SmartWeb."
 wrong = "Les zones n'apparaissent pas dans SmartWeb, ou apparaissent quand elles ne servent pas."

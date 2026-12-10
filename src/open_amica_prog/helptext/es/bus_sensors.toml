@@ -12,72 +12,72 @@ wrong = "La central no reconoce el sensor. El sensor no se gestiona."
 
 [pir_upper_sensitivity]
 what = "La sensibilidad del infrarrojo alto del sensor."
-practice = "Los valores son Baja, Media, Normal y Alta. Cuanto más alta es la sensibilidad, más movimientos pequeños o lejanos detecta el sensor."
+practice = "Los valores son Baja, Media, Normal y Alta. El manual del Praesidio BUS llama a los niveles Alta, Media-alta, Media y Baja. Alta es el nivel más reactivo y el inicial. Con Media y Baja el sensor cuenta los impulsos del infrarrojo: una sensibilidad más baja hace más difícil la detección."
 usual = "El valor inicial de la central es Alta."
 wrong = "Demasiado alta: posibles falsas alarmas. Demasiado baja: el sensor puede no ver a una persona que pasa."
 
 [pir_lower_sensitivity]
 what = "La sensibilidad del infrarrojo bajo del sensor."
-practice = "Los valores son Baja, Media, Normal y Alta. Cuenta solo para los modelos con dos infrarrojos, Praesidio y Scudo."
+practice = "Los valores son Baja, Media, Normal y Alta, como para el infrarrojo alto. El infrarrojo bajo es la segunda etapa infrarroja. Cuenta solo para los modelos con dos infrarrojos, Praesidio y Scudo. En el modo PET las tres etapas deben detectar a la vez: IR alto, IR bajo y microondas."
 usual = "El valor inicial de la central es Alta."
 wrong = "Demasiado alta: posibles falsas alarmas. Demasiado baja: el sensor puede no ver a quien pasa."
 
 [microwave_range]
 what = "El alcance del microondas, del 10% al 100% del alcance máximo."
-practice = "Un valor más alto amplía la zona vigilada. Cuenta para Timoteo, Praesidio y Tauro."
+practice = "Un valor más alto amplía la zona vigilada. Cuenta para Timoteo, Praesidio y Tauro. En los sensores Tauro BUS el alcance tiene diez niveles en porcentaje del máximo, que es de 12 metros."
 usual = "El valor inicial de la central es 100%."
 wrong = "Demasiado alto: el microondas puede detectar también fuera de la estancia. Demasiado bajo: puede no cubrir toda la estancia."
 
 [alarm_logic]
 what = "La regla con la que el sensor decide dar alarma."
-practice = "El sensor tiene varios detectores. Las reglas son OR/AND, OR, AND con PIR 1, AND con PIR 2, AAP y PET. Algunas reglas existen solo para Praesidio."
+practice = "El sensor tiene varios detectores. El manual del Praesidio BUS describe estas reglas. OR/AND: al menos un IR junto con el microondas. OR: un IR o el microondas. AND con PIR 1: solo IR alto y microondas. AND con PIR 2: solo IR bajo y microondas. PET: las tres etapas juntas, el sensor ignora animales de menos de unos 60 cm si se instala a unos 1,2 m. AAP es probablemente el modo APA, antiplanta: como PET, pero el microondas depende de uno solo de los dos IR. El manual del Tauro BUS describe AND (inicial), OR y AHM. AHM es anti heat mode: AND con un OR inteligente que optimiza la detección si una etapa funciona mal."
 usual = "OR/AND, el valor inicial de la central."
 wrong = "Con una regla demasiado estricta el sensor no da alarma ante una intrusión real. Con una demasiado amplia da falsas alarmas."
 
 [inertial_disabled]
 what = "Apaga el antiarranque inercial del sensor."
-practice = "El antiarranque avisa si el sensor se mueve o se despega del soporte. Si se apaga, el sensor ya no avisa de este movimiento. Cuenta para Timoteo, Praesidio y Scudo."
+practice = "El antiarranque del Praesidio BUS es un acelerómetro MEMS. Avisa si el sensor se mueve de su fijación. El manual lo describe entre las señales de sabotaje. Se activa alrededor de un minuto después de cerrar la tapa. Si se apaga, el sensor ya no avisa de este movimiento. Cuenta para Timoteo, Praesidio y Scudo."
 usual = "Desactivado: el antiarranque sigue activo."
 wrong = "Activado por error: nadie recibe aviso de que el sensor se mueve o se despega."
 
 [microwave_disabled_when_disarmed]
 what = "Apaga el microondas cuando la instalación está desarmada."
-practice = "El microondas deja de emitir con la instalación desarmada. Vuelve a emitir al armar."
+practice = "El microondas deja de emitir con la instalación desarmada. Vuelve a emitir al armar. El manual del Tauro BUS da el motivo: evitar radiación de microondas no deseada en la estancia mientras la instalación está apagada."
 usual = "Desactivado: el microondas trabaja también con la instalación desarmada."
 wrong = "Activado: el microondas no trabaja cuando la instalación está desarmada. No se puede usar el sensor para señales con la instalación desarmada."
 
 [buzzer]
 what = "Cuándo emite un pitido el sensor."
-practice = "Los valores son Nunca, Solo con la instalación desarmada y Siempre. El pitido indica por ejemplo que el sensor ha detectado movimiento. Cuenta para Timoteo y Praesidio."
+practice = "Los valores son Nunca, Solo con la instalación desarmada y Siempre. El manual del Praesidio BUS dice que el zumbador suena durante una señal de alarma y se puede desactivar con la instalación apagada o encendida. En el test de instalación siempre está activo. Cuenta para Timoteo y Praesidio."
 usual = "El valor inicial de la central es Solo con la instalación desarmada."
 wrong = "El sensor suena cuando el usuario no quiere, o no da el pitido que hace falta para probarlo."
 
 [microwave_disabled]
 what = "Apaga el microondas del sensor."
-practice = "El sensor trabaja solo con los infrarrojos. El alcance del microondas ya no cuenta."
+practice = "El sensor trabaja solo con los infrarrojos. El alcance del microondas ya no cuenta. El manual del Tauro BUS dice que el sensor se vuelve más reactivo al movimiento."
 usual = "Desactivado: el microondas trabaja."
 wrong = "Activado por error: el sensor ya no detecta con el microondas."
 
 [led_armed]
 what = "Cómo se enciende el LED del sensor con la instalación armada."
-practice = "Los valores son Apagado, Solo en caso de alarma y Siempre activo. Con Solo en caso de alarma el LED se enciende solo si hay una alarma."
+practice = "Los valores son Apagado, Solo en caso de alarma y Siempre activo. El Tauro BUS tiene tres LED: amarillo para la etapa IR, verde para el microondas, rojo para la alarma. Apagado apaga los tres LED. Solo en caso de alarma deja solo el rojo. En el test de instalación los LED están siempre encendidos."
 usual = "El valor inicial de la central es Siempre activo."
 wrong = "El LED no se enciende cuando hace falta, o se enciende cuando no hace falta."
 
 [led_disarmed]
 what = "Cómo se enciende el LED del sensor con la instalación desarmada."
-practice = "Los valores son Apagado, Solo en caso de alarma y Siempre activo. Con Solo en caso de alarma el LED se enciende solo si hay una alarma."
+practice = "Los valores son Apagado, Solo en caso de alarma y Siempre activo. El Tauro BUS tiene tres LED: amarillo para la etapa IR, verde para el microondas, rojo para la alarma. Apagado apaga los tres LED. Solo en caso de alarma deja solo el rojo. En el test de instalación los LED están siempre encendidos."
 usual = "El valor inicial de la central es Siempre activo."
 wrong = "El LED no se enciende cuando hace falta, o se enciende cuando no hace falta."
 
 [bus_fault_report]
 what = "Indica si la central señala que el sensor no responde en el bus."
-practice = "Activado: un corte de cables o una avería en el bus genera una señal de alarma, con sirena o llamadas. Desactivado: el evento va solo al archivo de eventos."
+practice = "Activado: un corte de cables o una avería en el bus genera una señal de alarma, con sirena o llamadas. Desactivado: el evento va solo al archivo de eventos. El manual de la Elisa 24 LTE dice que Guasto Bus decide si un corte de cables o avería del bus es sabotaje del detector."
 usual = "Activado."
 wrong = "Desactivado: nadie recibe aviso si el sensor se desconecta. El sensor queda sin control."
 
 [aux_zone]
 what = "Usa la entrada auxiliar del sensor como zona."
-practice = "El sensor tiene una entrada más, por ejemplo para un contacto. Activado: la central lee esta entrada como zona."
+practice = "El sensor tiene una entrada más, por ejemplo para un contacto. Activado: la central lee esta entrada como zona. En el Velar BUS los bornes AUX y GND aceptan la salida de un contacto magnético o de un sensor NC o NA. Vale solo para centrales de la serie Amica. La entrada se configura con el programa del fabricante."
 usual = "Desactivado. Se enciende solo si hay un contacto conectado a la entrada auxiliar."
 wrong = "Desactivado con un contacto conectado: el contacto no está vigilado. Activado sin contacto: la zona queda abierta."

@@ -5,8 +5,8 @@ usual = "Der Teil des Hauses, zum Beispiel Tag, Nacht oder Garage."
 wrong = "Die Funktion ändert sich nicht. Es wird schwer zu erkennen, welcher Bereich scharf ist."
 
 [quick_arming]
-what = "Erlaubt, diesen Bereich am Bedienteil ohne Codeeingabe scharf zu schalten."
-practice = "Sie schalten am Bedienteil ohne Code scharf. Zum Unscharfschalten ist immer der Code nötig."
+what = "Erlaubt, diesen Bereich an einem Simplya-Bedienteil ohne Codeeingabe scharf zu schalten."
+practice = "Der Errichter muss die Funktion freigeben. Das Simplya-Bedienteil zeigt dann den Bildschirm Inserimento rapido mit den Bereichen zum Scharfschalten. Ein Bereich ohne Freigabe für das schnelle Scharfschalten erscheint weiß und braucht den Benutzercode."
 usual = "Ja. Das ist der Wert eines neuen Bereichs im Programmiertool des Herstellers."
 wrong = "Bei Ja kann jeder am Bedienteil den Bereich scharf schalten. Bei Nein ist der Code nötig."
 

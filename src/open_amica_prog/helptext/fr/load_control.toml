@@ -24,6 +24,6 @@ wrong = "Désactivé : personne n'entend l'avertissement et les charges se coupe
 
 [local_alert_duration]
 what = "La durée en secondes du bip sur le clavier."
-practice = "Elle s'applique seulement si l'avertissement local est activé. Le manuel n'indique pas le maximum ; le logiciel de programmation PC accepte de 1 à 20 secondes."
+practice = "Elle s'applique seulement si l'avertissement local est activé. Le manuel de l'Amica 324 la décrit comme la durée en secondes de l'avertissement local. Le manuel n'indique pas le maximum ; le logiciel de programmation PC accepte de 1 à 20 secondes."
 usual = "Quelques secondes, dans la limite de la temporisation de coupure."
 wrong = "Plus long que la temporisation de coupure : le bip continue après la coupure."

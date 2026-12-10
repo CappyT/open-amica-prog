@@ -36,6 +36,6 @@ wrong = "Un nœud différent du modèle : le récepteur peut ne pas communiquer 
 
 [areas]
 what = "Les secteurs auxquels appartient le récepteur."
-practice = "Les secteurs des capteurs radio se programment dans les zones. Ce champ ne les change pas."
+practice = "Selon le guide de l'Amica 324 et 128, ces secteurs passent en alarme en cas d'autoprotection ou de défaut du bus du récepteur. Les secteurs des capteurs radio se programment dans les zones. Ce champ ne les change pas."
 usual = "Les secteurs où le module est installé."
 wrong = "Un secteur manquant : le module ne réagit pas aux événements de ce secteur. Un secteur en trop : il réagit à des événements qui ne le concernent pas."

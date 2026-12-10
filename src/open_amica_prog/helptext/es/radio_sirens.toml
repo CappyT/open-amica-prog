@@ -36,7 +36,7 @@ wrong = "Desactivado por error: una alarma con el armado parcial no hace sonar l
 
 [armed_state_signal]
 what = "Elige cómo muestra la sirena que la instalación está armada."
-practice = "Sin señalización: no muestra nada. Piloto amarillo en el centro de la sirena: enciende el piloto amarillo. LED laterales y Todos los LED: encienden más LED."
+practice = "Sin señalización: no muestra nada. En la Sirya outdoor wireless, Piloto amarillo en el centro de la sirena es un destello lento del piloto amarillo de la sección inferior. LED laterales es un destello lento alterno de los dos destelladores laterales. Todos los LED es un destello lento en secuencia de las tres secciones. La señal llega a la sirena unos 30 segundos después de armar o desarmar. Hace falta una central con firmware adecuado. El manual cita Amica 64, Elisa 24, Eva 8.24 y Wilma (firmware 3.3 o superior). También cita Wilma Micro (firmware 2.4 o superior)."
 usual = "Sin señalización, o el modo que el usuario quiere ver desde fuera."
 wrong = "El modo erróneo para el tipo de sirena: la señal no se ve."
 
@@ -54,7 +54,7 @@ wrong = "Demasiado bajo: la alarma no se oye. Demasiado alto en casa: molesta a 
 
 [volume_wt]
 what = "El volumen de la sirena de radio PRO WT: bajo, medio o alto."
-practice = "Vale para las sirenas PRO WT, es decir, Mini Sirya Indoor y Sirya e-Sound Outdoor."
+practice = "Vale para las sirenas PRO WT, es decir, Mini Sirya Indoor y Sirya e-Sound Outdoor. La Sirya e-Sound tiene tres niveles de presión sonora separados unos 6 dB(A). Los manuales públicos no cubren la Mini Sirya Indoor."
 usual = "Alto, para una sirena exterior."
 wrong = "Demasiado bajo: la alarma no se oye. Demasiado alto en casa: molesta a los vecinos."
 
@@ -71,20 +71,20 @@ usual = "3 pings."
 wrong = "Pocos pings e intervalo largo: se avisa de averías por un solo mensaje perdido."
 
 [ping_interval]
-what = "Cada cuántos segundos envía un ping la sirena PRO WT, de 1 a 100."
-practice = "La central cuenta los pings perdidos. El programador de PC da 25 segundos como valor inicial."
-usual = "25 segundos."
+what = "El intervalo entre dos pings de la sirena PRO WT, de 1 a 100."
+practice = "El manual de la Sirya e-Sound da el intervalo en segundos entre dos transmisiones de supervivencia, 300 de fábrica. Cuanto más bajo es el valor, más consume la sirena y menos dura la batería. La central señala la pérdida de comunicación tras el número de pings perdidos programado. Con Verifica connessione radio activada, el aviso es una alarma, si no solo se archiva. El manual no explica la escala del campo 1-100."
+usual = "25, el valor inicial del programador de PC."
 wrong = "Un valor inadecuado: la avería se nota tarde o la batería se agota pronto."
 
 [repeater]
 what = "Indica si la sirena pasa por un repetidor de radio."
-practice = "Vale para las sirenas PRO WT. Con el repetidor activado, el campo Número de repetidor indica cuál. Hace falta si la sirena está lejos del receptor."
+practice = "Vale para las sirenas PRO WT. Fija si la sirena la recibe directamente el receptor o pasa por un repetidor. Con el repetidor activado, el campo Número de repetidor indica cuál y debe coincidir con el programado en la instalación. El repetidor está a su vez asociado a un receptor en la central. Hace falta si la sirena está lejos del receptor."
 usual = "Desactivado."
 wrong = "Activado sin repetidor: la sirena habla con un repetidor que no existe."
 
 [repeater_number]
 what = "El repetidor de radio, de 1 a 5, que usa la sirena. Cero indica ningún repetidor."
-practice = "El número es la posición en la tabla de repetidores. Vale para las sirenas PRO WT."
+practice = "El número es la posición en la tabla de repetidores. El manual del Praesidio Pro CTW dice que el número, de 1 a 5, debe coincidir con un repetidor presente y configurado en la central. Vale para las sirenas PRO WT."
 usual = "Cero."
 wrong = "Un número sin repetidor programado: la sirena no llega a la central."
 

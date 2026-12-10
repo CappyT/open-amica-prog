@@ -1,6 +1,6 @@
 [event_1]
 what = "El primer evento que activa esta salida del actuador."
-practice = "Los eventos son los de las salidas cableadas, salvo Mandada desde teclado, teléfono o escenario. Cada salida tiene tres eventos. El parámetro Cómo se combinan los eventos indica si basta uno o hacen falta todos."
+practice = "Los eventos son los de las salidas cableadas, salvo Mandada desde teclado, teléfono o escenario. Cada salida tiene tres eventos. El parámetro Cómo se combinan los eventos indica si basta uno o hacen falta todos. En el Actuo I/O CTW las salidas se programan como comando, biestable o de impulso, con una duración de 1 a 240 segundos. La guía 2012 dice que los actuadores de radio usan los mismos parámetros que los actuadores BUS."
 usual = "Sin usar. Casi todas las salidas tienen un solo evento."
 wrong = "Un evento de más cambia cuándo se activa la salida. La salida puede encenderse por un motivo no deseado."
 
@@ -24,7 +24,7 @@ wrong = "La salida copia otra salida y se activa por motivos que no ha elegido."
 
 [event_2]
 what = "El segundo evento que activa esta salida del actuador."
-practice = "Los eventos son los de las salidas cableadas, salvo Mandada desde teclado, teléfono o escenario. Cada salida tiene tres eventos. El parámetro Cómo se combinan los eventos indica si basta uno o hacen falta todos."
+practice = "Los eventos son los de las salidas cableadas, salvo Mandada desde teclado, teléfono o escenario. Cada salida tiene tres eventos. El parámetro Cómo se combinan los eventos indica si basta uno o hacen falta todos. En el Actuo I/O CTW las salidas se programan como comando, biestable o de impulso, con una duración de 1 a 240 segundos. La guía 2012 dice que los actuadores de radio usan los mismos parámetros que los actuadores BUS."
 usual = "Sin usar. Casi todas las salidas tienen un solo evento."
 wrong = "Un evento de más cambia cuándo se activa la salida. La salida puede encenderse por un motivo no deseado."
 
@@ -48,7 +48,7 @@ wrong = "La salida copia otra salida y se activa por motivos que no ha elegido."
 
 [event_3]
 what = "El tercer evento que activa esta salida del actuador."
-practice = "Los eventos son los de las salidas cableadas, salvo Mandada desde teclado, teléfono o escenario. Cada salida tiene tres eventos. El parámetro Cómo se combinan los eventos indica si basta uno o hacen falta todos."
+practice = "Los eventos son los de las salidas cableadas, salvo Mandada desde teclado, teléfono o escenario. Cada salida tiene tres eventos. El parámetro Cómo se combinan los eventos indica si basta uno o hacen falta todos. En el Actuo I/O CTW las salidas se programan como comando, biestable o de impulso, con una duración de 1 a 240 segundos. La guía 2012 dice que los actuadores de radio usan los mismos parámetros que los actuadores BUS."
 usual = "Sin usar. Casi todas las salidas tienen un solo evento."
 wrong = "Un evento de más cambia cuándo se activa la salida. La salida puede encenderse por un motivo no deseado."
 

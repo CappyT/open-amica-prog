@@ -126,13 +126,13 @@ wrong = "Ein Wert außerhalb des Feldes von 0 bis 59 wird nicht akzeptiert."
 
 [anti_jammer]
 what = "Empfindlichkeitsstufe der Überwachung gegen GSM-Störsender, die Jammer. Der Wert Aus schaltet die Funktion aus."
-practice = "Das Handbuch beschreibt die Überwachung mit einem zweiten Combivox-Wählgerät. Das Handbuch erklärt die Stufen Hoch, Mittel und Niedrig nicht."
+practice = "Bei allen GSM-Zentralen der Version 2012 ruft die Zentrale ein entferntes Wählgerät nur mit Rufzeichen an, alle 5 Minuten bis alle 4 Stunden. Brechen die Anrufe ab, ruft das Wählgerät die Zentrale bis zu 9 Mal an. Danach sendet es einen Anti-Jamming-Alarm per Sprache und SMS. Das Handbuch erklärt die Stufen Hoch, Mittel und Niedrig nicht."
 usual = "Das Programm des Herstellers startet mit Hoch."
 wrong = "Zu empfindlich: möglicherweise falsche Voralarme. Zu unempfindlich: Eine echte Störung wird möglicherweise nicht erkannt."
 
 [country]
 what = "Das Land der Telefonleitung."
-practice = "Der Wert wählt die Regeln des Landes, wahrscheinlich die Leitungstöne. Das Handbuch sagt nicht, was sich ändert."
+practice = "Das Handbuch der Amica Smart sagt, dass der Wert die Leitungstöne des Landes wählt. Bei dieser Zentrale ist die Landesvorwahl ein eigenes Feld, mit 39 für Italien."
 usual = "Italien."
 wrong = "Ein falsches Land kann die Töne der Festnetzleitung falsch erkennen lassen."
 

@@ -1,5 +1,5 @@
 [code]
 what = "Un número de 16 bits que identifica un evento en la transmisión digital."
-practice = "El programador de PC lee estos doce números de la imagen y los reescribe iguales. Sus valores incorporados solo sirven para una programación nueva."
+practice = "El programador de PC lee estos doce números de la imagen y los reescribe iguales. Sus valores incorporados solo sirven para una programación nueva. El manual de la Amica 324 dice que los códigos Contact ID de los eventos son fijos de fábrica y no se cambian por programación. Por ejemplo atraco 120, coacción 121, alarma de zona 130, zona 24 horas 133, incendio 110, sabotaje o avería del bus 137, alarma general 140."
 usual = "El valor que la central ya tiene."
 wrong = "Un valor distinto: la central receptora puede entender mal el evento."

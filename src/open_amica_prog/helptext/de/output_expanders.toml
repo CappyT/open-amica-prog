@@ -18,6 +18,6 @@ wrong = "Aus: Niemand wird gewarnt, wenn das Modul sich trennt."
 
 [areas]
 what = "Die Bereiche, zu denen das Erweiterungsmodul gehört."
-practice = "Die Ausgänge des Erweiterungsmoduls werden getrennt in der Ausgangstabelle programmiert. Dieses Feld ändert ihre Regeln nicht."
+practice = "Laut Anleitung der Amica 324 und 128 lösen diese Bereiche bei Sabotage oder Busstörung des Moduls Alarm aus. Die Ausgänge des Erweiterungsmoduls werden getrennt in der Ausgangstabelle programmiert. Dieses Feld ändert ihre Regeln nicht."
 usual = "Die Bereiche, in denen das Modul installiert ist."
 wrong = "Ein fehlender Bereich: Das Modul reagiert nicht auf Ereignisse dieses Bereichs. Ein zusätzlicher Bereich: Es reagiert auf Ereignisse, die es nicht betreffen."

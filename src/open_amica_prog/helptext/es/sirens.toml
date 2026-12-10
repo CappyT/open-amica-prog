@@ -36,7 +36,7 @@ wrong = "Un sonido demasiado parecido al de otras instalaciones cercanas: no se 
 
 [armed_state_signal]
 what = "Elige cómo muestra la sirena que la instalación está armada."
-practice = "Sin señalización: no muestra nada. Piloto amarillo en el centro de la sirena: enciende el piloto amarillo. LED laterales y Todos los LED: encienden más LED."
+practice = "Sin señalización: no muestra nada. En la sirena Sirya BUS, Piloto amarillo en el centro de la sirena es un destello lento del piloto amarillo de la sección inferior. LED laterales es un destello lento alterno de los dos destelladores laterales. Todos los LED es un destello lento en secuencia de las tres secciones, inferior y laterales."
 usual = "Sin señalización, o el modo que el usuario quiere ver desde fuera."
 wrong = "El modo equivocado para el tipo de sirena: la señal no se ve."
 
@@ -48,7 +48,7 @@ wrong = "Un área que falta: el módulo no reacciona a los eventos de esa área.
 
 [tone_2]
 what = "El sonido de la sirena para las áreas del segundo grupo."
-practice = "La sirena puede usar un sonido distinto para un segundo grupo de áreas. El programador de PC muestra esta opción."
+practice = "La sirena puede usar un sonido distinto para un segundo grupo de áreas. El manual de la Elisa 24 LTE dice que así se distinguen las alarmas de áreas distintas. Se programa solo desde el programa de PC."
 usual = "El mismo sonido del primer grupo, si no hace falta distinguir."
 wrong = "Un sonido distinto sin áreas en el segundo grupo: no tiene efecto."
 
@@ -59,19 +59,19 @@ usual = "Vacío, si no hace falta un segundo sonido."
 wrong = "Áreas elegidas aquí y en el primer grupo: no está claro qué sonido vale."
 
 [approach_regulation]
-what = "Un tiempo de 1 a 7 segundos para la regulación de la aproximación. Cero la desactiva."
-practice = "El programador de PC ofrece esta regulación para la sirena. El manual no la describe."
+what = "El tiempo de proximidad del sensor de aproximación de la sirena, de 1 a 7 segundos. Cero desactiva la función."
+practice = "En la Sirya outdoor es el tiempo que un intruso permanece cerca de la sirena antes de la alarma de aproximación a la central. La central la recibe como sabotaje. Después de una señal, espere al menos 30 segundos antes de la siguiente."
 usual = "No activa."
-wrong = "Un valor no adecuado para la sirena: el efecto se desconoce."
+wrong = "Un tiempo más bajo detecta mejor la aproximación, pero da más falsas alarmas por animales, lluvia o nieve. Un tiempo más alto detecta peor al intruso."
 
 [alarm_memory_signal]
-what = "Indica si la sirena muestra que ha habido una alarma."
-practice = "El programador de PC ofrece esta opción para la sirena. El manual no la describe."
-usual = "Según el proyecto."
+what = "Indica si la sirena muestra que ha habido una alarma, hasta que el usuario borre la memoria de alarma."
+practice = "Después de una alarma la sirena mantiene encendido fijo solo el destellador inferior. La sirena señala siempre también una nueva alarma. Mientras se muestra la memoria, la sirena no puede mostrar el estado armado. Lo dice el manual de la Sirya BUS."
+usual = "Desactivada, si el usuario no quiere ver la memoria de alarma desde fuera."
 wrong = "Activado sin que la sirena lo admita: sin efecto."
 
 [standby_signal]
-what = "Indica si la sirena muestra con una señal que está en espera."
-practice = "El programador de PC ofrece esta opción para la sirena. El manual no la describe."
-usual = "Según el proyecto."
+what = "Indica si la sirena muestra con un breve destello que funciona con normalidad, en espera."
+practice = "En espera, con el destellador apagado, el piloto amarillo de la sección inferior da un breve destello cada dos segundos aproximadamente. Hay que habilitarlo en la programación de la central. Lo dice el manual de la Sirya BUS."
+usual = "Desactivada, si no hace falta una señal de funcionamiento normal."
 wrong = "Activado sin que la sirena lo admita: sin efecto."

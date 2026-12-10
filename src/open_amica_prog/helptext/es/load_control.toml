@@ -24,6 +24,6 @@ wrong = "Desactivado: nadie oye el aviso y las cargas se desconectan sin previo 
 
 [local_alert_duration]
 what = "La duración en segundos del pitido en el teclado."
-practice = "Solo vale si el aviso local está activado. El manual no indica el máximo. El programador de PC acepta de 1 a 20 segundos."
+practice = "Solo vale si el aviso local está activado. El manual de la Amica 324 la describe como la duración en segundos del aviso local. El manual no indica el máximo. El programador de PC acepta de 1 a 20 segundos."
 usual = "Unos segundos, dentro del retardo de desconexión."
 wrong = "Más largo que el retardo de desconexión: el pitido continúa tras la desconexión."

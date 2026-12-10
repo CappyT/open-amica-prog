@@ -23,20 +23,20 @@ usual = "Selon le modèle de l'actionneur."
 wrong = "Un mauvais type : la centrale utilise une sortie qui n'existe pas ou en ignore une."
 
 [ping_interval]
-what = "Nombre de secondes entre deux pings du module, de 1 à 100."
-practice = "La centrale compte les pings manqués. Le logiciel de programmation PC donne 25 secondes comme valeur initiale."
-usual = "25 secondes."
-wrong = "Une valeur inadaptée : le défaut est remarqué tard ou la pile se décharge vite."
+what = "L'intervalle entre deux pings du module, de 1 à 100."
+practice = "Le manuel de l'Actuo I/O CTW donne le ping de 12 secondes à 20 minutes, 300 secondes d'usine. Aujourd'hui, la centrale ne l'utilise pas pour vérifier que le module est vivant. Il sert à garder le module synchronisé avec la centrale pour la fréquence, l'état des sorties et la configuration. Le manuel donne l'intervalle en secondes et n'explique pas l'échelle du champ 1-100."
+usual = "25, la valeur initiale du logiciel de programmation PC."
+wrong = "Une valeur inadaptée : la synchronisation avec la centrale se fait trop rarement ou trop souvent."
 
 [repeater_number]
 what = "Le répéteur radio, de 1 à 5, que le module utilise. Zéro indique aucun répéteur."
-practice = "Le numéro est la position dans le tableau des répéteurs. Utile si le module est loin du récepteur."
+practice = "Le numéro est la position dans le tableau des répéteurs. Le manuel du Praesidio Pro CTW dit que le numéro, de 1 à 5, doit correspondre à un répéteur présent et configuré dans la centrale. Utile si le module est loin du récepteur."
 usual = "Zéro."
 wrong = "Un numéro sans répéteur programmé : le module n'atteint pas la centrale."
 
 [function]
 what = "Ce que le module commande : Commande les volets roulants, Commande les lumières ou Aucune fonction choisie."
-practice = "Cela s'applique seulement aux modules avec variateur, rail DIN et contrôle des charges. Les autres modules déduisent la valeur du modèle. Le manuel ne la décrit pas."
+practice = "Cela s'applique seulement aux modules avec variateur, rail DIN et contrôle des charges. Les autres modules déduisent la valeur du modèle. Le manuel de l'actionneur BUS DIN dit qu'il se configure en volets roulants ou en lumières. En volets roulants, il sert deux utilisations avec moteurs d'ouverture et de fermeture. En lumières, il a quatre sorties indépendantes. D'usine, il est configuré en volets roulants."
 usual = "Selon la charge raccordée."
 wrong = "Lumières pour un volet roulant : les deux sorties ne se verrouillent pas entre elles et le moteur peut se casser."
 
@@ -60,31 +60,31 @@ wrong = "Le mauvais type pour la charge : la charge peut se casser."
 
 [low_power]
 what = "Indique si le moteur du volet roulant fonctionne à faible puissance."
-practice = "Cela s'applique aux modules avec la fonction Commande les volets roulants. Le nom vient du logiciel de programmation PC. Le manuel ne le décrit pas."
+practice = "Cela s'applique aux modules avec la fonction Commande les volets roulants. Sur l'actionneur BUS DIN, Low Power ramène la puissance des moteurs à 85 % de la nominale en régime, avec une vitesse plus faible. Elle évite le déclenchement par surcharge quand plusieurs volets fonctionnent ensemble. Elle est désactivée d'usine."
 usual = "Selon le moteur raccordé."
 wrong = "Activé avec un moteur puissant : le volet roulant peut ne pas bouger."
 
 [aux_keys]
 what = "Ce que font les deux touches auxiliaires du module de volet roulant."
-practice = "Ouvre et ferme tout commande tous les volets roulants. Arrête le volet roulant stoppe le volet roulant en mouvement."
+practice = "Sur l'Actuo Shutter CTW, l'ouverture et la fermeture centralisées sont une commande câblée. Deux boutons vont aux bornes P d'un actionneur, en parallèle avec les mêmes bornes des autres actionneurs. Elle commande seulement les actionneurs raccordés ainsi. La centrale peut donner la même commande avec un scénario. Blocage ou arrêt : tant que le bouton reste enfoncé, le volet roulant ne bouge pas."
 usual = "Selon le client."
 wrong = "Une mauvaise fonction : la touche fait une action que l'utilisateur n'attend pas."
 
 [aux_zone_1]
 what = "Indique si la première entrée auxiliaire du module devient une zone de la centrale."
-practice = "Pour les modules en boîte 503. Le manuel ne le décrit pas."
+practice = "Pour les modules en boîte 503. Les manuels Actuo utilisent les entrées locales pour des commandes locales : boutons pour lumières et sorties, ouverture et fermeture centralisées, blocage et sécurité. Le manuel ne décrit pas le lien entre ces entrées et les zones de la centrale."
 usual = "Selon le raccordement de l'entrée."
 wrong = "Activé sans contact raccordé : la zone reste ouverte ou signale de fausses alarmes."
 
 [pulse_zone_2]
 what = "Indique si la deuxième entrée du module de volet roulant est une zone à impulsion."
-practice = "Pour les modules de volet roulant en boîte 503. Le manuel ne le décrit pas."
+practice = "Pour les modules de volet roulant en boîte 503. Le manuel de l'Actuo Shutter CTW utilise les entrées AUX pour des commandes locales : ouverture et fermeture centralisées, blocage et sécurité. Le manuel ne décrit pas le lien entre ces entrées et les zones de la centrale."
 usual = "Selon le raccordement de l'entrée."
 wrong = "Activé sans contact raccordé : la zone signale de fausses alarmes."
 
 [aux_zone_2]
 what = "Indique si la deuxième entrée auxiliaire du module de lumières devient une zone de la centrale."
-practice = "Pour les modules de lumières en boîte 503. Le manuel ne le décrit pas."
+practice = "Pour les modules de lumières en boîte 503. Le manuel de l'Actuo Light CTW utilise les entrées locales pour les boutons des lumières. Le manuel ne décrit pas le lien entre ces entrées et les zones de la centrale."
 usual = "Selon le raccordement de l'entrée."
 wrong = "Activé sans contact raccordé : la zone reste ouverte ou signale de fausses alarmes."
 
@@ -96,7 +96,7 @@ wrong = "La commande fonctionne quand même. Elle s'affiche dans le mauvais grou
 
 [out1_load_type]
 what = "Le type de charge de la sortie 1, si la sortie est sous contrôle des charges."
-practice = "Il décrit l'appareil que le module contrôle, par exemple four ou lave-linge."
+practice = "Il décrit l'appareil que le module contrôle, par exemple four ou lave-linge. Le guide 2012 appelle Tipo comando le champ semblable des actionneurs. Il regroupe les commandes par type et leur donne une icône sur le clavier graphique Simplya II et sur Amicaweb ou Smartweb."
 usual = "Le type de l'appareil réel."
 wrong = "La charge est mal décrite dans les programmes et les applications."
 
@@ -126,7 +126,7 @@ wrong = "Activé par erreur : l'utilisateur ne commande plus la sortie à la mai
 
 [out1_event_mode]
 what = "Le mode dans lequel la centrale combine les événements de la sortie 1."
-practice = "Un seul des événements suffit : un seul événement active la sortie. Tous les événements sont nécessaires : il faut tous les événements ensemble. Cela compte seulement si la sortie a plus d'un événement."
+practice = "Un seul des événements suffit : un seul événement active la sortie. Tous les événements sont nécessaires : il faut tous les événements ensemble. Cela compte seulement si la sortie a plus d'un événement. Le manuel de l'Amica Smart utilise le même schéma pour les conditions des macros : ET pour les états simultanés, OU pour les états isolés."
 usual = "Un seul des événements suffit."
 wrong = "Avec Tous les événements sont nécessaires, un événement qui ne se produit pas avec les autres garde la sortie éteinte."
 
@@ -156,7 +156,7 @@ wrong = "La sortie s'allume pour une raison non voulue, ou ne s'allume pas quand
 
 [out1_voltage]
 what = "La tension de fonctionnement de la sortie 1, de 1 à 250 volts."
-practice = "La centrale l'utilise pour calculer la puissance des charges contrôlées. Le manuel ne décrit pas le champ."
+practice = "Sur l'actionneur BUS DIN, la tension de fonctionnement de toutes les sorties se règle dans la centrale. En alternatif, on programme la valeur efficace, 230 volts d'usine. Elle sert à connaître la puissance de chaque charge : l'actionneur mesure le courant et affiche la puissance apparente."
 usual = "La tension du secteur, en général 230 volts."
 wrong = "Une valeur erronée : le calcul de la puissance est faux."
 
@@ -180,7 +180,7 @@ wrong = "La commande fonctionne quand même. Elle s'affiche dans le mauvais grou
 
 [out2_load_type]
 what = "Le type de charge de la sortie 2, si la sortie est sous contrôle des charges."
-practice = "Il décrit l'appareil que le module contrôle, par exemple four ou lave-linge."
+practice = "Il décrit l'appareil que le module contrôle, par exemple four ou lave-linge. Le guide 2012 appelle Tipo comando le champ semblable des actionneurs. Il regroupe les commandes par type et leur donne une icône sur le clavier graphique Simplya II et sur Amicaweb ou Smartweb."
 usual = "Le type de l'appareil réel."
 wrong = "La charge est mal décrite dans les programmes et les applications."
 
@@ -210,7 +210,7 @@ wrong = "Activé par erreur : l'utilisateur ne commande plus la sortie à la mai
 
 [out2_event_mode]
 what = "Le mode dans lequel la centrale combine les événements de la sortie 2."
-practice = "Un seul des événements suffit : un seul événement active la sortie. Tous les événements sont nécessaires : il faut tous les événements ensemble. Cela compte seulement si la sortie a plus d'un événement."
+practice = "Un seul des événements suffit : un seul événement active la sortie. Tous les événements sont nécessaires : il faut tous les événements ensemble. Cela compte seulement si la sortie a plus d'un événement. Le manuel de l'Amica Smart utilise le même schéma pour les conditions des macros : ET pour les états simultanés, OU pour les états isolés."
 usual = "Un seul des événements suffit."
 wrong = "Avec Tous les événements sont nécessaires, un événement qui ne se produit pas avec les autres garde la sortie éteinte."
 
@@ -240,7 +240,7 @@ wrong = "La sortie s'allume pour une raison non voulue, ou ne s'allume pas quand
 
 [out2_voltage]
 what = "La tension de fonctionnement de la sortie 2, de 1 à 250 volts."
-practice = "La centrale l'utilise pour calculer la puissance des charges contrôlées. Le manuel ne décrit pas le champ."
+practice = "Sur l'actionneur BUS DIN, la tension de fonctionnement de toutes les sorties se règle dans la centrale. En alternatif, on programme la valeur efficace, 230 volts d'usine. Elle sert à connaître la puissance de chaque charge : l'actionneur mesure le courant et affiche la puissance apparente."
 usual = "La tension du secteur, en général 230 volts."
 wrong = "Une valeur erronée : le calcul de la puissance est faux."
 

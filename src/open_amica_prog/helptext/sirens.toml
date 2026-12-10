@@ -60,13 +60,13 @@ en.wrong = "A sound too like that of other nearby systems: it is not clear where
 
 [armed_state_signal]
 unverified = true
-question = "What do the three armed state modes of a bus siren light exactly, and which modes does each siren model support?"
+question = "Which of these modes does each bus siren model support, besides the Sirya BUS?"
 it.what = "Sceglie come la sirena mostra che l'impianto è inserito."
-it.practice = "Nessuno: non mostra nulla. Il modo 1 accende la spia gialla al centro della sirena. I modi 2 e 3 accendono più LED."
+it.practice = "Nessuno: non mostra nulla. Sulla sirena Sirya BUS il modo 1 è un lampeggio lento della spia gialla della sezione inferiore. Il modo 2 è un lampeggio lento alternato dei due lampeggianti laterali. Il modo 3 è un lampeggio lento in sequenza delle tre sezioni, inferiore e laterali."
 it.usual = "Nessuno, o il modo che l'utente vuole vedere da fuori."
 it.wrong = "Il modo sbagliato per il tipo di sirena: la segnalazione non si vede."
 en.what = "It chooses how the siren shows that the system is armed."
-en.practice = "None: it shows nothing. Mode 1 lights the yellow lamp at the centre of the siren. Modes 2 and 3 light more LEDs."
+en.practice = "None: it shows nothing. On the Sirya BUS siren mode 1 is a slow flash of the yellow lamp of the lower section. Mode 2 is a slow alternate flash of the two side flashers. Mode 3 is a slow sequence flash of the three sections, lower and sides."
 en.usual = "None, or the mode that the user wants to see from outside."
 en.wrong = "The wrong mode for the siren type: the signal does not show."
 
@@ -82,13 +82,13 @@ en.wrong = "A missing area: the module does not react to events of that area. An
 
 [tone_2]
 unverified = true
-question = "Is the second tone and area group of a bus siren used by the panel firmware, and which alarms use it?"
+question = "Confirm on the Amica 64 GSM: does the panel use the second tone and area group of a bus siren, and for which alarms?"
 it.what = "Il suono della sirena per le aree del secondo gruppo."
-it.practice = "La sirena può usare un suono diverso per un secondo gruppo di aree. Il programmatore PC mostra questa opzione."
+it.practice = "La sirena può usare un suono diverso per un secondo gruppo di aree. Il manuale della Elisa 24 LTE dice che si distinguono così gli allarmi di aree diverse. Si programma solo dal programma PC."
 it.usual = "Lo stesso suono del primo gruppo, se non serve distinguere."
 it.wrong = "Un suono diverso senza aree nel secondo gruppo: non ha effetto."
 en.what = "The siren sound for the areas of the second group."
-en.practice = "The siren can use a different sound for a second group of areas. The PC programmer shows this option."
+en.practice = "The siren can use a different sound for a second group of areas. The Elisa 24 LTE manual says that this tells alarms of different areas apart. It can be programmed only from the PC program."
 en.usual = "The same sound as the first group, if there is no need to tell them apart."
 en.wrong = "A different sound with no areas in the second group: it has no effect."
 
@@ -105,37 +105,31 @@ en.usual = "Empty, if a second sound is not needed."
 en.wrong = "Areas chosen here and in the first group: it is not clear which sound applies."
 
 [approach_regulation]
-unverified = true
-question = "What does the approach regulation of a bus siren do, and what does each value from 1 to 7 change?"
-it.what = "Un tempo da 1 a 7 secondi per la regolazione dell'avvicinamento. Zero la esclude."
-it.practice = "Il programmatore PC offre questa regolazione per la sirena. Il manuale non la descrive."
+it.what = "Il tempo di prossimità del sensore di avvicinamento della sirena, da 1 a 7 secondi. Zero esclude la funzione."
+it.practice = "Sulla Sirya outdoor è il tempo che un intruso resta vicino alla sirena prima dell'allarme avvicinamento alla centrale. La centrale lo riceve come manomissione. Dopo una segnalazione aspetta almeno 30 secondi prima della successiva."
 it.usual = "Escluso."
-it.wrong = "Un valore non adatto alla sirena: l'effetto è sconosciuto."
-en.what = "A time from 1 to 7 seconds for the approach regulation. Zero turns it off."
-en.practice = "The PC programmer offers this adjustment for the siren. The manual does not describe it."
+it.wrong = "Un tempo più basso rileva meglio l'avvicinamento, ma dà più falsi allarmi per animali, pioggia o neve. Un tempo più alto rileva peggio l'intruso."
+en.what = "The proximity time of the siren approach sensor, from 1 to 7 seconds. Zero turns the function off."
+en.practice = "On the Sirya outdoor it is the time that an intruder stays near the siren before the approach alarm goes to the panel. The panel receives it as a tamper signal. After a signal, wait at least 30 seconds before the next one."
 en.usual = "Off."
-en.wrong = "A value that does not suit the siren: the effect is not known."
+en.wrong = "A lower time detects the approach better, but gives more false alarms from animals, rain or snow. A higher time detects the intruder worse."
 
 [alarm_memory_signal]
-unverified = true
-question = "What does the alarm memory signal of a bus siren show, and for how long?"
-it.what = "Dice se la sirena mostra che c'è stato un allarme."
-it.practice = "Il programmatore PC offre questa opzione per la sirena. Il manuale non la descrive."
-it.usual = "Come da progetto."
+it.what = "Dice se la sirena mostra che c'è stato un allarme, finché l'utente non cancella la memoria allarme."
+it.practice = "Dopo un allarme la sirena tiene acceso fisso il solo lampeggiante inferiore. La sirena segnala sempre anche un nuovo allarme. Finché la memoria resta, la sirena non può mostrare lo stato inserito. Lo dice il manuale della Sirya BUS."
+it.usual = "Spenta, se l'utente non vuole vedere la memoria allarme dall'esterno."
 it.wrong = "Acceso senza che la sirena lo supporti: nessun effetto."
-en.what = "It says whether the siren shows that an alarm happened."
-en.practice = "The PC programmer offers this option for the siren. The manual does not describe it."
-en.usual = "As the design says."
+en.what = "It says whether the siren shows that an alarm happened, until the user clears the alarm memory."
+en.practice = "After an alarm the siren keeps only the lower flasher lit steady. The siren always signals a new alarm too. While the memory is shown, the siren cannot show the armed state. The Sirya BUS manual says so."
+en.usual = "Off, if the user does not want to see the alarm memory from outside."
 en.wrong = "On for a siren that does not support it: no effect."
 
 [standby_signal]
-unverified = true
-question = "What does the standby signal of a bus siren show, and when does it appear?"
-it.what = "Dice se la sirena mostra con un segnale che è in attesa."
-it.practice = "Il programmatore PC offre questa opzione per la sirena. Il manuale non la descrive."
-it.usual = "Come da progetto."
+it.what = "Dice se la sirena mostra con un breve lampeggio che funziona regolarmente, in stand-by."
+it.practice = "In stand-by, con il lampeggiante spento, la spia gialla della sezione inferiore fa un breve lampeggio circa ogni due secondi. Va abilitata dalla programmazione della centrale. Lo dice il manuale della Sirya BUS."
+it.usual = "Spenta, se non serve un segnale di funzionamento regolare."
 it.wrong = "Acceso senza che la sirena lo supporti: nessun effetto."
-en.what = "It says whether the siren shows with a signal that it is in standby."
-en.practice = "The PC programmer offers this option for the siren. The manual does not describe it."
-en.usual = "As the design says."
+en.what = "It says whether the siren shows with a short flash that it works regularly, in standby."
+en.practice = "In standby, with the flasher off, the yellow lamp of the lower section gives a short flash about every two seconds. It must be enabled in the panel programming. The Sirya BUS manual says so."
+en.usual = "Off, if you do not need a regular operation signal."
 en.wrong = "On for a siren that does not support it: no effect."

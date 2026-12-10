@@ -18,13 +18,13 @@ wrong = "Aus: Niemand wird benachrichtigt, wenn sich das Bedienteil trennt."
 
 [scenarios]
 what = "Die Szenarien von 1 bis 10, die das Bedienteil ausführen kann."
-practice = "Das Szenario ist eine in der Zentrale programmierte Abfolge von Aktionen. Das Bedienteil bietet nur die gewählten Szenarien an."
+practice = "Das Szenario ist eine in der Zentrale programmierte Abfolge von Aktionen. Das Bedienteil bietet nur die gewählten Szenarien an. Bei der Amica 324 und 128 sagt die Anleitung, dass die Option die Szenarien 1 bis 16 freigibt. Sie sind an den Bedienteilen Simplya II, Flexa, Sohle oder am Modul Amicaweb oder Smartweb sichtbar und ausführbar."
 usual = "Alle Szenarien, die die Anlage nutzt."
 wrong = "Ein nicht gewähltes Szenario erscheint nicht am Bedienteil. Ein versehentlich gewähltes Szenario kann von jedem ausgeführt werden, der dieses Bedienteil nutzt."
 
 [areas]
 what = "Die Bereiche, die das Bedienteil verwaltet."
-practice = "Das Bedienteil schaltet nur diese Bereiche scharf und unscharf und zeigt nur sie an."
+practice = "Das Bedienteil schaltet nur diese Bereiche scharf und unscharf und zeigt nur sie an. Bei der Amica 324 und 128 sagt die Anleitung außerdem, dass nur Codes mit Bereichen aus dieser Auswahl das Bedienteil nutzen können, außer Mastercodes. Diese Bereiche lösen Alarm aus, wenn das Bedienteil sabotiert wird oder eine Busstörung hat."
 usual = "Alle Bereiche der Anlage für ein Bedienteil im Haus. Nur die nützlichen Bereiche für ein Außenbedienteil."
 wrong = "Ein Bedienteil kann einen nicht gewählten Bereich nicht steuern. Ein Außenbedienteil mit zu vielen Bereichen kann Teile unscharf schalten, die es nicht sollte."
 
@@ -84,6 +84,6 @@ wrong = "Aus: Sie müssen vor dem Code andere Tasten drücken, und die Eingangsv
 
 [smartweb_zones]
 what = "Macht die Zonen in SmartWeb sichtbar."
-practice = "Die Option betrifft das Webmodul, das als Bedienteil angeschlossen ist."
+practice = "Die Option betrifft das Webmodul, das als Bedienteil angeschlossen ist. Bei der Amica 64 sieht die Zentrale das Smartweb-Modul als Bedienteil mit der festen Adresse 6. Das Modul hat 4 Zonen und 2 Relaisausgänge. Es ersetzt die Eingangserweiterung 6, die Sie nicht programmieren dürfen. Sie programmieren die Hardwarezonen 49 bis 52. Die Zonen 53 bis 57 werden nicht benutzt."
 usual = "Aus, außer das Modul ist ein SmartWeb."
 wrong = "Die Zonen erscheinen nicht in SmartWeb, oder sie erscheinen, wenn sie nicht nötig sind."

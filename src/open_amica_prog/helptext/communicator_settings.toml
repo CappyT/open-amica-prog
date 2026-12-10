@@ -210,27 +210,27 @@ en.wrong = "A value outside the 0 to 59 range is not accepted."
 
 [anti_jammer]
 it.what = "Livello di sensibilità del controllo contro i disturbatori di frequenza GSM, i jammer. Il valore Disattivato spegne la funzione."
-it.practice = "Il manuale descrive il controllo con un secondo combinatore Combivox. Il manuale non spiega i livelli Alto, Medio e Basso."
+it.practice = "Su tutte le centrali GSM versione 2012 la centrale chiama a solo squillo un combinatore remoto, da ogni 5 minuti a ogni 4 ore. Se le chiamate si fermano, il combinatore chiama la centrale fino a 9 volte. Poi invia un allarme anti jamming con voce e SMS. Il manuale non spiega i livelli Alto, Medio e Basso."
 it.usual = "Il programma del costruttore parte con Alto."
 it.wrong = "Troppo sensibile può dare falsi preallarmi. Troppo poco sensibile può non vedere un disturbo vero."
 en.what = "Sensitivity level of the check against GSM frequency jammers. The value Off turns the function off."
-en.practice = "The manual describes the check with a second Combivox dialler. The manual does not explain the High, Medium and Low levels."
+en.practice = "On all 2012 GSM panels the panel makes ring-only calls to a remote dialler, from every 5 minutes to every 4 hours. If the calls stop, the dialler calls the panel up to 9 times. Then it sends an anti-jamming alarm by voice and SMS. The manual does not explain the High, Medium and Low levels."
 en.usual = "The vendor program starts with High."
 en.wrong = "Too sensitive can give false pre-alarms. Not sensitive enough can miss a real jam."
 unverified = true
-question = "What do the anti-jammer levels High, Medium and Low change on the panel (ring detection threshold, timeout, number of retries)?"
+question = "What do the anti-jammer levels High, Medium and Low change on the panel (call interval, number of retries)?"
 
 [country]
 it.what = "Il paese della linea telefonica."
-it.practice = "Il valore sceglie le regole del paese, probabilmente i toni di linea. Il manuale non dice cosa cambia."
+it.practice = "Il manuale della Amica Smart dice che il valore sceglie i toni di linea del paese. Su quella centrale il prefisso internazionale è un campo separato, con 39 per l'Italia."
 it.usual = "Italia."
 it.wrong = "Un paese sbagliato può far riconoscere male i toni della linea fissa."
 en.what = "The country of the telephone line."
-en.practice = "The value selects the rules of the country, probably the line tones. The manual does not say what changes."
+en.practice = "The Amica Smart manual says that the value selects the line tones of the country. On that panel the international prefix is a separate field, with 39 for Italy."
 en.usual = "Italy."
 en.wrong = "A wrong country can make the panel misread the fixed line tones."
 unverified = true
-question = "What does the Country field change on the panel (line tone detection, dial rules, voice language)?"
+question = "Confirm on the Amica 64 GSM: does the Country field change only the line tone detection, or also the dial rules or the voice language?"
 
 [jammer_number]
 it.what = "Il numero del combinatore remoto che controlla il cellulare della centrale contro i disturbatori GSM."

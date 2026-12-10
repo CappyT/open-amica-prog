@@ -36,6 +36,6 @@ wrong = "Un nodo distinto del modelo: el receptor puede no comunicarse con la re
 
 [areas]
 what = "Las áreas a las que pertenece el receptor."
-practice = "Las áreas de los sensores de radio se programan en las zonas. Este campo no las cambia."
+practice = "Según la guía de la Amica 324 y 128, estas áreas entran en alarma por sabotaje o avería del bus del receptor. Las áreas de los sensores de radio se programan en las zonas. Este campo no las cambia."
 usual = "Las áreas en las que está instalado el módulo."
 wrong = "Falta un área: el módulo no reacciona a los eventos de esa área. Sobra un área: reacciona a eventos que no le corresponden."

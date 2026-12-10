@@ -23,20 +23,20 @@ usual = "Según el modelo del actuador."
 wrong = "El tipo erróneo: la central usa una salida que no existe o ignora una."
 
 [ping_interval]
-what = "Cada cuántos segundos envía un ping el módulo, de 1 a 100."
-practice = "La central cuenta los pings perdidos. El programador de PC da 25 segundos como valor inicial."
-usual = "25 segundos."
-wrong = "Un valor inadecuado: la avería se nota tarde o la batería se agota pronto."
+what = "El intervalo entre dos pings del módulo, de 1 a 100."
+practice = "El manual del Actuo I/O CTW da el ping de 12 segundos a 20 minutos, 300 segundos de fábrica. Ahora la central no lo usa para comprobar que el módulo está vivo. Sirve para mantener el módulo sincronizado con la central en frecuencia, estado de las salidas y configuración. El manual da el intervalo en segundos y no explica la escala del campo 1-100."
+usual = "25, el valor inicial del programador de PC."
+wrong = "Un valor inadecuado: la sincronización con la central se hace con demasiada o con poca frecuencia."
 
 [repeater_number]
 what = "El repetidor de radio, de 1 a 5, que usa el módulo. Cero indica ningún repetidor."
-practice = "El número es la posición en la tabla de repetidores. Hace falta si el módulo está lejos del receptor."
+practice = "El número es la posición en la tabla de repetidores. El manual del Praesidio Pro CTW dice que el número, de 1 a 5, debe coincidir con un repetidor presente y configurado en la central. Hace falta si el módulo está lejos del receptor."
 usual = "Cero."
 wrong = "Un número sin repetidor programado: el módulo no llega a la central."
 
 [function]
 what = "Qué manda el módulo: Manda persianas, Manda luces o Ninguna función elegida."
-practice = "Solo vale para los módulos con regulador, carril DIN y control de cargas. Los demás módulos obtienen el valor del modelo. El manual no lo describe."
+practice = "Solo vale para los módulos con regulador, carril DIN y control de cargas. Los demás módulos obtienen el valor del modelo. El manual del actuador BUS DIN dice que se configura como persianas o como luces. Como persianas sirve a dos usuarios, con motores de apertura y cierre. Como luces tiene cuatro salidas independientes. De fábrica está configurado como persianas."
 usual = "Según la carga conectada."
 wrong = "Manda luces para una persiana: las dos salidas no se bloquean entre sí y el motor puede romperse."
 
@@ -60,31 +60,31 @@ wrong = "El tipo erróneo para la carga: la carga puede romperse."
 
 [low_power]
 what = "Indica si el motor de la persiana trabaja a baja potencia."
-practice = "Vale para los módulos con la función Manda persianas. El nombre es el del programador de PC. El manual no lo describe."
+practice = "Vale para los módulos con la función Manda persianas. En el actuador BUS DIN, Low Power reduce la potencia de los motores al 85% de la nominal en régimen, con menor velocidad. Evita el disparo por sobrecarga cuando varias persianas funcionan a la vez. De fábrica está apagada."
 usual = "Según el motor conectado."
 wrong = "Activado con un motor potente: la persiana puede no moverse."
 
 [aux_keys]
 what = "Qué hacen las dos teclas auxiliares del módulo de persiana."
-practice = "Abre y cierra todo: manda todas las persianas. Para la persiana: detiene la persiana en movimiento."
+practice = "En el Actuo Shutter CTW la apertura y el cierre centralizados son un comando cableado. Dos pulsadores van a los bornes P de un actuador, en paralelo con los mismos bornes de los demás actuadores. Manda solo los actuadores conectados así. La central puede dar el mismo comando con un escenario. Bloqueo o stop: mientras el pulsador está pulsado, la persiana no se mueve."
 usual = "Según el cliente."
 wrong = "La función errónea: la tecla hace una acción que el usuario no espera."
 
 [aux_zone_1]
 what = "Indica si la primera entrada auxiliar del módulo pasa a ser una zona de la central."
-practice = "Para los módulos de caja 503. El manual no lo describe."
+practice = "Para los módulos de caja 503. Los manuales Actuo usan las entradas locales para comandos locales: pulsadores para luces y salidas, apertura y cierre centralizados, bloqueo y seguridad. El manual no describe cómo estas entradas se asignan a las zonas de la central."
 usual = "Según la conexión de la entrada."
 wrong = "Activado sin contacto conectado: la zona queda abierta o da falsas alarmas."
 
 [pulse_zone_2]
 what = "Indica si la segunda entrada del módulo de persiana es una zona de impulso."
-practice = "Para los módulos de persiana de caja 503. El manual no lo describe."
+practice = "Para los módulos de persiana de caja 503. El manual del Actuo Shutter CTW usa las entradas AUX para comandos locales: apertura y cierre centralizados, bloqueo y seguridad. El manual no describe cómo estas entradas se asignan a las zonas de la central."
 usual = "Según la conexión de la entrada."
 wrong = "Activado sin contacto conectado: la zona da falsas alarmas."
 
 [aux_zone_2]
 what = "Indica si la segunda entrada auxiliar del módulo de luces pasa a ser una zona de la central."
-practice = "Para los módulos de luces de caja 503. El manual no lo describe."
+practice = "Para los módulos de luces de caja 503. El manual del Actuo Light CTW usa las entradas locales para los pulsadores de las luces. El manual no describe cómo estas entradas se asignan a las zonas de la central."
 usual = "Según la conexión de la entrada."
 wrong = "Activado sin contacto conectado: la zona queda abierta o da falsas alarmas."
 
@@ -96,7 +96,7 @@ wrong = "La orden funciona igualmente. Aparece en el grupo equivocado y con el i
 
 [out1_load_type]
 what = "El tipo de carga de la salida 1, si la salida está bajo control de cargas."
-practice = "Describe el aparato que controla el módulo, por ejemplo horno o lavadora."
+practice = "Describe el aparato que controla el módulo, por ejemplo horno o lavadora. La guía 2012 llama Tipo comando al campo parecido de los actuadores. Agrupa los comandos por tipo y les da un icono en el teclado gráfico Simplya II y en Amicaweb o Smartweb."
 usual = "El tipo del aparato real."
 wrong = "La carga queda mal descrita en los programas y en las aplicaciones."
 
@@ -126,7 +126,7 @@ wrong = "Activado por error: el usuario ya no manda la salida a mano."
 
 [out1_event_mode]
 what = "El modo en que la central combina los eventos de la salida 1."
-practice = "Basta uno de los eventos: un evento activa la salida. Hacen falta todos los eventos: la salida se activa solo con todos los eventos a la vez. Solo cuenta si la salida tiene más de un evento."
+practice = "Basta uno de los eventos: un evento activa la salida. Hacen falta todos los eventos: la salida se activa solo con todos los eventos a la vez. Solo cuenta si la salida tiene más de un evento. El manual de la Amica Smart usa el mismo esquema para las condiciones de las macros. Y vale para estados simultáneos, O para estados por separado."
 usual = "Basta uno de los eventos."
 wrong = "Con Hacen falta todos los eventos, un evento que no se produce a la vez que los demás mantiene apagada la salida."
 
@@ -156,7 +156,7 @@ wrong = "La salida se enciende por un motivo no deseado, o no se enciende cuando
 
 [out1_voltage]
 what = "La tensión de funcionamiento de la salida 1, de 1 a 250 voltios."
-practice = "La central la usa para calcular la potencia de las cargas controladas. El manual no describe el campo."
+practice = "En el actuador BUS DIN la tensión de funcionamiento de todas las salidas se fija en la central. En alterna se programa el valor eficaz, 230 voltios de fábrica. Sirve para conocer la potencia de cada carga: el actuador mide la corriente y muestra la potencia aparente."
 usual = "La tensión de red, normalmente 230 voltios."
 wrong = "Un valor erróneo: el cálculo de la potencia es erróneo."
 
@@ -180,7 +180,7 @@ wrong = "La orden funciona igualmente. Aparece en el grupo equivocado y con el i
 
 [out2_load_type]
 what = "El tipo de carga de la salida 2, si la salida está bajo control de cargas."
-practice = "Describe el aparato que controla el módulo, por ejemplo horno o lavadora."
+practice = "Describe el aparato que controla el módulo, por ejemplo horno o lavadora. La guía 2012 llama Tipo comando al campo parecido de los actuadores. Agrupa los comandos por tipo y les da un icono en el teclado gráfico Simplya II y en Amicaweb o Smartweb."
 usual = "El tipo del aparato real."
 wrong = "La carga queda mal descrita en los programas y en las aplicaciones."
 
@@ -210,7 +210,7 @@ wrong = "Activado por error: el usuario ya no manda la salida a mano."
 
 [out2_event_mode]
 what = "El modo en que la central combina los eventos de la salida 2."
-practice = "Basta uno de los eventos: un evento activa la salida. Hacen falta todos los eventos: la salida se activa solo con todos los eventos a la vez. Solo cuenta si la salida tiene más de un evento."
+practice = "Basta uno de los eventos: un evento activa la salida. Hacen falta todos los eventos: la salida se activa solo con todos los eventos a la vez. Solo cuenta si la salida tiene más de un evento. El manual de la Amica Smart usa el mismo esquema para las condiciones de las macros. Y vale para estados simultáneos, O para estados por separado."
 usual = "Basta uno de los eventos."
 wrong = "Con Hacen falta todos los eventos, un evento que no se produce a la vez que los demás mantiene apagada la salida."
 
@@ -240,7 +240,7 @@ wrong = "La salida se enciende por un motivo no deseado, o no se enciende cuando
 
 [out2_voltage]
 what = "La tensión de funcionamiento de la salida 2, de 1 a 250 voltios."
-practice = "La central la usa para calcular la potencia de las cargas controladas. El manual no describe el campo."
+practice = "En el actuador BUS DIN la tensión de funcionamiento de todas las salidas se fija en la central. En alterna se programa el valor eficaz, 230 voltios de fábrica. Sirve para conocer la potencia de cada carga: el actuador mide la corriente y muestra la potencia aparente."
 usual = "La tensión de red, normalmente 230 voltios."
 wrong = "Un valor erróneo: el cálculo de la potencia es erróneo."
 

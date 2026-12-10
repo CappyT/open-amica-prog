@@ -40,12 +40,12 @@ en.wrong = "Off: nobody hears the warning and the loads are shed without notice.
 
 [local_alert_duration]
 unverified = true
-question = "What is the real range of the local alert duration of the load control?"
+question = "Confirm on the Amica 64 GSM: what is the real range of the local alert duration?"
 it.what = "La durata in secondi del bip sulla tastiera."
-it.practice = "Vale solo se l'avviso locale è acceso. Il manuale non indica il massimo; il programmatore PC accetta da 1 a 20 secondi."
+it.practice = "Vale solo se l'avviso locale è acceso. Il manuale della Amica 324 la descrive come la durata in secondi dell'avviso locale. Il manuale non indica il massimo; il programmatore PC accetta da 1 a 20 secondi."
 it.usual = "Alcuni secondi, entro il ritardo di distacco."
 it.wrong = "Più lungo del ritardo di distacco: il bip continua dopo il distacco."
 en.what = "The length in seconds of the beep on the keypad."
-en.practice = "It counts only if the local alert is on. The manual gives no maximum; the PC programmer accepts from 1 to 20 seconds."
+en.practice = "It counts only if the local alert is on. The Amica 324 manual describes it as the duration in seconds of the local alert. The manual gives no maximum; the PC programmer accepts from 1 to 20 seconds."
 en.usual = "A few seconds, within the shed delay."
 en.wrong = "Longer than the shed delay: the beep goes on after the shedding."

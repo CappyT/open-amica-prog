@@ -24,19 +24,19 @@ wrong = "Desactivado: un sensor sin batería o roto pasa inadvertido."
 
 [microwave_disabled]
 what = "Apaga la microonda del sensor."
-practice = "El sensor usa solo los demás detectores. El nombre es el del programador de PC. El manual no lo describe."
+practice = "El sensor usa solo los demás detectores, es decir, el infrarrojo. Los manuales del Tauro DT AM CTW y del Praesidio Pro CTW tienen la opción Disabilita MW: apaga el microondas de forma permanente. La opción Disabilita MW a impianto disinserito lo apaga solo con la instalación desarmada."
 usual = "Desactivado."
 wrong = "Activado sin motivo: el sensor es menos sensible."
 
 [microwave_disabled_when_disarmed]
 what = "Apaga la microonda cuando la instalación está desarmada."
-practice = "El sensor ahorra batería o evita falsas señales con la instalación apagada. El manual no lo describe."
+practice = "El manual del Tauro DT AM CTW dice que así se evita la radiación de microondas no deseada en ambientes cerrados o semicerrados. También se ahorra batería si el sensor está en una zona de mucho tránsito. El manual no da el tiempo de reactivación del microondas."
 usual = "Según el proyecto."
 wrong = "Activado sin motivo: la microonda no está lista justo después del armado."
 
 [inertial_disabled]
 what = "Apaga el antiarranque inercial del sensor."
-practice = "El antiarranque avisa si alguien arranca o mueve el sensor. El manual no lo describe."
+practice = "El antiarranque es un acelerómetro MEMS usado como inclinómetro. Detecta y señala que el sensor se mueve o se retira de su fijación. El circuito está desactivado mientras la tapa está abierta. Los manuales del Tauro DT AM CTW y del Praesidio Pro CTW lo describen."
 usual = "Desactivado."
 wrong = "Activado: nadie recibe aviso si arrancan el sensor de la pared."
 
@@ -53,32 +53,32 @@ usual = "3 pings."
 wrong = "Pocos pings e intervalo largo: se avisa de averías por un solo mensaje perdido."
 
 [ping_interval]
-what = "Cada cuántos segundos envía un ping el sensor, de 1 a 100."
-practice = "La central cuenta los pings perdidos. El programador de PC da 25 segundos como valor inicial."
-usual = "25 segundos."
+what = "El intervalo entre dos pings del sensor, de 1 a 100."
+practice = "La central cuenta los pings perdidos. El manual del Praesidio Pro CTW da el intervalo de 12 segundos a 20 minutos, 300 segundos de fábrica. Un intervalo más corto avisa antes de la pérdida de conexión de radio, pero gasta más batería. El número mínimo de pings perdidos es 3: con 3 pings y 5 minutos el aviso llega tras algo más de 15 minutos. El manual da el intervalo en segundos y no explica la escala del campo 1-100."
+usual = "25, el valor inicial del programador de PC."
 wrong = "Un valor inadecuado: la avería se nota tarde o la batería se agota pronto."
 
 [repeater]
 what = "Indica si el sensor pasa por un repetidor de radio."
-practice = "Con el repetidor activado, el campo Número de repetidor indica cuál. Hace falta si el sensor está lejos del receptor."
+practice = "De fábrica un sensor CTW habla con el receptor. Con el repetidor activado pasa por el repetidor, y el campo Número de repetidor indica cuál, de 1 a 5. Hace falta si el sensor está fuera de alcance o hay muchos obstáculos. Un sensor usa un solo repetidor y los repetidores no se conectan en cascada."
 usual = "Desactivado."
 wrong = "Activado sin repetidor: el sensor habla con un repetidor que no existe."
 
 [repeater_number]
 what = "El repetidor de radio, de 1 a 5, que usa el sensor."
-practice = "Vale si el sensor usa un repetidor. El número es la posición en la tabla de repetidores."
+practice = "Vale si el sensor usa un repetidor. El número es la posición en la tabla de repetidores. El manual del Praesidio Pro CTW dice que debe coincidir con un repetidor presente y configurado en la central."
 usual = "El repetidor más cercano al sensor."
 wrong = "Un número sin repetidor programado: el sensor no llega a la central."
 
 [aux_zone]
 what = "La zona de radio, de 1 a 64, para la entrada auxiliar. Cero usa la zona del sensor."
-practice = "Un contacto auxiliar del sensor puede dar una alarma en una zona distinta. El manual no lo describe."
+practice = "Un contacto auxiliar del sensor puede dar una alarma en una zona distinta. La guía dice que cada sensor de radio está ligado a una zona hardware, de 129 a 192 en la Amica 64. En el Varco CTW se marca la casilla Utilizzo zona radio differente per ingresso AUX. Después se escribe el número de la zona virtual."
 usual = "Cero."
 wrong = "Una zona equivocada: la alarma de la entrada auxiliar llega a la zona de otro sensor."
 
 [main_input]
-what = "Indica si el Tacto usa el contacto interno o la entrada externa."
-practice = "Solo para el sensor Tacto. El nombre es el del programador de PC: habilita el reed interno o la entrada EXT."
+what = "Habilita el contacto reed interno y la entrada externa EXT del sensor."
+practice = "Para el sensor Tacto. En el Varco CTW la entrada EXT está en paralelo con el reed interno y acepta un contacto externo NC. Los dos pueden trabajar juntos. Si no usa el reed interno o la entrada EXT, el manual dice que se desactive."
 usual = "Según la instalación del contacto."
 wrong = "Desactivado con un contacto que hace falta: la puerta o la ventana no está vigilada."
 
@@ -96,7 +96,7 @@ wrong = "Desactivado con un contacto conectado: la entrada no genera alarmas."
 
 [aux_pulses]
 what = "Cuántos impulsos en la entrada auxiliar disparan la alarma, de 1 a 15."
-practice = "Vale para la entrada auxiliar. Sirve para sensores que dan impulsos, como un contador o una persiana."
+practice = "Vale para la entrada auxiliar de impulsos, por ejemplo con un cordón. El manual del Varco CTW dice que el valor, de 1 a 15, cuenta los impulsos vistos en la ventana de observación. Solo después el sensor señala la activación. El manual no da la duración de la ventana."
 usual = "Según el proyecto."
 wrong = "Demasiado alto: la alarma salta tarde o nunca. Demasiado bajo: salta con un solo impulso casual."
 
@@ -150,7 +150,7 @@ wrong = "Alta con animales: falsas alarmas. En ese caso, elija el modo PET."
 
 [microwave_range]
 what = "El alcance de la microonda, del 10% al 100%."
-practice = "Para los sensores Praesidio y Scudo. Un alcance alto mira más lejos. Uno bajo evita falsas alarmas fuera de la estancia."
+practice = "Para los sensores Praesidio y Scudo. Un alcance alto mira más lejos. Uno bajo evita falsas alarmas fuera de la estancia. En el Praesidio Pro CTW con sensibilidad IR alta el microondas reduce sobre todo la amplitud de detección. Con sensibilidad IR baja, el 50% da un alcance de unos 6-7 metros."
 usual = "Según la prueba en el lugar."
 wrong = "Demasiado alto: la microonda ve más allá de las paredes y da falsas alarmas. Demasiado bajo: no cubre la estancia."
 
@@ -162,19 +162,19 @@ wrong = "PET sin animales: un intruso se detecta con más dificultad."
 
 [sleep_time]
 what = "El tiempo de inhibición tras una alarma: Siempre activo (sin pausa), 30, 60 o 120 segundos."
-practice = "Tras una alarma, el sensor queda en pausa durante este tiempo. El manual no lo describe."
+practice = "Tras una alarma el sensor permanece inactivo durante este tiempo y no envía más alarmas. El valor de fábrica es de 120 segundos. Sin pausa vale como máximo 5 segundos. Un tiempo largo reduce las transmisiones y ahorra batería en lugares de mucho tránsito. Un tiempo corto hace el sensor más reactivo pero reduce la autonomía de la batería."
 usual = "Un tiempo que no oculte una segunda alarma."
 wrong = "Demasiado largo: un segundo paso del intruso no se ve."
 
 [tauro_sleep_time]
 what = "El tiempo de inhibición del Tauro IR tras una alarma: Siempre activo (sin pausa), 30, 60 o 120 segundos."
-practice = "Tras una alarma, el sensor queda en pausa durante este tiempo. El manual no lo describe."
+practice = "Tras una alarma el sensor permanece inactivo durante este tiempo y no envía más alarmas. El valor de fábrica es de 120 segundos. Sin pausa vale como máximo 5 segundos. Un tiempo largo reduce las transmisiones y ahorra batería en lugares de mucho tránsito. Un tiempo corto hace el sensor más reactivo pero reduce la autonomía de la batería. Lo dice el manual del Tauro DT AM CTW."
 usual = "Un tiempo que no oculte una segunda alarma."
 wrong = "Demasiado largo: un segundo paso del intruso no se ve."
 
 [buzzer]
 what = "Indica si el Praesidio emite un pitido."
-practice = "El programador de PC ofrece esta opción solo para el Praesidio. El manual no la describe."
+practice = "El programador de PC ofrece esta opción solo para el Praesidio. El zumbador da un breve pitido tras una señal de alarma. De fábrica está apagado. Activado, puede reducir la batería, sobre todo con muchos pasos con la instalación desarmada. En el walk test siempre está activo."
 usual = "Según el proyecto."
 wrong = "Activado en una estancia donde el pitido molesta."
 

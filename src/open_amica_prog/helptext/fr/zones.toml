@@ -41,7 +41,7 @@ wrong = "Avec Oui, une personne qui a un code autorisé peut retirer cette zone 
 
 [line_termination]
 what = "La façon dont le capteur est raccordé à la borne : avec ou sans résistances."
-practice = "Contact normalement fermé : sans résistance, l'ouverture déclenche l'alarme. Contact normalement ouvert : sans résistance, le court-circuit déclenche l'alarme. Une résistance : équilibrage simple. Deux résistances : double équilibrage, distingue l'alarme et l'autoprotection. Les types Triple équilibrage : trois résistances, distinguent aussi le masquage ou le défaut. Triple équilibrage, avec zone double : deux capteurs sur la même borne, le second est la zone double."
+practice = "Contact normalement fermé : sans résistance, l'ouverture déclenche l'alarme. Contact normalement ouvert : sans résistance, le court-circuit déclenche l'alarme. Équilibrage simple : une résistance, l'ouverture ou le court-circuit déclenche l'alarme. Double équilibrage : deux résistances, distingue l'alarme et l'autoprotection. Triple équilibrage : trois résistances, distingue aussi le masquage ou le défaut. Avec zone double : deux capteurs sur la même borne, le second est la zone double. Le manuel de l'Amica 324 décrit ainsi l'équilibrage simple et double."
 usual = "La valeur choisie par l'installateur. Elle dépend des fils et du capteur."
 wrong = "Si elle ne correspond pas au câblage, la centrale lit mal le capteur. Ne la changez pas sans contrôler les fils."
 
@@ -93,13 +93,13 @@ wrong = "Trop court : les parasites donnent de fausses alarmes. Trop long : un d
 
 [eol_type]
 what = "Les résistances d'équilibrage du capteur : Résistances standard, Résistances centrale 2012 ou Résistance personnalisée."
-practice = "Résistances standard : 4k7, 4k7 et 10k, les résistances fournies avec l'Amica 64 LTE. Résistances centrale 2012 : 1k, 820 et 1k2, les résistances fournies avec l'Amica 64 GSM série 2012 et les résistances internes des capteurs Timoteo. Résistance personnalisée : une seule résistance, seulement pour l'équilibrage simple ou double. Elle se change uniquement depuis un PC."
+practice = "Résistances standard : 4k7, 4k7 et 10k, les résistances fournies avec l'Amica 64 LTE. Résistances centrale 2012 : 1k, 820 et 1k2, les résistances fournies avec l'Amica 64 GSM série 2012 et les résistances internes des capteurs Timoteo. Résistance personnalisée : une seule résistance, seulement pour l'équilibrage simple ou double. Elle se change uniquement depuis un PC. Le manuel de l'Elisa 24 LTE dit que Résistances standard et Résistances centrale 2012 conviennent à l'équilibrage simple, double et à la zone doublée. Elles conviennent aussi au triple équilibrage des capteurs Tauro et Timoteo. Avec le triple équilibrage et les résistances internes d'un Tauro ou Timoteo, utilisez Résistances centrale 2012."
 usual = "Résistances standard sur l'Amica 64 LTE. Résistances centrale 2012 si le capteur utilise les résistances fournies avec l'Amica 64 GSM série 2012."
 wrong = "Si les résistances ne correspondent pas au capteur, la centrale lit mal la zone."
 
 [eol_custom]
-what = "La valeur de la résistance d'équilibrage en série. Le manuel indique de 3k3 à 56k."
-practice = "La centrale ne demande pas l'autre résistance, celle en parallèle du contact. Cela fonctionne si celle-ci vaut au moins la moitié de la résistance en série. Si vous ne connaissez pas la valeur, la centrale l'apprend avec l'auto-apprentissage depuis le clavier."
+what = "La valeur de la résistance d'équilibrage en série. Le manuel de l'Elisa 24 LTE indique de 2k2 à 56k, celui de l'Amica Smart de 3k3 à 56k."
+practice = "Elle vaut seulement pour l'équilibrage simple ou double. La centrale ne demande pas l'autre résistance, celle en parallèle du contact. Cela fonctionne si celle-ci vaut au moins la moitié de la résistance en série. Si vous ne connaissez pas la valeur, la centrale l'apprend avec l'auto-apprentissage depuis le clavier."
 usual = "La valeur montée sur le capteur."
 wrong = "Avec une valeur différente de celle montée, la centrale lit mal la zone."
 

@@ -59,14 +59,12 @@ en.usual = "It depends on the design."
 en.wrong = "Off by mistake: an alarm with stay arming does not sound the siren."
 
 [armed_state_signal]
-unverified = true
-question = "What do the three armed state modes of a radio siren light exactly?"
 it.what = "Sceglie come la sirena mostra che l'impianto è inserito."
-it.practice = "Nessuno: non mostra nulla. Il modo 1 accende la spia gialla al centro della sirena. I modi 2 e 3 accendono più LED."
+it.practice = "Nessuno: non mostra nulla. Sulla Sirya outdoor wireless il modo 1 è un lampeggio lento della spia gialla della sezione inferiore. Il modo 2 è un lampeggio lento alternato dei due lampeggianti laterali. Il modo 3 è un lampeggio lento in sequenza delle tre sezioni. Il segnale arriva alla sirena circa 30 secondi dopo l'inserimento o il disinserimento. Serve una centrale con firmware adatto. Il manuale elenca Amica 64, Elisa 24, Eva 8.24 e Wilma (firmware 3.3 o superiore). Elenca anche Wilma Micro (firmware 2.4 o superiore)."
 it.usual = "Nessuno, o il modo che l'utente vuole vedere da fuori."
 it.wrong = "Il modo sbagliato per il tipo di sirena: la segnalazione non si vede."
 en.what = "It chooses how the siren shows that the system is armed."
-en.practice = "None: it shows nothing. Mode 1 lights the yellow lamp at the centre of the siren. Modes 2 and 3 light more LEDs."
+en.practice = "None: it shows nothing. On the Sirya outdoor wireless mode 1 is a slow flash of the yellow lamp of the lower section. Mode 2 is a slow alternate flash of the two side flashers. Mode 3 is a slow sequence flash of the three sections. The signal reaches the siren about 30 seconds after arming or disarming. A panel with suitable firmware is needed. The manual lists Amica 64, Elisa 24, Eva 8.24 and Wilma (firmware 3.3 or higher). It also lists Wilma Micro (firmware 2.4 or higher)."
 en.usual = "None, or the mode that the user wants to see from outside."
 en.wrong = "The wrong mode for the siren type: the signal does not show."
 
@@ -94,13 +92,13 @@ en.wrong = "Too low: the alarm cannot be heard. Too high indoors: it disturbs th
 
 [volume_wt]
 unverified = true
-question = "Which siren models use this volume field and which use the base volume field?"
+question = "Which other WT siren models use this volume field, and which models use the base volume field?"
 it.what = "Il volume della sirena radio PRO WT: basso, medio o alto."
-it.practice = "Vale per le sirene PRO WT, cioè Mini Sirya Indoor e Sirya e-Sound Outdoor."
+it.practice = "Vale per le sirene PRO WT, cioè Mini Sirya Indoor e Sirya e-Sound Outdoor. La Sirya e-Sound ha tre livelli di pressione sonora distanziati di circa 6 dB(A). I manuali pubblici non coprono la Mini Sirya Indoor."
 it.usual = "Alto, per una sirena esterna."
 it.wrong = "Troppo basso: l'allarme non si sente. Troppo alto in casa: disturba i vicini."
 en.what = "The volume of the PRO WT radio siren: low, medium or high."
-en.practice = "It applies to PRO WT sirens, meaning Mini Sirya Indoor and Sirya e-Sound Outdoor."
+en.practice = "It applies to PRO WT sirens, meaning Mini Sirya Indoor and Sirya e-Sound Outdoor. The Sirya e-Sound has three sound pressure levels about 6 dB(A) apart. The public manuals do not cover the Mini Sirya Indoor."
 en.usual = "High, for an outdoor siren."
 en.wrong = "Too low: the alarm cannot be heard. Too high indoors: it disturbs the neighbours."
 
@@ -126,37 +124,35 @@ en.wrong = "Few pings and a long interval: faults reported for a single lost mes
 
 [ping_interval]
 unverified = true
-question = "How do the ping interval and the number of missed pings change the battery life and the time to report a lost device?"
-it.what = "Ogni quanti secondi la sirena PRO WT manda un ping, da 1 a 100."
-it.practice = "La centrale conta i ping mancati. Il programmatore PC dà 25 secondi come valore iniziale."
-it.usual = "25 secondi."
+question = "What is the unit of the ping field (1 to 100, initial 25)? The CTW manuals give the interval as 12 s to 20 min, factory 300 s: is the field a count of 12-second steps?"
+it.what = "L'intervallo tra due ping della sirena PRO WT, da 1 a 100."
+it.practice = "Il manuale della Sirya e-Sound dà l'intervallo in secondi tra due trasmissioni di sopravvivenza, di fabbrica 300. Più basso è il valore, più consuma la sirena e meno dura la batteria. La centrale segnala la mancata comunicazione dopo il numero di ping mancati programmato. Con Verifica connessione radio attiva la segnalazione è un allarme, altrimenti viene solo archiviata. Il manuale non spiega la scala del campo 1-100."
+it.usual = "25, il valore iniziale del programmatore PC."
 it.wrong = "Un valore non adatto: il guasto si nota tardi o la batteria si scarica presto."
-en.what = "Every how many seconds the PRO WT siren sends a ping, from 1 to 100."
-en.practice = "The panel counts the missed pings. The PC programmer gives 25 seconds as the start value."
-en.usual = "25 seconds."
+en.what = "The interval between two pings of the PRO WT siren, from 1 to 100."
+en.practice = "The Sirya e-Sound manual gives the interval in seconds between two survival transmissions, 300 from the factory. The lower the value, the more the siren uses and the shorter the battery life. The panel reports the lost communication after the programmed number of missed pings. With Verifica connessione radio on, the report is an alarm, otherwise it is only stored. The manual does not explain the scale of the field 1-100."
+en.usual = "25, the initial value of the PC programmer."
 en.wrong = "An unsuitable value: a fault is noticed late or the battery runs out early."
 
 [repeater]
-unverified = true
-question = "How does a siren choose between the receiver and a repeater, and does the repeater also need its own receiver number?"
 it.what = "Dice se la sirena passa da un ripetitore radio."
-it.practice = "Vale per le sirene PRO WT. Con il ripetitore acceso, il campo Numero ripetitore dice quale. Serve se la sirena è lontana dal ricevitore."
+it.practice = "Vale per le sirene PRO WT. Imposta se la sirena è ricevuta direttamente dal ricevitore o passa da un ripetitore. Con il ripetitore acceso, il campo Numero ripetitore dice quale e deve coincidere con quello programmato nell'impianto. Il ripetitore è a sua volta collegato a un ricevitore in centrale. Serve se la sirena è lontana dal ricevitore."
 it.usual = "Spento."
 it.wrong = "Acceso senza ripetitore: la sirena parla a un ripetitore che non c'è."
 en.what = "It says whether the siren goes through a radio repeater."
-en.practice = "It applies to PRO WT sirens. With the repeater on, Repeater number says which. It helps if the siren is far from the receiver."
+en.practice = "It applies to PRO WT sirens. It sets whether the siren is received directly by the receiver or goes through a repeater. With the repeater on, the Repeater number field says which, and it must match the one programmed in the system. The repeater is itself attached to a receiver in the panel. It helps if the siren is far from the receiver."
 en.usual = "Off."
 en.wrong = "On without a repeater: the siren talks to a repeater that is not there."
 
 [repeater_number]
 unverified = true
-question = "Is the repeater number the position in the repeater table, and what happens if that repeater is empty?"
+question = "What happens if the repeater entry with this number is empty?"
 it.what = "Il ripetitore radio, da 1 a 5, che la sirena usa. Zero indica nessun ripetitore."
-it.practice = "Il numero è la posizione nella tabella dei ripetitori. Vale per le sirene PRO WT."
+it.practice = "Il numero è la posizione nella tabella dei ripetitori. Il manuale del Praesidio Pro CTW dice che da 1 a 5 deve coincidere con un ripetitore presente e configurato in centrale. Vale per le sirene PRO WT."
 it.usual = "Zero."
 it.wrong = "Un numero senza ripetitore programmato: la sirena non arriva alla centrale."
 en.what = "The radio repeater, from 1 to 5, that the siren uses. Zero means no repeater."
-en.practice = "The number is the position in the repeater table. It applies to PRO WT sirens."
+en.practice = "The number is the position in the repeater table. The Praesidio Pro CTW manual says that the number, 1 to 5, must match a repeater that exists and is configured in the panel. It applies to PRO WT sirens."
 en.usual = "Zero."
 en.wrong = "A number with no repeater programmed: the siren does not reach the panel."
 

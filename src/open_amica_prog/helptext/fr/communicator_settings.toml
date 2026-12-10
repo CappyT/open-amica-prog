@@ -126,13 +126,13 @@ wrong = "Une valeur hors du champ de 0 à 59 n'est pas acceptée."
 
 [anti_jammer]
 what = "Niveau de sensibilité du contrôle contre les brouilleurs de fréquence GSM, les jammers. La valeur Éteint coupe la fonction."
-practice = "Le manuel décrit le contrôle avec un second transmetteur Combivox. Le manuel n'explique pas les niveaux Élevée, Moyenne et Basse."
+practice = "Sur toutes les centrales GSM version 2012, la centrale appelle un transmetteur distant à sonnerie seule. L'intervalle va de 5 minutes à 4 heures. Si les appels s'arrêtent, le transmetteur appelle la centrale jusqu'à 9 fois. Il envoie ensuite une alarme anti-brouillage par voix et SMS. Le manuel n'explique pas les niveaux Élevée, Moyenne et Basse."
 usual = "Le logiciel de programmation du fabricant démarre avec Élevée."
 wrong = "Trop sensible : il peut donner de fausses préalarmes. Pas assez sensible : il peut manquer un vrai brouillage."
 
 [country]
 what = "Le pays de la ligne téléphonique."
-practice = "La valeur choisit les règles du pays, probablement les tonalités de ligne. Le manuel ne dit pas ce qui change."
+practice = "Le manuel de l'Amica Smart dit que la valeur choisit les tonalités de ligne du pays. Sur cette centrale, l'indicatif international est un champ séparé, avec 39 pour l'Italie."
 usual = "Italie."
 wrong = "Un mauvais pays peut faire mal reconnaître les tonalités de la ligne fixe."
 

@@ -24,19 +24,19 @@ wrong = "Désactivé : un capteur sans pile ou défectueux passe inaperçu."
 
 [microwave_disabled]
 what = "Éteint l'hyperfréquence du capteur."
-practice = "Le capteur utilise seulement les autres détecteurs. Le nom vient du logiciel de programmation PC. Le manuel ne le décrit pas."
+practice = "Le capteur utilise seulement les autres détecteurs, c'est-à-dire l'infrarouge. Les manuels du Tauro DT AM CTW et du Praesidio Pro CTW ont l'option Disabilita MW : elle éteint l'hyperfréquence en permanence. L'option Disabilita MW a impianto disinserito l'éteint seulement installation désarmée."
 usual = "Désactivé."
 wrong = "Activé sans raison : le capteur est moins sensible."
 
 [microwave_disabled_when_disarmed]
 what = "Éteint l'hyperfréquence quand l'installation est désarmée."
-practice = "Le capteur économise la pile ou évite de faux signaux quand l'installation est éteinte. Le manuel ne le décrit pas."
+practice = "Le manuel du Tauro DT AM CTW dit que cela évite des rayonnements hyperfréquence indésirables dans les locaux fermés ou semi-fermés. On économise aussi la pile si le capteur est dans une zone de grand passage. Le manuel ne donne pas le temps de réactivation de l'hyperfréquence."
 usual = "Selon le projet."
 wrong = "Activé sans raison : l'hyperfréquence n'est pas prête juste après la mise en service."
 
 [inertial_disabled]
 what = "Désactive l'anti-arrachement inertiel du capteur."
-practice = "L'anti-arrachement signale si quelqu'un détache ou déplace le capteur. Le manuel ne le décrit pas."
+practice = "L'anti-arrachement est un accéléromètre MEMS utilisé comme inclinomètre. Il détecte et signale que le capteur bouge ou est retiré de sa fixation. Le circuit est désactivé quand le couvercle est ouvert. Les manuels du Tauro DT AM CTW et du Praesidio Pro CTW le décrivent."
 usual = "Désactivé."
 wrong = "Activé : personne n'est averti si le capteur est arraché du mur."
 
@@ -53,32 +53,32 @@ usual = "3 pings."
 wrong = "Peu de pings et un intervalle long : des défauts signalés pour un seul message perdu."
 
 [ping_interval]
-what = "Nombre de secondes entre deux pings du capteur, de 1 à 100."
-practice = "La centrale compte les pings manqués. Le logiciel de programmation PC donne 25 secondes comme valeur initiale."
-usual = "25 secondes."
+what = "L'intervalle entre deux pings du capteur, de 1 à 100."
+practice = "La centrale compte les pings manqués. Le manuel du Praesidio Pro CTW donne l'intervalle de 12 secondes à 20 minutes, 300 secondes d'usine. Un intervalle plus court signale plus tôt la perte de connexion radio, mais consomme plus de pile. Le nombre minimal de pings manqués est 3 : avec 3 pings et 5 minutes, le signalement arrive après un peu plus de 15 minutes. Le manuel donne l'intervalle en secondes et n'explique pas l'échelle du champ 1-100."
+usual = "25, la valeur initiale du logiciel de programmation PC."
 wrong = "Une valeur inadaptée : le défaut est remarqué tard ou la pile se décharge vite."
 
 [repeater]
 what = "Indique si le capteur passe par un répéteur radio."
-practice = "Avec le répéteur activé, le champ Numéro du répéteur indique lequel. Utile si le capteur est loin du récepteur."
+practice = "Par défaut, un capteur CTW parle avec le récepteur. Avec le répéteur activé, il passe par le répéteur, et le champ Numéro du répéteur indique lequel, de 1 à 5. Utile si le capteur est hors de portée ou s'il y a beaucoup d'obstacles. Un capteur utilise un seul répéteur et les répéteurs ne se mettent pas en cascade."
 usual = "Désactivé."
 wrong = "Activé sans répéteur : le capteur parle à un répéteur qui n'existe pas."
 
 [repeater_number]
 what = "Le répéteur radio, de 1 à 5, que le capteur utilise."
-practice = "Il s'applique si le capteur utilise un répéteur. Le numéro est la position dans le tableau des répéteurs."
+practice = "Il s'applique si le capteur utilise un répéteur. Le numéro est la position dans le tableau des répéteurs. Le manuel du Praesidio Pro CTW dit qu'il doit correspondre à un répéteur présent et configuré dans la centrale."
 usual = "Le répéteur le plus proche du capteur."
 wrong = "Un numéro sans répéteur programmé : le capteur n'atteint pas la centrale."
 
 [aux_zone]
 what = "La zone radio, de 1 à 64, de l'entrée auxiliaire. Zéro utilise la zone du capteur."
-practice = "Un contact auxiliaire du capteur peut donner une alarme sur une autre zone. Le manuel ne le décrit pas."
+practice = "Un contact auxiliaire du capteur peut donner une alarme sur une autre zone. Le guide dit que chaque capteur radio est lié à une zone matérielle, de 129 à 192 sur l'Amica 64. Sur le Varco CTW, on coche la case Utilizzo zona radio differente per ingresso AUX. Ensuite on saisit le numéro de la zone virtuelle."
 usual = "Zéro."
 wrong = "Une zone erronée : l'alarme de l'entrée auxiliaire arrive sur la zone d'un autre capteur."
 
 [main_input]
-what = "Indique si le Tacto utilise le contact interne ou l'entrée externe."
-practice = "Seulement pour le capteur Tacto. Le nom vient du logiciel de programmation PC : il active le contact reed interne ou l'entrée EXT."
+what = "Active le contact reed interne et l'entrée externe EXT du capteur."
+practice = "Pour le capteur Tacto. Sur le Varco CTW, l'entrée EXT est en parallèle du reed interne et accepte un contact externe NF. Les deux peuvent fonctionner ensemble. Si vous n'utilisez pas le reed interne ou l'entrée EXT, le manuel dit de le désactiver."
 usual = "Selon l'installation du contact."
 wrong = "Désactivé avec un contact nécessaire : la porte ou la fenêtre n'est pas surveillée."
 
@@ -96,7 +96,7 @@ wrong = "Désactivé avec un contact raccordé : l'entrée ne génère aucune al
 
 [aux_pulses]
 what = "Nombre d'impulsions sur l'entrée auxiliaire qui déclenchent l'alarme, de 1 à 15."
-practice = "Il s'applique à l'entrée auxiliaire. Utile pour les capteurs qui donnent des impulsions, comme un compteur ou un volet roulant."
+practice = "Il s'applique à l'entrée auxiliaire impulsionnelle, par exemple avec un cordon. Le manuel du Varco CTW dit que la valeur, de 1 à 15, compte les impulsions vues dans la fenêtre d'observation. Ensuite seulement le capteur signale l'activation. Le manuel ne donne pas la durée de la fenêtre."
 usual = "Selon le projet."
 wrong = "Trop haut : l'alarme se déclenche tard ou jamais. Trop bas : elle se déclenche avec une seule impulsion fortuite."
 
@@ -150,7 +150,7 @@ wrong = "Élevée avec des animaux : fausses alarmes. Dans ce cas, choisissez le
 
 [microwave_range]
 what = "La portée de l'hyperfréquence, de 10 % à 100 %."
-practice = "Pour les capteurs Praesidio et Scudo. Une portée haute voit plus loin. Une portée basse évite les fausses alarmes hors de la pièce."
+practice = "Pour les capteurs Praesidio et Scudo. Une portée haute voit plus loin. Une portée basse évite les fausses alarmes hors de la pièce. Sur le Praesidio Pro CTW avec une sensibilité IR haute, l'hyperfréquence réduit surtout l'ampleur de détection. Avec une sensibilité IR basse, 50 % donne une portée d'environ 6-7 mètres."
 usual = "Selon l'essai sur place."
 wrong = "Trop haute : l'hyperfréquence voit au-delà des murs et donne de fausses alarmes. Trop basse : elle ne couvre pas la pièce."
 
@@ -162,19 +162,19 @@ wrong = "PET sans animaux : un intrus est détecté plus difficilement."
 
 [sleep_time]
 what = "La pause du capteur après une alarme : Toujours actif (aucune pause), 30, 60 ou 120 secondes."
-practice = "Après une alarme, le capteur reste en pause pendant ce temps. Le manuel ne le décrit pas."
+practice = "Après une alarme, le capteur reste inactif pendant ce temps et n'envoie pas d'autres alarmes. La valeur d'usine est de 120 secondes. Aucune pause vaut 5 secondes au plus. Un temps long réduit les transmissions et économise la pile dans les lieux de grand passage. Un temps court rend le capteur plus réactif mais réduit l'autonomie de la pile."
 usual = "Un temps qui ne cache pas une deuxième alarme."
 wrong = "Trop long : un deuxième passage de l'intrus n'est pas vu."
 
 [tauro_sleep_time]
 what = "La pause du Tauro IR après une alarme : Toujours actif (aucune pause), 30, 60 ou 120 secondes."
-practice = "Après une alarme, le capteur reste en pause pendant ce temps. Le manuel ne le décrit pas."
+practice = "Après une alarme, le capteur reste inactif pendant ce temps et n'envoie pas d'autres alarmes. La valeur d'usine est de 120 secondes. Aucune pause vaut 5 secondes au plus. Un temps long réduit les transmissions et économise la pile dans les lieux de grand passage. Un temps court rend le capteur plus réactif mais réduit l'autonomie de la pile. Le manuel du Tauro DT AM CTW le dit."
 usual = "Un temps qui ne cache pas une deuxième alarme."
 wrong = "Trop long : un deuxième passage de l'intrus n'est pas vu."
 
 [buzzer]
 what = "Indique si le Praesidio émet un bip."
-practice = "Le logiciel de programmation PC propose cette option seulement pour le Praesidio. Le manuel ne la décrit pas."
+practice = "Le logiciel de programmation PC propose cette option seulement pour le Praesidio. Le buzzer donne un bref bip après un signalement d'alarme. Il est désactivé d'usine. Activé, il peut réduire l'autonomie de la pile, surtout avec beaucoup de passages installation désarmée. En walk test, il est toujours activé."
 usual = "Selon le projet."
 wrong = "Activé dans une pièce où le bip dérange."
 

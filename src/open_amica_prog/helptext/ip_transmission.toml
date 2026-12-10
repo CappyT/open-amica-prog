@@ -112,15 +112,15 @@ en.wrong = "Too high: people without the app get the call late."
 
 [cloud_disconnect_on_lte_voice]
 it.what = "Scollega il cloud mentre la chiamata vocale usa la rete LTE, e lo ricollega a fine chiamata."
-it.practice = "Il manuale descrive lo scollegamento per il modulo 2G. Per LTE il testo non dice niente. Durante la chiamata l'app non raggiunge la centrale."
+it.practice = "Il manuale della Wilma PRO tratta il cloud via GPRS con il modulo LTE integrato. In questo caso la centrale si scollega dal cloud per le chiamate vocali e gli SMS. Poi si ricollega. Durante il ciclo l'app non raggiunge la centrale. Con il modulo 4G plug and play il manuale dice che voce e dati cloud insieme non sono sempre possibili."
 it.usual = "Il manuale non dà un valore. Il programma del costruttore parte con la casella spenta."
 it.wrong = "Attivo senza bisogno: l'app perde la centrale a ogni giro di chiamate."
 en.what = "Disconnects the cloud while the voice call uses the LTE network, and reconnects it at the end of the call."
-en.practice = "The manual describes the disconnect for the 2G module. For LTE the text says nothing. During the call the app cannot reach the panel."
+en.practice = "The Wilma PRO manual covers the cloud over GPRS with the integrated LTE module. In this case the panel disconnects from the cloud for voice and SMS calls. Then it reconnects. During the cycle the app cannot reach the panel. For the 4G plug and play module the manual says that voice and cloud data at the same time are not always possible."
 en.usual = "The manual gives no value. The vendor program starts with the box off."
 en.wrong = "On without need: the app loses the panel at every round of calls."
 unverified = true
-question = "On which cellular modules does the panel need the cloud disconnected during a voice call, and does the LTE module need it? The manual states it only for the 2G module."
+question = "Confirm on the Amica 64 GSM: does the panel disconnect from the cloud for voice and SMS calls, with any cellular module?"
 
 [cloud_disconnect_timeout]
 it.what = "Dopo quanti minuti senza collegamento al cloud la centrale segnala la disconnessione."

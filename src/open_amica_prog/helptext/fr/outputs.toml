@@ -102,7 +102,7 @@ wrong = "La sortie copie une autre sortie et s'active pour des raisons que vous 
 
 [event_mode]
 what = "La façon dont la centrale combine les événements de la même sortie."
-practice = "Un seul des événements suffit : un seul événement active la sortie. Tous les événements sont nécessaires : il faut tous les événements ensemble. Cela compte seulement si la sortie a plus d'un événement."
+practice = "Un seul des événements suffit : un seul événement active la sortie. Tous les événements sont nécessaires : il faut tous les événements ensemble. Cela compte seulement si la sortie a plus d'un événement. Le manuel de l'Amica Smart utilise le même schéma pour les conditions des macros : ET pour les états simultanés, OU pour les états isolés."
 usual = "Un seul des événements suffit."
 wrong = "Avec Tous les événements sont nécessaires, un événement qui ne se produit pas avec les autres garde la sortie éteinte. Avec Un seul des événements suffit, la sortie s'allume pour chaque événement."
 
@@ -132,7 +132,7 @@ wrong = "La commande fonctionne quand même. Elle apparaît dans le mauvais grou
 
 [load_type]
 what = "Le type d'appareil raccordé à une sortie de contrôle de charges."
-practice = "Les types sont Autre, Lumière, Portail, Chauffage, Climatiseur, Arrosage, Volet roulant, Rideau métallique, Ligne de prises, Réfrigérateur, Four, Lave-linge et Lave-vaisselle. Il décrit la charge que le module contrôle."
+practice = "Les types sont Autre, Lumière, Portail, Chauffage, Climatiseur, Arrosage, Volet roulant, Rideau métallique, Ligne de prises, Réfrigérateur, Four, Lave-linge et Lave-vaisselle. Il décrit la charge que le module contrôle. Le guide 2012 appelle Tipo comando le champ semblable des actionneurs. Il regroupe les commandes par type et leur donne une icône sur le clavier graphique Simplya II et sur Amicaweb ou Smartweb."
 usual = "Le type de l'appareil réel, par exemple Four ou Lave-linge."
 wrong = "La charge est mal décrite dans les programmes et les applications."
 

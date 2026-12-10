@@ -102,7 +102,7 @@ wrong = "Der Ausgang kopiert einen anderen Ausgang und wird aus Gründen aktiv, 
 
 [event_mode]
 what = "Die Art, wie die Zentrale die Ereignisse desselben Ausgangs kombiniert."
-practice = "Bei Ein Ereignis genügt aktiviert jedes einzelne Ereignis den Ausgang. Bei Alle Ereignisse sind nötig müssen alle Ereignisse zusammen eintreten. Es zählt nur, wenn der Ausgang mehr als ein Ereignis hat."
+practice = "Bei Ein Ereignis genügt aktiviert jedes einzelne Ereignis den Ausgang. Bei Alle Ereignisse sind nötig müssen alle Ereignisse zusammen eintreten. Es zählt nur, wenn der Ausgang mehr als ein Ereignis hat. Das Handbuch der Amica Smart nutzt dasselbe Schema für die Bedingungen der Makros: UND für gleichzeitige Zustände, ODER für einzeln auftretende Zustände."
 usual = "Ein Ereignis genügt."
 wrong = "Bei Alle Ereignisse sind nötig hält ein Ereignis, das nicht zusammen mit den anderen eintritt, den Ausgang aus. Bei Ein Ereignis genügt schaltet der Ausgang bei jedem Ereignis ein."
 
@@ -132,7 +132,7 @@ wrong = "Der Befehl funktioniert trotzdem. Er erscheint in der falschen Gruppe u
 
 [load_type]
 what = "Die Art des Geräts, das an einem Ausgang der Laststeuerung angeschlossen ist."
-practice = "Die Arten sind Sonstiges, Licht, Tor, Heizung, Klimaanlage, Bewässerung, Rollladen, Rolltor, Steckdosenkreis, Kühlschrank, Backofen, Waschmaschine und Geschirrspüler. Sie beschreibt die Last, die das Modul steuert."
+practice = "Die Arten sind Sonstiges, Licht, Tor, Heizung, Klimaanlage, Bewässerung, Rollladen, Rolltor, Steckdosenkreis, Kühlschrank, Backofen, Waschmaschine und Geschirrspüler. Sie beschreibt die Last, die das Modul steuert. Die Anleitung 2012 nennt das ähnliche Feld der Aktoren Tipo comando: Es gruppiert die Befehle nach Art und gibt ihnen ein Symbol auf grafischen Bedienteilen."
 usual = "Die Art des echten Geräts, zum Beispiel Backofen oder Waschmaschine."
 wrong = "Die Last wird in den Programmen und Apps falsch beschrieben."
 
