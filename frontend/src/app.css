@@ -353,6 +353,12 @@ main h2{font-size:1.25rem;font-weight:700;line-height:1.25;margin:2.25rem 0 .5re
 .detail .area8{grid-template-columns:1fr}
 }
 @container (max-width:35.99rem){
+/* the open page is the heading below the path: the path keeps only its links, on one line */
+.crumbs ol{flex-wrap:nowrap}
+.crumbs li{display:flex;align-items:center;min-width:0}
+.crumbs li::before{flex:none}
+.crumbs li:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.crumbs a{display:block;line-height:2.75rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .f.stack{grid-template-columns:minmax(0,1fr)}
 .f.stack .help,.f.stack .fc{grid-row:auto;grid-column:1}
 .f.stack .help summary,.f.stack .plain-label{padding-right:0}
@@ -374,6 +380,11 @@ html{scroll-padding-top:0}
 .tabs a,.tabs .inert{min-height:2.75rem}
 .tabs .t-phone{display:flex}
 .tabs .inert{display:none}
+.guide span{display:none}
+/* the guide and the language keep their place; a session state takes its own row below the name */
+.state{display:contents}
+.top .guide{margin-left:auto}
+.top .chip{order:4;flex-basis:100%;margin:0;min-height:2.25rem}
 .frame{display:block}
 .tl{display:none;border-right:0;border-bottom:1px solid var(--line);padding:.75rem .75rem 1rem}
 .frame.show-tl .tl{display:block}

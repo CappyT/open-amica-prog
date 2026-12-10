@@ -594,6 +594,7 @@ try {
 		await waitSel('[data-testid=detail]');
 		ok(await tab.evaluate(`!${$('[data-testid=matrix]')} || ${$('[data-testid=matrix]')}.offsetParent === null`), 'the detail replaces the list on a phone');
 		eq(await texts('[data-testid=path] li'), ['Programmazione', 'Sensori', '12 IR garage'], 'the phone keeps the path');
+		ok(await tab.evaluate(`${$('[data-testid=path] ol')}.getBoundingClientRect().height < 50`), 'on a phone the path stays on one line');
 		await audit('zone detail 390');
 		await tab.click('[data-testid=path] a', 'Sensori');
 		await waitSel('[data-testid=matrix]');

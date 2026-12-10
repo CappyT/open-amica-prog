@@ -11,7 +11,8 @@
 		diff: ['M5 9h14', 'M5 15h14', 'M9 4l-2 16', 'M17 4l-2 16'],
 		activity: ['M3 12h4l3-7 4 14 3-7h4'],
 		octagon: ['M8 3h8l5 5v8l-5 5H8l-5-5V8z', 'M9.5 9.5l5 5', 'M14.5 9.5l-5 5'],
-		back: ['M15 6l-6 6 6 6']
+		back: ['M15 6l-6 6 6 6'],
+		help: ['M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 1 0 0-17z', 'M9.6 9.6a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.2 1-1.2 1.8', 'M12 16.9v.1']
 	} as const;
 	export type IconName = keyof typeof paths;
 </script>

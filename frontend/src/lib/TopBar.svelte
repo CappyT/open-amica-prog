@@ -5,6 +5,7 @@
 	import { LOCALE_NAMES, LOCALES, type Locale } from './format.ts';
 	import { t } from './i18n.svelte.ts';
 	import { prefs } from './prefs.svelte.ts';
+	import Icon from './Icon.svelte';
 	import SessionState from './SessionState.svelte';
 
 	const asLocale = (value: string): Locale => LOCALES.find((l) => l === value) ?? 'it';
@@ -22,7 +23,7 @@
 	</nav>
 	<div class="state">
 		{#if app.session !== 'closed'}<SessionState state={app.session} chip />{/if}
-		<button class="btn quiet guide" popovertarget="guida">{t('guide.title')}</button>
+		<button class="btn quiet guide" popovertarget="guida" aria-label={t('guide.title')}><Icon name="help" /><span>{t('guide.title')}</span></button>
 		<select class="langsel" aria-label={t('nav.lang')} value={prefs.locale} onchange={(e) => prefs.setLocale(asLocale(e.currentTarget.value))}>
 			{#each LOCALES as code (code)}<option value={code} lang={code}>{LOCALE_NAMES[code]}</option>{/each}
 		</select>
