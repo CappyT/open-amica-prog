@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-beta.4
+
+- Help texts checked against the Amica 64 GSM and LTE technical manuals and the public Combivox accessory manuals: 42 questions answered, the resistor sets of the GSM and LTE models told apart.
+
 ## 0.1.0-beta.3
 
 - The page, the parameter names, the help texts and the App options are also in French, German and Spanish.
