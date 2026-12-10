@@ -369,6 +369,7 @@ export const de: Record<Key, string> = {
 
 	'field.inactive': 'Mit den anderen Einstellungen nicht benutzt.',
 	'field.masked': 'Der Wert ist verborgen. Mit Anzeigen sehen Sie ihn.',
+	'field.count': '{n} von {max}',
 
 	'adv.title': 'Erweitert',
 	'adv.count': '{n} Parameter.',

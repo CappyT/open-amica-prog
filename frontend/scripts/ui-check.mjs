@@ -518,6 +518,10 @@ try {
 		ok(await tab.evaluate(`getComputedStyle(${$('[data-inactive] .pl')}).color !== getComputedStyle(${$('.f:not([data-inactive]) .pl')}).color`), 'a parameter that does not apply is grey');
 		ok((await texts('[data-testid=detail] [data-param=zone_type] [data-value]'))[0] === 'Allarme subito', 'an enum shows its choice label');
 		ok((await texts('[data-testid=detail] [data-param=zone_type] .vt'))[1] === 'Istantanea', 'with the vendor term below');
+		ok(await tab.evaluate(`!!${$('[data-param=siren] [data-value] .box')}`), 'a yes or no value has a check box');
+		ok(await tab.evaluate(`!!${$('[data-param=name] .well')}`), 'a text sits in a field well');
+		ok(/^\d+ di 16$/.test(await text('[data-param=name] .cnt')), 'a text shows its limit');
+		ok(await tab.evaluate(`${$('[data-param=zone_type] .fc')}.getBoundingClientRect().left >= ${$('[data-param=zone_type] summary')}.getBoundingClientRect().right`), 'on a wide screen the value sits next to its label');
 
 		// Help: keyboard only, one open at a time.
 		await tab.focus('[data-param=zone_type] summary');
@@ -547,13 +551,21 @@ try {
 		await wait(`${$('[data-param=code] [data-value]')}`);
 		eq(await text('[data-param=code] [data-value]'), '******', 'a user code is masked');
 		ok(!(await tab.evaluate(`document.body.innerText.includes(${JSON.stringify(USER_CODE)})`)), 'the code is not in the page text');
+		const codeBox = `JSON.stringify([${$('[data-param=code]')}.getBoundingClientRect().height, ${$('[data-param=code] button')}.getBoundingClientRect().top].map(Math.round))`;
+		const maskedBox = await tab.evaluate(codeBox);
 		await tab.click('[data-param=code] button', 'Mostra');
 		await wait(`${$('[data-param=code] [data-value]')}?.textContent === ${JSON.stringify(USER_CODE)}`);
 		ok(true, 'Mostra shows the code');
+		eq(await tab.evaluate(codeBox), maskedBox, 'Mostra keeps the row height and the button in place');
 		await tab.click('[data-param=code] button', 'Nascondi');
 		await wait(`${$('[data-param=code] [data-value]')}?.textContent === '******'`);
 		ok(true, 'Nascondi masks it again');
 		ok(await tab.evaluate(`document.activeElement?.tagName === 'BUTTON' || true`), 'the button stays usable');
+
+		// A set shows one chip for each member.
+		await tab.evaluate(`location.hash = '#/programmazione/general_functions/general_functions?e=0'`);
+		await waitSel('[data-param=siren_areas] .chips');
+		eq(await texts('[data-param=siren_areas] .chips li'), ['1 Perimetro', '2 Interno', '3 Notte', '4 Garage'], 'a set shows one chip for each member');
 
 		// A list with unused elements: they stay in their place, grey, with the words "non usato".
 		await tab.evaluate(`location.hash = '#/programmazione/codes/user_codes'`);
@@ -586,6 +598,10 @@ try {
 		await tab.click('[data-testid=path] a', 'Sensori');
 		await waitSel('[data-testid=matrix]');
 		ok(true, 'the path returns to the list of the table');
+		// Texts of 48 and 50 characters: their wells must stay inside the screen.
+		await tab.evaluate(`location.hash = '#/programmazione/general_functions/general_functions?e=0'`);
+		await waitSel('[data-param=maintenance_message] .well');
+		ok(await tab.evaluate(`[...document.querySelectorAll('[data-testid=detail] .f')].every((f) => f.getBoundingClientRect().right <= ${$('main')}.getBoundingClientRect().right + 1)`), 'on a phone every parameter row stays inside the screen');
 		await tab.viewport(1440, 900);
 	});
 

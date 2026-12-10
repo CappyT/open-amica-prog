@@ -221,6 +221,8 @@ export interface SchemaParam {
 	choices: Choice[];
 	range: { min: number | null; max: number | null } | null;
 	unit: string | null;
+	/** The most characters of a text or digits value; null when the panel decides it. */
+	length: number | null;
 	sensitive: boolean;
 	advanced: string | null;
 	conditional: boolean;

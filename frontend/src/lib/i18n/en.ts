@@ -369,6 +369,7 @@ export const en = {
 
 	'field.inactive': 'Not used with the other settings.',
 	'field.masked': 'The value is hidden. Use Show to see it.',
+	'field.count': '{n} of {max}',
 
 	'adv.title': 'Advanced',
 	'adv.count': '{n} parameters.',

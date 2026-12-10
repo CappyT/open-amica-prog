@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { elementName, isInUse, namesOf } from '../src/lib/schema.ts';
 import type { SchemaParam } from '../src/lib/types.ts';
-import { areaLabel, formatValue, unitText, type FormatContext } from '../src/lib/values.ts';
+import { areaLabel, bitsetLabels, formatValue, unitText, type FormatContext } from '../src/lib/values.ts';
 
 const texts = { yes: 'Si', no: 'No', none: 'Nessuno', noneArea: 'Nessuna', empty: 'Vuoto', more: (n: number) => `altri ${n}` };
 const ctx = (locale: 'it' | 'en' = 'it'): FormatContext => ({ locale, texts, areaNames: ['Perimetro', 'Interno', '', 'Garage'] });
@@ -9,7 +9,7 @@ const ctx = (locale: 'it' | 'en' = 'it'): FormatContext => ({ locale, texts, are
 function param(over: Partial<SchemaParam>): SchemaParam {
 	return {
 		key: 'p', label_it: 'Tipo zona', plain_it: 'Come reagisce', label_en: 'Zone type', kind: 'int', choices: [], range: null,
-		unit: null, sensitive: false, advanced: null, conditional: false, help: null, ...over
+		unit: null, length: null, sensitive: false, advanced: null, conditional: false, help: null, ...over
 	};
 }
 const delayed = { raw: 1, label_it: 'Ritardata', plain_it: 'Allarme dopo il ritardo', label_en: 'Delayed' };
@@ -56,6 +56,12 @@ describe('formatValue', () => {
 		const numbers = param({ key: 'zones', kind: 'bitset' });
 		const long = formatValue(numbers, Array.from({ length: 15 }, (_, i) => i + 1), ctx()).main;
 		expect(long.endsWith('12, altri 3')).toBe(true);
+	});
+	it('gives every member of a bitset for the chips, with no limit', () => {
+		const numbers = param({ key: 'zones', kind: 'bitset' });
+		expect(bitsetLabels(numbers, Array.from({ length: 15 }, (_, i) => i + 1), ctx())).toHaveLength(15);
+		expect(bitsetLabels(param({ key: 'areas', kind: 'bitset' }), [2, 3], ctx())).toEqual(['2 Interno', '3']);
+		expect(bitsetLabels(numbers, null, ctx())).toEqual([]);
 	});
 	it('shows an empty text dim and keeps a masked code as it is', () => {
 		expect(formatValue(param({ kind: 'text' }), '', ctx())).toMatchObject({ main: 'Vuoto', empty: true });

@@ -59,6 +59,17 @@ function listOf(items: string[], ctx: FormatContext): string {
 	return items.slice(0, LIST_LIMIT).join(', ') + ', ' + ctx.texts.more(items.length - LIST_LIMIT);
 }
 
+/** The names of the members of a bitset, in bit order, with no limit. */
+export function bitsetLabels(param: SchemaParam, value: Value, ctx: FormatContext): string[] {
+	const bits = Array.isArray(value) ? value : [];
+	const area = isAreaList(param);
+	return bits.map((n) => {
+		if (area) return areaLabel(n, ctx.areaNames);
+		const choice = param.choices.find((c) => c.raw === n);
+		return choice ? choiceName(choice, ctx.locale) : String(n);
+	});
+}
+
 /** A decoded value as text, with the choice label and the unit (DIRECTION: values carry their name). */
 export function formatValue(param: SchemaParam, value: Value, ctx: FormatContext): Formatted {
 	const plain = (main: string, term: string | null = null, empty = false): Formatted => ({ main, term, empty });
@@ -72,14 +83,8 @@ export function formatValue(param: SchemaParam, value: Value, ctx: FormatContext
 			return plain(names.main, names.term);
 		}
 		case 'bitset': {
-			const bits = Array.isArray(value) ? value : [];
-			const area = isAreaList(param);
-			if (bits.length === 0) return plain(area ? ctx.texts.noneArea : ctx.texts.none, null, true);
-			const labels = bits.map((n) => {
-				if (area) return areaLabel(n, ctx.areaNames);
-				const choice = param.choices.find((c) => c.raw === n);
-				return choice ? choiceName(choice, ctx.locale) : String(n);
-			});
+			const labels = bitsetLabels(param, value, ctx);
+			if (labels.length === 0) return plain(isAreaList(param) ? ctx.texts.noneArea : ctx.texts.none, null, true);
 			return plain(listOf(labels, ctx));
 		}
 		case 'text':

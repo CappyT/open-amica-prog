@@ -4,7 +4,7 @@ import { indexSchema } from '../src/lib/schema.ts';
 import type { Change, Schema, SchemaParam } from '../src/lib/types.ts';
 
 const p = (key: string): SchemaParam => ({
-	key, label_it: key, plain_it: key, label_en: key, kind: 'int', choices: [], range: null, unit: null,
+	key, label_it: key, plain_it: key, label_en: key, kind: 'int', choices: [], range: null, unit: null, length: null,
 	sensitive: false, advanced: null, conditional: false, help: null
 });
 const schema: Schema = {

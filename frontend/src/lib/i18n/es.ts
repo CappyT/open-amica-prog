@@ -369,6 +369,7 @@ export const es: Record<Key, string> = {
 
 	'field.inactive': 'No se usa con los demás ajustes.',
 	'field.masked': 'El valor está oculto. Use Mostrar para verlo.',
+	'field.count': '{n} de {max}',
 
 	'adv.title': 'Avanzado',
 	'adv.count': '{n} parámetros.',
