@@ -423,6 +423,16 @@ async def test_schema(api):
     assert any(p["sensitive"] for p in params)
     assert any(p["advanced"] for p in params)
     assert any(p["range"] for p in params)
+    lengths = {
+        (t["key"], p["key"]): p["length"]
+        for s in body["sections"]
+        for t in s["tables"]
+        for p in t["params"]
+    }
+    assert lengths[("zones", "name")] == 16
+    assert lengths[("phone_numbers", "number")] == 16
+    assert lengths[("user_codes", "code")] is None
+    assert lengths[("zones", "zone_type")] is None
     assert any(p["help"] and p["help"]["unverified"] for p in params)
     assert len(body["danger_rules"]) == len(set(body["danger_rules"]))
     assert resp.headers["Content-Encoding"] in {"gzip", "deflate"}

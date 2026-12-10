@@ -11,7 +11,7 @@ from open_amica_prog.image import IMAGE_SIZE, SECTIONS
 from open_amica_prog.protocol import DeviceInfo
 from open_amica_prog.sections import TABLES, labels
 from open_amica_prog.sections.labels import Labels
-from open_amica_prog.sections.model import Param, Table, decode
+from open_amica_prog.sections.model import Param, Table, decode, max_length
 from open_amica_prog.snapshots import Snapshot
 from open_amica_prog.write import WritePlan, WriteResult
 
@@ -244,6 +244,7 @@ def _param_json(table_key: str, param: Param, helps: Mapping[str, Help]) -> dict
         ],
         "range": {"min": param.minimum, "max": param.maximum} if has_range else None,
         "unit": param.unit,
+        "length": max_length(param),
         "sensitive": param.sensitive,
         "advanced": param.advanced,
         "conditional": param.applies is not None,

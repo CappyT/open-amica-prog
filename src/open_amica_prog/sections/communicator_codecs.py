@@ -74,6 +74,7 @@ def number_param(
         sensitive=True,
         read=read,
         write=write,
+        length=locate(0).size,
         **extra,
     )
 
@@ -110,7 +111,16 @@ def hex_param(
         buf[bits.address : bits.address + bits.size] = data
 
     return Param(
-        key, label_it, plain_it, label_en, Kind.TEXT, locate, read=read, write=write, **extra
+        key,
+        label_it,
+        plain_it,
+        label_en,
+        Kind.TEXT,
+        locate,
+        read=read,
+        write=write,
+        length=2 * locate(0).size,
+        **extra,
     )
 
 

@@ -68,6 +68,8 @@ class Param:
     so that the round trip stays byte-identical.
     `read` and `write` replace the default codec of the kind, for layouts that the kinds do not
     cover (a value that depends on another field, packed digits).
+    `length` is the most characters of a TEXT or DIGITS value with its own codec; see
+    `max_length`.
     """
 
     key: str
@@ -85,6 +87,7 @@ class Param:
     applies: Callable[[Mapping[str, Any]], bool] | None = None
     read: Reader | None = None
     write: Writer | None = None
+    length: int | None = None
 
     def choice(self, raw: int) -> Choice | None:
         return next((c for c in self.choices if c.raw == raw), None)
@@ -124,6 +127,16 @@ def _write_text(bits: Bits, buf: bytearray, value: str) -> None:
     if len(data) > bits.size or any(b in (0x00, TEXT_FILL) for b in data):
         raise ValueError(f"text {value!r} does not fit {bits.size} latin-1 characters")
     buf[bits.address : bits.address + bits.size] = data.ljust(bits.size, bytes([TEXT_FILL]))
+
+
+def max_length(param: Param) -> int | None:
+    """The most characters of a TEXT or DIGITS value, or None when the image decides it (the code
+    length of the codes) or the codec does not say."""
+    if param.length is not None:
+        return param.length
+    if param.kind is Kind.TEXT and param.read is None:
+        return param.locate(0).size
+    return None
 
 
 def read_value(param: Param, image: Image, index: int) -> Any:
