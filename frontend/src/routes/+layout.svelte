@@ -31,7 +31,7 @@
 		<button class="btn sm" onclick={() => app.refresh()}>{t('offline.retry')}</button>
 	</div>
 {/if}
-<div class="frame" class:show-tl={page.route.id === '/cronologia'}>
+<div class="frame" class:show-tl={page.route.id === '/cronologia'} class:focus={page.route.id?.startsWith('/programmazione/')}>
 	<Timeline />
 	<main id="main-content" tabindex="-1">
 		<div class="wrap">

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { elementName, hasUnusedRule, isInUse, namesOf } from '../src/lib/schema.ts';
+import { elementName, isInUse, namesOf } from '../src/lib/schema.ts';
 import type { SchemaParam } from '../src/lib/types.ts';
 import { areaLabel, formatValue, unitText, type FormatContext } from '../src/lib/values.ts';
 
@@ -68,11 +68,15 @@ describe('elements in use', () => {
 		expect(isInUse('zones', { software_zone: 3 })).toBe(true);
 		expect(isInUse('zones', { software_zone: 0 })).toBe(false);
 	});
-	it('counts a named element as in use and shows every element of an unlisted table', () => {
+	it('counts a named element as in use and a device as in use unless it is not installed', () => {
 		expect(isInUse('outputs', { description: 'Cancello' })).toBe(true);
 		expect(isInUse('outputs', { description: '' })).toBe(false);
-		expect(hasUnusedRule('sirens')).toBe(false);
-		expect(isInUse('sirens', { installed: false })).toBe(true);
+		expect(isInUse('sirens', { installed: true })).toBe(true);
+		expect(isInUse('sirens', { installed: false })).toBe(false);
+		expect(isInUse('areas', { name: '' })).toBe(true);
+		expect(isInUse('radio_outputs', { event_1: 0, event_2: 0, event_3: 0 })).toBe(false);
+		expect(isInUse('radio_outputs', { event_1: 0, event_2: 4, event_3: 0 })).toBe(true);
+		expect(isInUse('scenario_actions', { type: 0 })).toBe(false);
 	});
 	it('reads the name of an element from its name or description', () => {
 		expect(elementName({ name: 'Porta' })).toBe('Porta');

@@ -477,7 +477,17 @@ try {
 		eq((await texts('[data-testid=sections] .snm a'))[0], 'Sensori', 'the first section shows its plain name');
 		eq((await texts('[data-testid=sections] .vt'))[0], 'Zone', 'the vendor term sits below');
 		await tab.click('[data-testid=sections] a', 'Sensori');
+		await waitSel('[data-testid=tabs]');
+		eq(await texts('[data-testid=tabs] [role=tab]'), ['Zone', 'Ritardi delle zone ritardate', 'Coppie di zone che devono scattare insieme', 'Aree', 'Altre impostazioni'], 'one tab for each big table, then the single tables last');
 		await waitSel('[data-testid=matrix]');
+		ok(true, 'the section opens on its main table, not on the list of single tables');
+		eq(await count('main select[aria-label=Tabella]'), 0, 'the page has no select menu for the tables');
+		await tab.click('[data-testid=tabs] [role=tab]', 'Altre impostazioni');
+		await waitSel('[data-testid=elements]');
+		eq(await texts('[data-testid=elements] .ename'), ['Tempi comuni a tutte le zone'], 'the last tab lists the tables with one element');
+		await tab.click('[data-testid=tabs] [role=tab]', 'Zone');
+		await waitSel('[data-testid=matrix]');
+		ok(await tab.evaluate(`${$('[data-testid=tabs] [aria-selected=true]')}.textContent.trim() === 'Zone'`), 'the tab of the open table is selected');
 
 		// Matrix: only the areas in use are columns, with totals.
 		eq(await count('[data-testid=matrix] thead th.a b'), 4, 'four area columns');
@@ -494,6 +504,10 @@ try {
 		await tab.click('[data-testid=matrix] a', 'Basculante gar.');
 		await waitSel('[data-testid=detail]');
 		ok(/e=10/.test(await hash()), 'a zone opens its detail and the URL keeps the choice');
+		eq(await texts('[data-testid=path] li'), ['Programmazione', 'Sensori', '11 Basculante gar.'], 'the path leads back: Programmazione, the section, the element');
+		eq(await tab.evaluate(`getComputedStyle(${$('aside.tl')}).display`), 'none', 'the history column collapses while a section is open');
+		eq(await count('[data-testid=matrix], [data-testid=elements], [data-testid=tabs]'), 0, 'the list and the tabs give way to the detail');
+		ok(await tab.evaluate(`${$('[data-testid=detail]')}.getBoundingClientRect().width > 900`), 'the detail has the full width of the page');
 		eq(await count('.area8 li'), 8, 'the zone detail shows all eight areas');
 		eq(await count('.area8 li.on'), 1, 'exactly one area is on for the garage door');
 		ok(await tab.evaluate(`[...document.querySelectorAll('.area8 li')].every((l) => /^(Sì|No)$/.test(l.querySelector('b').textContent))`), 'each area says Sì or No in words');
@@ -501,6 +515,7 @@ try {
 		ok((await texts('[data-testid=detail] .f .vt')).includes('Descrizione zona'), 'the vendor term sits below');
 		ok(await tab.evaluate(`!!${$('[data-inactive]')}`), 'a parameter that the panel does not use is marked');
 		ok((await text('[data-inactive] .offnote')).includes('Non usato'), 'it says why');
+		ok(await tab.evaluate(`getComputedStyle(${$('[data-inactive] .pl')}).color !== getComputedStyle(${$('.f:not([data-inactive]) .pl')}).color`), 'a parameter that does not apply is grey');
 		ok((await texts('[data-testid=detail] [data-param=zone_type] [data-value]'))[0] === 'Allarme subito', 'an enum shows its choice label');
 		ok((await texts('[data-testid=detail] [data-param=zone_type] .vt'))[1] === 'Istantanea', 'with the vendor term below');
 
@@ -540,14 +555,22 @@ try {
 		ok(true, 'Nascondi masks it again');
 		ok(await tab.evaluate(`document.activeElement?.tagName === 'BUTTON' || true`), 'the button stays usable');
 
-		// A list with unused elements.
+		// A list with unused elements: they stay in their place, grey, with the words "non usato".
 		await tab.evaluate(`location.hash = '#/programmazione/codes/user_codes'`);
 		await waitSel('[data-testid=elements]');
-		const used = await count('[data-testid=elements] li');
-		ok(used === 3, `the user code list shows the 3 codes in use (${used})`);
-		await tab.click('a.linkbtn', 'Mostra anche i non usati');
-		await wait(`document.querySelectorAll('[data-testid=elements] li').length > 3`);
-		ok(true, 'the owner can show the unused elements too');
+		eq(await count('[data-testid=elements] li'), 48, 'the user code list keeps all 48 places');
+		eq(await count('[data-testid=elements] li:not(.off)'), 3, 'three codes are in use');
+		eq((await texts('[data-testid=elements] li:not(.off) .ename')), ['1 Anna', '2 Marco', '3 Pulizie'], 'a named element shows its number and its name');
+		eq((await texts('[data-testid=elements] li.off .ename')).slice(0, 2), ['Codice utente 4', 'Codice utente 5'], 'an unnamed element shows a short name, not the name of the table');
+		ok(await tab.evaluate(`[...document.querySelectorAll('[data-testid=elements] li.off')].every((li) => li.querySelector('.edet').textContent.includes('non usato'))`), 'grey is never the only signal: each unused row says non usato');
+		ok(await tab.evaluate(`getComputedStyle(${$('li.off .ename')}).color !== getComputedStyle(${$('li:not(.off) .ename')}).color`), 'an unused row is grey');
+		await tab.click('[data-testid=elements] a', 'Codice utente 4');
+		await waitSel('[data-testid=detail]');
+		ok(true, 'an unused row stays clickable');
+		await tab.evaluate(`location.hash = '#/programmazione/codes/user_codes'`);
+		await waitSel('[data-testid=elements]');
+		await audit('user code list');
+		await contrast('user code list');
 
 		// Phone: two pages.
 		await tab.viewport(390, 844, true);
@@ -558,9 +581,101 @@ try {
 		await tab.click('[data-testid=matrix] a', 'IR garage');
 		await waitSel('[data-testid=detail]');
 		ok(await tab.evaluate(`!${$('[data-testid=matrix]')} || ${$('[data-testid=matrix]')}.offsetParent === null`), 'the detail replaces the list on a phone');
-		await tab.click('[data-testid=detail] .backlink');
+		eq(await texts('[data-testid=path] li'), ['Programmazione', 'Sensori', '12 IR garage'], 'the phone keeps the path');
+		await audit('zone detail 390');
+		await tab.click('[data-testid=path] a', 'Sensori');
 		await waitSel('[data-testid=matrix]');
-		ok(true, 'the back button returns to the list');
+		ok(true, 'the path returns to the list of the table');
+		await tab.viewport(1440, 900);
+	});
+
+	await scenarioRun('tabs and one-element lists', async () => {
+		await open(mounts.main, '#/programmazione/codes');
+		await waitSel('[data-testid=tabs]');
+		eq(await texts('[data-testid=tabs] [role=tab]'), ['Codici degli utenti', 'Altre impostazioni'], 'the single tables are the last tab, named Altre impostazioni');
+		await waitSel('[data-tab=user_codes][aria-selected=true]');
+		await waitSel('[data-testid=elements]');
+		eq(await count('[data-testid=elements] li'), 48, 'Codici di accesso opens on the user codes');
+		eq(await tab.evaluate(`${$('[data-testid=tabs]')}.getAttribute('role')`), 'tablist', 'the tabs sit in a tablist');
+		eq(await tab.evaluate(`${$('[data-testid=list]')}.getAttribute('role')`), 'tabpanel', 'the list is a tabpanel');
+		eq(await tab.evaluate(`${$('[data-testid=list]')}.getAttribute('aria-labelledby') === ${$('[aria-selected=true]')}.id`), true, 'the panel is labelled by the open tab');
+		eq(await tab.evaluate(`[...document.querySelectorAll('[role=tab]')].map((t) => t.tabIndex)`), [0, -1], 'only the open tab is in the tab order');
+		await audit('codes tabs 1440');
+		await tab.focus('[role=tab][aria-selected=true]');
+		await tab.key('ArrowRight');
+		await waitSel('[data-tab=others][aria-selected=true]');
+		ok(await tab.evaluate(`document.activeElement === ${$('[data-tab=others]')}`), 'ArrowRight opens the next tab and keeps the focus on it');
+		eq(await texts('[data-testid=elements] .ename'), ["Lunghezza dei codici", "Codice dell'installatore", "Codice principale dell'utente", 'Codice per comandare da remoto', "Codice per provare l'impianto"], 'the five one-element tables form one list');
+		await tab.key('ArrowRight');
+		await waitSel('[data-tab=user_codes][aria-selected=true]');
+		ok(true, 'ArrowRight wraps to the first tab');
+		await tab.key('End');
+		await waitSel('[data-tab=others][aria-selected=true]');
+		await tab.key('Home');
+		await waitSel('[data-tab=user_codes][aria-selected=true]');
+		ok(true, 'End and Home go to the last and the first tab');
+		await tab.key('ArrowLeft');
+		await waitSel('[data-tab=others][aria-selected=true]');
+		await tab.click('[data-testid=elements] a', "Codice dell'installatore");
+		await waitSel('[data-testid=detail]');
+		eq(await texts('[data-testid=path] li'), ['Programmazione', 'Codici di accesso', "Codice dell'installatore"], 'a row opens its detail at once, with the path');
+		eq(await text('[data-testid=detail] h2'), "Codice dell'installatore Codice Tecnico", 'the heading shows the plain name and the vendor term');
+		await tab.click('[data-testid=path] a', 'Codici di accesso');
+		await waitSel('[data-tab=others][aria-selected=true]');
+		await waitSel('[data-testid=elements]');
+		ok(true, 'the path returns to the list of the single tables');
+
+		// Two big tables: a tab each, rows named after the element.
+		await open(mounts.main, '#/programmazione/outputs');
+		await waitSel('[data-testid=tabs]');
+		eq(await texts('[data-testid=tabs] [role=tab]'), ['Uscite della centrale', 'Eventi che attivano le uscite degli attuatori'], 'two big tables, two tabs and no list of single tables');
+		await waitSel('[data-tab=outputs][aria-selected=true]');
+		eq(await count('[data-testid=elements] li'), 76, 'the first tab lists the 76 panel outputs');
+		eq((await texts('[data-testid=elements] .ename')).slice(0, 2), ['1 Sirena esterna', '2 Sirena interna'], 'a named output shows its number and name');
+		await tab.click('[data-testid=tabs] [role=tab]', 'Eventi che attivano');
+		await wait(`document.querySelectorAll('[data-testid=elements] li').length === 64`);
+		const events = await texts('[data-testid=elements] .ename');
+		eq([events[0], events[5], events[63]], ['Attuatore 1, uscita 1', 'Attuatore 3, uscita 2', 'Attuatore 32, uscita 2'], 'an actuator output shows the actuator and the output');
+		ok(!events.some((e) => /Eventi che attivano/.test(e)), 'no row carries the name of the table');
+		await audit('outputs 1440');
+		await contrast('outputs tab');
+
+		// A section with one table has no tabs; one table with one element opens its detail.
+		await open(mounts.main, '#/programmazione/special_alarms');
+		await waitSel('[data-testid=elements]');
+		eq(await count('[data-testid=tabs]'), 0, 'a section with one table has no tabs');
+		await open(mounts.main, '#/programmazione/general_functions');
+		await waitSel('[data-testid=detail]');
+		eq(await count('[data-testid=elements]'), 0, 'a section with one one-element table has no list of one row');
+		eq(await texts('[data-testid=path] li'), ['Programmazione', 'Regole di tutta la centrale'], 'its path has two steps');
+
+		// Devices that are not installed are grey and say so.
+		await open(mounts.main, '#/programmazione/bus_modules/keypads');
+		await waitSel('[data-testid=elements]');
+		eq(await count('[data-testid=elements] li.off'), 5, 'five keypads are not installed');
+		ok(await tab.evaluate(`[...document.querySelectorAll('[data-testid=elements] li.off .edet')].every((e) => e.textContent.includes('non installato'))`), 'an uninstalled device says non installato');
+
+		// Phone: the tabs scroll inside their bar and the page does not.
+		await tab.viewport(390, 844, true);
+		await open(mounts.main, '#/programmazione/bus_modules/keypads');
+		await waitSel('[data-testid=tabs]');
+		eq(await texts('[data-testid=tabs] [role=tab]').then((l) => l.length), 16, 'Tastiere e moduli has sixteen tabs');
+		ok(await tab.evaluate(`${$('[data-testid=tabs]')}.scrollWidth > ${$('[data-testid=tabs]')}.clientWidth`), 'the sixteen tabs scroll in their bar on a phone');
+		eq(await tab.evaluate(`new Set([...document.querySelectorAll('[role=tab]')].map((t) => t.offsetTop)).size`), 1, 'the tabs stay on one row');
+		ok(await tab.evaluate(`(() => { const b = ${$('[data-testid=tabs]')}.getBoundingClientRect(); const r = ${$('[aria-selected=true]')}.getBoundingClientRect(); return r.left >= b.left - 1 && r.right <= b.right + 1; })()`), 'the open tab is scrolled into view');
+		await waitSel('[data-testid=tabs-after]');
+		ok(true, 'an arrow button shows that more tabs lie to the right');
+		const before = await tab.evaluate(`${$('[data-testid=tabs]')}.scrollLeft`);
+		await tab.click('[data-testid=tabs-after]');
+		await wait(`${$('[data-testid=tabs]')}.scrollLeft > ${before} + 50`);
+		ok(true, 'the arrow button scrolls the tabs');
+		await waitSel('[data-testid=tabs-before]');
+		ok(true, 'an arrow button shows that more tabs lie to the left');
+		await audit('bus modules 390');
+		await contrast('bus modules 390');
+		await open(mounts.main, '#/programmazione/codes');
+		await waitSel('[data-testid=tabs]');
+		await audit('codes 390');
 		await tab.viewport(1440, 900);
 	});
 

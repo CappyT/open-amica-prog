@@ -161,7 +161,11 @@ export async function launch({ chrome = findChrome(), width = 1280, height = 900
 				Enter: { key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: '\r' },
 				Space: { key: ' ', code: 'Space', windowsVirtualKeyCode: 32, text: ' ' },
 				Tab: { key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 },
-				Escape: { key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 }
+				Escape: { key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 },
+				ArrowLeft: { key: 'ArrowLeft', code: 'ArrowLeft', windowsVirtualKeyCode: 37 },
+				ArrowRight: { key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 },
+				Home: { key: 'Home', code: 'Home', windowsVirtualKeyCode: 36 },
+				End: { key: 'End', code: 'End', windowsVirtualKeyCode: 35 }
 			};
 			const k = keys[name];
 			if (!k) throw new Error('unknown key ' + name);

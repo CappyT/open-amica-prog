@@ -2,7 +2,6 @@
 	import Field from './Field.svelte';
 	import Icon from './Icon.svelte';
 	import { t, type Key } from './i18n.svelte.ts';
-	import { elementName, namesOf } from './schema.ts';
 	import type { SchemaTable, Value } from './types.ts';
 	import type { FormatContext } from './values.ts';
 
@@ -14,13 +13,13 @@
 		ctx: FormatContext;
 		revealed: boolean;
 		onreveal: () => void;
-		backHref: string;
-		backLabel: string;
+		/** The title of the element, from elementTitle. */
+		title: string;
+		/** The vendor term of a table with one element. */
+		term: string | null;
 	}
-	let { table, index, row, inactive, ctx, revealed, onreveal, backHref, backLabel }: Props = $props();
+	let { table, index, row, inactive, ctx, revealed, onreveal, title, term }: Props = $props();
 
-	const tableName = $derived(namesOf(table, ctx.locale).main);
-	const name = $derived(elementName(row));
 	const common = $derived(table.params.filter((p) => !p.advanced));
 	const groups = $derived.by(() => {
 		const map = new Map<string, typeof table.params>();
@@ -37,13 +36,11 @@
 	const helpGroup = $derived(`help-${table.key}-${index}`);
 </script>
 
-<aside class="panel detail" id="detail" aria-label={`${tableName} ${index + 1}`} data-testid="detail" data-index={index}>
+<aside class="panel detail" id="detail" aria-label={title} data-testid="detail" data-index={index}>
 	<div class="dhead">
-		<a class="btn sm backlink" href={backHref}><Icon name="back" /> {backLabel}</a>
 		<h2>
-			<span class="dim">{index + 1}</span>
-			{name || tableName}
-			{#if !name && table.count > 1}<span class="vt">{tableName}</span>{/if}
+			{title}
+			{#if term}<span class="vt">{term}</span>{/if}
 		</h2>
 	</div>
 	<section class="fg">

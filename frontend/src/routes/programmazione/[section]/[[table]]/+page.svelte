@@ -4,14 +4,17 @@
 	import { resolve } from '$app/paths';
 	import { app } from '#lib/app.svelte.ts';
 	import { routeQuery } from '#lib/query.ts';
+	import Crumbs from '#lib/Crumbs.svelte';
 	import ElementDetail from '#lib/ElementDetail.svelte';
-	import Icon from '#lib/Icon.svelte';
 	import { t, type Key } from '#lib/i18n.svelte.ts';
 	import { programLink } from '#lib/links.ts';
 	import { buildMatrix } from '#lib/matrix.ts';
+	import { activeTab, directTable, OTHERS, sectionTabs, tabId } from '#lib/nav.ts';
+	import { elementTitle } from '#lib/naming.ts';
 	import { prefs } from '#lib/prefs.svelte.ts';
-	import { elementDetail, elementName, hasUnusedRule, isInUse, namesOf, paramOf } from '#lib/schema.ts';
+	import { elementDetail, isInUse, namesOf, paramOf } from '#lib/schema.ts';
 	import SnapshotPicker from '#lib/SnapshotPicker.svelte';
+	import Tabs from '#lib/Tabs.svelte';
 	import type { SnapshotValues } from '#lib/types.ts';
 	import ZoneMatrix from '#lib/ZoneMatrix.svelte';
 	import type { FormatContext } from '#lib/values.ts';
@@ -21,18 +24,25 @@
 	const index = $derived(app.schema);
 	const sectionAt = $derived(index ? index.schema.sections.findIndex((s) => s.key === sectionKey) : -1);
 	const section = $derived(index && sectionAt >= 0 ? index.schema.sections[sectionAt] : null);
-	const tableKey = $derived(page.params.table ?? section?.tables[0]?.key ?? '');
-	const table = $derived(section?.tables.find((tb) => tb.key === tableKey) ?? null);
+
+	const tabs = $derived(section ? sectionTabs(section) : []);
+	const direct = $derived(section ? directTable(section) : null);
+	const active = $derived(section ? activeTab(section, tabs, page.params.table) : null);
+	/** The table of the open tab, when it is a table with many elements. */
+	const listTable = $derived(active?.kind === 'table' ? active.table : null);
+	/** The table that holds the open element: the one in the link, or the table of the open tab. */
+	const openTable = $derived(direct ?? section?.tables.find((tb) => tb.key === page.params.table) ?? listTable);
+	const activeId = $derived(active ? tabId(active) : '');
 
 	const chosen = $derived(routeQuery(page.url).get('s'));
 	const snapshotId = $derived(chosen && app.snapshots.some((s) => s.id === chosen) ? chosen : (app.latest?.id ?? null));
 	const selected = $derived.by(() => {
+		if (direct) return 0;
 		const raw = routeQuery(page.url).get('e');
 		if (raw === null) return null;
 		const n = Number(raw);
 		return Number.isInteger(n) && n >= 0 ? n : null;
 	});
-	const showAll = $derived(routeQuery(page.url).get('all') === '1');
 
 	let values = $state<SnapshotValues | null>(null);
 	let revealed = $state(false);
@@ -49,7 +59,7 @@
 		revealed = false;
 	});
 	$effect(() => {
-		void tableKey;
+		void activeId;
 		query = '';
 	});
 	$effect(() => {
@@ -65,29 +75,18 @@
 		);
 	});
 
-	const tv = $derived(values && table ? values.tables[table.key] : undefined);
 	const areaNames = $derived((values?.tables.areas?.rows ?? []).map((r) => String(r.name ?? '')));
 	const ctx: FormatContext = $derived({
 		locale,
 		texts: { yes: t('value.yes'), no: t('value.no'), none: t('value.none'), noneArea: t('value.noneArea'), empty: t('value.empty'), more: (n) => t('value.more', { n }) },
 		areaNames
 	});
+	const tr = (key: Key, params: Record<string, number>) => t(key, params);
 
-	const isZones = $derived(table?.key === 'zones');
-	const matrix = $derived(isZones && tv ? buildMatrix(tv.rows) : null);
-	const tableName = $derived(table ? namesOf(table, locale).main : '');
-
-	const items = $derived.by(() => {
-		if (!tv || !table || isZones) return [];
-		const q = query.trim().toLowerCase();
-		return tv.rows.flatMap((row, i) => {
-			const name = elementName(row);
-			if (!(showAll || !hasUnusedRule(table.key) || isInUse(table.key, row) || i === selected)) return [];
-			if (q && !(String(i + 1) === q || name.toLowerCase().includes(q) || elementDetail(row).toLowerCase().includes(q))) return [];
-			return [{ i, name, detail: elementDetail(row), row }];
-		});
-	});
-	const hidden = $derived(tv && table && !isZones && hasUnusedRule(table.key) ? tv.rows.filter((r) => !isInUse(table.key, r)).length : 0);
+	const isZones = $derived(listTable?.key === 'zones');
+	const listValues = $derived(values && listTable ? values.tables[listTable.key] : undefined);
+	const matrix = $derived(isZones && listValues ? buildMatrix(listValues.rows) : null);
+	const listName = $derived(listTable ? namesOf(listTable, locale).main : '');
 
 	const statusOf = (row: Record<string, unknown>): Key | null => {
 		if (row.installed === true) return 'el.installed';
@@ -97,15 +96,69 @@
 		return null;
 	};
 
-	const link = (e: number | null, all = showAll) => programLink(sectionKey, table?.key, { s: chosen, e, all });
-	const backHref = $derived(programLink(sectionKey, table?.key, { s: chosen, all: showAll }));
-	const row = $derived(tv && selected !== null ? (tv.rows[selected] ?? null) : null);
-	const selectedValid = $derived(row !== null);
-	const typeParam = $derived(table ? paramOf(table, 'zone_type') : undefined);
+	const link = (tableKey: string, e: number | null = null) => programLink(sectionKey, tableKey, { s: chosen, e });
+
+	interface Item {
+		key: string;
+		href: string;
+		title: string;
+		off: boolean;
+		detail: string;
+	}
+	/** The rows of the open tab: the single tables, or the elements of one big table. */
+	const items = $derived.by((): Item[] => {
+		if (!active) return [];
+		if (active.kind === 'singles')
+			return active.tables.map((tb) => {
+				const names = namesOf(tb, locale);
+				return { key: tb.key, href: link(tb.key, 0), title: names.main, off: false, detail: names.term ?? '' };
+			});
+		if (!listValues || !listTable) return [];
+		const q = query.trim().toLowerCase();
+		const table = listTable;
+		return listValues.rows.flatMap((row, i) => {
+			const title = elementTitle(table, listName, i, row, tr).text;
+			const extra = elementDetail(row);
+			const off = !isInUse(table.key, row);
+			const status = row.installed === false ? 'el.notInstalled' : off ? 'el.unused' : statusOf(row);
+			if (q && !(String(i + 1) === q || title.toLowerCase().includes(q) || extra.toLowerCase().includes(q))) return [];
+			return [{ key: String(i), href: link(table.key, i), title, off, detail: [extra, status ? t(status) : ''].filter(Boolean).join(', ') }];
+		});
+	});
+
+	const row = $derived.by(() => {
+		if (!values || !openTable || selected === null) return null;
+		return values.tables[openTable.key]?.rows[selected] ?? null;
+	});
+	const detail = $derived.by(() => {
+		if (!openTable || selected === null || !row) return null;
+		const names = namesOf(openTable, locale);
+		const title = elementTitle(openTable, names.main, selected, row, tr).text;
+		return { table: openTable, index: selected, row, inactive: values?.tables[openTable.key]?.inactive[selected] ?? [], title, term: openTable.count === 1 ? names.term : null };
+	});
+	const typeParam = $derived(listTable ? paramOf(listTable, 'zone_type') : undefined);
+	const usedTotal = $derived(listValues && listTable ? listValues.rows.filter((r) => isInUse(listTable.key, r)).length : 0);
 	const sectionN = $derived(sectionAt + 1);
-	const usedTotal = $derived(tv && table ? tv.rows.filter((r) => isInUse(table.key, r)).length : 0);
 	const sectionTitle = $derived(sectionN > 0 ? t(`sec.${sectionN}.plain` as Key) : '');
 	const sectionTerm = $derived(sectionN > 0 ? t(`sec.${sectionN}.term` as Key) : '');
+
+	/** The page that the section link of the path leads to: the list of the table that holds the element. */
+	const sectionHref = $derived(link(openTable && openTable.count > 1 ? openTable.key : OTHERS));
+	const crumbs = $derived.by(() => {
+		const items: { label: string; href?: string }[] = [
+			{ label: t('nav.programming'), href: resolve('/programmazione') + (chosen ? `?s=${encodeURIComponent(chosen)}` : '') },
+			{ label: sectionTitle, href: sectionHref }
+		];
+		if (detail && !direct) items.push({ label: detail.title });
+		return items;
+	});
+	const tabItems = $derived(
+		tabs.map((tab) => ({
+			id: tabId(tab),
+			label: tab.kind === 'table' ? namesOf(tab.table, locale).main : t('prog.others'),
+			href: link(tabId(tab))
+		}))
+	);
 </script>
 
 {#if app.schema && !section}
@@ -116,20 +169,22 @@
 			<a class="btn" href={resolve('/programmazione')}>{t('nav.programming')}</a>
 		</div>
 	</section>
-{:else if section && table}
+{:else if section}
 	<section>
+		<Crumbs items={crumbs} />
 		<div class="head">
 			<div>
-				<a class="btn sm backlink wide-hide" href={resolve('/programmazione') + (chosen ? `?s=${encodeURIComponent(chosen)}` : '')}><Icon name="back" /> {t('nav.programming')}</a>
 				<h1>{sectionTitle}</h1>
 				<p class="vt lead-term">{sectionTerm}</p>
-				{#if isZones && matrix}
-					<p>{t('prog.zones.lead', { n: matrix.used, max: 64 })}</p>
-				{:else if tv && table.count > 1}
-					<p>{hasUnusedRule(table.key) ? t('prog.list.leadUsed', { table: tableName, used: usedTotal, total: tv.rows.length }) : t('prog.list.lead', { table: tableName, total: tv.rows.length })}</p>
+				{#if !detail}
+					{#if isZones && matrix}
+						<p>{t('prog.zones.lead', { n: matrix.used, max: 64 })}</p>
+					{:else if listValues && listTable}
+						<p>{usedTotal < listValues.rows.length ? t('prog.list.leadUsed', { table: listName, used: usedTotal, total: listValues.rows.length }) : t('prog.list.lead', { table: listName, total: listValues.rows.length })}</p>
+					{/if}
 				{/if}
 			</div>
-			<SnapshotPicker value={snapshotId} onchange={(id) => goto(programLink(sectionKey, table.key, { s: id }), { replace: true, reset: false })} />
+			<SnapshotPicker value={snapshotId} onchange={(id) => goto(programLink(sectionKey, page.params.table, { s: id }), { replace: true, reset: false })} />
 		</div>
 
 		{#if app.firstRun}
@@ -137,83 +192,60 @@
 				<b>{t('sections.empty.title')}</b>
 				<a class="btn primary" href={resolve('/leggi')}>{t('tl.empty.action')}</a>
 			</div>
-		{:else}
-			<div class="ztools">
-				{#if section.tables.length > 1}
-					<select aria-label={t('prog.table')} value={table.key} onchange={(e) => goto(programLink(sectionKey, e.currentTarget.value, { s: chosen }))}>
-						{#each section.tables as tb (tb.key)}<option value={tb.key}>{namesOf(tb, locale).main}</option>{/each}
-					</select>
+		{:else if !values}
+			<p class="dim" role="status">{t('snap.loading')}</p>
+		{:else if detail}
+			<ElementDetail
+				table={detail.table}
+				index={detail.index}
+				row={detail.row}
+				inactive={detail.inactive}
+				{ctx}
+				{revealed}
+				onreveal={() => (revealed = !revealed)}
+				title={detail.title}
+				term={detail.term}
+			/>
+		{:else if active}
+			{#if tabs.length > 1}
+				<Tabs tabs={tabItems} active={activeId} panel="tabpanel" />
+			{/if}
+			<div id="tabpanel" role={tabs.length > 1 ? 'tabpanel' : undefined} aria-labelledby={tabs.length > 1 ? `tab-${activeId}` : undefined} data-testid="list">
+				{#if listTable && listTable.count > 1}
+					<div class="ztools">
+						<label class="find">
+							<span class="sr">{t('prog.search')}</span>
+							<input type="search" placeholder={t('prog.search.placeholder')} bind:value={query} />
+						</label>
+					</div>
 				{/if}
-				{#if table.count > 1}
-					<label class="find">
-						<span class="sr">{t('prog.search')}</span>
-						<input type="search" placeholder={t('prog.search.placeholder')} bind:value={query} />
-					</label>
+				{#if isZones}
+					<details class="explain">
+						<summary>{t('matrix.explain.title')}</summary>
+						<dl>
+							{#each ['instant', 'delayed', 'follow', 'always'] as k (k)}
+								<div><dt>{t(`matrix.explain.${k}` as Key)}</dt><dd>{t(`matrix.explain.${k}.text` as Key)}</dd></div>
+							{/each}
+						</dl>
+					</details>
+				{/if}
+				{#if matrix && listTable}
+					<ZoneMatrix {matrix} {typeParam} {areaNames} {locale} {query} href={(i) => link(listTable.key, i)} />
+				{:else if items.length === 0}
+					<p class="empty">{t('prog.list.empty')}</p>
+				{:else}
+					<ul class="panel el" data-testid="elements">
+						{#each items as item (item.key)}
+							<li class:off={item.off}>
+								<a href={item.href}>
+									<span class="ename">{item.title}</span>
+									<span class="edet">{item.detail}</span>
+								</a>
+							</li>
+						{/each}
+					</ul>
 				{/if}
 			</div>
-
-			{#if isZones}
-				<details class="explain">
-					<summary>{t('matrix.explain.title')}</summary>
-					<dl>
-						{#each ['instant', 'delayed', 'follow', 'always'] as k (k)}
-							<div><dt>{t(`matrix.explain.${k}` as Key)}</dt><dd>{t(`matrix.explain.${k}.text` as Key)}</dd></div>
-						{/each}
-					</dl>
-				</details>
-			{/if}
-
-			{#if !tv}
-				<p class="dim" role="status">{t('snap.loading')}</p>
-			{:else}
-				<div class="split" class:has-e={selectedValid} data-testid="split">
-					<div class="listcol">
-						{#if matrix}
-							<ZoneMatrix {matrix} {typeParam} {areaNames} {locale} {query} selected={selected} href={(i) => link(i)} />
-						{:else}
-							{#if items.length === 0}
-								<p class="empty">{t('prog.list.empty')}</p>
-							{:else}
-								<ul class="panel el" data-testid="elements">
-									{#each items as item (item.i)}
-										{@const st = statusOf(item.row)}
-										<li aria-current={selected === item.i ? 'true' : undefined}>
-											<a href={link(item.i)}>
-												<span class="en mono">{String(item.i + 1).padStart(2, '0')}</span>
-												<span class="ename">{item.name || (table.count === 1 ? tableName : t('diff.element', { table: tableName, n: item.i + 1 }))}</span>
-												<span class="edet">{item.detail}{#if st}{item.detail ? ', ' : ''}{t(st)}{/if}</span>
-											</a>
-										</li>
-									{/each}
-								</ul>
-							{/if}
-							{#if hidden > 0}
-								<p class="lockhint">
-									{showAll ? t('prog.list.shownAll', { n: hidden }) : t('prog.list.hidden', { n: hidden })}
-									<a class="linkbtn" href={link(selected, !showAll)}>{showAll ? t('prog.list.hide') : t('prog.list.show')}</a>
-								</p>
-							{/if}
-						{/if}
-					</div>
-					{#if table && row && selectedValid && selected !== null}
-						<ElementDetail
-							{table}
-							index={selected}
-							{row}
-							inactive={tv.inactive[selected] ?? []}
-							{ctx}
-							{revealed}
-							onreveal={() => (revealed = !revealed)}
-							{backHref}
-							backLabel={tableName}
-						/>
-					{:else}
-						<aside class="panel detail placeholder" aria-label={t('prog.detail')}>
-							<p>{t('prog.detail.pick')}</p>
-						</aside>
-					{/if}
-				</div>
-			{/if}
 		{/if}
 		{#if error}<p class="warnbox" role="alert">{error}</p>{/if}
 	</section>

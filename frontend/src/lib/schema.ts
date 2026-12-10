@@ -74,17 +74,23 @@ type Row = Record<string, Value>;
 const text = (row: Row, key: string): string => (typeof row[key] === 'string' ? (row[key] as string) : '');
 const filled = (row: Row, ...keys: string[]): boolean => keys.some((k) => text(row, k) !== '');
 
+const num = (row: Row, key: string): number => (typeof row[key] === 'number' ? (row[key] as number) : 0);
+
 /**
- * Tables with many elements, most of them empty. A row counts as in use when its name or its
- * code is set. A table that is not listed shows every element.
+ * Rules for the elements that are not in use (DIRECTION decision 26). A row counts as in use when
+ * its name, its code or its serial code is set. A table without a rule is in use, except a device
+ * that is not installed.
  */
 const IN_USE: Record<string, (row: Row) => boolean> = {
 	zones: (r) => Number(r.software_zone) > 0,
+	zone_and_groups: (r) => num(r, 'first_zone') > 0 || num(r, 'second_zone') > 0,
+	sms_event_messages: (r) => filled(r, 'text'),
 	phone_numbers: (r) => filled(r, 'number'),
 	central_numbers: (r) => filled(r, 'number'),
 	remote_query_numbers: (r) => filled(r, 'number'),
 	user_codes: (r) => filled(r, 'description', 'code'),
 	outputs: (r) => filled(r, 'description'),
+	radio_outputs: (r) => num(r, 'event_1') > 0 || num(r, 'event_2') > 0 || num(r, 'event_3') > 0,
 	keys: (r) => filled(r, 'description', 'code'),
 	bus_sensors: (r) => filled(r, 'serial_code'),
 	radio_sensors: (r) => filled(r, 'serial_code'),
@@ -95,16 +101,12 @@ const IN_USE: Record<string, (row: Row) => boolean> = {
 	time_programs: (r) => filled(r, 'description') || r.enabled === true,
 	holidays: (r) => filled(r, 'description'),
 	rooms: (r) => r.programmed === true || filled(r, 'description'),
-	scenarios: (r) => filled(r, 'name') || r.enabled === true
+	scenarios: (r) => filled(r, 'name') || r.enabled === true,
+	scenario_actions: (r) => num(r, 'type') > 0
 };
 
-/** True when the table has a rule for unused elements. */
-export function hasUnusedRule(tableKey: string): boolean {
-	return tableKey in IN_USE;
-}
-
 export function isInUse(tableKey: string, row: Row): boolean {
-	return IN_USE[tableKey]?.(row) ?? true;
+	return IN_USE[tableKey]?.(row) ?? row.installed !== false;
 }
 
 /** The name of an element: its description, or empty when it has none. */

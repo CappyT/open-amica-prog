@@ -12,11 +12,10 @@
 		typeParam: SchemaParam | undefined;
 		areaNames: readonly string[];
 		locale: Locale;
-		selected: number | null;
 		query: string;
 		href: (index: number) => string;
 	}
-	let { matrix, typeParam, areaNames, locale, selected, query, href }: Props = $props();
+	let { matrix, typeParam, areaNames, locale, query, href }: Props = $props();
 
 	const areaName = (n: number) => areaNames[n - 1]?.trim() || t('area.n', { n });
 	const rows = $derived.by(() => {
@@ -58,7 +57,7 @@
 		</thead>
 		<tbody>
 			{#each rows as zone (zone.index)}
-				<tr aria-current={selected === zone.index ? 'true' : undefined} data-zone={zone.index}>
+				<tr class:off={!zone.name} data-zone={zone.index}>
 					<td class="n">{String(zone.number).padStart(2, '0')}</td>
 					<th scope="row"><a href={href(zone.index)}>{zone.name || t('matrix.unnamed', { n: zone.number })}</a></th>
 					<td class="ty"><span class="pl">{typeNames(zone.zoneType).main}</span>{#if typeNames(zone.zoneType).term}<span class="vt">{typeNames(zone.zoneType).term}</span>{/if}</td>

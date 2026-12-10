@@ -91,9 +91,9 @@ const scenes = [
 		await open(servers.main, '#/programmazione');
 		await tab.waitFor(`document.querySelectorAll('[data-testid=sections] .sc').length && [...document.querySelectorAll('.sc')].every((e) => e.textContent.trim())`);
 	}],
-	['zone-matrice', async () => {
-		await open(servers.main, '#/programmazione/zones/zones?e=10');
-		await ready('[data-testid=matrix]');
+	['zona-percorso', async () => {
+		await open(servers.main, '#/programmazione/zones/zones?e=0');
+		await ready('[data-testid=detail]');
 	}],
 	['zone-elenco', async () => {
 		await open(servers.main, '#/programmazione/zones/zones');
@@ -110,7 +110,31 @@ const scenes = [
 		await ready('[data-testid=detail]');
 	}],
 	['uscite', async () => {
-		await open(servers.main, '#/programmazione/outputs/outputs?e=1');
+		await open(servers.main, '#/programmazione/outputs');
+		await ready('[data-testid=elements]');
+	}],
+	['codici-altre-impostazioni', async () => {
+		await open(servers.main, '#/programmazione/codes/others');
+		await ready('[data-testid=elements]');
+	}],
+	['codici-utente', async () => {
+		await open(servers.main, '#/programmazione/codes');
+		await ready('[data-testid=elements]');
+	}],
+	['sirene-eventi', async () => {
+		await open(servers.main, '#/programmazione/outputs/radio_outputs');
+		await ready('[data-testid=elements]');
+	}],
+	['sensori-altre-impostazioni', async () => {
+		await open(servers.main, '#/programmazione/zones/others');
+		await ready('[data-testid=elements]');
+	}],
+	['sensori-bus', async () => {
+		await open(servers.main, '#/programmazione/bus_modules/bus_sensors');
+		await ready('[data-testid=elements]');
+	}],
+	['dispositivi-bus', async () => {
+		await open(servers.main, '#/programmazione/bus_modules/keypads');
 		await ready('[data-testid=elements]');
 	}],
 	['guida', async () => {
