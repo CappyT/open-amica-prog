@@ -337,3 +337,10 @@ The owner decided these points on 2026-12-09.
     ("Sensori > 1 Ingresso") leads back, so the detail gets the full width.
 26. Elements and parameters that are not in use, not connected or not active are grey. They stay
     readable and keep their place in the list.
+27. Each kind of value has its own sign, in the place of the edit control of the comp: a check box
+    and Si or No for a yes or no value, chips for a set, a field well with "9 di 16" for a text,
+    monospaced digits with the unit for a number, the plain label for a single choice. Each
+    parameter is one row, label left and value right; on a narrow screen a value that needs the
+    width goes below its label. The kind decides the place, never the length of the value.
+28. Editing (v2) starts after the first write and restore test on the real panel, because an edit
+    uses the same write pipeline.
