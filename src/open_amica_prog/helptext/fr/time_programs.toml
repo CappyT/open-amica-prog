@@ -24,7 +24,7 @@ wrong = "Un jour férié choisi par erreur arrête le programme quand il est né
 
 [window_1_start_enabled]
 what = "Indique si la première plage a une heure de début."
-practice = "Avec l'heure de début désactivée, la plage n'a pas d'heure d'activation."
+practice = "L'action de début part seulement à l'heure de début. Avec l'heure de début désactivée, la plage fait seulement l'action de fin."
 usual = "Activé pour une plage qui doit commencer à une heure précise."
 wrong = "Désactivé par erreur : la plage ne fait pas l'action au début."
 
@@ -42,7 +42,7 @@ wrong = "L'action se déclenche quelques minutes trop tôt ou trop tard."
 
 [window_1_end_enabled]
 what = "Indique si la première plage a une heure de fin."
-practice = "Avec l'heure de fin désactivée, la plage n'a pas d'heure de désactivation."
+practice = "L'action de fin part seulement à l'heure de fin. Avec l'heure de fin désactivée, la plage fait seulement l'action de début et rien ne l'annule."
 usual = "Activé pour une action qui doit finir à une heure précise."
 wrong = "Désactivé par erreur : l'action n'est pas annulée à la fin de la plage."
 
@@ -144,7 +144,7 @@ wrong = "La plage ne finit pas si la zone reste ouverte. Avec la mauvaise zone, 
 
 [window_2_start_enabled]
 what = "Indique si la deuxième plage a une heure de début."
-practice = "Avec l'heure de début désactivée, la plage n'a pas d'heure d'activation."
+practice = "L'action de début part seulement à l'heure de début. Avec l'heure de début désactivée, la plage fait seulement l'action de fin."
 usual = "Activé pour une plage qui doit commencer à une heure précise."
 wrong = "Désactivé par erreur : la plage ne fait pas l'action au début."
 
@@ -162,7 +162,7 @@ wrong = "L'action se déclenche quelques minutes trop tôt ou trop tard."
 
 [window_2_end_enabled]
 what = "Indique si la deuxième plage a une heure de fin."
-practice = "Avec l'heure de fin désactivée, la plage n'a pas d'heure de désactivation."
+practice = "L'action de fin part seulement à l'heure de fin. Avec l'heure de fin désactivée, la plage fait seulement l'action de début et rien ne l'annule."
 usual = "Activé pour une action qui doit finir à une heure précise."
 wrong = "Désactivé par erreur : l'action n'est pas annulée à la fin de la plage."
 

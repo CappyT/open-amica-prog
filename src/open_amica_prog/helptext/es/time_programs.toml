@@ -24,7 +24,7 @@ wrong = "Un periodo elegido por error detiene el programa cuando hace falta. Un 
 
 [window_1_start_enabled]
 what = "Indica si la primera franja tiene una hora de inicio."
-practice = "Con la hora de inicio desactivada, la franja no tiene hora de activación."
+practice = "La acción de inicio sale solo a la hora de inicio. Con la hora de inicio desactivada, la franja hace solo la acción de fin."
 usual = "Activado para una franja que debe empezar a una hora precisa."
 wrong = "Desactivado por error: la franja no hace la acción al inicio."
 
@@ -42,7 +42,7 @@ wrong = "La acción salta unos minutos antes o después."
 
 [window_1_end_enabled]
 what = "Indica si la primera franja tiene una hora de fin."
-practice = "Con la hora de fin desactivada, la franja no tiene hora de desactivación."
+practice = "La acción de fin sale solo a la hora de fin. Con la hora de fin desactivada, la franja hace solo la acción de inicio y nada la anula."
 usual = "Activado para una acción que debe terminar a una hora precisa."
 wrong = "Desactivado por error: la acción no se anula al final de la franja."
 
@@ -144,7 +144,7 @@ wrong = "La franja no termina si la zona sigue abierta. Con la zona equivocada, 
 
 [window_2_start_enabled]
 what = "Indica si la segunda franja tiene una hora de inicio."
-practice = "Con la hora de inicio desactivada, la franja no tiene hora de activación."
+practice = "La acción de inicio sale solo a la hora de inicio. Con la hora de inicio desactivada, la franja hace solo la acción de fin."
 usual = "Activado para una franja que debe empezar a una hora precisa."
 wrong = "Desactivado por error: la franja no hace la acción al inicio."
 
@@ -162,7 +162,7 @@ wrong = "La acción salta unos minutos antes o después."
 
 [window_2_end_enabled]
 what = "Indica si la segunda franja tiene una hora de fin."
-practice = "Con la hora de fin desactivada, la franja no tiene hora de desactivación."
+practice = "La acción de fin sale solo a la hora de fin. Con la hora de fin desactivada, la franja hace solo la acción de inicio y nada la anula."
 usual = "Activado para una acción que debe terminar a una hora precisa."
 wrong = "Desactivado por error: la acción no se anula al final de la franja."
 

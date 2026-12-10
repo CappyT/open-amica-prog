@@ -39,14 +39,12 @@ en.usual = "None, or the periods when the house is empty or follows another rhyt
 en.wrong = "A period selected by mistake stops the program when it is needed. A missing period lets it run on holidays."
 
 [window_1_start_enabled]
-unverified = true
-question = "What does a time window do if only the start time or only the end time is set?"
 it.what = "Dice se la prima fascia ha un'ora di inizio."
-it.practice = "Con l'ora di inizio spenta la fascia non ha un orario di attivazione."
+it.practice = "L'azione di inizio parte solo all'ora di inizio. Con l'ora di inizio spenta la fascia fa solo l'azione di fine."
 it.usual = "Acceso per una fascia che deve cominciare a un'ora precisa."
 it.wrong = "Spento per errore: la fascia non fa l'azione all'inizio."
 en.what = "It tells whether the first window has a start time."
-en.practice = "With the start time off, the window has no activation time."
+en.practice = "The start action runs only at the start time. With the start time off, the window runs only its end action."
 en.usual = "On for a window that must start at a set time."
 en.wrong = "Off by mistake: the window does not do the action at the start."
 
@@ -71,14 +69,12 @@ en.usual = "00, or the minutes that you need."
 en.wrong = "The action runs a few minutes early or late."
 
 [window_1_end_enabled]
-unverified = true
-question = "What does a time window do if only the start time or only the end time is set?"
 it.what = "Dice se la prima fascia ha un'ora di fine."
-it.practice = "Con l'ora di fine spenta la fascia non ha un orario di disattivazione."
+it.practice = "L'azione di fine parte solo all'ora di fine. Con l'ora di fine spenta la fascia fa solo l'azione di inizio e niente la annulla."
 it.usual = "Acceso per un'azione che deve finire a un'ora precisa."
 it.wrong = "Spento per errore: l'azione non viene annullata a fine fascia."
 en.what = "It tells whether the first window has an end time."
-en.practice = "With the end time off, the window has no deactivation time."
+en.practice = "The end action runs only at the end time. With the end time off, the window runs only its start action and nothing undoes it."
 en.usual = "On for an action that must end at a set time."
 en.wrong = "Off by mistake: the action is not undone at the end of the window."
 
@@ -247,14 +243,12 @@ en.usual = "0."
 en.wrong = "The window does not end if the zone stays open. With the wrong zone the condition looks at another sensor."
 
 [window_2_start_enabled]
-unverified = true
-question = "What does a time window do if only the start time or only the end time is set?"
 it.what = "Dice se la seconda fascia ha un'ora di inizio."
-it.practice = "Con l'ora di inizio spenta la fascia non ha un orario di attivazione."
+it.practice = "L'azione di inizio parte solo all'ora di inizio. Con l'ora di inizio spenta la fascia fa solo l'azione di fine."
 it.usual = "Acceso per una fascia che deve cominciare a un'ora precisa."
 it.wrong = "Spento per errore: la fascia non fa l'azione all'inizio."
 en.what = "It tells whether the second window has a start time."
-en.practice = "With the start time off, the window has no activation time."
+en.practice = "The start action runs only at the start time. With the start time off, the window runs only its end action."
 en.usual = "On for a window that must start at a set time."
 en.wrong = "Off by mistake: the window does not do the action at the start."
 
@@ -279,14 +273,12 @@ en.usual = "00, or the minutes that you need."
 en.wrong = "The action runs a few minutes early or late."
 
 [window_2_end_enabled]
-unverified = true
-question = "What does a time window do if only the start time or only the end time is set?"
 it.what = "Dice se la seconda fascia ha un'ora di fine."
-it.practice = "Con l'ora di fine spenta la fascia non ha un orario di disattivazione."
+it.practice = "L'azione di fine parte solo all'ora di fine. Con l'ora di fine spenta la fascia fa solo l'azione di inizio e niente la annulla."
 it.usual = "Acceso per un'azione che deve finire a un'ora precisa."
 it.wrong = "Spento per errore: l'azione non viene annullata a fine fascia."
 en.what = "It tells whether the second window has an end time."
-en.practice = "With the end time off, the window has no deactivation time."
+en.practice = "The end action runs only at the end time. With the end time off, the window runs only its start action and nothing undoes it."
 en.usual = "On for an action that must end at a set time."
 en.wrong = "Off by mistake: the action is not undone at the end of the window."
 

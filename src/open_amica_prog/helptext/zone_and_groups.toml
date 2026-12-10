@@ -7,8 +7,6 @@ en.what = "The first zone of the pair, 1 to 199. With 0 the group is off."
 en.practice = "The group alarm starts only when both zones trip inside the duration. The number is the zone number, not the software zone."
 en.usual = "Two sensors that cover the same room, to avoid false alarms."
 en.wrong = "With a wrong zone the pair never trips, or trips with unrelated sensors. With 0 the group does nothing."
-unverified = true
-question = "Does a zone that is in an AND group still alarm alone, or only as part of the pair?"
 
 [second_zone]
 it.what = "La seconda zona della coppia, da 1 a 199. Con 0 il gruppo è spento. Con 200 vale una qualsiasi altra zona."

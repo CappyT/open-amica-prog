@@ -17,8 +17,8 @@ usual = "Todas las áreas, si la central receptora debe ver los horarios de aper
 wrong = "Un área sin marcar: la central receptora no ve cuándo se desarma."
 
 [arm_total]
-what = "Avisa a la central receptora del evento de armado o desarmado de toda la instalación."
-practice = "El informe sale cuando todas las áreas cambian de estado a la vez."
+what = "Avisa a la central receptora del desarmado de toda la instalación. El armado total sale con el informe de restablecimiento."
+practice = "El informe sale cuando todas las áreas se desarman."
 usual = "Activado si la central receptora sigue los horarios de apertura y cierre."
 wrong = "Desactivado: la central receptora no ve el cambio de estado total."
 

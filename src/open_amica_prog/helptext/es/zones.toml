@@ -25,7 +25,7 @@ wrong = "Se inicia un escenario equivocado. Compruebe las acciones del escenario
 what = "Las áreas, de 1 a 8, a las que pertenece la zona. En las zonas de tipo llave son las áreas que la llave arma y desarma."
 practice = "La zona puede dar alarma cuando al menos una de sus áreas está armada."
 usual = "Una o dos áreas. El programador del fabricante pone una zona nueva en el área 1 o 2."
-wrong = "Con un área de más la zona puede dar alarma mientras hay gente en casa. Sin áreas la zona nunca figura como armada."
+wrong = "Con un área de más, la zona puede dar alarma mientras usted está en casa. Sin áreas, la zona nunca está armada. Las zonas de tipo Siempre activa, como sabotaje, como atraco o como incendio, dan alarma igualmente."
 
 [siren]
 what = "Decide si una alarma de esta zona hace sonar la sirena."
@@ -93,8 +93,8 @@ wrong = "Demasiado breve: las interferencias dan falsas alarmas. Demasiado largo
 
 [eol_type]
 what = "Las resistencias de balanceo del sensor: Resistencias estándar, Resistencias de la central 2012 o Resistencia personalizada."
-practice = "Resistencias estándar: 4k7, 4k7 y 10k, suministradas con la central. Resistencias de la central 2012: 1k, 820 y 1k2, para instalaciones de las centrales Combivox serie 2012 y para los sensores Timoteo con resistencias internas. Resistencia personalizada: una sola resistencia, solo para balanceo simple o doble. Se cambia solo desde el PC."
-usual = "Resistencias estándar."
+practice = "Resistencias estándar: 4k7, 4k7 y 10k, las resistencias suministradas con la Amica 64 LTE. Resistencias de la central 2012: 1k, 820 y 1k2, las resistencias suministradas con la Amica 64 GSM serie 2012 y las internas de los sensores Timoteo. Resistencia personalizada: una sola resistencia, solo para balanceo simple o doble. Se cambia solo desde el PC."
+usual = "Resistencias estándar en la Amica 64 LTE. Resistencias de la central 2012 si el sensor usa las resistencias suministradas con la Amica 64 GSM serie 2012."
 wrong = "Si las resistencias no corresponden al sensor, la central lee mal la zona."
 
 [eol_custom]

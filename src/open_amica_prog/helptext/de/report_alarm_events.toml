@@ -17,8 +17,8 @@ usual = "Alle Bereiche, wenn die Leitstelle die Öffnungszeiten sehen muss."
 wrong = "Ein nicht angehakter Bereich: Die Leitstelle sieht nicht, wann er unscharf geschaltet wird."
 
 [arm_total]
-what = "Meldet der Leitstelle das Ereignis der Scharf- oder Unscharfschaltung der gesamten Anlage."
-practice = "Der Bericht startet, wenn alle Bereiche gemeinsam den Zustand wechseln."
+what = "Meldet der Leitstelle die Unscharfschaltung der gesamten Anlage. Die vollständige Scharfschaltung geht mit dem Wiederherstellungsbericht."
+practice = "Der Bericht startet, wenn alle Bereiche unscharf geschaltet werden."
 usual = "Ein, wenn die Leitstelle die Öffnungs- und Schließzeiten verfolgt."
 wrong = "Aus: Die Leitstelle sieht den Gesamtwechsel des Zustands nicht."
 

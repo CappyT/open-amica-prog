@@ -25,7 +25,7 @@ wrong = "Es startet das falsche Szenario. Prüfen Sie die Aktionen des Szenarios
 what = "Die Bereiche von 1 bis 8, zu denen die Zone gehört. Bei Schlüsselzonen sind es die Bereiche, die der Schlüssel scharf und unscharf schaltet."
 practice = "Die Zone kann Alarm auslösen, wenn mindestens einer ihrer Bereiche scharf ist."
 usual = "Ein oder zwei Bereiche. Das Programmiertool des Herstellers legt eine neue Zone in Bereich 1 oder 2."
-wrong = "Mit einem zusätzlichen Bereich kann die Zone Alarm auslösen, während Sie im Haus sind. Ohne Bereiche ist die Zone nie scharf."
+wrong = "Mit einem zusätzlichen Bereich kann die Zone Alarm auslösen, während Sie zu Hause sind. Ohne Bereich ist die Zone nie scharf. Zonen vom Typ Immer aktiv, als Sabotage, als Überfall oder als Brand, lösen trotzdem Alarm aus."
 
 [siren]
 what = "Legt fest, ob ein Alarm dieser Zone die Sirene auslöst."
@@ -93,8 +93,8 @@ wrong = "Zu kurz: Störungen lösen Fehlalarme aus. Zu lang: Eine schnelle Ausl�
 
 [eol_type]
 what = "Die Abschlusswiderstände des Melders: Standardwiderstände, Widerstände der Zentrale 2012 oder Eigener Widerstand."
-practice = "Standardwiderstände: 4k7, 4k7 und 10k, mit der Zentrale geliefert. Widerstände der Zentrale 2012: 1k, 820 und 1k2, für Anlagen der Combivox-Zentralen der Serie 2012 und für Timoteo-Melder mit internen Widerständen. Eigener Widerstand: nur ein Widerstand, nur für Ein Widerstand und Zwei Widerstände. Sie ändern ihn nur am PC."
-usual = "Standardwiderstände."
+practice = "Standardwiderstände: 4k7, 4k7 und 10k, die mit der Amica 64 LTE gelieferten Widerstände. Widerstände der Zentrale 2012: 1k, 820 und 1k2, die mit der Amica 64 GSM Serie 2012 gelieferten Widerstände und die internen Widerstände der Timoteo-Melder. Eigener Widerstand: nur ein Widerstand, nur für Ein Widerstand und Zwei Widerstände. Sie ändern ihn nur am PC."
+usual = "Standardwiderstände bei der Amica 64 LTE. Widerstände der Zentrale 2012, wenn der Melder die mit der Amica 64 GSM Serie 2012 gelieferten Widerstände nutzt."
 wrong = "Passen die Widerstände nicht zum Melder, liest die Zentrale die Zone falsch."
 
 [eol_custom]

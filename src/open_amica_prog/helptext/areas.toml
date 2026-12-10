@@ -10,15 +10,15 @@ en.wrong = "Operation does not change. It becomes hard to tell which area is arm
 
 [quick_arming]
 it.what = "Permette di inserire questa area dalla tastiera senza digitare il codice."
-it.practice = "Il manuale rimanda al manuale della tastiera per il modo di usarlo."
+it.practice = "Si inserisce dalla tastiera senza codice. Per disinserire serve sempre il codice."
 it.usual = "Sì. È il valore di un'area nuova nel programmatore del vendor."
 it.wrong = "Con Sì chiunque sia alla tastiera può inserire l'area. Con No serve il codice."
 en.what = "Lets users arm this area from the keypad without entering a code."
-en.practice = "The manual refers to the keypad manual for how to use it."
+en.practice = "You arm from the keypad without a code. Disarming always needs the code."
 en.usual = "Yes. It is the value of a new area in the vendor tool."
 en.wrong = "With Yes anyone at the keypad can arm the area. With No the code is needed."
 unverified = true
-question = "Does quick arming work without a code on every keypad type, and does disarming still need a code?"
+question = "Does quick arming without a code work on Simplya keypads? The manual says that quick forced arming and quick disarm by code do not work on them."
 
 [sms_on_arm]
 it.what = "Invia un SMS di conferma quando questa area viene inserita o disinserita."

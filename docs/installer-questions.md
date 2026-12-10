@@ -6,20 +6,15 @@ code. Generated from src/open_amica_prog/helptext/*.toml by
 
 ## Zone (zones)
 
-- `areas` (Aree di appartenenza): What does a zone with no area do: is it never armed, or does it still alarm as a 24-hour zone?
 - `line_termination` (Terminazione): What does the panel report (alarm, tamper, fault) when the programmed termination does not match the sensor wiring?
 - `eol_type` (Resistenze di bilanciamento EOL): What does the panel report when the programmed resistor set does not match the resistors fitted in the sensor?
 - `eol_custom` (Resistenze di bilanciamento EOL): What does the panel report when the programmed custom resistor differs from the one fitted in the sensor?
 - `timed_output_disarmed` (Attiva uscita temporizzata a impianto disinserito): Which outputs does this option start: the ones set as timed activation from zone? How are they tied to this zone?
 - `timed_output_armed` (Attiva uscita temporizzata a impianto inserito): Which outputs does this option start: the ones set as timed activation from zone? How are they tied to this zone?
 
-## Gruppi zone AND (zone_and_groups)
-
-- `first_zone` (Prima zona): Does a zone that is in an AND group still alarm alone, or only as part of the pair?
-
 ## Aree (areas)
 
-- `quick_arming` (Inserimento rapido): Does quick arming work without a code on every keypad type, and does disarming still need a code?
+- `quick_arming` (Inserimento rapido): Does quick arming without a code work on Simplya keypads? The manual says that quick forced arming and quick disarm by code do not work on them.
 
 ## Numeri telefonici (phone_numbers)
 
@@ -29,10 +24,6 @@ code. Generated from src/open_amica_prog/helptext/*.toml by
 
 - `anti_jammer` (Anti jammer su squillo): What do the anti-jammer levels High, Medium and Low change on the panel (ring detection threshold, timeout, number of retries)?
 - `country` (Nazione): What does the Country field change on the panel (line tone detection, dial rules, voice language)?
-
-## Trasmissione digitale - report allarmi (report_alarm_events)
-
-- `arm_total` (Ins. totale): In the alarm report, does 'Ins. totale' report the full arm or the full disarm? The manual text describes the disarm of the whole panel.
 
 ## Parametri ip di Centrale (ip_transmission)
 
@@ -110,21 +101,6 @@ code. Generated from src/open_amica_prog/helptext/*.toml by
 
 - `local_alert_duration` (Durata avviso locale): What is the real range of the local alert duration of the load control?
 
-## Priorità carichi (load_priorities)
-
-- `manual_only` (Distaccabile solo manualmente): Does this option mean that the load is never shed automatically, as the vendor name suggests?
-
-## Chiavi (keys)
-
-- `inserter_1_scenario` (Scenario (inseritore 1)): The manual says the key runs the scenario programmed on the inserter. How does an inserter link to a scenario, since its LED types have no scenario function?
-- `inserter_2_scenario` (Scenario (inseritore 2)): The manual says the key runs the scenario programmed on the inserter. How does an inserter link to a scenario, since its LED types have no scenario function?
-- `inserter_3_scenario` (Scenario (inseritore 3)): The manual says the key runs the scenario programmed on the inserter. How does an inserter link to a scenario, since its LED types have no scenario function?
-- `inserter_4_scenario` (Scenario (inseritore 4)): The manual says the key runs the scenario programmed on the inserter. How does an inserter link to a scenario, since its LED types have no scenario function?
-- `inserter_5_scenario` (Scenario (inseritore 5)): The manual says the key runs the scenario programmed on the inserter. How does an inserter link to a scenario, since its LED types have no scenario function?
-- `inserter_6_scenario` (Scenario (inseritore 6)): The manual says the key runs the scenario programmed on the inserter. How does an inserter link to a scenario, since its LED types have no scenario function?
-- `inserter_7_scenario` (Scenario (inseritore 7)): The manual says the key runs the scenario programmed on the inserter. How does an inserter link to a scenario, since its LED types have no scenario function?
-- `inserter_8_scenario` (Scenario (inseritore 8)): The manual says the key runs the scenario programmed on the inserter. How does an inserter link to a scenario, since its LED types have no scenario function?
-
 ## Ricevitori radio (radio_receivers)
 
 - `node` (Nodo): What does the node number of a radio receiver do, and does it depend on the receiver model?
@@ -196,12 +172,8 @@ code. Generated from src/open_amica_prog/helptext/*.toml by
 
 ## Programmatore orario (time_programs)
 
-- `window_1_start_enabled` (Ora inizio): What does a time window do if only the start time or only the end time is set?
-- `window_1_end_enabled` (Ora fine): What does a time window do if only the start time or only the end time is set?
 - `window_1_start_zone` (Zona condizione inizio): What does the start condition zone of a time window do exactly: does the action wait, or is it skipped, if the zone is not at rest at the start time?
 - `window_1_end_zone` (Zona condizione fine): What does the end condition zone of a time window do exactly: does the end action wait, or is it skipped, if the zone is not at rest at the end time?
-- `window_2_start_enabled` (Ora inizio): What does a time window do if only the start time or only the end time is set?
-- `window_2_end_enabled` (Ora fine): What does a time window do if only the start time or only the end time is set?
 - `window_2_start_zone` (Zona condizione inizio): What does the start condition zone of a time window do exactly: does the action wait, or is it skipped, if the zone is not at rest at the start time?
 - `window_2_end_zone` (Zona condizione fine): What does the end condition zone of a time window do exactly: does the end action wait, or is it skipped, if the zone is not at rest at the end time?
 

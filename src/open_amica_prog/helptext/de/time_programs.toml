@@ -24,7 +24,7 @@ wrong = "Ein aus Versehen gewählter Zeitraum stoppt das Programm, wenn es nöti
 
 [window_1_start_enabled]
 what = "Gibt an, ob das erste Zeitfenster eine Startzeit hat."
-practice = "Bei ausgeschalteter Startzeit hat das Zeitfenster keine Aktivierungszeit."
+practice = "Die Startaktion startet nur zur Startzeit. Bei ausgeschalteter Startzeit führt das Zeitfenster nur die Endaktion aus."
 usual = "Ein für ein Zeitfenster, das zu einer genauen Uhrzeit beginnen muss."
 wrong = "Aus aus Versehen: Das Zeitfenster führt zu Beginn die Aktion nicht aus."
 
@@ -42,7 +42,7 @@ wrong = "Die Aktion löst einige Minuten zu früh oder zu spät aus."
 
 [window_1_end_enabled]
 what = "Gibt an, ob das erste Zeitfenster eine Endzeit hat."
-practice = "Bei ausgeschalteter Endzeit hat das Zeitfenster keine Deaktivierungszeit."
+practice = "Die Endaktion startet nur zur Endzeit. Bei ausgeschalteter Endzeit führt das Zeitfenster nur die Startaktion aus, und nichts hebt sie auf."
 usual = "Ein für eine Aktion, die zu einer genauen Uhrzeit enden muss."
 wrong = "Aus aus Versehen: Die Aktion wird am Ende des Zeitfensters nicht aufgehoben."
 
@@ -144,7 +144,7 @@ wrong = "Das Zeitfenster endet nicht, wenn die Zone offen bleibt. Mit der falsch
 
 [window_2_start_enabled]
 what = "Gibt an, ob das zweite Zeitfenster eine Startzeit hat."
-practice = "Bei ausgeschalteter Startzeit hat das Zeitfenster keine Aktivierungszeit."
+practice = "Die Startaktion startet nur zur Startzeit. Bei ausgeschalteter Startzeit führt das Zeitfenster nur die Endaktion aus."
 usual = "Ein für ein Zeitfenster, das zu einer genauen Uhrzeit beginnen muss."
 wrong = "Aus aus Versehen: Das Zeitfenster führt zu Beginn die Aktion nicht aus."
 
@@ -162,7 +162,7 @@ wrong = "Die Aktion löst einige Minuten zu früh oder zu spät aus."
 
 [window_2_end_enabled]
 what = "Gibt an, ob das zweite Zeitfenster eine Endzeit hat."
-practice = "Bei ausgeschalteter Endzeit hat das Zeitfenster keine Deaktivierungszeit."
+practice = "Die Endaktion startet nur zur Endzeit. Bei ausgeschalteter Endzeit führt das Zeitfenster nur die Startaktion aus, und nichts hebt sie auf."
 usual = "Ein für eine Aktion, die zu einer genauen Uhrzeit enden muss."
 wrong = "Aus aus Versehen: Die Aktion wird am Ende des Zeitfensters nicht aufgehoben."
 

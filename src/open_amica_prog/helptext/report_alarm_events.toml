@@ -29,16 +29,14 @@ en.usual = "All areas, if the monitoring station must see the opening times."
 en.wrong = "An area not ticked: the monitoring station does not see when it is disarmed."
 
 [arm_total]
-it.what = "Segnala alla vigilanza l'evento di inserimento o disinserimento di tutto l'impianto."
-it.practice = "Il report parte quando tutte le aree cambiano stato insieme."
+it.what = "Segnala alla vigilanza il disinserimento di tutto l'impianto. L'inserimento totale parte con il report di ripristino."
+it.practice = "Il report parte quando tutte le aree vengono disinserite."
 it.usual = "Attivo se la vigilanza segue gli orari di apertura e chiusura."
 it.wrong = "Disattivo: la vigilanza non vede il cambio di stato totale."
-en.what = "Reports to the monitoring station the arm or disarm of the whole system."
-en.practice = "The report goes out when all areas change state together."
+en.what = "Reports the disarm of the whole system to the monitoring station. The full arm goes with the restore report."
+en.practice = "The report goes when all areas are disarmed."
 en.usual = "On if the monitoring station follows opening and closing times."
 en.wrong = "Off: the monitoring station does not see the whole-system change of state."
-unverified = true
-question = "In the alarm report, does 'Ins. totale' report the full arm or the full disarm? The manual text describes the disarm of the whole panel."
 
 [low_battery]
 it.what = "Segnala alla vigilanza la batteria scarica della centrale o dell'alimentatore BUS."

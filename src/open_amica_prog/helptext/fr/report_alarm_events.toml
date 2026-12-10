@@ -17,8 +17,8 @@ usual = "Tous les secteurs, si la télésurveillance doit voir les heures d'ouve
 wrong = "Un secteur non coché : la télésurveillance ne voit pas quand il est désarmé."
 
 [arm_total]
-what = "Signale à la télésurveillance l'événement de mise en service ou de désarmement de toute l'installation."
-practice = "Le rapport part quand tous les secteurs changent d'état ensemble."
+what = "Signale à la télésurveillance le désarmement de toute l'installation. La mise en service totale part avec le rapport de rétablissement."
+practice = "Le rapport part quand tous les secteurs sont désarmés."
 usual = "Activé si la télésurveillance suit les heures d'ouverture et de fermeture."
 wrong = "Désactivé : la télésurveillance ne voit pas le changement d'état total."
 

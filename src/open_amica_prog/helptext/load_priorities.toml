@@ -9,8 +9,6 @@ en.usual = "The load with the highest priority index is shed first: put the leas
 en.wrong = "An important load at the bottom: it is shed first. A wrong output: the panel sheds another load."
 
 [manual_only]
-unverified = true
-question = "Does this option mean that the load is never shed automatically, as the vendor name suggests?"
 it.what = "Dice che la centrale non stacca mai questo carico da sola."
 it.practice = "Solo l'utente può staccarlo, da tastiera o da app. La centrale lo tratta come carico che non si stacca da solo."
 it.usual = "Acceso per i carichi vitali, come un frigorifero o un impianto medico."

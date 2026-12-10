@@ -6,7 +6,7 @@ wrong = "Le fonctionnement ne change pas. Il devient difficile de savoir quel se
 
 [quick_arming]
 what = "Permet d'armer ce secteur depuis le clavier sans saisir le code."
-practice = "Le manuel renvoie au manuel du clavier pour la façon de l'utiliser."
+practice = "On arme depuis le clavier sans code. Pour désarmer, le code est toujours nécessaire."
 usual = "Oui. C'est la valeur d'un nouveau secteur dans le logiciel de programmation du fabricant."
 wrong = "Avec Oui, toute personne devant le clavier peut armer le secteur. Avec Non, le code est nécessaire."
 

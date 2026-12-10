@@ -6,7 +6,7 @@ wrong = "Die Funktion ändert sich nicht. Es wird schwer zu erkennen, welcher Be
 
 [quick_arming]
 what = "Erlaubt, diesen Bereich am Bedienteil ohne Codeeingabe scharf zu schalten."
-practice = "Das Handbuch verweist für die Bedienung auf das Handbuch des Bedienteils."
+practice = "Sie schalten am Bedienteil ohne Code scharf. Zum Unscharfschalten ist immer der Code nötig."
 usual = "Ja. Das ist der Wert eines neuen Bereichs im Programmiertool des Herstellers."
 wrong = "Bei Ja kann jeder am Bedienteil den Bereich scharf schalten. Bei Nein ist der Code nötig."
 

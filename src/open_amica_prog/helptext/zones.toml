@@ -40,13 +40,11 @@ en.wrong = "The wrong scenario runs. Check the scenario actions before you write
 it.what = "Le aree, da 1 a 8, di cui la zona fa parte. Nelle zone di tipo chiave sono le aree che la chiave inserisce e disinserisce."
 it.practice = "La zona può dare allarme quando almeno una delle sue aree è inserita."
 it.usual = "Una o due aree. Il programmatore del vendor mette una zona nuova nell'area 1 o 2."
-it.wrong = "Con un'area in più la zona può dare allarme mentre sei in casa. Senza aree la zona non risulta mai inserita."
+it.wrong = "Con un'area in più la zona può dare allarme mentre sei in casa. Senza aree la zona non è mai inserita. Le zone 24 ore, manomissione, rapina e incendio danno allarme comunque."
 en.what = "The areas, 1 to 8, that the zone belongs to. On key zones they are the areas the key arms and disarms."
 en.practice = "The zone can raise an alarm when at least one of its areas is armed."
 en.usual = "One or two areas. The vendor tool puts a new zone in area 1 or 2."
-en.wrong = "An extra area lets the zone raise an alarm while you are at home. With no area the zone is never armed."
-unverified = true
-question = "What does a zone with no area do: is it never armed, or does it still alarm as a 24-hour zone?"
+en.wrong = "With an extra area the zone can alarm while you are at home. With no area the zone is never armed. 24-hour, tamper, robbery and fire zones still alarm."
 
 [siren]
 it.what = "Decide se un allarme di questa zona fa suonare la sirena."
@@ -158,12 +156,12 @@ en.wrong = "Too short: noise gives false alarms. Too long: a quick trip is not s
 
 [eol_type]
 it.what = "Le resistenze di bilanciamento del sensore: Standard, Centrale 2012 o Personalizzata."
-it.practice = "Standard: 4k7, 4k7 e 10k, fornite con la centrale. Centrale 2012: 1k, 820 e 1k2, per impianti fatti per le centrali Combivox serie 2012 e per i sensori Timoteo con resistenze interne. Personalizzata: una sola resistenza, solo per bilanciamento singolo o doppio. Si cambia solo da PC."
-it.usual = "Standard."
+it.practice = "Standard: 4k7, 4k7 e 10k, le resistenze fornite con la Amica 64 LTE. Centrale 2012: 1k, 820 e 1k2, le resistenze fornite con la Amica 64 GSM serie 2012 e quelle interne dei sensori Timoteo. Personalizzata: una sola resistenza, solo per bilanciamento singolo o doppio. Si cambia solo da PC."
+it.usual = "Standard sulla Amica 64 LTE. Centrale 2012 se il sensore usa le resistenze fornite con la Amica 64 GSM serie 2012."
 it.wrong = "Se le resistenze non corrispondono al sensore, la centrale legge male la zona."
 en.what = "The balancing resistors of the sensor: Standard, Panel 2012 or Custom."
-en.practice = "Standard: 4k7, 4k7 and 10k, supplied with the panel. Panel 2012: 1k, 820 and 1k2, for systems built for the Combivox 2012 series panels and for Timoteo sensors with internal resistors. Custom: one resistor, only for single or double balancing. It changes only from a PC."
-en.usual = "Standard."
+en.practice = "Standard: 4k7, 4k7 and 10k, the resistors supplied with the Amica 64 LTE. Panel 2012: 1k, 820 and 1k2, the resistors supplied with the Amica 64 GSM 2012 series and the internal ones of Timoteo sensors. Custom: one resistor, only for single or double balancing. It changes only from a PC."
+en.usual = "Standard on the Amica 64 LTE. Panel 2012 if the sensor uses the resistors supplied with the Amica 64 GSM 2012 series."
 en.wrong = "If the resistors do not match the sensor, the panel reads the zone wrongly."
 unverified = true
 question = "What does the panel report when the programmed resistor set does not match the resistors fitted in the sensor?"

@@ -25,7 +25,7 @@ wrong = "Le mauvais scénario démarre. Vérifiez les actions du scénario avant
 what = "Les secteurs, de 1 à 8, dont la zone fait partie. Pour les zones de type clé, ce sont les secteurs que la clé arme et désarme."
 practice = "La zone peut déclencher l'alarme quand au moins un de ses secteurs est armé."
 usual = "Un ou deux secteurs. Le logiciel de programmation du fabricant place une nouvelle zone dans le secteur 1 ou 2."
-wrong = "Avec un secteur en plus, la zone peut déclencher l'alarme pendant que vous êtes chez vous. Sans secteur, la zone n'est jamais armée."
+wrong = "Avec un secteur en plus, la zone peut déclencher l'alarme pendant que vous êtes chez vous. Sans secteur, la zone n'est jamais armée. Les zones de type Toujours active, comme autoprotection, agression ou incendie, donnent quand même l'alarme."
 
 [siren]
 what = "Décide si une alarme de cette zone fait sonner la sirène."
@@ -93,8 +93,8 @@ wrong = "Trop court : les parasites donnent de fausses alarmes. Trop long : un d
 
 [eol_type]
 what = "Les résistances d'équilibrage du capteur : Résistances standard, Résistances centrale 2012 ou Résistance personnalisée."
-practice = "Résistances standard : 4k7, 4k7 et 10k, fournies avec la centrale. Résistances centrale 2012 : 1k, 820 et 1k2, pour les installations des centrales Combivox série 2012 et pour les capteurs Timoteo avec résistances internes. Résistance personnalisée : une seule résistance, seulement pour l'équilibrage simple ou double. Elle se change uniquement depuis un PC."
-usual = "Résistances standard."
+practice = "Résistances standard : 4k7, 4k7 et 10k, les résistances fournies avec l'Amica 64 LTE. Résistances centrale 2012 : 1k, 820 et 1k2, les résistances fournies avec l'Amica 64 GSM série 2012 et les résistances internes des capteurs Timoteo. Résistance personnalisée : une seule résistance, seulement pour l'équilibrage simple ou double. Elle se change uniquement depuis un PC."
+usual = "Résistances standard sur l'Amica 64 LTE. Résistances centrale 2012 si le capteur utilise les résistances fournies avec l'Amica 64 GSM série 2012."
 wrong = "Si les résistances ne correspondent pas au capteur, la centrale lit mal la zone."
 
 [eol_custom]

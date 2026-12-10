@@ -109,8 +109,6 @@ en.usual = "The output of a remote control, like the gate."
 en.wrong = "A wrong output number: the key controls another load."
 
 [inserter_1_scenario]
-unverified = true
-question = "The manual says the key runs the scenario programmed on the inserter. How does an inserter link to a scenario, since its LED types have no scenario function?"
 it.what = "Il numero dello scenario, da 1 a 10, che la chiave avvia sull'inseritore 1."
 it.practice = "Lo scenario è una sequenza di azioni programmata nella centrale. La chiave avvia lo scenario con questo numero."
 it.usual = "Lo scenario di cui il cliente ha bisogno."
@@ -191,8 +189,6 @@ en.usual = "The output of a remote control, like the gate."
 en.wrong = "A wrong output number: the key controls another load."
 
 [inserter_2_scenario]
-unverified = true
-question = "The manual says the key runs the scenario programmed on the inserter. How does an inserter link to a scenario, since its LED types have no scenario function?"
 it.what = "Il numero dello scenario, da 1 a 10, che la chiave avvia sull'inseritore 2."
 it.practice = "Lo scenario è una sequenza di azioni programmata nella centrale. La chiave avvia lo scenario con questo numero."
 it.usual = "Lo scenario di cui il cliente ha bisogno."
@@ -273,8 +269,6 @@ en.usual = "The output of a remote control, like the gate."
 en.wrong = "A wrong output number: the key controls another load."
 
 [inserter_3_scenario]
-unverified = true
-question = "The manual says the key runs the scenario programmed on the inserter. How does an inserter link to a scenario, since its LED types have no scenario function?"
 it.what = "Il numero dello scenario, da 1 a 10, che la chiave avvia sull'inseritore 3."
 it.practice = "Lo scenario è una sequenza di azioni programmata nella centrale. La chiave avvia lo scenario con questo numero."
 it.usual = "Lo scenario di cui il cliente ha bisogno."
@@ -355,8 +349,6 @@ en.usual = "The output of a remote control, like the gate."
 en.wrong = "A wrong output number: the key controls another load."
 
 [inserter_4_scenario]
-unverified = true
-question = "The manual says the key runs the scenario programmed on the inserter. How does an inserter link to a scenario, since its LED types have no scenario function?"
 it.what = "Il numero dello scenario, da 1 a 10, che la chiave avvia sull'inseritore 4."
 it.practice = "Lo scenario è una sequenza di azioni programmata nella centrale. La chiave avvia lo scenario con questo numero."
 it.usual = "Lo scenario di cui il cliente ha bisogno."
@@ -437,8 +429,6 @@ en.usual = "The output of a remote control, like the gate."
 en.wrong = "A wrong output number: the key controls another load."
 
 [inserter_5_scenario]
-unverified = true
-question = "The manual says the key runs the scenario programmed on the inserter. How does an inserter link to a scenario, since its LED types have no scenario function?"
 it.what = "Il numero dello scenario, da 1 a 10, che la chiave avvia sull'inseritore 5."
 it.practice = "Lo scenario è una sequenza di azioni programmata nella centrale. La chiave avvia lo scenario con questo numero."
 it.usual = "Lo scenario di cui il cliente ha bisogno."
@@ -519,8 +509,6 @@ en.usual = "The output of a remote control, like the gate."
 en.wrong = "A wrong output number: the key controls another load."
 
 [inserter_6_scenario]
-unverified = true
-question = "The manual says the key runs the scenario programmed on the inserter. How does an inserter link to a scenario, since its LED types have no scenario function?"
 it.what = "Il numero dello scenario, da 1 a 10, che la chiave avvia sull'inseritore 6."
 it.practice = "Lo scenario è una sequenza di azioni programmata nella centrale. La chiave avvia lo scenario con questo numero."
 it.usual = "Lo scenario di cui il cliente ha bisogno."
@@ -601,8 +589,6 @@ en.usual = "The output of a remote control, like the gate."
 en.wrong = "A wrong output number: the key controls another load."
 
 [inserter_7_scenario]
-unverified = true
-question = "The manual says the key runs the scenario programmed on the inserter. How does an inserter link to a scenario, since its LED types have no scenario function?"
 it.what = "Il numero dello scenario, da 1 a 10, che la chiave avvia sull'inseritore 7."
 it.practice = "Lo scenario è una sequenza di azioni programmata nella centrale. La chiave avvia lo scenario con questo numero."
 it.usual = "Lo scenario di cui il cliente ha bisogno."
@@ -683,8 +669,6 @@ en.usual = "The output of a remote control, like the gate."
 en.wrong = "A wrong output number: the key controls another load."
 
 [inserter_8_scenario]
-unverified = true
-question = "The manual says the key runs the scenario programmed on the inserter. How does an inserter link to a scenario, since its LED types have no scenario function?"
 it.what = "Il numero dello scenario, da 1 a 10, che la chiave avvia sull'inseritore 8."
 it.practice = "Lo scenario è una sequenza di azioni programmata nella centrale. La chiave avvia lo scenario con questo numero."
 it.usual = "Lo scenario di cui il cliente ha bisogno."

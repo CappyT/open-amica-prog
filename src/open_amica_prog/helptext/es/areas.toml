@@ -6,7 +6,7 @@ wrong = "El funcionamiento no cambia. Resulta difícil saber qué área está ar
 
 [quick_arming]
 what = "Permite armar esta área desde el teclado sin teclear el código."
-practice = "El manual remite al manual del teclado para el modo de uso."
+practice = "Se arma desde el teclado sin código. Para desarmar, el código es siempre necesario."
 usual = "Sí. Es el valor de un área nueva en el programador del fabricante."
 wrong = "Con Sí cualquiera que esté en el teclado puede armar el área. Con No hace falta el código."
 
