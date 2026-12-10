@@ -1,5 +1,7 @@
 // Shapes of the backend API. They follow src/open_amica_prog/server/serialize.py.
 
+import type { Translated } from './format.ts';
+
 export type SessionStateId =
 	| 'closed' | 'open' | 'busy' | 'refused' | 'unreachable' | 'error'
 	| 'write_interrupted' | 'written_not_verified' | 'readback_different';
@@ -189,15 +191,22 @@ export interface HelpParts {
 export interface ParamHelp {
 	it: HelpParts;
 	en: HelpParts;
+	fr: HelpParts;
+	de: HelpParts;
+	es: HelpParts;
 	unverified: boolean;
 	question: string | null;
 }
+
+/** The plain name in French, German and Spanish. A language without a name is absent. */
+export type TranslatedNames = Partial<Record<Translated, string>>;
 
 export interface Choice {
 	raw: number;
 	label_it: string;
 	plain_it: string;
 	label_en: string;
+	names?: TranslatedNames;
 }
 
 export type ParamKind = 'int' | 'bool' | 'enum' | 'bitset' | 'text' | 'digits';
@@ -207,6 +216,7 @@ export interface SchemaParam {
 	label_it: string;
 	plain_it: string;
 	label_en: string;
+	names?: TranslatedNames;
 	kind: ParamKind;
 	choices: Choice[];
 	range: { min: number | null; max: number | null } | null;
@@ -222,6 +232,7 @@ export interface SchemaTable {
 	label_it: string;
 	plain_it: string;
 	label_en: string;
+	names?: TranslatedNames;
 	count: number;
 	params: SchemaParam[];
 }
@@ -230,6 +241,7 @@ export interface SchemaSection {
 	key: string;
 	label_it: string;
 	label_en: string;
+	names?: TranslatedNames;
 	tables: SchemaTable[];
 }
 

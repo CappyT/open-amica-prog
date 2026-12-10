@@ -11,7 +11,6 @@ export const it: Record<Key, string> = {
 	'nav.events': 'Eventi',
 	'nav.test': 'Test',
 	'nav.lang': 'Cambia lingua',
-	'nav.langShort': 'EN',
 
 	'action.close': 'Chiudi',
 	'action.show': 'Mostra',

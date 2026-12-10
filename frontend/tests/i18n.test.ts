@@ -1,26 +1,46 @@
 import { describe, expect, it } from 'vitest';
 import { en } from '../src/lib/i18n/en.ts';
 import { it as itDict } from '../src/lib/i18n/it.ts';
+import { fr } from '../src/lib/i18n/fr.ts';
+import { de } from '../src/lib/i18n/de.ts';
+import { es } from '../src/lib/i18n/es.ts';
+import { LOCALES } from '../src/lib/format.ts';
 import { GUIDE_TERMS } from '../src/lib/guide.ts';
 import { ERROR_CODES } from '../src/lib/operation.ts';
 import { SESSION, SESSION_STATES } from '../src/lib/session.ts';
 import { sectionCounts } from '../src/lib/summary.ts';
 import { loadBackendSchema } from './backendSchema.ts';
 
-const dictionaries = { en: en as Record<string, string>, it: itDict as Record<string, string> };
+const dictionaries: Record<string, Record<string, string>> = { en, it: itDict, fr, de, es };
+const others = Object.keys(dictionaries).filter((l) => l !== 'en');
 const params = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 const known = (key: string) => key in en;
 
 describe('dictionaries', () => {
-	it('have the same keys in it and en', () => {
-		expect(Object.keys(itDict).sort()).toEqual(Object.keys(en).sort());
+	it('exist for each locale of the page', () => {
+		expect(Object.keys(dictionaries).sort()).toEqual([...LOCALES].sort());
+	});
+	it('have the same keys in all five languages', () => {
+		for (const lang of others) expect(Object.keys(dictionaries[lang]!).sort(), lang).toEqual(Object.keys(en).sort());
 	});
 	it('have no empty text', () => {
 		for (const [lang, dict] of Object.entries(dictionaries))
 			for (const [key, text] of Object.entries(dict)) expect(text.trim(), `${lang} ${key}`).not.toBe('');
 	});
-	it('use the same parameters in it and en', () => {
-		for (const key of Object.keys(en)) expect(params(dictionaries.it[key]!), key).toEqual(params(dictionaries.en[key]!));
+	it('use the same parameters in all five languages', () => {
+		for (const lang of others)
+			for (const key of Object.keys(en)) expect(params(dictionaries[lang]![key]!), `${lang} ${key}`).toEqual(params(dictionaries.en![key]!));
+	});
+	it('keep the Italian vendor term below the plain name in French, German and Spanish', () => {
+		for (const lang of ['fr', 'de', 'es'])
+			for (const key of Object.keys(en).filter((k) => k.endsWith('.term') && !k.startsWith('guide.'))) expect(dictionaries[lang]![key], `${lang} ${key}`).toBe(itDict[key as keyof typeof itDict]);
+	});
+	it('do not leave a French, German or Spanish text equal to the English one without a reason', () => {
+		const same = new Set(['app.name', 'nav.test', 'conn.port.usual', 'snap.meta.fw', 'diff.element', 'guide.title', 'sec.1.term']);
+		for (const lang of ['fr', 'de', 'es']) {
+			const copied = Object.keys(en).filter((k) => dictionaries[lang]![k] === dictionaries.en![k] && !same.has(k) && !k.endsWith('.term'));
+			expect(copied.length, `${lang} copies English: ${copied.join(', ')}`).toBeLessThan(12);
+		}
 	});
 	it('hold plain ASCII punctuation only', () => {
 		for (const [lang, dict] of Object.entries(dictionaries))

@@ -1,5 +1,18 @@
-export const LOCALES = ['it', 'en'] as const;
+export const LOCALES = ['it', 'en', 'fr', 'de', 'es'] as const;
 export type Locale = (typeof LOCALES)[number];
+
+/** The languages that have a plain name from the translators. Italian and English come with the schema. */
+export const TRANSLATED = ['fr', 'de', 'es'] as const;
+export type Translated = (typeof TRANSLATED)[number];
+
+/** Each language in its own language, for the language menu. */
+export const LOCALE_NAMES: Record<Locale, string> = {
+	it: 'Italiano',
+	en: 'English',
+	fr: 'Français',
+	de: 'Deutsch',
+	es: 'Español'
+};
 
 /** The first language of the list that the page has, else Italian, the reference text. */
 export function detectLocale(languages: readonly string[]): Locale {
@@ -19,7 +32,8 @@ export function interpolate(text: string, params?: Record<string, string | numbe
 
 export type When = { kind: 'today'; time: string } | { kind: 'date'; text: string };
 
-const tag = (locale: Locale) => (locale === 'en' ? 'en-GB' : 'it-IT');
+const TAGS: Record<Locale, string> = { it: 'it-IT', en: 'en-GB', fr: 'fr-FR', de: 'de-DE', es: 'es-ES' };
+const tag = (locale: Locale) => TAGS[locale];
 
 /** The calendar day of an instant in a time zone, as yyyy-mm-dd. A zone of undefined is the local one. */
 function dayOf(at: Date, timeZone?: string): string {

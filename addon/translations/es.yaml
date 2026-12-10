@@ -1,0 +1,28 @@
+configuration:
+  host:
+    name: Dirección de la central
+    description: >-
+      La dirección IP o el nombre de host de la central de alarma en su red
+      local. La central responde en el puerto de AmicaWEB PLUS.
+  port:
+    name: Puerto de la central
+    description: >-
+      El puerto TCP de la central. El valor predeterminado es 5000.
+  technician_code:
+    name: Código de instalador
+    description: >-
+      El código de instalador de la central. Hace falta para leer y para
+      escribir la programación. Home Assistant lo guarda en las opciones de la
+      App.
+  remote_code:
+    name: Código remoto
+    description: >-
+      El código de acceso remoto de la central, si la conexión con la central
+      lo pide.
+  verify_after_write:
+    name: Verificar tras la escritura
+    description: >-
+      Tras una escritura, abre una tercera sesión y vuelve a leer las secciones
+      escritas para compararlas con la programación enviada. Está desactivada
+      por defecto. Si está desactivada, una escritura termina como escrita, y
+      usted puede comparar la central con una copia de seguridad a mano.

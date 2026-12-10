@@ -1,10 +1,11 @@
 import type { Locale } from './format.ts';
-import type { Choice, Schema, SchemaParam, SchemaSection, SchemaTable, Value } from './types.ts';
+import type { Choice, HelpParts, ParamHelp, Schema, SchemaParam, SchemaSection, SchemaTable, TranslatedNames, Value } from './types.ts';
 
 export interface Named {
 	label_it: string;
 	plain_it?: string;
 	label_en: string;
+	names?: TranslatedNames;
 }
 
 export interface Names {
@@ -15,10 +16,13 @@ export interface Names {
 
 /**
  * The plain name first and the vendor term second (DIRECTION decision 12). The schema has no
- * plain English name, so English shows the translated vendor term alone.
+ * plain English name, so English shows the translated vendor term alone. French, German and
+ * Spanish show their plain name, or the English name while it is missing, above the Italian
+ * vendor term.
  */
 export function namesOf(item: Named, locale: Locale): Names {
 	if (locale === 'en') return { main: item.label_en, term: null };
+	if (locale !== 'it') return { main: item.names?.[locale] || item.label_en, term: item.label_it };
 	const plain = item.plain_it?.trim();
 	if (!plain || plain === item.label_it) return { main: item.label_it, term: null };
 	return { main: plain, term: item.label_it };
@@ -50,6 +54,15 @@ export function indexSchema(schema: Schema): SchemaIndex {
 
 export function paramOf(table: SchemaTable, key: string): SchemaParam | undefined {
 	return table.params.find((p) => p.key === key);
+}
+
+const PARTS = ['what', 'practice', 'usual', 'wrong'] as const;
+const hasText = (parts: HelpParts | undefined): parts is HelpParts => !!parts && PARTS.some((p) => !!parts[p]);
+
+/** The help in the language of the page, else in English. Null when the parameter has no help. */
+export function helpIn(help: ParamHelp | null, locale: Locale): HelpParts | null {
+	if (!help) return null;
+	return [help[locale], help.en].find(hasText) ?? null;
 }
 
 export function choiceName(choice: Choice, locale: Locale): string {

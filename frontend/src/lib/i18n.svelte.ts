@@ -1,11 +1,14 @@
 import { describeWhen, interpolate } from './format.ts';
 import { en, type Key } from './i18n/en.ts';
+import { de } from './i18n/de.ts';
+import { es } from './i18n/es.ts';
+import { fr } from './i18n/fr.ts';
 import { it } from './i18n/it.ts';
 import { prefs } from './prefs.svelte.ts';
 
 export type { Key };
 
-const dictionaries = { en, it };
+const dictionaries = { it, en, fr, de, es };
 
 /** Looks up a text in the language of the page. It reads the language, so a template that calls it updates. */
 export function t(key: Key, params?: Record<string, string | number>): string {

@@ -749,6 +749,51 @@ try {
 		await tab.language('it-IT');
 	});
 
+	// ------------------------------------------------------- French, German, Spanish
+	const NEW_LANGUAGES = {
+		fr: { tag: 'fr-FR', native: 'Français', status: 'État de la centrale', programming: 'Programmation', tabs: ['État', 'Programmation'], sensors: 'Capteurs' },
+		de: { tag: 'de-DE', native: 'Deutsch', status: 'Status der Zentrale', programming: 'Programmierung', tabs: ['Status', 'Programmierung'], sensors: 'Sensoren' },
+		es: { tag: 'es-ES', native: 'Español', status: 'Estado de la central', programming: 'Programación', tabs: ['Estado', 'Programación'], sensors: 'Sensores' }
+	};
+	for (const [code, lang] of Object.entries(NEW_LANGUAGES)) {
+		await scenarioRun(`language ${code}`, async () => {
+			await tab.language(lang.tag);
+			await open(mounts.main);
+			eq(await tab.evaluate('document.documentElement.lang'), code, 'the browser language picks the page language');
+			eq(await tab.evaluate(`${$('select.langsel')}.value`), code, 'the language control shows it');
+			eq(await text('main h1'), lang.status, 'Stato heading');
+			eq((await texts('.tabs a')).slice(0, 2), lang.tabs, 'the first two tabs');
+			await open(mounts.main, '#/programmazione');
+			eq(await text('main h1'), lang.programming, 'Programmazione heading');
+			await open(mounts.main, '#/programmazione/zones/zones?e=10');
+			await waitSel('[data-testid=detail] .f .pl');
+			eq(await text('main h1'), lang.sensors, 'section heading');
+			const names = await texts('[data-testid=detail] .f .pl');
+			ok(names.length > 0 && names.every((n) => n !== ''), 'every parameter has a name');
+			ok(!names.includes('Descrizione zona'), 'the Italian vendor term is not the main name');
+			ok((await texts('[data-testid=detail] .f .vt')).includes('Descrizione zona'), 'the Italian vendor term stays below the name');
+			await audit(`language ${code}`);
+			await tab.language('it-IT');
+		});
+	}
+
+	await scenarioRun('language control', async () => {
+		await tab.language('it-IT');
+		await open(mounts.main);
+		eq(await tab.evaluate(`${$('select.langsel')}.value`), 'it', 'Italian is the default');
+		eq(await tab.evaluate(`[...${$('select.langsel')}.options].map((o) => o.textContent.trim() + ':' + o.lang)`), ['Italiano:it', 'English:en', 'Français:fr', 'Deutsch:de', 'Español:es'], 'five languages in their own name');
+		eq(await tab.evaluate(`${$('select.langsel')}.getAttribute('aria-label')`), 'Cambia lingua', 'the control has a name');
+		ok(await tab.evaluate(`(${$('select.langsel')}.focus(), document.activeElement === ${$('select.langsel')})`), 'the control takes the keyboard focus');
+		await tab.evaluate(`(() => { const s = ${$('select.langsel')}; s.value = 'de'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+		await wait(`${$('main h1')}?.textContent === 'Status der Zentrale'`);
+		eq(await tab.evaluate('document.documentElement.lang'), 'de', 'the page language follows the control');
+		eq(await tab.evaluate(`localStorage.getItem('oap.locale')`), 'de', 'the choice is stored');
+		await open(mounts.main);
+		eq(await text('main h1'), 'Status der Zentrale', 'the stored language wins over the browser language');
+		await audit('language control');
+		await tab.evaluate(`localStorage.clear()`);
+	});
+
 	// ---------------------------------------------------------------- guide
 	await scenarioRun('guide', async () => {
 		await open(mounts.main);

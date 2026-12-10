@@ -2,10 +2,12 @@
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { app } from './app.svelte.ts';
+	import { LOCALE_NAMES, LOCALES, type Locale } from './format.ts';
 	import { t } from './i18n.svelte.ts';
 	import { prefs } from './prefs.svelte.ts';
 	import SessionState from './SessionState.svelte';
 
+	const asLocale = (value: string): Locale => LOCALES.find((l) => l === value) ?? 'it';
 	const route = $derived(page.route.id ?? '/');
 </script>
 
@@ -21,8 +23,8 @@
 	<div class="state">
 		{#if app.session !== 'closed'}<SessionState state={app.session} chip />{/if}
 		<button class="btn quiet guide" popovertarget="guida">{t('guide.title')}</button>
-		<button class="btn quiet lang" lang={prefs.locale === 'it' ? 'en' : 'it'} aria-label={t('nav.lang')} onclick={() => prefs.setLocale(prefs.locale === 'it' ? 'en' : 'it')}>
-			{t('nav.langShort')}
-		</button>
+		<select class="langsel" aria-label={t('nav.lang')} value={prefs.locale} onchange={(e) => prefs.setLocale(asLocale(e.currentTarget.value))}>
+			{#each LOCALES as code (code)}<option value={code} lang={code}>{LOCALE_NAMES[code]}</option>{/each}
+		</select>
 	</div>
 </header>

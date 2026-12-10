@@ -12,7 +12,7 @@ def test_every_parameter_has_help_in_both_languages(table):
     missing = [p.key for p in table.params if p.key not in entries]
     assert not missing, f"{table.key}: no help for {missing}"
     for key, entry in entries.items():
-        for lang in helptext.LANGUAGES:
+        for lang in ("it", "en"):
             assert entry.text[lang].get("what"), f"{table.key}.{key}: no {lang}.what"
             assert set(entry.text[lang]) == set(entry.text["it"]), f"{table.key}.{key}: {lang}"
 

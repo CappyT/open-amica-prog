@@ -9,7 +9,6 @@ export const en = {
 	'nav.events': 'Events',
 	'nav.test': 'Test',
 	'nav.lang': 'Switch language',
-	'nav.langShort': 'IT',
 
 	'action.close': 'Close',
 	'action.show': 'Show',

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Icon from './Icon.svelte';
 	import { t, type Key } from './i18n.svelte.ts';
-	import { namesOf } from './schema.ts';
+	import { helpIn, namesOf } from './schema.ts';
 	import type { SchemaParam, Value } from './types.ts';
 	import { areaLabel, formatValue, isAreaList, type FormatContext } from './values.ts';
 
@@ -21,7 +21,7 @@
 
 	const names = $derived(namesOf(param, ctx.locale));
 	const shown = $derived(formatValue(param, value, ctx));
-	const help = $derived(param.help?.[ctx.locale] ?? null);
+	const help = $derived(helpIn(param.help, ctx.locale));
 	const parts = $derived(
 		(['what', 'practice', 'usual', 'wrong'] as const).flatMap((p) => (help?.[p] ? [{ id: p, text: help[p] as string }] : []))
 	);

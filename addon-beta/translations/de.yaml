@@ -1,0 +1,29 @@
+configuration:
+  host:
+    name: Adresse der Zentrale
+    description: >-
+      Die IP-Adresse oder der Hostname der Alarmzentrale in Ihrem lokalen Netz.
+      Die Zentrale antwortet auf dem Port von AmicaWEB PLUS.
+  port:
+    name: Port der Zentrale
+    description: >-
+      Der TCP-Port der Zentrale. Der Standardwert ist 5000.
+  technician_code:
+    name: Errichtercode
+    description: >-
+      Der Errichtercode der Zentrale. Er wird zum Auslesen und zum Schreiben
+      der Programmierung gebraucht. Home Assistant speichert ihn in den
+      Optionen der App.
+  remote_code:
+    name: Fernzugriffscode
+    description: >-
+      Der Fernzugriffscode der Zentrale, wenn die Verbindung zur Zentrale ihn
+      verlangt.
+  verify_after_write:
+    name: Nach dem Schreiben prüfen
+    description: >-
+      Öffnet nach einem Schreiben eine dritte Sitzung und liest die
+      geschriebenen Abschnitte erneut, um sie mit der gesendeten Programmierung
+      zu vergleichen. Die Option ist standardmäßig ausgeschaltet. Ist sie
+      ausgeschaltet, endet ein Schreiben als geschrieben, und Sie können die
+      Zentrale von Hand mit einer Sicherung vergleichen.

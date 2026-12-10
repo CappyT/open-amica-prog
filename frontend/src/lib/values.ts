@@ -29,13 +29,19 @@ export interface Formatted {
 	empty: boolean;
 }
 
-const UNITS_EN: Record<string, string> = { mesi: 'months' };
+/** Units that are words. The schema holds them in Italian. */
+const UNITS: Partial<Record<Locale, Record<string, string>>> = {
+	en: { mesi: 'months' },
+	fr: { mesi: 'mois' },
+	de: { mesi: 'Monate' },
+	es: { mesi: 'meses' }
+};
 const LIST_LIMIT = 12;
 const AREA_KEY = /(^|_)areas(_\d+)?$/;
 
 export function unitText(unit: string | null, locale: Locale): string {
 	if (!unit) return '';
-	return locale === 'en' ? (UNITS_EN[unit] ?? unit) : unit;
+	return UNITS[locale]?.[unit] ?? unit;
 }
 
 /** The parameters whose bit numbers are the numbers of the areas. */

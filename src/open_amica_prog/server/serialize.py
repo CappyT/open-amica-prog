@@ -1,15 +1,16 @@
 """JSON shapes of the API. Sensitive values are masked unless the caller asks for the codes."""
 
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from datetime import UTC, datetime
 from typing import Any
 
 from open_amica_prog.diff import DANGER_RULES, Change, ImageDiff
-from open_amica_prog.helptext import Help
+from open_amica_prog.helptext import LANGUAGES, Help
 from open_amica_prog.helptext import load as load_help
 from open_amica_prog.image import IMAGE_SIZE, SECTIONS
 from open_amica_prog.protocol import DeviceInfo
-from open_amica_prog.sections import TABLES
+from open_amica_prog.sections import TABLES, labels
+from open_amica_prog.sections.labels import Labels
 from open_amica_prog.sections.model import Param, Table, decode
 from open_amica_prog.snapshots import Snapshot
 from open_amica_prog.write import WritePlan, WriteResult
@@ -208,21 +209,37 @@ def values_json(data: bytes, show_codes: bool) -> dict[str, Any]:
 
 
 def _help_json(entry: Help | None) -> dict[str, Any] | None:
+    """All languages. A language with no text gets the English text."""
     if entry is None:
         return None
-    return {**entry.text, "unverified": entry.unverified, "question": entry.question}
+    text = {lang: entry.text.get(lang) or entry.text.get("en", {}) for lang in LANGUAGES}
+    return {**text, "unverified": entry.unverified, "question": entry.question}
 
 
-def _param_json(param: Param, helps: Mapping[str, Help]) -> dict[str, Any]:
+def _names(lookup: Callable[..., str | None], *args: Any) -> dict[str, str]:
+    """The translated names of one item, by language: `lookup` is a method of `Labels`. A
+    language without a name is left out."""
+    found = {lang: lookup(labels.load(lang), *args) for lang in labels.LANGUAGES}
+    return {lang: name for lang, name in found.items() if name}
+
+
+def _param_json(table_key: str, param: Param, helps: Mapping[str, Help]) -> dict[str, Any]:
     has_range = param.minimum is not None or param.maximum is not None
     return {
         "key": param.key,
         "label_it": param.label_it,
         "plain_it": param.plain_it,
         "label_en": param.label_en,
+        "names": _names(Labels.param, table_key, param.key),
         "kind": param.kind.value,
         "choices": [
-            {"raw": c.raw, "label_it": c.label_it, "plain_it": c.plain_it, "label_en": c.label_en}
+            {
+                "raw": c.raw,
+                "label_it": c.label_it,
+                "plain_it": c.plain_it,
+                "label_en": c.label_en,
+                "names": _names(Labels.choice, table_key, param.key, c.raw),
+            }
             for c in param.choices
         ],
         "range": {"min": param.minimum, "max": param.maximum} if has_range else None,
@@ -241,8 +258,9 @@ def _table_json(table: Table) -> dict[str, Any]:
         "label_it": table.label_it,
         "plain_it": table.plain_it,
         "label_en": table.label_en,
+        "names": _names(Labels.table, table.key),
         "count": table.count,
-        "params": [_param_json(p, helps) for p in table.params],
+        "params": [_param_json(table.key, p, helps) for p in table.params],
     }
 
 
@@ -256,6 +274,7 @@ def schema_json() -> dict[str, Any]:
                 "key": section.key,
                 "label_it": section.label_it,
                 "label_en": section.label_en,
+                "names": _names(Labels.section, section.key),
                 "tables": [_table_json(t) for t in TABLES if t.section == section.key],
             }
             for section in SECTIONS

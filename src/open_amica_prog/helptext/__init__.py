@@ -10,6 +10,14 @@ Each file holds one table per parameter key:
     en.what = "..."      # the same four parts in English
     unverified = true    # the statement is not confirmed by the manual or the vendor code
     question = "..."     # what to ask the installer when it stays unverified (English)
+
+French, German and Spanish live in `<lang>/<table key>.toml`, the same parts without the prefix:
+
+    [zone_type]
+    what = "..."
+    practice = "..."
+
+A missing file or entry gives an empty dict for that language: the caller falls back to English.
 """
 
 import tomllib
@@ -17,7 +25,10 @@ from dataclasses import dataclass
 from importlib import resources
 
 PARTS = ("what", "practice", "usual", "wrong")
-LANGUAGES = ("it", "en")
+TRANSLATED = ("fr", "de", "es")
+LANGUAGES = ("it", "en", *TRANSLATED)
+
+ROOT = resources.files(__package__)
 
 
 @dataclass(frozen=True, slots=True)
@@ -27,19 +38,41 @@ class Help:
     question: str | None = None
 
 
+def _parts(raw: object) -> dict[str, str]:
+    if not isinstance(raw, dict):
+        return {}
+    return {k: v for k, v in raw.items() if k in PARTS and isinstance(v, str)}
+
+
+def _translations(table_key: str) -> dict[str, dict[str, dict[str, str]]]:
+    """Parts by language and parameter key. A bad translation file is left to the tests."""
+    found: dict[str, dict[str, dict[str, str]]] = {}
+    for lang in TRANSLATED:
+        path = ROOT / lang / f"{table_key}.toml"
+        if path.is_file():
+            data = tomllib.loads(path.read_text(encoding="utf-8"))
+            found[lang] = {key: _parts(raw) for key, raw in data.items()}
+    return found
+
+
 def load(table_key: str) -> dict[str, Help]:
-    """Help entries of one table, by parameter key. A missing file gives an empty dict."""
-    path = resources.files(__package__) / f"{table_key}.toml"
+    """Help entries of one table, by parameter key. A missing file gives an empty dict.
+    `Help.text` has the five languages. Italian and English come from `<table key>.toml`, the
+    others from `<lang>/<table key>.toml`; a language without an entry has an empty dict."""
+    path = ROOT / f"{table_key}.toml"
     if not path.is_file():
         return {}
     data = tomllib.loads(path.read_text(encoding="utf-8"))
+    translations = _translations(table_key)
     entries: dict[str, Help] = {}
     for key, raw in data.items():
-        text = {lang: dict(raw.get(lang, {})) for lang in LANGUAGES}
+        text = {lang: dict(raw.get(lang, {})) for lang in ("it", "en")}
         for lang, parts in text.items():
             unknown = set(parts) - set(PARTS)
             if unknown:
                 raise ValueError(f"{table_key}.{key}.{lang}: unknown parts {sorted(unknown)}")
+        for lang in TRANSLATED:
+            text[lang] = translations.get(lang, {}).get(key, {})
         entries[key] = Help(
             text=text,
             unverified=bool(raw.get("unverified", False)),

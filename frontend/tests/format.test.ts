@@ -10,9 +10,12 @@ describe('interpolate', () => {
 
 describe('detectLocale', () => {
 	it('picks the first supported language and falls back to Italian', () => {
-		expect(detectLocale(['de-DE', 'en-US', 'it'])).toBe('en');
+		expect(detectLocale(['pt-BR', 'en-US', 'it'])).toBe('en');
+		expect(detectLocale(['de-DE', 'en-US', 'it'])).toBe('de');
+		expect(detectLocale(['fr-CA'])).toBe('fr');
+		expect(detectLocale(['es-MX'])).toBe('es');
 		expect(detectLocale(['it-IT'])).toBe('it');
-		expect(detectLocale(['fr'])).toBe('it');
+		expect(detectLocale(['pt', 'ja'])).toBe('it');
 		expect(detectLocale([])).toBe('it');
 	});
 });
@@ -26,6 +29,16 @@ describe('describeWhen', () => {
 		const w = describeWhen('2026-11-02T17:51:00Z', now, 'en', 'UTC');
 		expect(w.kind).toBe('date');
 		expect(w).toMatchObject({ text: expect.stringMatching(/2 Nov 2026.*17:51/) });
+	});
+});
+
+describe('describeWhen in each language', () => {
+	it('formats the date with the rules of the language', () => {
+		const now = '2026-12-09T10:48:00Z';
+		const text = (locale: 'fr' | 'de' | 'es') => (describeWhen('2026-11-02T17:51:00Z', now, locale, 'UTC') as { text: string }).text;
+		expect(text('fr')).toMatch(/2 nov\.? 2026.*17:51/);
+		expect(text('de')).toMatch(/2\. Nov\.? 2026.*17:51/);
+		expect(text('es')).toMatch(/2 nov\.? 2026.*17:51/);
 	});
 });
 

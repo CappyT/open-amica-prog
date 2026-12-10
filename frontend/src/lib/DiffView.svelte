@@ -5,7 +5,7 @@
 	import Icon from './Icon.svelte';
 	import { t, type Key } from './i18n.svelte.ts';
 	import { prefs } from './prefs.svelte.ts';
-	import { elementName, namesOf, paramOf, type SchemaIndex } from './schema.ts';
+	import { elementName, helpIn, namesOf, paramOf, type SchemaIndex } from './schema.ts';
 	import type { Change, DiffResult, SnapshotValues } from './types.ts';
 	import { formatValue, type FormatContext } from './values.ts';
 
@@ -50,7 +50,7 @@
 
 	function practice(change: Change): string | null {
 		const param = paramOf(index.tables.get(change.table)!.table, change.param);
-		return param?.help?.[locale].practice ?? null;
+		return helpIn(param?.help ?? null, locale)?.practice ?? null;
 	}
 
 	const sectionName = (key: string) => {
