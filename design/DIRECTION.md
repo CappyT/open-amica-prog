@@ -328,3 +328,9 @@ The owner decided these points on 2026-12-09.
     another client can take the panel; the busy policy of decision 5 applies to each session.
 24. The read-back after a write is an App option, off by default. With it off, a successful write
     ends in "Scritta" and the page offers "Confronta" as a manual verify.
+25. Navigation in Programmazione: a section shows its tables as a list. A table with one element
+    opens its detail at once; a table with many elements opens its element list. When a section
+    or an element is open, the side columns collapse and a path ("Sensori > 1 Ingresso") leads
+    back, so the detail gets the full width.
+26. Elements and parameters that are not in use, not connected or not active are grey. They stay
+    readable and keep their place in the list.
