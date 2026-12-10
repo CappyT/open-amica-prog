@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-beta.5
+
+- Each parameter is one row: the label on the left, the value on the right. Show and Hide on a code no longer move the row.
+- Each kind of value has its own sign: a check box for yes or no, chips for a set, a field with "14 of 16" for a text, digits with the unit for a number.
+- On a phone the path and the top bar stay on one line, and long texts stay inside the screen.
+
 ## 0.1.0-beta.4
 
 - Help texts checked against the Amica 64 GSM and LTE technical manuals and the public Combivox accessory manuals: 42 questions answered, the resistor sets of the GSM and LTE models told apart.
