@@ -330,8 +330,9 @@ The owner decided these points on 2026-12-09.
     ends in "Scritta" and the page offers "Confronta" as a manual verify.
 25. Navigation in Programmazione: no select menus. The tables of a section with one element form
     one list, and each row opens its detail at once. Each table with many elements gets a tab
-    above the list. When a section has both kinds, the first tab is the list of the one-element
-    tables. A section with one table has no tabs. A row shows the name of its element, not the
+    above the list. The tabs stay on one row that scrolls sideways. The section opens on its main
+    table; the list of one-element tables is the last tab, "Altre impostazioni". A section with
+    one table has no tabs. A row shows the name of its element, not the
     name of the table. When a section or an element is open, the side columns collapse and a path
     ("Sensori > 1 Ingresso") leads back, so the detail gets the full width.
 26. Elements and parameters that are not in use, not connected or not active are grey. They stay
