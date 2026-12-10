@@ -1,0 +1,11 @@
+[entry_delay]
+what = "Le temps, de 1 à 240 secondes, dont vous disposez pour désarmer après l'ouverture d'une zone temporisée. On l'appelle aussi préalarme."
+practice = "À l'échéance, si vous n'avez pas saisi le code, l'alarme se déclenche. Chaque groupe de temporisations, de 1 à 4, a sa valeur."
+usual = "10 secondes, la valeur d'usine. On l'allonge si le chemin jusqu'au clavier est long."
+wrong = "Trop court : l'alarme part avant que vous arriviez au clavier. Trop long : un intrus a plus de temps."
+
+[exit_delay]
+what = "Le temps, de 1 à 240 secondes, dont vous disposez pour sortir après avoir armé la centrale."
+practice = "Pendant la temporisation de sortie, les zones temporisées ne déclenchent pas d'alarme. Chaque groupe de temporisations, de 1 à 4, a sa valeur."
+usual = "20 secondes, la valeur d'usine."
+wrong = "Trop court : l'alarme part pendant que vous sortez. Trop long : l'installation reste sans protection plus longtemps."

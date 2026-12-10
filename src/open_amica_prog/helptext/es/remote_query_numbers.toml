@@ -1,0 +1,5 @@
+[number]
+what = "Un número que puede pedir a la central que envíe enseguida la prueba periódica a la central receptora. Se llama al número de la SIM de la central. Hay 3 memorias."
+practice = "La central reconoce el número, rechaza la llamada sin coste y envía el informe. Hace falta el módulo GSM."
+usual = "El número del instalador o de la central receptora, para comprobar la línea sin esperar la prueba."
+wrong = "Un número ajeno: cualquiera que lo use puede hacer que salga la prueba, aunque no cause daño."

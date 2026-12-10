@@ -1,0 +1,5 @@
+[code]
+what = "El código que habilita la telegestión y la programación a distancia con un PC y el software específico."
+practice = "Si no se conoce el código en uso, el usuario debe habilitar antes el acceso remoto desde el menú de usuario de la central."
+usual = "El que elige el instalador. El valor de fábrica es 111111, o 1111 con códigos de 4 cifras."
+wrong = "Un código equivocado: la central rechaza la conexión desde el PC. Si queda el de fábrica, la protección es débil."

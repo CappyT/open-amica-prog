@@ -1,0 +1,11 @@
+[summer_time]
+what = "Der automatische Wechsel zur Sommerzeit."
+practice = "Die Zentrale stellt die Uhr am letzten Sonntag im März um 02:00 vor. Das Zeitprogramm braucht diesen Wechsel, um richtig zu arbeiten."
+usual = "Ein."
+wrong = "Aus: Nach der Zeitumstellung lösen die Zeitprogramme eine Stunde zu spät aus, bis jemand die Uhr korrigiert."
+
+[winter_time]
+what = "Der automatische Wechsel zur Winterzeit."
+practice = "Die Zentrale stellt die Uhr am letzten Sonntag im Oktober um 03:00 zurück. Das Zeitprogramm braucht diesen Wechsel, um richtig zu arbeiten."
+usual = "Ein."
+wrong = "Aus: Nach der Zeitumstellung lösen die Zeitprogramme eine Stunde zu früh aus, bis jemand die Uhr korrigiert."

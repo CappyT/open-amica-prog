@@ -1,0 +1,5 @@
+[text]
+what = "Der Text des SMS-Ereignisses, eines von 8 verfügbaren, mit höchstens 30 Zeichen. Er beschreibt, was passiert ist, zum Beispiel einen Einbruchalarm."
+practice = "Jede Zone verwendet eines der 8 Ereignisse. Die Zonenalarm-SMS enthält den Text des Ereignisses, die Bezeichnung der Zone und die Anlagendaten. Die Sondermeldungen haben feste Texte."
+usual = "Kurze, klare Texte, zum Beispiel die Alarmart. Name und Adresse sind nicht nötig: Die Nachricht mit den Anlagendaten fügt sie hinzu."
+wrong = "Ein leerer oder mehrdeutiger Text: Wer die SMS erhält, versteht die Alarmart nicht."

@@ -1,0 +1,41 @@
+[description]
+what = "Le nom du jour férié. Au maximum 16 caractères."
+practice = "Le nom aide à reconnaître le jour férié quand vous l'associez à un programme."
+usual = "Le jour férié, par exemple Noël ou Pâques."
+wrong = "Le fonctionnement ne change pas. Il est difficile de savoir quel jour férié est lequel."
+
+[start_enabled]
+what = "Indique si le jour férié a une date de début."
+practice = "Avec la date de début désactivée, le jour férié n'est pas défini."
+usual = "Activé pour chaque jour férié utilisé. Désactivé pour un jour férié libre."
+wrong = "Désactivé par erreur : le jour férié n'a aucun effet et les programmes tournent aussi les jours fériés."
+
+[start_day]
+what = "Le jour du mois où commence le jour férié, de 1 à 31."
+practice = "Le jour férié s'applique chaque année à partir du jour et du mois de début."
+usual = "Le premier jour de la fête."
+wrong = "Les programmes s'arrêtent un jour trop tôt ou trop tard."
+
+[start_month]
+what = "Le mois où commence le jour férié, de 1 à 12."
+practice = "Le jour férié s'applique chaque année à partir du jour et du mois de début."
+usual = "Le mois du premier jour de la fête."
+wrong = "Les programmes s'arrêtent le mauvais mois."
+
+[end_enabled]
+what = "Indique si le jour férié a une date de fin."
+practice = "Avec la date de fin désactivée, le jour férié dure jusqu'au 31 décembre de la même année."
+usual = "Activé pour un jour férié qui finit avant la fin de l'année. Désactivé pour un jour férié qui dure jusqu'en décembre."
+wrong = "Désactivé par erreur : les programmes restent arrêtés jusqu'au 31 décembre."
+
+[end_day]
+what = "Le jour du mois où finit le jour férié, de 1 à 31."
+practice = "Il s'applique jusqu'à ce jour inclus. Si la date de fin précède celle de début, le jour férié finit l'année suivante."
+usual = "Le dernier jour de la fête."
+wrong = "Les programmes repartent un jour trop tôt ou trop tard."
+
+[end_month]
+what = "Le mois où finit le jour férié, de 1 à 12."
+practice = "Si le mois de fin précède le mois de début, le jour férié passe le nouvel an et finit l'année suivante."
+usual = "Le mois du dernier jour de la fête."
+wrong = "Les programmes repartent le mauvais mois. Un mois de fin trop tôt fait durer le jour férié au-delà de l'année."

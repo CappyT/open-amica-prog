@@ -1,0 +1,89 @@
+[code]
+what = "El código de un usuario. Hay 48 códigos de usuario, para usar la central desde el teclado local o a distancia."
+practice = "El código tiene 4 o 6 cifras, según la longitud elegida para toda la central. El mismo código con la última cifra aumentada en uno es el código de coacción: desarmar con él envía la alarma de coacción. La cifra 9 pasa a 0."
+usual = "Un código distinto para cada persona. Un código no programado queda vacío."
+wrong = "Un código trivial o compartido: no se sabe quién ha actuado. Dos códigos que difieren en uno en la última cifra hacen saltar por error la alarma de coacción."
+
+[description]
+what = "El nombre del usuario, de 16 caracteres como máximo."
+practice = "El nombre aparece en el archivo de eventos y en el teclado, para saber quién ha armado o desarmado."
+usual = "El nombre o el rol de la persona."
+wrong = "Vacío o genérico: en el archivo de eventos no se sabe quién ha actuado."
+
+[authority]
+what = "Lo que puede hacer el código: Arma y desarma, Solo puede armar, Acceso de instalador o Solo órdenes, escenarios y actuadores."
+practice = "Arma y desarma arma, desarma y anula zonas en sus áreas, y ejecuta órdenes. Solo puede armar hace lo mismo sin desarmar. Acceso de instalador hace las funciones del maestro a distancia y nunca arma. Solo órdenes, escenarios y actuadores ejecuta solo órdenes, escenarios y actuadores."
+usual = "Arma y desarma para un usuario normal. Solo puede armar para quien solo debe cerrar, por ejemplo una persona de la limpieza que sale la última."
+wrong = "Un nivel demasiado alto da más poder del necesario. Un nivel demasiado bajo impide al usuario desarmar."
+
+[areas]
+what = "Las áreas, de 1 a 8, en las que puede actuar el código. Vale para los niveles Arma y desarma, Solo puede armar y Acceso de instalador."
+practice = "Son las áreas en las que el código anula zonas y, si el nivel lo permite, arma y desarma."
+usual = "Solo las áreas que usa la persona."
+wrong = "Un área que falta: el código no puede controlarla. Un área de más: la persona controla zonas que no le corresponden."
+
+[quick_arm]
+what = "Con este código la central arma o desarma enseguida todas las áreas asociadas."
+practice = "Sin esta opción el usuario elige las áreas una por una. Vale para los niveles Arma y desarma y Solo puede armar."
+usual = "Activado para quien tiene una sola área o las usa siempre todas."
+wrong = "Activado para quien quiere elegir: cada vez que teclea cambian todas las áreas."
+
+[exclusion]
+what = "El código puede anular zonas en sus áreas."
+practice = "Una anulación mantiene apagada una zona. Vale para los niveles Arma y desarma, Solo puede armar y Acceso de instalador."
+usual = "Activado para el usuario principal. Desactivado para quien no sabe qué anula."
+wrong = "Demasiados códigos con anulación: una zona puede quedar apagada sin que el propietario lo sepa."
+
+[forced_arm]
+what = "El código puede armar la instalación aunque haya zonas abiertas."
+practice = "Vale para los niveles Arma y desarma y Solo puede armar."
+usual = "Desactivado. Se activa para quien debe cerrar aunque una ventana siga abierta."
+wrong = "Activado sin criterio: la instalación figura como armada con una zona abierta sin que nadie lo note."
+
+[double_disarm]
+what = "El código puede dar la alarma de coacción en silencio. Si tras el desarmado el usuario no vuelve a teclear el mismo código, salta la alarma de coacción."
+practice = "La segunda pulsación debe hacerse dentro del retardo de señalización de la coacción, de fábrica 20 segundos. Quien está amenazado no la teclea. Vale para el nivel Arma y desarma."
+usual = "Activado para quien puede sufrir una amenaza al volver a casa."
+wrong = "El usuario olvida la segunda pulsación y provoca una falsa alarma de coacción."
+
+[sms_on_arm_disarm]
+what = "Cada armado o desarmado hecho con este código envía un SMS a los números habilitados."
+practice = "El SMS indica qué código ha actuado. Hace falta el módulo GSM. Los números deben tener activo el evento Armado y desarmado en los SMS especiales."
+usual = "Activado para los códigos de los hijos, del personal o de quien se quiere vigilar."
+wrong = "Activado para todos: el SMS llega a cada apertura y gasta saldo."
+
+[extraordinary_request]
+what = "El código puede pedir horas extra, es decir, aplazar el armado programado."
+practice = "La petición se hace durante el aviso de un programa horario de armado. La central retrasa el armado unas horas. Vale para los niveles Arma y desarma y Solo puede armar."
+usual = "Activado para quien puede quedarse en la oficina fuera de horario."
+wrong = "Activado para todos: cualquiera puede retrasar el armado automático."
+
+[temporary]
+what = "Hace temporal el código: la central lo ignora, salvo en las franjas horarias en que un programa horario lo habilita."
+practice = "Vale para todos los niveles. Sirve para los códigos de invitados o de empresas, que deben funcionar solo en ciertos horarios."
+usual = "Desactivado. Se enciende para un código con horarios limitados."
+wrong = "Activado sin un programa horario que lo habilite: el código nunca funciona."
+
+[patrol]
+what = "Después de que este código desarma un área, la central la rearma por sí sola tras un retardo."
+practice = "El retardo es la duración de la ronda, fijada en las demás temporizaciones. El valor de fábrica es 10 minutos. Vale para el nivel Arma y desarma."
+usual = "Desactivado. Se enciende para los vigilantes que hacen una ronda de control."
+wrong = "Activado para un usuario normal: la instalación se rearma mientras la persona sigue dentro."
+
+[commands]
+what = "Las salidas programadas como mando a distancia que el código puede activar y desactivar."
+practice = "Vale desde el teclado y a distancia: llamada de voz, SMS, módulo web o aplicación. Las salidas se recorren en grupos de 8."
+usual = "Solo las órdenes que usa la persona, por ejemplo luces o cancela."
+wrong = "Una orden que falta: la persona no puede usarla. Una orden de más: puede accionar una salida que no necesita."
+
+[rf_commands]
+what = "Los actuadores de radio o del BUS, de 1 a 32, que el código puede activar y desactivar."
+practice = "Vale desde el teclado y a distancia. Cada actuador de relé tiene dos salidas."
+usual = "Solo los actuadores que usa la persona."
+wrong = "Un actuador que falta: la persona no puede controlarlo. Un actuador de más: puede accionar una carga que no es suya."
+
+[scenarios]
+what = "Los escenarios, de 1 a 10, que el código puede iniciar."
+practice = "Se inician desde el teclado SIMPLYA, el módulo web o la aplicación del smartphone."
+usual = "Solo los escenarios que usa la persona."
+wrong = "Un escenario que falta: la persona no puede iniciarlo. Uno de más: puede iniciar acciones que no son suyas."

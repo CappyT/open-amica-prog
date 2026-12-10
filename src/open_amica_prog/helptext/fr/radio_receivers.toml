@@ -1,0 +1,41 @@
+[installed]
+what = "Indique que le récepteur radio est programmé dans la centrale."
+practice = "La centrale gère seulement les modules reconnus par la recherche de modules. Un module absent de la liste ne fonctionne pas bien."
+usual = "Activé pour chaque module raccordé. Désactivé pour les adresses libres."
+wrong = "Désactivé pour un module raccordé : la centrale ne le gère pas. Activé pour une adresse libre : la centrale cherche un module absent."
+
+[tamper_report]
+what = "Indique si la centrale signale l'ouverture du contact d'autoprotection du récepteur."
+practice = "Activé : l'ouverture déclenche un signalement d'alarme, avec sirène ou appels. Désactivé : l'événement va seulement dans l'historique des événements."
+usual = "Activé."
+wrong = "Désactivé : personne n'est averti si quelqu'un ouvre le récepteur."
+
+[bus_fault_report]
+what = "Indique si la centrale signale que le récepteur radio ne répond pas sur le bus."
+practice = "Activé : un fil coupé ou un défaut du bus déclenche un signalement d'alarme, avec sirène ou appels. Désactivé : l'événement va seulement dans l'historique des événements."
+usual = "Activé."
+wrong = "Désactivé : personne n'est averti si le module se déconnecte."
+
+[blinding]
+what = "Indique ce que fait la centrale si un fort brouillage radio aveugle le récepteur."
+practice = "Génère une alarme : la centrale signale avec sirène ou appels. Seulement dans l'historique des événements : la centrale écrit seulement l'événement dans l'historique."
+usual = "Génère une alarme, là où un brouillage radio peut cacher une intrusion."
+wrong = "Seulement dans l'historique des événements là où la sécurité compte : un brouilleur radio ne déclenche pas d'alarme."
+
+[channel]
+what = "La fréquence radio utilisée par le récepteur : Choisit seul la fréquence libre ou Fréquence fixe 1, 2 ou 3."
+practice = "Choisit seul la fréquence libre : la centrale cherche la fréquence libre. Avec une fréquence fixe, la vérification du canal montre le bruit radio de 1 à 8."
+usual = "Choisit seul la fréquence libre. Une fréquence fixe sépare les capteurs des actionneurs sur deux récepteurs."
+wrong = "Une fréquence fixe très bruitée : les capteurs perdent des messages."
+
+[node]
+what = "Le numéro de nœud du récepteur, de 0 à 15."
+practice = "Le logiciel de programmation PC le déduit du modèle du récepteur. Le manuel ne le décrit pas."
+usual = "La valeur que le récepteur a déjà."
+wrong = "Un nœud différent du modèle : le récepteur peut ne pas communiquer avec le réseau radio."
+
+[areas]
+what = "Les secteurs auxquels appartient le récepteur."
+practice = "Les secteurs des capteurs radio se programment dans les zones. Ce champ ne les change pas."
+usual = "Les secteurs où le module est installé."
+wrong = "Un secteur manquant : le module ne réagit pas aux événements de ce secteur. Un secteur en trop : il réagit à des événements qui ne le concernent pas."

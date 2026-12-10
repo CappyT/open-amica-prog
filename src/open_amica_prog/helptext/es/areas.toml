@@ -1,0 +1,23 @@
+[name]
+what = "El texto que la central muestra para esta área. Máximo 16 caracteres."
+practice = "Aparece en los teclados, en los SMS y en el archivo de eventos."
+usual = "La parte de la casa, por ejemplo Día, Noche o Garaje."
+wrong = "El funcionamiento no cambia. Resulta difícil saber qué área está armada."
+
+[quick_arming]
+what = "Permite armar esta área desde el teclado sin teclear el código."
+practice = "El manual remite al manual del teclado para el modo de uso."
+usual = "Sí. Es el valor de un área nueva en el programador del fabricante."
+wrong = "Con Sí cualquiera que esté en el teclado puede armar el área. Con No hace falta el código."
+
+[sms_on_arm]
+what = "Envía un SMS de confirmación cuando esta área se arma o se desarma."
+practice = "El SMS indica si es un armado o un desarmado, qué áreas y quién lo ha hecho. Hacen falta también números habilitados para recibirlo y usuarios, llaves o mandos a distancia habilitados para el SMS."
+usual = "Sí. Es el valor de un área nueva en el programador del fabricante."
+wrong = "Con No no se envía ningún SMS para esta área. El código maestro nunca hace que se envíe el SMS."
+
+[sms_quick_arming]
+what = "Envía el SMS también cuando el área se arma con el armado rápido."
+practice = "Hace falta porque el armado rápido no tiene un código de usuario que habilite el SMS."
+usual = "Sí. Es el valor de un área nueva en el programador del fabricante."
+wrong = "Con No el armado rápido de esta área no envía ningún SMS."

@@ -1,0 +1,23 @@
+[pulse_window]
+what = "Le temps, de 1 à 240 secondes, pendant lequel les déclenchements comptés par une zone doivent arriver."
+practice = "Il s'applique aux zones avec plus d'une impulsion, compteurs d'impulsions comme capteurs normaux. Si les déclenchements n'arrivent pas dans ce temps, la zone ne déclenche pas d'alarme."
+usual = "30 secondes, la valeur d'usine."
+wrong = "Trop court : une rafale lente n'est pas comptée. Trop long : des déclenchements isolés s'additionnent et donnent une alarme."
+
+[chime_buzzer_duration]
+what = "La durée, de 1 à 240 secondes, pendant laquelle les claviers font un bip intermittent quand une zone carillon s'ouvre."
+practice = "Elle s'applique aux zones carillon sans carillon vocal. Avec le carillon vocal, c'est le nombre de répétitions qui compte."
+usual = "2 secondes, la valeur d'usine."
+wrong = "Trop court : le bip s'entend à peine. Trop long : le bip gêne."
+
+[chime_audio_repeats]
+what = "Le nombre de fois, de 1 à 9, que le clavier répète le message vocal du carillon vocal."
+practice = "Le message dit le numéro ou la description de la zone ouverte."
+usual = "1, la valeur d'usine."
+wrong = "Un nombre élevé fait parler le clavier longtemps à chaque ouverture."
+
+[patrol_duration]
+what = "La durée de la ronde, de 1 à 240 minutes."
+practice = "Un code utilisateur ou une clé sur lecteur BUS avec l'option ronde désarme les secteurs. À l'échéance, la centrale les réarme d'elle-même."
+usual = "10 minutes, la valeur d'usine."
+wrong = "Trop court : la centrale réarme avant la fin de la ronde. Trop long : les secteurs restent découverts."

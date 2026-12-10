@@ -1,0 +1,71 @@
+[event_1]
+what = "Das erste Ereignis, das diesen Ausgang des Aktors aktiviert."
+practice = "Die Ereignisse sind die der verdrahteten Ausgänge, außer Befehl. Jeder Ausgang hat drei Ereignisse. Die Einstellung Wie die Ereignisse kombiniert werden gibt an, ob eines genügt oder alle nötig sind."
+usual = "Nicht benutzt. Fast alle Ausgänge haben nur ein Ereignis."
+wrong = "Ein zusätzliches Ereignis ändert, wann sich der Ausgang aktiviert. Der Ausgang kann sich aus einem Grund einschalten, den Sie nicht wollten."
+
+[areas_1]
+what = "Die Bereiche des ersten Ereignisses."
+practice = "Zählt nur, wenn das Ereignis ein Bereichsereignis ist, zum Beispiel Aktiviert sich bei der Scharfschaltung eines Bereichs oder Aktiviert sich bei einem Alarm im Bereich."
+usual = "Die Bereiche, in denen das Gerät steht."
+wrong = "Der Ausgang reagiert nicht auf Ereignisse der nicht gewählten Bereiche."
+
+[zone_1]
+what = "Die Zone des ersten Ereignisses, von 0 bis 199."
+practice = "Zählt nur, wenn das Ereignis Folgt einer Zone oder Aktiviert sich beim Alarm einer Zone ist."
+usual = "Die Zone, der der Ausgang folgen soll."
+wrong = "Der Ausgang folgt einem anderen Melder."
+
+[follow_output_1]
+what = "Der vom ersten Ereignis kopierte Ausgang, von 1 bis 76."
+practice = "Zählt nur, wenn das Ereignis Folgt einem anderen Ausgang ist. Der Ausgang kopiert den Zustand des anderen."
+usual = "Fast immer leer."
+wrong = "Der Ausgang kopiert einen anderen Ausgang und aktiviert sich aus Gründen, die Sie nicht gewählt haben."
+
+[event_2]
+what = "Das zweite Ereignis, das diesen Ausgang des Aktors aktiviert."
+practice = "Die Ereignisse sind die der verdrahteten Ausgänge, außer Befehl. Jeder Ausgang hat drei Ereignisse. Die Einstellung Wie die Ereignisse kombiniert werden gibt an, ob eines genügt oder alle nötig sind."
+usual = "Nicht benutzt. Fast alle Ausgänge haben nur ein Ereignis."
+wrong = "Ein zusätzliches Ereignis ändert, wann sich der Ausgang aktiviert. Der Ausgang kann sich aus einem Grund einschalten, den Sie nicht wollten."
+
+[areas_2]
+what = "Die Bereiche des zweiten Ereignisses."
+practice = "Zählt nur, wenn das Ereignis ein Bereichsereignis ist, zum Beispiel Aktiviert sich bei der Scharfschaltung eines Bereichs oder Aktiviert sich bei einem Alarm im Bereich."
+usual = "Die Bereiche, in denen das Gerät steht."
+wrong = "Der Ausgang reagiert nicht auf Ereignisse der nicht gewählten Bereiche."
+
+[zone_2]
+what = "Die Zone des zweiten Ereignisses, von 0 bis 199."
+practice = "Zählt nur, wenn das Ereignis Folgt einer Zone oder Aktiviert sich beim Alarm einer Zone ist."
+usual = "Die Zone, der der Ausgang folgen soll."
+wrong = "Der Ausgang folgt einem anderen Melder."
+
+[follow_output_2]
+what = "Der vom zweiten Ereignis kopierte Ausgang, von 1 bis 76."
+practice = "Zählt nur, wenn das Ereignis Folgt einem anderen Ausgang ist. Der Ausgang kopiert den Zustand des anderen."
+usual = "Fast immer leer."
+wrong = "Der Ausgang kopiert einen anderen Ausgang und aktiviert sich aus Gründen, die Sie nicht gewählt haben."
+
+[event_3]
+what = "Das dritte Ereignis, das diesen Ausgang des Aktors aktiviert."
+practice = "Die Ereignisse sind die der verdrahteten Ausgänge, außer Befehl. Jeder Ausgang hat drei Ereignisse. Die Einstellung Wie die Ereignisse kombiniert werden gibt an, ob eines genügt oder alle nötig sind."
+usual = "Nicht benutzt. Fast alle Ausgänge haben nur ein Ereignis."
+wrong = "Ein zusätzliches Ereignis ändert, wann sich der Ausgang aktiviert. Der Ausgang kann sich aus einem Grund einschalten, den Sie nicht wollten."
+
+[areas_3]
+what = "Die Bereiche des dritten Ereignisses."
+practice = "Zählt nur, wenn das Ereignis ein Bereichsereignis ist, zum Beispiel Aktiviert sich bei der Scharfschaltung eines Bereichs oder Aktiviert sich bei einem Alarm im Bereich."
+usual = "Die Bereiche, in denen das Gerät steht."
+wrong = "Der Ausgang reagiert nicht auf Ereignisse der nicht gewählten Bereiche."
+
+[zone_3]
+what = "Die Zone des dritten Ereignisses, von 0 bis 199."
+practice = "Zählt nur, wenn das Ereignis Folgt einer Zone oder Aktiviert sich beim Alarm einer Zone ist."
+usual = "Die Zone, der der Ausgang folgen soll."
+wrong = "Der Ausgang folgt einem anderen Melder."
+
+[follow_output_3]
+what = "Der vom dritten Ereignis kopierte Ausgang, von 1 bis 76."
+practice = "Zählt nur, wenn das Ereignis Folgt einem anderen Ausgang ist. Der Ausgang kopiert den Zustand des anderen."
+usual = "Fast immer leer."
+wrong = "Der Ausgang kopiert einen anderen Ausgang und aktiviert sich aus Gründen, die Sie nicht gewählt haben."

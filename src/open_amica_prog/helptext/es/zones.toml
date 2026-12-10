@@ -1,0 +1,205 @@
+[name]
+what = "El texto que la central muestra para esta zona. Máximo 16 caracteres."
+practice = "Aparece en los teclados y en el archivo de eventos."
+usual = "El lugar del sensor, por ejemplo Ventana cocina."
+wrong = "El funcionamiento no cambia. Resulta difícil saber qué sensor ha dado la alarma."
+
+[zone_type]
+what = "El comportamiento de la zona cuando el sensor se activa."
+practice = "Alarma inmediata: alarma al momento, con la central armada. Alarma tras el retardo: arranca el retardo de entrada y la alarma salta si no se teclea el código a tiempo. Sigue a la zona retardada: alarma inmediata, pero actúa como retardada si antes se ha activado una zona retardada con el mismo retardo. Los tipos Siempre activa dan alarma también con la central desarmada: como sabotaje, como atraco, con alarma inmediata, con retardo, con prealarma o como incendio. Siempre activa, como incendio es igual, pero durante aproximadamente un minuto tras el encendido la central no la vigila. Los tipos con prealarma inician un tiempo de prealarma antes de la alarma. Llave que sigue el estado y Llave por impulso arman y desarman la central. Ejecuta una orden e Inicia un escenario ejecutan una orden o un escenario."
+usual = "Alarma tras el retardo para la puerta por la que se entra. Alarma inmediata para ventanas y sensores interiores."
+wrong = "Una puerta de entrada con alarma inmediata da alarma nada más entrar. Una ventana con alarma tras el retardo deja a quien entra el tiempo del retardo."
+
+[delay_set]
+what = "El grupo de retardos, de 1 a 4, que usa la zona. Vale para Alarma tras el retardo, Sigue a la zona retardada, Siempre activa con retardo, Siempre activa con prealarma y Alarma inmediata con prealarma."
+practice = "El grupo fija el retardo de entrada, o de prealarma, y el retardo de salida. Los valores están en la tabla Retardos de las zonas retardadas. Una zona que sigue a la retardada y la zona retardada que la precede usan el mismo grupo."
+usual = "El grupo 1, si basta un solo retardo. Se necesita un segundo grupo para una puerta con un recorrido más largo hasta el teclado."
+wrong = "Con un retardo demasiado corto no da tiempo a teclear el código. Con uno demasiado largo el intruso tiene más tiempo."
+
+[scenario]
+what = "El escenario, de 1 a 10, que la zona inicia cuando se activa."
+practice = "La zona de tipo Inicia un escenario no da alarma. Ejecuta las acciones del escenario elegido."
+wrong = "Se inicia un escenario equivocado. Compruebe las acciones del escenario antes de escribir en la central."
+
+[areas]
+what = "Las áreas, de 1 a 8, a las que pertenece la zona. En las zonas de tipo llave son las áreas que la llave arma y desarma."
+practice = "La zona puede dar alarma cuando al menos una de sus áreas está armada."
+usual = "Una o dos áreas. El programador del fabricante pone una zona nueva en el área 1 o 2."
+wrong = "Con un área de más la zona puede dar alarma mientras hay gente en casa. Sin áreas la zona nunca figura como armada."
+
+[siren]
+what = "Decide si una alarma de esta zona hace sonar la sirena."
+practice = "La sirena suena durante la duración de la sirena, igual para todas las zonas. Suena solo si el área de la alarma está entre las áreas de la sirena. En las zonas llave la sirena confirma el armado con un impulso y el desarmado con dos."
+usual = "Sí. Es el valor de una zona nueva."
+wrong = "Con No la alarma no se oye en casa."
+
+[bypassable]
+what = "Permite anular esta zona desde el teclado."
+practice = "Una zona anulada no da alarma. Sirve para armar la alarma con un sensor averiado."
+usual = "Sí. Es el valor de una zona nueva."
+wrong = "Con Sí quien tenga un código habilitado puede quitar esta zona de la vigilancia."
+
+[line_termination]
+what = "El modo en que el sensor se conecta al borne: con o sin resistencias."
+practice = "Contacto normalmente cerrado: sin resistencia, la apertura da alarma. Contacto normalmente abierto: sin resistencia, el cortocircuito da alarma. Una resistencia: balanceo simple. Dos resistencias: distingue alarma y sabotaje. Los tipos de triple balanceo usan tres resistencias y distinguen también el enmascaramiento o la avería. Triple balanceo, con zona doble: dos sensores en el mismo borne, el segundo es la zona doble."
+usual = "El valor elegido por el instalador. Depende de los cables y del sensor."
+wrong = "Si no corresponde al cableado, la central lee mal el sensor. No lo cambie sin comprobar los cables."
+
+[radio_tamper]
+what = "Para un sensor vía radio, qué señales escucha la central: solo la alarma, o también el sabotaje."
+practice = "Sin contacto antisabotaje: la central ignora el contacto antisabotaje del sensor. Con contacto antisabotaje: la central gestiona también el sabotaje. No usada: el sensor no está en uso."
+wrong = "Con Sin contacto antisabotaje la apertura del sensor no da alarma de sabotaje. Con No usada la central ignora el sensor."
+
+[input_source]
+what = "Dónde está conectada la entrada de la zona. No se cambia: depende del número de la zona."
+practice = "Zonas 1-8: bornes de la central. Zonas 9-120: módulos de expansión de entradas, 8 zonas por módulo. Zonas 121-128: zonas dobles de los bornes 1-8. Zonas 129-192: sensores vía radio. Zonas 193-199: entradas de los teclados 1-7. Un sensor en el bus ocupa las zonas 89-120 y, si tiene entrada auxiliar, las zonas 33-64."
+usual = "Sigue el número de la zona."
+
+[software_zone]
+what = "El número, de 1 a 64, con el que la central gestiona esta zona. La central gestiona como máximo 64 zonas."
+practice = "Con 0 la central no gestiona la zona: figura como no utilizada. El programador del fabricante no acepta dos zonas con el mismo número."
+usual = "Igual al número de la zona, para las primeras 64 zonas. Es el valor de una zona nueva."
+wrong = "Con 0 el sensor deja de estar vigilado."
+
+[count_pulses]
+what = "Activa el conteo de impulsos. Sirve para el cordón de las persianas."
+practice = "La alarma salta tras el número de impulsos elegido, dentro de la duración del conteo de impulsos. Una apertura de más de 30 segundos da alarma de todos modos, como anomalía."
+usual = "No."
+wrong = "Con Sí en un sensor normal hacen falta varias activaciones seguidas para tener la alarma."
+
+[pulse_count]
+what = "Cuántos impulsos breves, de 1 a 30, activan la zona."
+practice = "Los impulsos deben llegar dentro de la duración del conteo de impulsos."
+usual = "1. Es el valor de una zona nueva."
+wrong = "Con un número alto, una intrusión con menos activaciones que ese número no da alarma."
+
+[inertial]
+what = "Para un sensor de golpe o inercial conectado directamente a la zona. Activa el nivel de sensibilidad."
+practice = "Una apertura de más de 30 segundos da alarma de todos modos, como anomalía."
+usual = "No."
+wrong = "Con un nivel inadecuado el sensor da falsas alarmas o no detecta los golpes."
+
+[inertial_level]
+what = "La sensibilidad de la zona inercial, de 1 a 10. El nivel 1 es la sensibilidad máxima y el 10 la mínima."
+practice = "Un nivel bajo detecta también golpes leves. Un nivel alto exige un golpe fuerte."
+usual = "5. Es el valor de una zona nueva. Se ajusta con una prueba in situ."
+wrong = "Demasiado sensible: falsas alarmas. Poco sensible: el sensor no detecta el golpe."
+
+[open_duration]
+what = "El tiempo mínimo que el sensor debe permanecer activado para que la zona lo vea. Se cuenta en unidades de 100 milisegundos, de 1 a 30."
+practice = "El valor 5 equivale a 500 milisegundos. El valor 20 equivale a 2 segundos."
+usual = "5, es decir 500 milisegundos. Es el valor de una zona nueva."
+wrong = "Demasiado breve: las interferencias dan falsas alarmas. Demasiado largo: una activación rápida no se ve."
+
+[eol_type]
+what = "Las resistencias de balanceo del sensor: Resistencias estándar, Resistencias de la central 2012 o Resistencia personalizada."
+practice = "Resistencias estándar: 4k7, 4k7 y 10k, suministradas con la central. Resistencias de la central 2012: 1k, 820 y 1k2, para instalaciones de las centrales Combivox serie 2012 y para los sensores Timoteo con resistencias internas. Resistencia personalizada: una sola resistencia, solo para balanceo simple o doble. Se cambia solo desde el PC."
+usual = "Resistencias estándar."
+wrong = "Si las resistencias no corresponden al sensor, la central lee mal la zona."
+
+[eol_custom]
+what = "El valor de la resistencia de balanceo en serie. El manual indica de 3k3 a 56k."
+practice = "La central no pide la otra resistencia, la que va en paralelo con el contacto. Funciona si esta vale al menos la mitad de la resistencia en serie. Si no conoce el valor, la central lo aprende con el autoaprendizaje desde el teclado."
+usual = "El valor montado en el sensor."
+wrong = "Con un valor distinto del montado la central lee mal la zona."
+
+[common_areas]
+what = "Cambia la regla de las áreas: la zona está activa solo si todas sus áreas están armadas."
+practice = "Sin esta opción basta con una sola área armada. No vale para las zonas llave."
+usual = "No. Es el valor de una zona nueva."
+wrong = "Con Sí la zona queda apagada mientras falte una sola área."
+
+[auto_exclusion]
+what = "Tras este número de alarmas en el mismo armado, la central anula la zona por sí sola. De 0 a 15."
+practice = "Las alarmas siguientes van solo al archivo de eventos. La zona vuelve a estar activa en el siguiente armado. Con 0 la función está apagada."
+usual = "3. Es el valor de una zona nueva."
+wrong = "Con 1 la zona se anula tras la primera alarma. Con 0 un sensor defectuoso hace sonar la sirena en cada activación."
+
+[forced_arming]
+what = "Permite armar la alarma aunque esta zona esté abierta."
+practice = "La zona queda anulada hasta que vuelve a reposo. En una zona llave vale para las áreas asociadas."
+usual = "No. Es el valor de una zona nueva. Depende de la instalación."
+wrong = "Con Sí se puede armar con una ventana abierta: esa ventana no está vigilada mientras siga abierta."
+
+[permanent_forced_arming]
+what = "Como el armado forzado, pero la zona queda anulada durante todo el armado."
+practice = "La zona no vuelve a estar activa cuando se cierra. Vuelve a estar activa al desarmar."
+usual = "No. Es el valor de una zona nueva."
+wrong = "Con Sí una zona abierta al armar queda sin vigilancia hasta el desarmado, aunque se vuelva a cerrar."
+
+[beep]
+what = "Hace sonar el zumbador de uno o más teclados cuando esta zona da alarma. El manual lo llama Buzzer."
+practice = "El zumbador suena durante la duración de la sirena, solo en los teclados con la opción Pitido durante la alarma."
+usual = "No. Es el valor de una zona nueva."
+wrong = "Con No los teclados quedan en silencio. La alarma no cambia."
+
+[timed_output_disarmed]
+what = "Cuando la zona se activa con la instalación desarmada, la central activa las salidas temporizadas ligadas a las zonas."
+practice = "Las salidas se activan durante su tiempo y luego se apagan."
+usual = "No."
+wrong = "Con Sí una activación de la zona enciende una salida, por ejemplo una luz, también con la instalación desarmada."
+
+[timed_output_armed]
+what = "Cuando la zona se activa con la instalación armada, la central activa las salidas temporizadas ligadas a las zonas."
+practice = "Las salidas se activan durante su tiempo y luego se apagan."
+usual = "No."
+wrong = "Con Sí una activación de la zona enciende una salida, por ejemplo una luz, con la instalación armada."
+
+[voice_event]
+what = "El mensaje de voz, de 1 a 8, que la central envía por teléfono cuando esta zona da alarma."
+practice = "Con 0 la central no llama para esta zona. El número llamado debe tener asociado este evento."
+usual = "1. Es el valor de una zona nueva."
+wrong = "Con 0 nadie recibe la llamada de alarma de esta zona."
+
+[sms_event]
+what = "El mensaje SMS, de 1 a 8, que la central envía cuando esta zona da alarma."
+practice = "Con 0 la central no envía SMS para esta zona. El número debe tener asociado este evento."
+usual = "1. Es el valor de una zona nueva."
+wrong = "Con 0 nadie recibe el SMS de alarma de esta zona."
+
+[sms_on_arm]
+what = "Envía un SMS cuando la llave arma o desarma la central."
+practice = "Vale solo para las zonas de tipo llave. Hacen falta números habilitados para recibir el SMS de armado y desarmado."
+usual = "No. Es el valor de una zona nueva."
+wrong = "Con No no se envía ningún SMS cuando esta llave arma o desarma."
+
+[archive_restore]
+what = "Escribe en el archivo de eventos cuando la zona, con la instalación armada, vuelve a reposo."
+practice = "Sirve para saber cuánto ha durado la activación."
+wrong = "La alarma no cambia. Solo cambia lo que se encuentra en el archivo."
+
+[archive_prealarm]
+what = "Escribe en el archivo de eventos cuando una zona retardada o con prealarma se activa con la instalación armada."
+practice = "Registra la activación aunque después se teclee el código y la alarma no se dispare."
+wrong = "La alarma no cambia. Solo cambia lo que se encuentra en el archivo."
+
+[archive_prealarm_restore]
+what = "Escribe en el archivo de eventos cuando una zona retardada o con prealarma, con la instalación armada, vuelve a reposo."
+practice = "Completa el registro de la prealarma."
+wrong = "La alarma no cambia. Solo cambia lo que se encuentra en el archivo."
+
+[test]
+what = "Modo de prueba: la alarma y el sabotaje de esta zona van solo al archivo de eventos."
+usual = "No."
+wrong = "Con Sí la zona deja de dar alarma. Úselo solo para probar un sensor y luego vuelva a poner No."
+
+[test_tamper]
+what = "Modo de prueba solo para el sabotaje: va solo al archivo de eventos. La alarma de la zona funciona con normalidad."
+usual = "No."
+wrong = "Con Sí el sabotaje de esta zona no dispara nada. Úselo solo para probar un sensor y luego vuelva a poner No."
+
+[test_blinding]
+what = "Modo de prueba para el enmascaramiento, o para la avería con triple balanceo con avería: va solo al archivo de eventos. La alarma funciona con normalidad."
+usual = "No."
+wrong = "Con Sí un enmascaramiento real no da alarma. Úselo solo para probar un sensor y luego vuelva a poner No."
+
+[blinding]
+what = "Activa la función antienmascaramiento de los sensores Combivox que la incluyen."
+usual = "Depende del sensor."
+wrong = "Con No la central no gestiona el enmascaramiento del sensor."
+
+[chime_audio]
+what = "Si la zona se usa con aviso de apertura, su apertura se anuncia con un mensaje de voz en los teclados."
+practice = "El mensaje dice el número o la descripción de la zona. Se repite según las repeticiones del anuncio de voz. Sin esta opción el aviso de apertura es un pitido intermitente."
+usual = "No. Es el valor de una zona nueva."
+wrong = "Con No solo se oye un pitido, sin el nombre de la zona."

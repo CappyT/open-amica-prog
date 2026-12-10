@@ -1,0 +1,5 @@
+[digits]
+what = "Wie viele Stellen alle Codes der Zentrale haben: 4 oder 6."
+practice = "Es gilt für den Errichtercode, den Mastercode, den Fernzugriffscode, den Testcode und die Benutzercodes. Codes mit 4 Stellen sind bequemer, aber weniger sicher."
+usual = "6 Stellen. Die Werkswerte sind 000000, 123456, 111111 und 123123, oder 0000, 1234, 1111 und 1231 bei 4 Stellen."
+wrong = "Bei 4 Stellen sind viel weniger Kombinationen möglich, ein Code wird also schneller erraten. Ein Code mit falscher Länge wird nicht akzeptiert."

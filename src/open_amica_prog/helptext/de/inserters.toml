@@ -1,0 +1,101 @@
+[installed]
+what = "Legt fest, dass der Schlüsselleser in der Zentrale programmiert ist."
+practice = "Die Zentrale verwaltet nur die Module, die sie mit der Modulsuche erkannt hat. Auch die Näherungsleser in den Bedienteilen sind Schlüsselleser."
+usual = "Ein für jeden angeschlossenen Schlüsselleser. Aus für freie Adressen."
+wrong = "Aus bei einem angeschlossenen Schlüsselleser: Die Zentrale verwaltet ihn nicht, und die Schlüssel funktionieren nicht. Ein bei einer freien Adresse: Die Zentrale sucht ein Modul, das es nicht gibt."
+
+[tamper_report]
+what = "Legt fest, ob die Zentrale das Öffnen des Sabotagekontakts des Schlüssellesers meldet."
+practice = "Ein: Das Öffnen erzeugt eine Alarmmeldung, mit Sirene oder Anrufen. Aus: Das Ereignis geht nur ins Ereignisarchiv. Es zählt, wenn das Modul den Kontakt hat."
+usual = "Ein."
+wrong = "Aus: Niemand wird benachrichtigt, wenn jemand den Schlüsselleser öffnet."
+
+[bus_fault_report]
+what = "Legt fest, ob die Zentrale meldet, dass der Schlüsselleser am Bus nicht antwortet."
+practice = "Ein: Ein Leitungsbruch oder eine Störung am Bus erzeugt eine Alarmmeldung, mit Sirene oder Anrufen. Aus: Das Ereignis geht nur ins Ereignisarchiv."
+usual = "Ein."
+wrong = "Aus: Niemand wird benachrichtigt, wenn sich der Schlüsselleser trennt."
+
+[areas]
+what = "Die Bereiche, die der Schlüsselleser verwaltet."
+practice = "Der Schlüsselleser schaltet nur diese Bereiche mit den Näherungsschlüsseln scharf und unscharf."
+usual = "Die Bereiche, die der Benutzer an der Tür mit dem Schlüsselleser steuern können muss."
+wrong = "Ein Schlüssel kann einen nicht gewählten Bereich nicht steuern. Bei zu vielen Bereichen steuert der Schlüssel Teile, die er nicht sollte."
+
+[audio]
+what = "Aktiviert die Sprachführung des Schlüssellesers."
+practice = "Bei Scharfschaltung, Unscharfschaltung und Befehlen sagt ein zugeordnetes Audiomodul, was passiert."
+usual = "Ein, wenn dem Schlüsselleser ein Audiomodul zugeordnet ist. Sonst aus."
+wrong = "Aus: Der Schlüsselleser bleibt stumm. Ein ohne Audiomodul: keine Wirkung."
+
+[led_green_function]
+what = "Was die grüne LED des Schlüssellesers meldet."
+practice = "Nicht benutzt: Die LED bleibt aus. Status eines Bereichs: leuchtet, wenn der Bereich scharf ist, und blinkt bei Alarm. Status eines Ausgangs: folgt dem Zustand eines Ausgangs. Störung: blinkt bei einer Störung. Alarm: blinkt bei Alarm."
+usual = "Status eines Bereichs für die Haupt-LED. Status eines Ausgangs für eine LED, die ein Licht oder ein Tor meldet."
+wrong = "Die LED zeigt einen Zustand, der nicht interessiert, oder bleibt aus. Die Schlüssel steuern nicht die Bereiche oder den Ausgang, die der Benutzer erwartet."
+
+[led_green_areas]
+what = "Die Bereiche, die mit der grünen LED verknüpft sind."
+practice = "Es zählt bei der Funktion Status eines Bereichs. Die LED leuchtet nur, wenn alle Bereiche scharf sind. Der Schlüssel schaltet alle Bereiche gemeinsam scharf oder unscharf, ohne Teilscharfschaltung."
+usual = "Die Bereiche, die der Schlüssel gemeinsam steuern soll, zum Beispiel das ganze Haus."
+wrong = "Bei anderen Bereichen als denen des Schlüssels kann der Schlüssel weder scharf noch unscharf schalten."
+
+[led_green_output]
+what = "Der Ausgang, der mit der grünen LED verknüpft ist, von 1 bis 76."
+practice = "Es zählt bei der Funktion Status eines Ausgangs. Die LED leuchtet, wenn der Ausgang aktiv ist. Ein Näherungsschlüssel kann einen Ausgang vom Typ Befehl ein- oder ausschalten. Der Ausgang muss nicht physisch existieren."
+usual = "Der Ausgang, der das Licht oder das Tor steuert, oder ein virtueller Ausgang, der einem Ereignis folgt."
+wrong = "Die LED folgt einem anderen Ausgang. Der Schlüssel steuert das falsche Gerät."
+
+[led_red_function]
+what = "Was die rote LED des Schlüssellesers meldet."
+practice = "Nicht benutzt: Die LED bleibt aus. Status eines Bereichs: leuchtet, wenn der Bereich scharf ist, und blinkt bei Alarm. Status eines Ausgangs: folgt dem Zustand eines Ausgangs. Störung: blinkt bei einer Störung. Alarm: blinkt bei Alarm."
+usual = "Status eines Bereichs für die Haupt-LED. Status eines Ausgangs für eine LED, die ein Licht oder ein Tor meldet."
+wrong = "Die LED zeigt einen Zustand, der nicht interessiert, oder bleibt aus. Die Schlüssel steuern nicht die Bereiche oder den Ausgang, die der Benutzer erwartet."
+
+[led_red_areas]
+what = "Die Bereiche, die mit der roten LED verknüpft sind."
+practice = "Es zählt bei der Funktion Status eines Bereichs. Die LED leuchtet nur, wenn alle Bereiche scharf sind. Der Schlüssel schaltet alle Bereiche gemeinsam scharf oder unscharf, ohne Teilscharfschaltung."
+usual = "Die Bereiche, die der Schlüssel gemeinsam steuern soll, zum Beispiel das ganze Haus."
+wrong = "Bei anderen Bereichen als denen des Schlüssels kann der Schlüssel weder scharf noch unscharf schalten."
+
+[led_red_output]
+what = "Der Ausgang, der mit der roten LED verknüpft ist, von 1 bis 76."
+practice = "Es zählt bei der Funktion Status eines Ausgangs. Die LED leuchtet, wenn der Ausgang aktiv ist. Ein Näherungsschlüssel kann einen Ausgang vom Typ Befehl ein- oder ausschalten. Der Ausgang muss nicht physisch existieren."
+usual = "Der Ausgang, der das Licht oder das Tor steuert, oder ein virtueller Ausgang, der einem Ereignis folgt."
+wrong = "Die LED folgt einem anderen Ausgang. Der Schlüssel steuert das falsche Gerät."
+
+[led_yellow_function]
+what = "Was die gelbe LED des Schlüssellesers meldet."
+practice = "Nicht benutzt: Die LED bleibt aus. Status eines Bereichs: leuchtet, wenn der Bereich scharf ist, und blinkt bei Alarm. Status eines Ausgangs: folgt dem Zustand eines Ausgangs. Störung: blinkt bei einer Störung. Alarm: blinkt bei Alarm."
+usual = "Status eines Bereichs für die Haupt-LED. Status eines Ausgangs für eine LED, die ein Licht oder ein Tor meldet."
+wrong = "Die LED zeigt einen Zustand, der nicht interessiert, oder bleibt aus. Die Schlüssel steuern nicht die Bereiche oder den Ausgang, die der Benutzer erwartet."
+
+[led_yellow_areas]
+what = "Die Bereiche, die mit der gelben LED verknüpft sind."
+practice = "Es zählt bei der Funktion Status eines Bereichs. Die LED leuchtet nur, wenn alle Bereiche scharf sind. Der Schlüssel schaltet alle Bereiche gemeinsam scharf oder unscharf, ohne Teilscharfschaltung."
+usual = "Die Bereiche, die der Schlüssel gemeinsam steuern soll, zum Beispiel das ganze Haus."
+wrong = "Bei anderen Bereichen als denen des Schlüssels kann der Schlüssel weder scharf noch unscharf schalten."
+
+[led_yellow_output]
+what = "Der Ausgang, der mit der gelben LED verknüpft ist, von 1 bis 76."
+practice = "Es zählt bei der Funktion Status eines Ausgangs. Die LED leuchtet, wenn der Ausgang aktiv ist. Ein Näherungsschlüssel kann einen Ausgang vom Typ Befehl ein- oder ausschalten. Der Ausgang muss nicht physisch existieren."
+usual = "Der Ausgang, der das Licht oder das Tor steuert, oder ein virtueller Ausgang, der einem Ereignis folgt."
+wrong = "Die LED folgt einem anderen Ausgang. Der Schlüssel steuert das falsche Gerät."
+
+[led_orange_function]
+what = "Was die orange LED des Schlüssellesers meldet."
+practice = "Nicht benutzt: Die LED bleibt aus. Status eines Bereichs: leuchtet, wenn der Bereich scharf ist, und blinkt bei Alarm. Status eines Ausgangs: folgt dem Zustand eines Ausgangs. Störung: blinkt bei einer Störung. Alarm: blinkt bei Alarm."
+usual = "Status eines Bereichs für die Haupt-LED. Status eines Ausgangs für eine LED, die ein Licht oder ein Tor meldet."
+wrong = "Die LED zeigt einen Zustand, der nicht interessiert, oder bleibt aus. Die Schlüssel steuern nicht die Bereiche oder den Ausgang, die der Benutzer erwartet."
+
+[led_orange_areas]
+what = "Die Bereiche, die mit der orangen LED verknüpft sind."
+practice = "Es zählt bei der Funktion Status eines Bereichs. Die LED leuchtet nur, wenn alle Bereiche scharf sind. Der Schlüssel schaltet alle Bereiche gemeinsam scharf oder unscharf, ohne Teilscharfschaltung."
+usual = "Die Bereiche, die der Schlüssel gemeinsam steuern soll, zum Beispiel das ganze Haus."
+wrong = "Bei anderen Bereichen als denen des Schlüssels kann der Schlüssel weder scharf noch unscharf schalten."
+
+[led_orange_output]
+what = "Der Ausgang, der mit der orangen LED verknüpft ist, von 1 bis 76."
+practice = "Es zählt bei der Funktion Status eines Ausgangs. Die LED leuchtet, wenn der Ausgang aktiv ist. Ein Näherungsschlüssel kann einen Ausgang vom Typ Befehl ein- oder ausschalten. Der Ausgang muss nicht physisch existieren."
+usual = "Der Ausgang, der das Licht oder das Tor steuert, oder ein virtueller Ausgang, der einem Ereignis folgt."
+wrong = "Die LED folgt einem anderen Ausgang. Der Schlüssel steuert das falsche Gerät."

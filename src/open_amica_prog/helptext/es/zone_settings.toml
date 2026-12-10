@@ -1,0 +1,23 @@
+[pulse_window]
+what = "El tiempo, de 1 a 240 segundos, dentro del cual deben llegar las activaciones contadas por una zona."
+practice = "Vale para las zonas con más de un impulso, tanto contaimpulsos como sensores normales. Si las activaciones no llegan dentro del tiempo, la zona no da alarma."
+usual = "30 segundos, el valor de fábrica."
+wrong = "Demasiado corto: una ráfaga lenta no se cuenta. Demasiado largo: activaciones aisladas se suman y dan alarma."
+
+[chime_buzzer_duration]
+what = "Durante cuánto tiempo, de 1 a 240 segundos, los teclados emiten un pitido intermitente cuando se abre una zona con aviso de apertura."
+practice = "Vale para las zonas con aviso de apertura sin anuncio de voz. Con el anuncio de voz vale el número de repeticiones."
+usual = "2 segundos, el valor de fábrica."
+wrong = "Demasiado corto: el pitido apenas se oye. Demasiado largo: el pitido molesta."
+
+[chime_audio_repeats]
+what = "Cuántas veces, de 1 a 9, el teclado repite el mensaje de voz del anuncio."
+practice = "El mensaje dice el número o la descripción de la zona abierta."
+usual = "1, el valor de fábrica."
+wrong = "Un número alto hace que el teclado hable durante mucho tiempo en cada apertura."
+
+[patrol_duration]
+what = "La duración de la ronda, de 1 a 240 minutos."
+practice = "Un código de usuario o una llave en un lector de llaves del BUS con la opción de ronda desarma las áreas. Al terminar el tiempo la central las rearma por sí sola."
+usual = "10 minutos, el valor de fábrica."
+wrong = "Demasiado corto: la central rearma antes de acabar la ronda. Demasiado largo: las áreas quedan sin protección."

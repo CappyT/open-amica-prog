@@ -1,0 +1,23 @@
+[pulse_window]
+what = "Die Zeit von 1 bis 240 Sekunden, innerhalb der die von einer Zone gezählten Auslösungen eintreffen müssen."
+practice = "Sie gilt für Zonen mit mehr als einem Impuls, für Impulszähler und für normale Melder. Treffen die Auslösungen nicht innerhalb der Zeit ein, löst die Zone keinen Alarm aus."
+usual = "30 Sekunden, der Werkswert."
+wrong = "Zu kurz: Eine langsame Folge wird nicht gezählt. Zu lang: Einzelne Auslösungen addieren sich und lösen Alarm aus."
+
+[chime_buzzer_duration]
+what = "Wie lange, von 1 bis 240 Sekunden, die Bedienteile einen intermittierenden Signalton ausgeben, wenn eine Gong-Zone öffnet."
+practice = "Sie gilt für Gong-Zonen ohne Audioansage. Mit Audioansage gilt die Anzahl der Wiederholungen."
+usual = "2 Sekunden, der Werkswert."
+wrong = "Zu kurz: Der Signalton ist kaum zu hören. Zu lang: Der Signalton stört."
+
+[chime_audio_repeats]
+what = "Wie oft, von 1 bis 9, das Bedienteil die Sprachnachricht der Audioansage wiederholt."
+practice = "Die Nachricht nennt die Nummer oder die Beschreibung der geöffneten Zone."
+usual = "1, der Werkswert."
+wrong = "Eine hohe Zahl lässt das Bedienteil bei jedem Öffnen lange sprechen."
+
+[patrol_duration]
+what = "Die Rundgangzeit, von 1 bis 240 Minuten."
+practice = "Ein Benutzercode oder ein Schlüssel an einem Bus-Schlüsselleser mit der Option Rundgang schaltet die Bereiche unscharf. Nach Ablauf der Zeit schaltet die Zentrale sie von selbst wieder scharf."
+usual = "10 Minuten, der Werkswert."
+wrong = "Zu kurz: Die Zentrale schaltet scharf, während der Rundgang noch nicht beendet ist. Zu lang: Die Bereiche bleiben ungeschützt."

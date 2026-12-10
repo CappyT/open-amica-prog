@@ -1,0 +1,5 @@
+[text]
+what = "El texto del evento SMS, uno de los 8 disponibles, de 30 caracteres como máximo. Describe lo que ha ocurrido, por ejemplo una alarma de robo."
+practice = "Cada zona usa uno de los 8 eventos. El SMS de alarma de zona contiene el texto del evento, la etiqueta de la zona y los datos de la instalación. Las señales especiales tienen textos fijos."
+usual = "Textos breves y claros, por ejemplo el tipo de alarma. No hacen falta nombre y dirección: los añade el mensaje de datos de la instalación."
+wrong = "Un texto vacío o ambiguo: quien recibe el SMS no entiende el tipo de alarma."

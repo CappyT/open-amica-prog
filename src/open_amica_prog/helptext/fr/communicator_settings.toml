@@ -1,0 +1,155 @@
+[calls]
+what = "Le nombre de fois que la centrale répète le tour d'appels vocaux vers tous les numéros du répertoire pendant une alarme."
+practice = "Un numéro qui confirme avec la touche # sur le téléphone n'est plus appelé aux tours suivants."
+usual = "2 (valeur d'usine). Le champ va de 1 à 9."
+wrong = "Trop bas : si le téléphone est éteint au premier tour, personne ne répond. Trop haut : la ligne reste occupée plus longtemps."
+
+[message_repeats]
+what = "Le nombre de fois que la centrale répète le message vocal d'alarme après que le numéro a répondu."
+practice = "Si celui qui répond appuie sur # sur le téléphone, le message s'arrête et l'appel se termine tout de suite."
+usual = "3 (valeur d'usine). Le champ va de 1 à 9."
+wrong = "Trop bas : celui qui répond peut manquer le message. Trop haut : l'appel dure plus que nécessaire."
+
+[sms_count]
+what = "Le nombre de SMS que la centrale envoie au même numéro pendant une alarme. Le module GSM est nécessaire."
+practice = "Le SMS part juste avant l'appel vocal. Si le numéro confirme l'appel avec #, les SMS restants ne partent pas."
+usual = "1 (valeur d'usine). Le champ va de 1 à 9."
+wrong = "Trop haut : il consomme le crédit de la SIM et remplit le téléphone de messages identiques."
+
+[rings]
+what = "Après combien de sonneries la centrale répond à un appel entrant sur la ligne fixe. Le module optionnel pour ligne téléphonique est nécessaire."
+practice = "La centrale répond et demande le code. L'utilisateur commande ensuite l'installation avec le menu vocal."
+usual = "0 (valeur d'usine) : la centrale ne répond jamais sur la ligne fixe. Le champ va de 0 à 15."
+wrong = "Une valeur basse fait répondre la centrale avant un répondeur ou un fax sur la même ligne."
+
+[dial_type]
+what = "La façon dont la centrale compose le numéro sur la ligne fixe : Par tonalités (multifréquence) ou Par impulsions (décimale). Le module pour ligne téléphonique est nécessaire."
+practice = "Les lignes modernes acceptent les tonalités. La numérotation par impulsions sert seulement avec des standards très anciens."
+usual = "Par tonalités."
+wrong = "Si la ligne n'accepte pas le type choisi, le numéro n'est pas composé et personne ne reçoit l'appel."
+
+[skip_answering_machine]
+what = "Permet de passer un répondeur, un fax ou un standard sur la ligne fixe quand on appelle la centrale de l'extérieur."
+practice = "On appelle la ligne et on raccroche après la première sonnerie. Après 4 ou 5 secondes, on rappelle dans les 60 secondes. La centrale répond à la première sonnerie."
+usual = "Activé seulement s'il y a un répondeur ou un fax sur la ligne."
+wrong = "Désactivé avec un répondeur : le répondeur répond en premier et la centrale n'est pas joignable."
+
+[line_check]
+what = "La centrale contrôle en continu, avec la tension, que la ligne téléphonique fixe est présente."
+practice = "Si la ligne manque, la centrale signale l'absence de ligne."
+usual = "Activé. On le désactive seulement si le contrôle gêne d'autres appareils sur la même ligne, comme un modem ou un fax."
+wrong = "Désactivé : une coupure de la ligne n'est pas remarquée."
+
+[gsm_use]
+what = "La façon dont la centrale utilise le GSM quand elle a aussi le module pour la ligne fixe. Ligne principale alterne les deux lignes. Ligne de secours utilise le GSM seulement si la ligne fixe manque."
+practice = "Ligne principale : chaque tour d'appels alterne GSM et ligne fixe. L'alarme arrive même si la ligne fixe est sabotée."
+usual = "Ligne principale, car elle résiste à la coupure de la ligne fixe."
+wrong = "Avec Ligne de secours et une ligne fixe qui semble saine mais ne fonctionne pas, les appels peuvent ne pas partir."
+
+[credit_check]
+what = "La centrale lit le crédit restant d'une SIM prépayée."
+practice = "Quand le crédit passe sous le seuil, la centrale envoie un SMS de crédit faible aux numéros autorisés."
+usual = "Activé seulement avec une SIM prépayée. L'opérateur peut suspendre ou changer le service."
+wrong = "Activé avec une SIM non prépayée : les tentatives de lire le crédit peuvent coûter."
+
+[tone_check]
+what = "Les tonalités de la ligne fixe que la centrale contrôle avant et pendant l'appel. Le module pour ligne téléphonique est nécessaire."
+practice = "Toutes les tonalités : attend la tonalité d'invitation à numéroter et reconnaît la voix de celui qui répond. Quelques tonalités seulement : ne cherche pas la tonalité et compose après 5 secondes. Aucun contrôle : ne contrôle rien et envoie le message après 5 secondes."
+usual = "Toutes les tonalités. On passe à Quelques tonalités seulement ou à Aucun contrôle si la ligne a une tonalité inhabituelle, par exemple derrière un standard."
+wrong = "Avec Toutes les tonalités et une tonalité inhabituelle, la centrale ne compose jamais. Avec Aucun contrôle, le message peut partir alors que personne n'a répondu."
+
+[multicontrol_number]
+what = "Le numéro du modem GSM du système Combivox Multicontrol. Multicontrol interroge la centrale et contrôle son signal, le crédit de la SIM et son fonctionnement."
+practice = "Le champ reste vide si l'installation n'utilise pas Multicontrol."
+usual = "Vide."
+wrong = "Un numéro faux empêche Multicontrol de contrôler la centrale."
+
+[credit_threshold]
+what = "Le crédit de la SIM prépayée sous lequel la centrale envoie le SMS de crédit faible."
+practice = "La valeur est en euros. Elle s'applique seulement avec le contrôle du crédit activé."
+usual = "3 euros (valeur d'usine)."
+wrong = "Trop bas : l'avertissement arrive quand la recharge est déjà urgente. Trop haut : l'avertissement arrive tout le temps."
+
+[international_prefix]
+what = "L'indicatif international du pays où se trouve la centrale, sans zéros initiaux et sans le signe plus."
+practice = "Le module GSM l'utilise pour gérer les numéros. En Italie, c'est 39."
+usual = "39 pour l'Italie. On ne le change pas en Italie."
+wrong = "Un indicatif faux peut faire échouer la reconnaissance des numéros et les appels."
+
+[sim_expiry_enabled]
+what = "La centrale retient la date d'expiration de la SIM prépayée et avertit quand elle arrive."
+practice = "À la date définie, la centrale signale une anomalie et envoie un SMS aux numéros autorisés. Sans date définie, la fonction est désactivée."
+usual = "Activé avec une SIM prépayée. Il vaut mieux choisir une date quelques jours avant l'expiration réelle."
+wrong = "Désactivé : aucun avertissement, et la SIM peut expirer sans que personne le remarque."
+
+[sim_expiry_day]
+what = "Le jour du mois où la SIM expire."
+practice = "Cela s'applique seulement avec l'expiration de la SIM activée. Il faut le mettre à jour à la main après une recharge, si la mise à jour automatique est désactivée."
+usual = "Un jour avant l'expiration réelle, pour avoir le temps de recharger."
+wrong = "Une date fausse fait arriver l'avertissement trop tard ou trop tôt."
+
+[sim_expiry_month]
+what = "Le mois où la SIM expire."
+practice = "Il se lit avec le jour et l'année. Il s'applique seulement avec l'expiration de la SIM activée."
+usual = "Le mois de l'expiration réelle."
+wrong = "Une date fausse fait arriver l'avertissement trop tard ou trop tôt."
+
+[sim_expiry_year]
+what = "L'année où la SIM expire, comptée depuis 2000. La valeur 26 indique 2026."
+practice = "Le logiciel de programmation du fabricant enregistre aussi l'année. Le manuel parle seulement du jour et du mois."
+usual = "L'année de l'expiration réelle, sur deux chiffres."
+wrong = "Une année dans le passé déclenche tout de suite l'avertissement d'expiration."
+
+[sim_auto_extension]
+what = "Le nombre de mois dont la centrale repousse l'expiration de la SIM quand elle voit le crédit monter après une recharge."
+practice = "Cela fonctionne seulement avec une date d'expiration valide. La valeur 0 désactive la mise à jour automatique."
+usual = "Le nombre de mois de validité que l'opérateur donne à chaque recharge. Le champ va de 0 à 12."
+wrong = "Une valeur fausse déplace la date au-delà ou en deçà de la vraie expiration."
+
+[test_sms_enabled]
+what = "La centrale envoie un SMS de test aux numéros autorisés, pour dire qu'elle fonctionne."
+practice = "Le message part à l'heure définie, tous les 30 jours. Chaque numéro le reçoit seulement s'il a activé l'événement Test dans les SMS spéciaux."
+usual = "Activé sur un numéro de contrôle, en général celui de l'installateur ou de l'administrateur."
+wrong = "Désactivé : personne ne sait si la partie GSM est encore en vie, avant qu'une alarme se déclenche."
+
+[test_sms_hour]
+what = "L'heure à laquelle part le SMS de test."
+practice = "Cela s'applique seulement avec le test SMS activé."
+usual = "Une heure à laquelle quelqu'un regarde le téléphone."
+wrong = "Une heure peu pratique fait arriver le message la nuit."
+
+[test_sms_minute]
+what = "Les minutes de l'heure à laquelle part le SMS de test."
+practice = "Cela s'applique seulement avec le test SMS activé."
+usual = "N'importe quelle valeur. On laisse celle qui suit l'heure choisie."
+wrong = "Une valeur hors du champ de 0 à 59 n'est pas acceptée."
+
+[anti_jammer]
+what = "Niveau de sensibilité du contrôle contre les brouilleurs de fréquence GSM, les jammers. La valeur Éteint coupe la fonction."
+practice = "Le manuel décrit le contrôle avec un second transmetteur Combivox. Le manuel n'explique pas les niveaux Élevée, Moyenne et Basse."
+usual = "Le logiciel de programmation du fabricant démarre avec Élevée."
+wrong = "Trop sensible : il peut donner de fausses préalarmes. Pas assez sensible : il peut manquer un vrai brouillage."
+
+[country]
+what = "Le pays de la ligne téléphonique."
+practice = "La valeur choisit les règles du pays, probablement les tonalités de ligne. Le manuel ne dit pas ce qui change."
+usual = "Italie."
+wrong = "Un mauvais pays peut faire mal reconnaître les tonalités de la ligne fixe."
+
+[jammer_number]
+what = "Le numéro du transmetteur distant qui contrôle le GSM de la centrale contre les brouilleurs GSM."
+practice = "La centrale fait une sonnerie périodique vers ce numéro. Le transmetteur reconnaît le numéro, raccroche et cela ne coûte rien. Sans sonneries, le transmetteur donne la préalarme."
+usual = "Vide s'il n'y a pas de second transmetteur Combivox. Sur les SIM, il faut retirer la messagerie vocale et tout renvoi d'appel."
+wrong = "Un numéro faux fait sonner un téléphone étranger ou déclenche de fausses alarmes sur le transmetteur."
+
+[jammer_interval]
+what = "Toutes les combien de minutes la centrale fait la sonnerie de contrôle vers le transmetteur distant."
+practice = "Le transmetteur doit attendre la sonnerie plus longtemps que cet intervalle. Avec trop de trafic, la centrale peut retarder la sonnerie."
+usual = "15 minutes (valeur d'usine). Le champ va de 5 à 240."
+wrong = "Trop bas avec beaucoup de trafic : la sonnerie arrive en retard et le transmetteur donne de fausses alarmes."
+
+[jammer_confirm]
+what = "La façon dont la centrale répond à l'appel de préalarme du transmetteur distant."
+practice = "La sonnerie suffit : la centrale raccroche et rappelle dans la minute, sans frais. La réponse est nécessaire : elle répond et envoie les tonalités de confirmation, mais l'appel coûte."
+usual = "La sonnerie suffit (valeur d'usine). Le choix La réponse est nécessaire est plus sûr, car il prouve que le réseau GSM fonctionne."
+wrong = "Un type différent de celui que le transmetteur attend déclenche l'alarme même avec une centrale saine."

@@ -1,0 +1,5 @@
+[code]
+what = "Le code de l'installateur. Il ouvre la programmation technique, depuis le clavier et depuis un PC."
+practice = "Un code utilisateur de niveau Accès installateur peut remplacer le code maître juste après ce code, pour entrer dans la programmation."
+usual = "Celui choisi par l'installateur. La valeur d'usine est 000000, ou 0000 avec des codes à 4 chiffres."
+wrong = "Un code oublié bloque la programmation technique. S'il reste celui d'usine, toute personne qui le connaît peut reprogrammer la centrale."

@@ -1,0 +1,89 @@
+[installed]
+what = "Indica que el teclado está programado en la central."
+practice = "La central gestiona solo los módulos que ha reconocido con la búsqueda de módulos. Un módulo fuera de la lista no funciona bien."
+usual = "Activado para cada teclado conectado. Desactivado para las direcciones libres."
+wrong = "Desactivado para un teclado conectado: la central no lo gestiona. Activado para una dirección libre: la central busca un módulo que no existe."
+
+[tamper_report]
+what = "Indica si la central señala la apertura del contacto antisabotaje del teclado."
+practice = "Activado: la apertura genera una señal de alarma, con sirena o llamadas. Desactivado: el evento va solo al archivo de eventos."
+usual = "Activado."
+wrong = "Desactivado: nadie recibe aviso si alguien abre el teclado."
+
+[bus_fault_report]
+what = "Indica si la central señala que el teclado no responde en el bus."
+practice = "Activado: un corte de cables o una avería en el bus genera una señal de alarma, con sirena o llamadas. Desactivado: el evento va solo al archivo de eventos."
+usual = "Activado."
+wrong = "Desactivado: nadie recibe aviso si el teclado se desconecta."
+
+[scenarios]
+what = "Los escenarios, de 1 a 10, que puede ejecutar el teclado."
+practice = "El escenario es una secuencia de acciones programada en la central. El teclado ofrece solo los escenarios elegidos."
+usual = "Todos los escenarios que usa la instalación."
+wrong = "Un escenario no elegido no aparece en el teclado. Un escenario elegido por error puede ejecutarlo quien use ese teclado."
+
+[areas]
+what = "Las áreas que gestiona el teclado."
+practice = "El teclado arma, desarma y muestra solo estas áreas."
+usual = "Todas las áreas de la instalación, para un teclado dentro de casa. Solo las áreas útiles para un teclado exterior."
+wrong = "Un teclado no puede controlar un área no elegida. Un teclado exterior con demasiadas áreas puede desarmar partes que no debería."
+
+[audio]
+what = "Activa los mensajes de voz de guía del teclado."
+practice = "Con el audio encendido el teclado dice en voz alta lo que ocurre durante el armado, el desarmado, la anulación de zonas y las órdenes."
+usual = "Activado si el teclado tiene el audio conectado. Desactivado en los demás casos."
+wrong = "Desactivado: el teclado queda mudo. Activado sin módulo de audio: sin efecto."
+
+[chime]
+what = "Activa el aviso de apertura: un sonido cuando se abre una zona con aviso de apertura."
+practice = "El aviso de apertura es un aviso de voz o con una secuencia de pitidos. Vale solo en este teclado."
+usual = "Activado para un teclado junto a una entrada o a un comercio. Desactivado en el dormitorio."
+wrong = "Desactivado: el teclado no avisa cuando se abre la puerta. Activado donde molesta: sonidos inútiles."
+
+[entry_delay_beep]
+what = "Activa los pitidos durante el retardo de entrada."
+practice = "Al entrar, el teclado emite pitidos más largos hasta que se introduce el código."
+usual = "Activado en el teclado cercano a la puerta de entrada."
+wrong = "Desactivado: no se oye cuánto tiempo queda. Activado en los teclados lejanos: pitidos inútiles."
+
+[exit_delay_beep]
+what = "Activa los pitidos durante el retardo de salida."
+practice = "Tras el armado, el teclado emite una secuencia de pitidos hasta que termina el tiempo para salir."
+usual = "Activado en el teclado que se usa para armar."
+wrong = "Desactivado: no se oye cuándo está a punto de terminar el tiempo para salir."
+
+[delayed_zone_notice]
+what = "Avisa si hay zonas retardadas abiertas durante el armado."
+practice = "El teclado muestra el aviso mientras se arma la instalación."
+usual = "Activado."
+wrong = "Desactivado: no se sabe que una puerta retardada sigue abierta."
+
+[voice_mailbox]
+what = "Activa el buzón de voz en el teclado."
+practice = "El usuario puede grabar, escuchar y borrar el mensaje del buzón de voz desde este teclado."
+usual = "Activado en un teclado situado en un punto de paso, si la instalación usa el buzón de voz."
+wrong = "Desactivado: el buzón de voz no se puede usar desde este teclado."
+
+[alarm_beep]
+what = "Activa un pitido largo cuando una zona entra en alarma."
+practice = "El pitido dura lo mismo que la sirena. Vale para las zonas habilitadas para este aviso."
+usual = "Desactivado."
+wrong = "Activado en un dormitorio: el pitido despierta a quien duerme. Desactivado: ningún aviso en el teclado."
+
+[quick_forced_arming]
+what = "Activa el armado rápido forzado desde este teclado."
+practice = "La instalación se arma aunque haya zonas abiertas. No vale para los teclados Simplya."
+usual = "Activado solo si hace falta armar aunque haya una ventana abierta."
+wrong = "Activado: se puede armar la instalación sin darse cuenta de una puerta abierta. Desactivado: el armado falla con una zona abierta."
+
+[quick_disarm_by_code]
+what = "Desarma enseguida cuando se introduce un código."
+practice = "Con la instalación armada basta el código. Vale para todos los códigos que pueden desarmar. No vale para los teclados Simplya."
+usual = "Activado: es el modo más rápido de entrar."
+wrong = "Desactivado: hay que pulsar otras teclas antes de introducir el código, y el retardo de entrada puede agotarse."
+
+[smartweb_zones]
+what = "Hace visibles las zonas en SmartWeb."
+practice = "La opción afecta al módulo web conectado como teclado."
+usual = "Desactivado, salvo que el módulo sea SmartWeb."
+wrong = "Las zonas no aparecen en SmartWeb, o aparecen cuando no hacen falta."

@@ -1,0 +1,29 @@
+[name]
+what = "El texto que identifica el escenario. Como máximo 16 caracteres."
+practice = "Aparece en el teclado Simplya, en Amicaweb y en la aplicación."
+usual = "Lo que hace el escenario, por ejemplo Salgo de casa o Noche."
+wrong = "El escenario funciona igualmente. Resulta difícil elegir el correcto."
+
+[enabled]
+what = "Indica que el escenario está en uso."
+practice = "Solo los escenarios activos se pueden asignar a códigos, teclados, llaves, mandos a distancia y programas horarios."
+usual = "Sí para los escenarios que se usan. No para los vacíos."
+wrong = "Con No, el escenario no se puede asignar. Con Sí en un escenario vacío queda una entrada inútil."
+
+[require_code]
+what = "La central pide un código de usuario válido antes de ejecutar el escenario."
+practice = "Solo vale si el escenario arranca desde el teclado, Amicaweb, Smartweb o la aplicación. Desde llave, mando a distancia, programa horario o zona no pide el código."
+usual = "Sí para los escenarios que desarman o abren algo. No para las luces."
+wrong = "Con No, cualquiera con acceso al teclado o a la aplicación puede iniciar el escenario."
+
+[type]
+what = "El tipo de escenario: Arma o desarma las áreas o Manda salidas y funciones."
+practice = "Arma o desarma las áreas: entre las acciones hay al menos un armado o un desarmado. Manda salidas y funciones: escenario genérico. El tipo solo sirve para agrupar los escenarios en el teclado, Amicaweb y la aplicación."
+usual = "Arma o desarma las áreas para un escenario que arma o desarma áreas. Manda salidas y funciones para luces y otras órdenes."
+wrong = "El funcionamiento no cambia. El escenario aparece en el grupo equivocado."
+
+[icon]
+what = "El número del icono, de 0 a 30, que representa el escenario."
+practice = "El icono aparece en el teclado Simplya, en Amicaweb, en Smartweb y en la aplicación."
+usual = "El icono más cercano a lo que hace el escenario."
+wrong = "El funcionamiento no cambia. El icono puede no corresponder al escenario."

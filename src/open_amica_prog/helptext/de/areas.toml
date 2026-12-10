@@ -1,0 +1,23 @@
+[name]
+what = "Der Text, den die Zentrale für diesen Bereich anzeigt. Höchstens 16 Zeichen."
+practice = "Er erscheint auf den Bedienteilen, in den SMS und im Ereignisarchiv."
+usual = "Der Teil des Hauses, zum Beispiel Tag, Nacht oder Garage."
+wrong = "Die Funktion ändert sich nicht. Es wird schwer zu erkennen, welcher Bereich scharf ist."
+
+[quick_arming]
+what = "Erlaubt, diesen Bereich am Bedienteil ohne Codeeingabe scharf zu schalten."
+practice = "Das Handbuch verweist für die Bedienung auf das Handbuch des Bedienteils."
+usual = "Ja. Das ist der Wert eines neuen Bereichs im Programmiertool des Herstellers."
+wrong = "Bei Ja kann jeder am Bedienteil den Bereich scharf schalten. Bei Nein ist der Code nötig."
+
+[sms_on_arm]
+what = "Sendet eine Bestätigungs-SMS, wenn dieser Bereich scharf oder unscharf geschaltet wird."
+practice = "Die SMS nennt, ob es eine Scharf- oder Unscharfschaltung ist, welche Bereiche und wer sie ausgeführt hat. Sie brauchen auch Nummern, die den Empfang erlauben, und Benutzer, Schlüssel oder Handsender, die für SMS freigegeben sind."
+usual = "Ja. Das ist der Wert eines neuen Bereichs im Programmiertool des Herstellers."
+wrong = "Bei Nein wird für diesen Bereich keine SMS gesendet. Der Mastercode löst nie eine SMS aus."
+
+[sms_quick_arming]
+what = "Sendet die SMS auch, wenn der Bereich mit der schnellen Scharfschaltung scharf geschaltet wird."
+practice = "Das ist nötig, weil die schnelle Scharfschaltung keinen Benutzercode hat, der die SMS freigibt."
+usual = "Ja. Das ist der Wert eines neuen Bereichs im Programmiertool des Herstellers."
+wrong = "Bei Nein sendet die schnelle Scharfschaltung dieses Bereichs keine SMS."

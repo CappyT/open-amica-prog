@@ -1,0 +1,89 @@
+[code]
+what = "Le code d'un utilisateur. Il y a 48 codes utilisateur, pour utiliser la centrale depuis un clavier local ou à distance."
+practice = "Le code a 4 ou 6 chiffres, selon la longueur choisie pour toute la centrale. Le même code avec le dernier chiffre augmenté de un est le code de contrainte : désarmer avec lui envoie l'alarme de contrainte. Le chiffre 9 devient 0."
+usual = "Un code différent pour chaque personne. Un code non programmé reste vide."
+wrong = "Un code banal ou partagé : on ne sait pas qui a agi. Deux codes qui diffèrent de un sur le dernier chiffre déclenchent l'alarme de contrainte par erreur."
+
+[description]
+what = "Le nom de l'utilisateur, de 16 caractères au maximum."
+practice = "Le nom apparaît dans l'historique des événements et sur le clavier, pour savoir qui a armé ou désarmé."
+usual = "Le nom ou le rôle de la personne."
+wrong = "Vide ou générique : dans l'historique des événements, on ne comprend pas qui a agi."
+
+[authority]
+what = "Ce que le code peut faire : Arme et désarme, Peut seulement armer, Accès installateur ou Commandes, scénarios et actionneurs seulement."
+practice = "Arme et désarme : le code arme, désarme et exclut des zones dans ses secteurs, et exécute des commandes. Peut seulement armer : même chose sans désarmer. Accès installateur : fait à distance les fonctions du code maître et n'arme jamais. Commandes, scénarios et actionneurs seulement : exécute seulement les commandes, les scénarios et les actionneurs."
+usual = "Arme et désarme pour un utilisateur normal. Peut seulement armer pour celui qui doit seulement fermer, par exemple un agent de nettoyage qui sort en dernier."
+wrong = "Un niveau trop haut donne plus de pouvoir que nécessaire. Un niveau trop bas empêche l'utilisateur de désarmer."
+
+[areas]
+what = "Les secteurs, de 1 à 8, sur lesquels le code peut agir. Cela s'applique aux niveaux Arme et désarme, Peut seulement armer et Accès installateur."
+practice = "Ce sont les secteurs où le code exclut des zones et, si le niveau le permet, arme et désarme."
+usual = "Seulement les secteurs que la personne utilise."
+wrong = "Un secteur manquant : le code ne peut pas le commander. Un secteur en trop : la personne contrôle des zones qui ne la concernent pas."
+
+[quick_arm]
+what = "Avec ce code, la centrale arme ou désarme tout de suite tous les secteurs associés."
+practice = "Sans cette option, l'utilisateur choisit les secteurs un par un. Cela s'applique aux niveaux Arme et désarme et Peut seulement armer."
+usual = "Activé pour celui qui a un seul secteur ou les utilise toujours tous."
+wrong = "Activé pour celui qui veut choisir : chaque saisie change tous les secteurs."
+
+[exclusion]
+what = "Le code peut exclure des zones dans ses secteurs."
+practice = "Une exclusion garde une zone inactive. Cela s'applique aux niveaux Arme et désarme, Peut seulement armer et Accès installateur."
+usual = "Activé pour l'utilisateur principal. Désactivé pour celui qui ne sait pas ce qu'il exclut."
+wrong = "Trop de codes avec exclusion : une zone peut rester inactive sans que le propriétaire le sache."
+
+[forced_arm]
+what = "Le code peut armer l'installation même avec des zones ouvertes."
+practice = "Cela s'applique aux niveaux Arme et désarme et Peut seulement armer."
+usual = "Désactivé. On l'active pour celui qui doit fermer même si une fenêtre reste ouverte."
+wrong = "Activé sans critère : l'installation est armée avec une zone ouverte sans que personne le remarque."
+
+[double_disarm]
+what = "Le code peut donner l'alarme de contrainte en silence. Si, après le désarmement, l'utilisateur ne saisit pas de nouveau le même code, l'alarme de contrainte part."
+practice = "La seconde saisie doit se faire pendant la temporisation de signalement de la contrainte, de 20 secondes d'usine. Celui qui est menacé ne la saisit pas. Cela s'applique au niveau Arme et désarme."
+usual = "Activé pour celui qui peut subir une menace au retour."
+wrong = "L'utilisateur oublie la seconde saisie et déclenche une fausse alarme de contrainte."
+
+[sms_on_arm_disarm]
+what = "Chaque mise en service ou désarmement fait avec ce code envoie un SMS aux numéros autorisés."
+practice = "Le SMS dit quel code a agi. Le module GSM est nécessaire. Les numéros doivent avoir l'événement Mise en service et désarmement activé dans les SMS spéciaux."
+usual = "Activé pour les codes des enfants, du personnel ou de celui qu'on veut surveiller."
+wrong = "Activé pour tous : le SMS arrive à chaque ouverture et consomme du crédit."
+
+[extraordinary_request]
+what = "Le code peut demander les heures supplémentaires, c'est-à-dire prolonger la mise en service programmée."
+practice = "La demande se fait pendant l'avertissement d'un programme horaire de mise en service. La centrale repousse la mise en service de quelques heures. Cela s'applique aux niveaux Arme et désarme et Peut seulement armer."
+usual = "Activé pour celui qui peut rester au bureau après l'heure."
+wrong = "Activé pour tous : chacun peut repousser la mise en service automatique."
+
+[temporary]
+what = "Rend le code temporaire : la centrale l'ignore, sauf dans les plages horaires où un programme horaire l'active."
+practice = "Cela s'applique à tous les niveaux. Cela sert pour les codes d'invités ou d'entreprises, qui doivent fonctionner seulement à certaines heures."
+usual = "Désactivé. On l'active pour un code à horaires limités."
+wrong = "Activé sans programme horaire qui l'active : le code ne fonctionne jamais."
+
+[patrol]
+what = "Après que ce code désarme un secteur, la centrale le réarme d'elle-même après une temporisation."
+practice = "La temporisation est la durée de la ronde, définie dans les autres temporisations. La valeur d'usine est 10 minutes. Cela s'applique au niveau Arme et désarme."
+usual = "Désactivé. On l'active pour les gardes qui font une ronde de contrôle."
+wrong = "Activé pour un utilisateur normal : l'installation se réarme alors que la personne est encore à l'intérieur."
+
+[commands]
+what = "Les sorties programmées comme télécommande que le code peut activer et désactiver."
+practice = "Cela s'applique depuis le clavier et à distance : appel vocal, SMS, module web ou application. Les sorties défilent par groupes de 8."
+usual = "Seulement les commandes que la personne utilise, par exemple les lumières ou le portail."
+wrong = "Une commande manquante : la personne ne peut pas l'utiliser. Une commande en trop : elle peut actionner une sortie qui ne lui sert pas."
+
+[rf_commands]
+what = "Les actionneurs radio ou BUS, de 1 à 32, que le code peut activer et désactiver."
+practice = "Cela s'applique depuis le clavier et à distance. Chaque actionneur à relais a deux sorties."
+usual = "Seulement les actionneurs que la personne utilise."
+wrong = "Un actionneur manquant : la personne ne peut pas le commander. Un actionneur en trop : elle peut actionner une charge qui n'est pas la sienne."
+
+[scenarios]
+what = "Les scénarios, de 1 à 10, que le code peut lancer."
+practice = "Ils se lancent depuis le clavier SIMPLYA, le module web ou l'application sur smartphone."
+usual = "Seulement les scénarios que la personne utilise."
+wrong = "Un scénario manquant : la personne ne peut pas le lancer. Un scénario en trop : elle peut lancer des actions qui ne sont pas les siennes."

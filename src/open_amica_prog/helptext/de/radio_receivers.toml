@@ -1,0 +1,41 @@
+[installed]
+what = "Gibt an, dass der Funkempfänger in der Zentrale programmiert ist."
+practice = "Die Zentrale verwaltet nur Module, die sie bei der Modulsuche erkannt hat. Ein Modul außerhalb der Liste arbeitet nicht richtig."
+usual = "Ein für jedes angeschlossene Modul. Aus für freie Adressen."
+wrong = "Aus bei einem angeschlossenen Modul: Die Zentrale verwaltet es nicht. Ein bei einer freien Adresse: Die Zentrale sucht ein Modul, das nicht da ist."
+
+[tamper_report]
+what = "Gibt an, ob die Zentrale das Öffnen des Sabotagekontakts des Empfängers meldet."
+practice = "Ein: Das Öffnen löst eine Alarmmeldung aus, mit Sirene oder Anrufen. Aus: Das Ereignis geht nur ins Ereignisarchiv."
+usual = "Ein."
+wrong = "Aus: Niemand wird gewarnt, wenn jemand den Empfänger öffnet."
+
+[bus_fault_report]
+what = "Gibt an, ob die Zentrale meldet, dass der Funkempfänger am Bus nicht antwortet."
+practice = "Ein: Ein Kabelbruch oder eine Störung am Bus löst eine Alarmmeldung aus, mit Sirene oder Anrufen. Aus: Das Ereignis geht nur ins Ereignisarchiv."
+usual = "Ein."
+wrong = "Aus: Niemand wird gewarnt, wenn das Modul sich trennt."
+
+[blinding]
+what = "Gibt an, was die Zentrale tut, wenn ein starkes Funkstörsignal den Empfänger blind macht."
+practice = "Löst einen Alarm aus: Die Zentrale meldet mit Sirene oder Anrufen. Nur im Ereignisarchiv: Die Zentrale schreibt nur das Ereignis ins Archiv."
+usual = "Löst einen Alarm aus, wo ein Funkstörsignal einen Einbruch verbergen kann."
+wrong = "Nur im Ereignisarchiv, wo Sicherheit nötig ist: Ein Funkstörsender löst keinen Alarm aus."
+
+[channel]
+what = "Die vom Empfänger genutzte Funkfrequenz: Wählt den freien Kanal selbst oder eine der drei festen Frequenzen."
+practice = "Wählt den freien Kanal selbst: Der Empfänger sucht die freie Frequenz. Bei Feste Frequenz 1, 2 oder 3 zeigt die Kanalprüfung das Funkrauschen von 1 bis 8."
+usual = "Wählt den freien Kanal selbst. Eine feste Frequenz trennt bei zwei Empfängern die Melder von den Aktoren."
+wrong = "Eine feste Frequenz bei viel Rauschen: Die Melder verlieren Nachrichten."
+
+[node]
+what = "Die Knotennummer des Empfängers, von 0 bis 15."
+practice = "Das PC-Programm leitet sie aus dem Modell des Empfängers ab. Das Handbuch beschreibt sie nicht."
+usual = "Der Wert, den der Empfänger schon hat."
+wrong = "Ein Knoten, der nicht zum Modell passt: Der Empfänger kann eventuell nicht mit dem Funknetz kommunizieren."
+
+[areas]
+what = "Die Bereiche, zu denen der Empfänger gehört."
+practice = "Die Bereiche der Funkmelder werden in den Zonen programmiert. Dieses Feld ändert sie nicht."
+usual = "Die Bereiche, in denen das Modul installiert ist."
+wrong = "Ein fehlender Bereich: Das Modul reagiert nicht auf Ereignisse dieses Bereichs. Ein zusätzlicher Bereich: Es reagiert auf Ereignisse, die es nicht betreffen."

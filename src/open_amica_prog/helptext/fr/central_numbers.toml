@@ -1,0 +1,5 @@
+[number]
+what = "Le numéro de téléphone du récepteur du centre de télésurveillance. La centrale l'appelle pour envoyer les rapports numériques. Il y a 4 mémoires."
+practice = "La mémoire 2 est alternative à la 1, la 4 à la 3. Si une tentative échoue, la centrale alterne les deux mémoires. Les mémoires 1 et 3 peuvent servir deux centres différents."
+usual = "Le numéro donné par la télésurveillance. Vide s'il n'y a pas de télésurveillance."
+wrong = "Un numéro faux : les rapports n'arrivent pas et personne à la télésurveillance ne voit les événements."

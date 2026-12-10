@@ -1,0 +1,5 @@
+[text]
+what = "El texto que identifica la instalación en todos los SMS, de 48 caracteres como máximo. Suele contener el nombre o la dirección."
+practice = "La central lo añade al final de los SMS de alarma de zona y de los de señal especial."
+usual = "El nombre del sitio y la calle, sin datos personales superfluos."
+wrong = "Vacío: quien gestiona varias instalaciones no sabe de dónde viene el SMS. Demasiado largo: el texto se corta."

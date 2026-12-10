@@ -1,0 +1,35 @@
+[installed]
+what = "Indique que l'alimentation est programmée dans la centrale."
+practice = "La centrale gère seulement les modules qu'elle a reconnus avec la recherche de modules. Un module hors de la liste ne fonctionne pas bien."
+usual = "Activé pour chaque module raccordé. Désactivé pour les adresses libres."
+wrong = "Désactivé pour un module raccordé : la centrale ne le gère pas. Activé pour une adresse libre : la centrale cherche un module qui n'existe pas."
+
+[tamper_report]
+what = "Indique si la centrale signale l'ouverture du contact d'autoprotection de l'alimentation."
+practice = "Activé : l'ouverture génère un signalement d'alarme, avec sirène ou appels. Désactivé : l'événement va seulement dans l'historique des événements."
+usual = "Activé."
+wrong = "Désactivé : personne n'est averti si quelqu'un ouvre le module."
+
+[bus_fault_report]
+what = "Indique si la centrale signale que l'alimentation ne répond pas sur le bus."
+practice = "Activé : une coupure de fils ou un défaut du bus génère un signalement d'alarme, avec sirène ou appels. Désactivé : l'événement va seulement dans l'historique des événements."
+usual = "Activé."
+wrong = "Désactivé : personne n'est averti si le module se déconnecte."
+
+[arm_signal]
+what = "Indique si la sirène sur le relais de l'alimentation signale la mise en service et le désarmement."
+practice = "Le signalement s'applique à la mise en service par télécommande ou par entrée clé. Une impulsion pour armer, deux pour désarmer."
+usual = "Activé, si la sirène raccordée doit donner une confirmation."
+wrong = "Activé avec une sirène qu'il ne faut pas faire sonner la nuit : elle sonne à chaque opération."
+
+[alarm_when_stay_armed]
+what = "Indique si la sirène sur le relais sonne aussi pour une alarme pendant la mise en service partielle."
+practice = "Désactivé : avec la mise en service partielle, la sirène raccordée à l'alimentation reste muette."
+usual = "Cela dépend du projet."
+wrong = "Désactivé par erreur : une alarme en mise en service partielle ne fait pas sonner la sirène."
+
+[areas]
+what = "Les secteurs qui font sonner la sirène raccordée au relais."
+practice = "La sirène sonne pour une alarme dans ces secteurs. Elle signale aussi la mise en service et le désarmement de ces secteurs."
+usual = "Les secteurs où le module est installé."
+wrong = "Un secteur manquant : le module ne réagit pas aux événements de ce secteur. Un secteur en trop : il réagit à des événements qui ne le concernent pas."

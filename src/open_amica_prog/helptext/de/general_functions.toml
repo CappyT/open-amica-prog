@@ -1,0 +1,77 @@
+[siren_duration]
+what = "Wie viele Minuten die Sirene bei einem Alarm ertönt."
+practice = "Die Zeit gilt für die Sirene auf der Platine und für alle anderen Sirenen der Anlage: Bus-Sirenen an den Relais der Netzteile und die Funksirene. Das Feld geht von 1 bis 9."
+usual = "3 Minuten (Werkswert)."
+wrong = "Zu kurz: Der Alarm bleibt unbemerkt. Zu lang: Er stört die Nachbarschaft mehr als nötig."
+
+[siren_on_stay_arm]
+what = "Das Sirenenrelais der Zentrale schaltet auch, wenn der Alarm bei der Teilscharfschaltung auftritt."
+practice = "Die Teilscharfschaltung gilt bei anwesenden Personen im Haus. Das Feld betrifft nur das Relais auf der Platine."
+usual = "Ein, wenn auch der Alarm bei anwesenden Personen ertönen soll."
+wrong = "Aus: Bei der Teilscharfschaltung lässt ein Einbruch die Sirene auf der Platine nicht ertönen."
+
+[siren_on_arm_disarm]
+what = "Die Sirene gibt bei jeder Scharf- und Unscharfschaltung ein kurzes Signal."
+practice = "Ein Impuls von etwa 1 Sekunde bei der Scharfschaltung und zwei Impulse bei der Unscharfschaltung. Es funktioniert mit dem externen Befehl am Schlüsseleingang oder mit einem 868-Handsender am Bus-Empfänger, wenn sie programmiert sind."
+usual = "Ein, wenn Sie eine akustische Bestätigung von außerhalb des Hauses möchten."
+wrong = "Aus: kein akustisches Signal bei der Scharf- und Unscharfschaltung per Schlüssel oder Handsender."
+
+[siren_areas]
+what = "Die Bereiche von 1 bis 8, die das Sirenenrelais der Zentrale ertönen lassen."
+practice = "Das Relais schaltet nur, wenn ein Bereich dieser Liste durch eine seiner Zonen Alarm auslöst."
+usual = "Alle Bereiche."
+wrong = "Ein nicht angehakter Bereich: Ein Alarm in diesem Bereich lässt die Sirene auf der Platine nicht ertönen."
+
+[code_attempts]
+what = "Wie viele falsche Codes hintereinander das Bedienteil sperren."
+practice = "Während der Sperre tun die Tasten nichts. Der Wert 0 schaltet die Sperre aus. Das Feld geht von 0 bis 99."
+usual = "0 (Werkswert). Ein niedriger Wert macht das Erraten eines Codes schwerer."
+wrong = "Zu niedrig: Ein unaufmerksamer Benutzer sperrt das Bedienteil. 0: keine Bremse für jemanden, der zufällige Codes probiert."
+
+[keypad_lock_minutes]
+what = "Wie viele Minuten das Bedienteil nach zu vielen falschen Codes gesperrt bleibt."
+practice = "Es gilt nur, wenn die Versuche ungleich 0 sind. Das Feld geht von 1 bis 240 Minuten."
+usual = "10 Minuten (Werkswert)."
+wrong = "Zu lang: Ein berechtigter Benutzer wartet lange. Zu kurz: Die Sperre bremst wenig."
+
+[battery_central]
+what = "Ein Wert für den Batteriepegel der Zentrale, von 0 bis 100."
+practice = "Das Programm des Herstellers blendet das Feld aus. Das Handbuch beschreibt es nicht."
+usual = "0, der Wert, den das Programm werkseitig schreibt."
+wrong = "Es ist nicht klar. Ändern Sie ihn nicht, ohne die Wirkung zu kennen."
+
+[battery_system]
+what = "Ein Wert für den Batteriepegel des Systems, von 0 bis 100."
+practice = "Das Programm des Herstellers blendet das Feld aus. Das Handbuch beschreibt es nicht."
+usual = "0, der Wert, den das Programm werkseitig schreibt."
+wrong = "Es ist nicht klar. Ändern Sie ihn nicht, ohne die Wirkung zu kennen."
+
+[tamper_contact]
+what = "Die Kontaktart des Sabotageschalters auf der Platine der Zentrale: Im Ruhezustand ist der Kontakt offen, oder im Ruhezustand ist der Kontakt geschlossen."
+practice = "Werkseitig ist der Kontakt im Ruhezustand offen. Der mitgelieferte Schalter geht an die Klemmen C und NC. Ändern Sie den Wert, versetzen Sie den Faston-Anschluss von NC auf NO."
+usual = "Im Ruhezustand ist der Kontakt offen (Werkswert)."
+wrong = "Der Wert passt nicht zum Anschluss: Die Zentrale meldet dauernd eine Sabotage oder nie eine."
+
+[language]
+what = "Die Sprache der Sprachnachrichten und des Displays."
+practice = "Die verfügbaren Sprachen sind Italienisch, Englisch, Deutsch, Französisch und Spanisch."
+usual = "Die Sprache des Benutzers."
+wrong = "Eine Sprache, die der Benutzer nicht versteht: Die Sprachnachrichten und das Display nützen nichts."
+
+[maintenance_months]
+what = "Nach wie vielen Monaten auf dem Display des Bedienteils die Wartungsmeldung erscheint."
+practice = "Die Meldung fordert den Benutzer auf, den Errichter anzurufen. Der Wert 0 schaltet die Meldung aus. Die Zählung startet nach dem Zurücksetzen im Wartungsmenü neu."
+usual = "12 Monate, wenn der Errichter eine jährliche Wartung anbietet. Das Handbuch nennt keinen Werkswert."
+wrong = "0: keine Wartungserinnerung. Ein zu hoher Wert: Die Wartung entfällt."
+
+[maintenance_message]
+what = "Der Text der Wartungsmeldung, höchstens 50 Zeichen."
+practice = "Er erscheint auf dem Display des Bedienteils, wenn die Wartungsfrist abläuft."
+usual = "Eine kurze Aufforderung, den Errichter anzurufen, mit einer Kontaktangabe."
+wrong = "Ein zu langer Text wird abgeschnitten. Ein leerer Text lässt den Benutzer ohne Anweisung."
+
+[keypad_message]
+what = "Eine eigene Nachricht, höchstens 48 Zeichen, die in der ersten Zeile der UNICA-Bedienteile anstelle des Zentralentyps erscheint."
+practice = "Man sieht sie im Ruhezustand. Sie dient dazu, der Anlage einen Namen oder einen Hinweis zu geben."
+usual = "Der Name des Objekts oder leer."
+wrong = "Persönliche oder sensible Daten: Jeder, der am Bedienteil vorbeigeht, liest sie."

@@ -1,0 +1,113 @@
+[zones]
+what = "Les zones, de 1 à 64, qui envoient à la télésurveillance le rapport de fin d'alarme."
+practice = "La zone cochée envoie le rapport quand elle revient au repos. Les zones défilent par groupes de 8."
+usual = "Les mêmes zones que pour le rapport d'alarme."
+wrong = "Une zone non cochée : la télésurveillance voit l'alarme mais ne sait pas quand elle finit."
+
+[zone_tampers]
+what = "Les zones qui envoient à la télésurveillance le rapport de fin d'autoprotection."
+practice = "Le rapport part quand l'autoprotection d'une zone cochée revient à la normale."
+usual = "Les mêmes zones que pour le rapport d'autoprotection."
+wrong = "Une zone non cochée : la télésurveillance ne sait pas quand le capteur est redevenu intact."
+
+[areas]
+what = "Les secteurs, de 1 à 8, qui envoient à la télésurveillance le rapport de mise en service."
+practice = "Quand un utilisateur arme un secteur coché, la télésurveillance le sait."
+usual = "Les mêmes secteurs que pour le rapport de désarmement."
+wrong = "Un secteur non coché : la télésurveillance ne voit pas quand il est armé."
+
+[arm_total]
+what = "Signale à la télésurveillance la mise en service de toute l'installation."
+practice = "Le rapport part quand tous les secteurs sont armés."
+usual = "Activé si la télésurveillance suit les heures d'ouverture et de fermeture."
+wrong = "Désactivé : la télésurveillance ne voit pas la mise en service totale."
+
+[low_battery]
+what = "Signale à la télésurveillance la fin de cet événement : la batterie faible de la centrale ou de l'alimentation BUS."
+practice = "Le rapport part quand la condition revient à la normale."
+usual = "Comme pour le rapport d'alarme du même événement."
+wrong = "Désactivé : la télésurveillance voit l'événement mais ne sait pas quand il finit."
+
+[mains_loss]
+what = "Signale à la télésurveillance la fin de cet événement : l'absence de courant secteur."
+practice = "Le rapport part quand la condition revient à la normale."
+usual = "Comme pour le rapport d'alarme du même événement."
+wrong = "Désactivé : la télésurveillance voit l'événement mais ne sait pas quand il finit."
+
+[robbery]
+what = "Signale à la télésurveillance la fin de cet événement : l'alarme agression."
+practice = "Le rapport part quand la condition revient à la normale."
+usual = "Comme pour le rapport d'alarme du même événement."
+wrong = "Désactivé : la télésurveillance voit l'événement mais ne sait pas quand il finit."
+
+[duress]
+what = "Signale à la télésurveillance la fin de cet événement : l'alarme de contrainte."
+practice = "Le rapport part quand la condition revient à la normale."
+usual = "Comme pour le rapport d'alarme du même événement."
+wrong = "Désactivé : la télésurveillance voit l'événement mais ne sait pas quand il finit."
+
+[line_loss]
+what = "Signale à la télésurveillance la fin de cet événement : l'absence de la ligne téléphonique."
+practice = "Le rapport part quand la condition revient à la normale."
+usual = "Comme pour le rapport d'alarme du même événement."
+wrong = "Désactivé : la télésurveillance voit l'événement mais ne sait pas quand il finit."
+
+[general_fault]
+what = "Signale à la télésurveillance la fin de cet événement : le défaut général."
+practice = "Le rapport part quand la condition revient à la normale."
+usual = "Comme pour le rapport d'alarme du même événement."
+wrong = "Désactivé : la télésurveillance voit l'événement mais ne sait pas quand il finit."
+
+[gsm_fault]
+what = "Signale à la télésurveillance la fin de cet événement : le défaut du module GSM."
+practice = "Le rapport part quand la condition revient à la normale."
+usual = "Comme pour le rapport d'alarme du même événement."
+wrong = "Désactivé : la télésurveillance voit l'événement mais ne sait pas quand il finit."
+
+[tamper_keypads]
+what = "Signale à la télésurveillance la fin de l'autoprotection ou du défaut BUS d'un clavier."
+practice = "Le rapport part quand la condition revient à la normale."
+usual = "Comme pour le rapport d'alarme du même module."
+wrong = "Désactivé : la télésurveillance voit le défaut mais ne sait pas quand il finit."
+
+[tamper_input_expanders]
+what = "Signale à la télésurveillance la fin de l'autoprotection ou du défaut BUS d'un module d'extension d'entrées."
+practice = "Le rapport part quand la condition revient à la normale."
+usual = "Comme pour le rapport d'alarme du même module."
+wrong = "Désactivé : la télésurveillance voit le défaut mais ne sait pas quand il finit."
+
+[tamper_output_expanders]
+what = "Signale à la télésurveillance la fin de l'autoprotection ou du défaut BUS d'un module d'extension de sorties."
+practice = "Le rapport part quand la condition revient à la normale."
+usual = "Comme pour le rapport d'alarme du même module."
+wrong = "Désactivé : la télésurveillance voit le défaut mais ne sait pas quand il finit."
+
+[tamper_power_supplies]
+what = "Signale à la télésurveillance la fin de l'autoprotection ou du défaut BUS d'une alimentation BUS."
+practice = "Le rapport part quand la condition revient à la normale."
+usual = "Comme pour le rapport d'alarme du même module."
+wrong = "Désactivé : la télésurveillance voit le défaut mais ne sait pas quand il finit."
+
+[tamper_receivers]
+what = "Signale à la télésurveillance la fin de l'autoprotection ou du défaut BUS d'un récepteur radio BUS."
+practice = "Le rapport part quand la condition revient à la normale."
+usual = "Comme pour le rapport d'alarme du même module."
+wrong = "Désactivé : la télésurveillance voit le défaut mais ne sait pas quand il finit."
+
+[tamper_sirens]
+what = "Signale à la télésurveillance la fin de l'autoprotection ou du défaut BUS d'une sirène BUS."
+practice = "Le rapport part quand la condition revient à la normale."
+usual = "Comme pour le rapport d'alarme du même module."
+wrong = "Désactivé : la télésurveillance voit le défaut mais ne sait pas quand il finit."
+
+[tamper_inserters]
+what = "Signale à la télésurveillance la fin de l'autoprotection ou du défaut BUS d'un lecteur de clés BUS."
+practice = "Le rapport part quand la condition revient à la normale."
+usual = "Comme pour le rapport d'alarme du même module."
+wrong = "Désactivé : la télésurveillance voit le défaut mais ne sait pas quand il finit."
+
+[tamper_panel]
+what = "Signale à la télésurveillance la fin de l'autoprotection de la centrale."
+practice = "Le rapport part quand l'interrupteur d'autoprotection revient au repos."
+usual = "Comme pour le rapport d'alarme."
+wrong = "Désactivé : la télésurveillance ne sait pas quand la centrale a été refermée."

@@ -1,0 +1,23 @@
+[serial_code]
+what = "El código de ocho cifras del repetidor de radio."
+practice = "Un código vacío libera la posición. El repetidor amplía el alcance de los sensores lejanos al receptor."
+usual = "El código impreso en el repetidor."
+wrong = "Un código erróneo: el repetidor no se reconoce."
+
+[receiver]
+what = "El receptor de radio, de 1 a 4, que gestiona el repetidor."
+practice = "El receptor recibe los mensajes que reenvía el repetidor."
+usual = "El receptor 1, si solo hay uno."
+wrong = "Un receptor que no alcanza el repetidor: los dispositivos tras el repetidor no llegan."
+
+[supervision]
+what = "Indica si la central avisa de una avería cuando el repetidor no da señales."
+practice = "Activado: la falta de conexión de radio genera un aviso de avería. Desactivado: el evento solo queda en el archivo de eventos."
+usual = "Activado."
+wrong = "Desactivado: un repetidor averiado pasa inadvertido y los dispositivos tras él quedan aislados."
+
+[tamper_report]
+what = "Indica si la central avisa del sabotaje del repetidor."
+practice = "Activado: la apertura o el arranque genera una alarma con sirena o llamadas. Desactivado: el evento solo queda en el archivo de eventos."
+usual = "Activado."
+wrong = "Desactivado: nadie recibe aviso si alguien abre el repetidor."

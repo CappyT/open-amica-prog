@@ -1,0 +1,23 @@
+[first_zone]
+what = "La première zone de la paire, de 1 à 199. Avec 0, le groupe est désactivé."
+practice = "L'alarme du groupe part seulement quand les deux zones se déclenchent pendant la durée. Le numéro est celui de la zone, pas celui de la zone logicielle."
+usual = "Deux capteurs qui couvrent le même local, pour éviter les fausses alarmes."
+wrong = "Avec une mauvaise zone, la paire ne se déclenche jamais, ou se déclenche avec des capteurs sans rapport. Avec 0, le groupe ne fait rien."
+
+[second_zone]
+what = "La seconde zone de la paire, de 1 à 199. Avec 0, le groupe est désactivé. Avec 200, elle vaut n'importe quelle autre zone."
+practice = "Avec 200, l'alarme part quand la première zone et une zone quelconque de la centrale se déclenchent pendant la durée."
+usual = "Le second capteur du même local."
+wrong = "Avec une mauvaise zone, la paire ne se déclenche jamais. Avec 200, n'importe quel autre capteur complète la paire."
+
+[duration]
+what = "L'intervalle maximal, de 1 à 240 secondes, entre le déclenchement d'une zone et celui de l'autre."
+practice = "Si la seconde zone ne se déclenche pas pendant l'intervalle, la centrale oublie la première. La première zone doit revenir au repos avant de repartir."
+usual = "De 10 à 30 secondes, selon la taille du local. Le manuel donne 10 comme exemple."
+wrong = "Trop court : un intrus lent ne complète pas la paire. Trop long : deux faux déclenchements éloignés dans le temps donnent une alarme."
+
+[directional]
+what = "Indique si l'ordre de déclenchement des deux zones compte."
+practice = "Oui : la première zone doit se déclencher d'abord, puis la seconde. Non : n'importe quel ordre convient."
+usual = "Non. Oui sert pour un parcours à sens obligatoire, par exemple de l'extérieur vers l'intérieur."
+wrong = "Avec Oui et les zones dans l'ordre inverse, l'alarme ne part pas. Avec Non, l'ordre ne compte pas."

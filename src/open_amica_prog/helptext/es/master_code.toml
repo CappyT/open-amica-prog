@@ -1,0 +1,5 @@
+[code]
+what = "El código principal del usuario. Da acceso a todas las funciones de usuario."
+practice = "Con el maestro se cambian todos los números de teléfono y los códigos de usuario. También se arman y se desarman todas las áreas y se ejecutan todas las órdenes."
+usual = "El que elige el propietario. El valor de fábrica es 123456, o 1234 con códigos de 4 cifras."
+wrong = "Si queda el de fábrica, quien lo conozca controla la instalación. Si se pierde, el instalador debe reprogramarlo."

@@ -1,0 +1,5 @@
+[code]
+what = "Der Code des Errichters. Er öffnet die technische Programmierung, vom Bedienteil und vom PC."
+practice = "Ein Benutzercode mit der Stufe Zugang als Errichter kann den Mastercode direkt nach diesem Code ersetzen, um in die Programmierung zu gelangen."
+usual = "Der vom Errichter gewählte Code. Der Werkswert ist 000000, oder 0000 bei Codes mit 4 Stellen."
+wrong = "Ein vergessener Code blockiert die technische Programmierung. Bleibt es der Werkscode, kann jeder, der ihn kennt, die Zentrale neu programmieren."

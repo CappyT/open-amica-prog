@@ -1,0 +1,5 @@
+[code]
+what = "Der Hauptcode des Benutzers. Er gibt Zugang zu allen Benutzerfunktionen."
+practice = "Mit dem Master ändern Sie alle Telefonnummern und Benutzercodes, schalten alle Bereiche scharf und unscharf und führen alle Befehle aus."
+usual = "Der vom Eigentümer gewählte Code. Der Werkswert ist 123456, oder 1234 bei Codes mit 4 Stellen."
+wrong = "Bleibt es der Werkscode, steuert jeder, der ihn kennt, die Anlage. Geht er verloren, muss der Errichter ihn neu programmieren."

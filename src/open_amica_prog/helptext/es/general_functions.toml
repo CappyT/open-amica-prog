@@ -1,0 +1,77 @@
+[siren_duration]
+what = "Durante cuántos minutos suena la sirena en caso de alarma."
+practice = "El tiempo vale para la sirena de la placa y para todas las demás sirenas de la instalación. Son las sirenas del BUS en los relés de las fuentes de alimentación y la sirena de radio. El campo va de 1 a 9."
+usual = "3 minutos (valor de fábrica)."
+wrong = "Demasiado corto: la alarma pasa inadvertida. Demasiado largo: molesta al vecindario más de lo necesario."
+
+[siren_on_stay_arm]
+what = "El relé de la sirena de la central se activa también si la alarma ocurre con el armado parcial."
+practice = "El armado parcial es el armado con personas dentro de la casa. El campo afecta solo al relé de la placa."
+usual = "Activado, si también debe sonar la alarma con personas en casa."
+wrong = "Desactivado: con el armado parcial una intrusión no hace sonar la sirena de la placa."
+
+[siren_on_arm_disarm]
+what = "La sirena emite una señal breve en cada armado y desarmado."
+practice = "Un impulso de aproximadamente 1 segundo al armar y dos impulsos al desarmar. Funciona con el mando externo en la entrada de llave o con un mando a distancia 868 en el receptor del BUS, si están programados."
+usual = "Activado, si se quiere una confirmación sonora desde fuera de casa."
+wrong = "Desactivado: ninguna señal sonora al armar ni al desarmar con llave o mando a distancia."
+
+[siren_areas]
+what = "Las áreas, de 1 a 8, que hacen sonar el relé de la sirena de la central."
+practice = "El relé se activa solo si entra en alarma un área de esta lista, por una de sus zonas."
+usual = "Todas las áreas."
+wrong = "Un área sin marcar: una alarma en esa área no hace sonar la sirena de la placa."
+
+[code_attempts]
+what = "Cuántos códigos erróneos seguidos bloquean el teclado."
+practice = "Durante el bloqueo las teclas no hacen nada. El valor 0 apaga el bloqueo. El campo va de 0 a 99."
+usual = "0 (valor de fábrica). Un valor bajo dificulta adivinar un código."
+wrong = "Demasiado bajo: un usuario despistado bloquea el teclado. 0: ningún freno para quien prueba códigos al azar."
+
+[keypad_lock_minutes]
+what = "Durante cuántos minutos queda bloqueado el teclado tras demasiados códigos erróneos."
+practice = "Vale solo si los intentos son distintos de 0. El campo va de 1 a 240 minutos."
+usual = "10 minutos (valor de fábrica)."
+wrong = "Demasiado largo: un usuario legítimo espera mucho. Demasiado corto: el bloqueo frena poco."
+
+[battery_central]
+what = "Un valor de nivel de la batería de la central, de 0 a 100."
+practice = "El programa del fabricante oculta el campo. El manual no lo describe."
+usual = "0, el valor que el programa escribe de fábrica."
+wrong = "No está claro. No se cambia sin conocer el efecto."
+
+[battery_system]
+what = "Un valor de nivel de la batería del sistema, de 0 a 100."
+practice = "El programa del fabricante oculta el campo. El manual no lo describe."
+usual = "0, el valor que el programa escribe de fábrica."
+wrong = "No está claro. No se cambia sin conocer el efecto."
+
+[tamper_contact]
+what = "El tipo de contacto del interruptor antisabotaje de la placa de la central: normalmente abierto o normalmente cerrado."
+practice = "El valor de fábrica es normalmente abierto. El interruptor suministrado va a los bornes C y NC. Si se cambia el valor, el terminal faston se mueve de NC a NO."
+usual = "Normalmente abierto (valor de fábrica)."
+wrong = "El valor no corresponde a la conexión: la central señala un sabotaje continuo, o nunca lo señala."
+
+[language]
+what = "El idioma de los mensajes de voz y de la pantalla."
+practice = "Los idiomas disponibles son italiano, inglés, alemán, francés y español."
+usual = "El idioma del usuario."
+wrong = "Un idioma que el usuario no entiende: los mensajes de voz y la pantalla no sirven."
+
+[maintenance_months]
+what = "Tras cuántos meses aparece en la pantalla del teclado el aviso de mantenimiento."
+practice = "El aviso invita al usuario a llamar al instalador. El valor 0 apaga el aviso. La cuenta vuelve a empezar tras la puesta a cero desde el menú de mantenimiento."
+usual = "12 meses, si el instalador ofrece una revisión anual. El manual no indica un valor de fábrica."
+wrong = "0: ningún recordatorio de mantenimiento. Un valor demasiado alto: la revisión se salta."
+
+[maintenance_message]
+what = "El texto del aviso de mantenimiento, de 50 caracteres como máximo."
+practice = "Aparece en la pantalla del teclado al vencer el periodo de mantenimiento."
+usual = "Una invitación breve a llamar al instalador, con una referencia de contacto."
+wrong = "Un texto demasiado largo se corta. Un texto vacío deja al usuario sin instrucciones."
+
+[keypad_message]
+what = "Un mensaje personalizado, de 48 caracteres como máximo, que se muestra en la primera línea de los teclados UNICA en lugar del tipo de central."
+practice = "Se ve en estado de reposo. Sirve para poner un nombre o un aviso en la instalación."
+usual = "El nombre del sitio o vacío."
+wrong = "Datos personales o sensibles: cualquiera que pase delante del teclado los lee."

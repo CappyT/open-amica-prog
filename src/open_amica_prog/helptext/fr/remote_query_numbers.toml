@@ -1,0 +1,5 @@
+[number]
+what = "Un numéro qui peut demander à la centrale d'envoyer tout de suite le test périodique à la télésurveillance. On appelle le numéro de la SIM de la centrale. Il y a 3 mémoires."
+practice = "La centrale reconnaît le numéro, refuse l'appel sans frais et envoie le rapport. Le module GSM est nécessaire."
+usual = "Le numéro de l'installateur ou de la télésurveillance, pour vérifier la ligne sans attendre le test."
+wrong = "Un numéro étranger : toute personne qui l'utilise peut lancer le test, même si cela ne fait pas de dégâts."

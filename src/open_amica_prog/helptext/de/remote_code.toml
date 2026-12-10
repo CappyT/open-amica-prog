@@ -1,0 +1,5 @@
+[code]
+what = "Der Code, der die Fernwartung und die Fernprogrammierung mit einem PC und der zugehörigen Software freigibt."
+practice = "Kennen Sie den verwendeten Code nicht, muss der Benutzer zuerst den Fernzugriff im Benutzermenü der Zentrale freigeben."
+usual = "Der vom Errichter gewählte Code. Der Werkswert ist 111111, oder 1111 bei Codes mit 4 Stellen."
+wrong = "Ein falscher Code: Die Zentrale lehnt die Verbindung vom PC ab. Bleibt es der Werkscode, ist der Schutz schwach."

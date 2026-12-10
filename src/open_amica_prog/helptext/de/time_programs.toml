@@ -1,0 +1,263 @@
+[description]
+what = "Der Name des Zeitprogramms. Höchstens 16 Zeichen."
+practice = "Der Name hilft Ihnen, das Programm in der Liste zu erkennen."
+usual = "Was das Programm tut, zum Beispiel Nachtschaltung."
+wrong = "Die Funktion ändert sich nicht. Es ist schwer zu erkennen, wozu das Programm dient."
+
+[enabled]
+what = "Schaltet das Programm ein oder aus."
+practice = "Aus: Das Programm läuft nicht, bis zum nächsten Einschalten. Die Einstellungen bleiben gespeichert."
+usual = "Ein für ein Programm in Gebrauch."
+wrong = "Aus aus Versehen: Das Programm tut nichts. Ein für ein Testprogramm: Es löst aus, wenn es nicht nötig ist."
+
+[weekdays]
+what = "Die Wochentage, an denen das Programm gilt."
+practice = "Das Programm löst nur an den gewählten Tagen aus, von Montag bis Sonntag."
+usual = "Die Tage, an denen das Haus diesem Zeitplan folgt, zum Beispiel Montag bis Freitag für ein Arbeitsprogramm."
+wrong = "Das Programm löst an den nötigen Tagen nicht aus, oder es löst an Tagen aus, an denen es nicht soll."
+
+[holidays]
+what = "Die Feiertagszeiträume, in denen das Programm ruht."
+practice = "In jedem der gewählten Zeiträume, von 1 bis 16, läuft das Programm nicht. Außerhalb der Zeiträume läuft es wie immer."
+usual = "Keiner, oder die Zeiträume, in denen das Haus leer ist oder einem anderen Rhythmus folgt."
+wrong = "Ein aus Versehen gewählter Zeitraum stoppt das Programm, wenn es nötig ist. Ein fehlender Zeitraum lässt es an Feiertagen laufen."
+
+[window_1_start_enabled]
+what = "Gibt an, ob das erste Zeitfenster eine Startzeit hat."
+practice = "Bei ausgeschalteter Startzeit hat das Zeitfenster keine Aktivierungszeit."
+usual = "Ein für ein Zeitfenster, das zu einer genauen Uhrzeit beginnen muss."
+wrong = "Aus aus Versehen: Das Zeitfenster führt zu Beginn die Aktion nicht aus."
+
+[window_1_start_hour]
+what = "Die Startstunde des ersten Zeitfensters, von 0 bis 23."
+practice = "Zu dieser Stunde führt die Zentrale die Aktivierungsaktion aus. Die Zentrale handelt nur zu dieser Stunde. Sie handelt nicht, wenn die Stunde schon vorbei ist."
+usual = "Die Stunde, zu der die Aktion beginnen soll, zum Beispiel 23 für die Nachtschaltung."
+wrong = "Die Aktion löst zur falschen Stunde aus. Verstellen Sie für Tests die Uhr oder die Startstunde."
+
+[window_1_start_minute]
+what = "Die Minuten der Startzeit des ersten Zeitfensters, von 0 bis 59."
+practice = "Zusammen mit der Stunde ergibt sich der Zeitpunkt, zu dem die Aktivierungsaktion auslöst."
+usual = "00, oder die nötigen Minuten."
+wrong = "Die Aktion löst einige Minuten zu früh oder zu spät aus."
+
+[window_1_end_enabled]
+what = "Gibt an, ob das erste Zeitfenster eine Endzeit hat."
+practice = "Bei ausgeschalteter Endzeit hat das Zeitfenster keine Deaktivierungszeit."
+usual = "Ein für eine Aktion, die zu einer genauen Uhrzeit enden muss."
+wrong = "Aus aus Versehen: Die Aktion wird am Ende des Zeitfensters nicht aufgehoben."
+
+[window_1_end_hour]
+what = "Die Endstunde des ersten Zeitfensters, von 0 bis 23."
+practice = "Zu dieser Stunde führt die Zentrale die Deaktivierungsaktion aus. Zum Beispiel schaltet sie die Bereiche unscharf."
+usual = "Die Stunde, zu der die Aktion enden soll, zum Beispiel 7 für die Unscharfschaltung am Morgen."
+wrong = "Die Endaktion löst zur falschen Stunde aus."
+
+[window_1_end_minute]
+what = "Die Minuten der Endzeit des ersten Zeitfensters, von 0 bis 59."
+practice = "Zusammen mit der Stunde ergibt sich der Zeitpunkt, zu dem die Deaktivierungsaktion auslöst."
+usual = "00, oder die nötigen Minuten."
+wrong = "Die Endaktion löst einige Minuten zu früh oder zu spät aus."
+
+[window_1_activity]
+what = "Die Aktion, die das erste Zeitfenster ausführt."
+practice = "Nichts: tut nichts. Schaltet die Bereiche scharf: schaltet die Bereiche zu Beginn scharf und am Ende unscharf. Steuert einen Ausgang: schaltet einen Ausgang ein und aus. Gibt die Codes frei, Gibt die Schlüssel frei und Gibt die Handsender frei: gibt sie zu Beginn frei und sperrt sie am Ende. Führt ein Szenario aus: führt zu Beginn ein Szenario aus."
+usual = "Schaltet die Bereiche scharf für die automatische Scharfschaltung. Steuert einen Ausgang für Lichter oder Bewässerung."
+wrong = "Das Zeitfenster führt eine andere Aktion aus als gewollt. Die Parameter der richtigen Aktion haben keine Wirkung."
+
+[window_1_areas]
+what = "Die Bereiche, die im ersten Zeitfenster scharf und unscharf geschaltet werden."
+practice = "Zählt bei der Aktion Schaltet die Bereiche scharf. Die Bereiche werden zur Startzeit scharf und zur Endzeit unscharf geschaltet."
+usual = "Die Bereiche, die nachts scharf geschaltet werden, zum Beispiel der Außenbereich."
+wrong = "Das Programm schaltet andere Bereiche scharf als gewollt."
+
+[window_1_forced]
+what = "Erlaubt dem ersten Zeitfenster, auch bei offenen Zonen scharf zu schalten."
+practice = "Zählt bei der Aktion Schaltet die Bereiche scharf. Bei einer offenen Zone gelingt die Scharfschaltung trotzdem."
+usual = "Aus, wenn die Anlage vor einer offenen Zone warnen soll. Ein, wenn die Scharfschaltung nicht scheitern darf."
+wrong = "Aus: Bei einem offenen Fenster findet die automatische Scharfschaltung nicht statt. Ein: Die Anlage schaltet mit einer offenen Zone scharf."
+
+[window_1_notice_beep]
+what = "Schaltet den Hinweiston vor den Überstunden im ersten Zeitfenster ein."
+practice = "Zählt bei der Aktion Schaltet die Bereiche scharf. Die Bedienteile geben in der Hinweiszeit alle drei Sekunden einen Signalton ab."
+usual = "Ein, wenn der Benutzer die Scharfschaltung verlängern kann."
+wrong = "Aus: Der Benutzer sieht nur die blinkende ARM-LED und hört den Hinweis nicht."
+
+[window_1_send_sms]
+what = "Sendet eine SMS, wenn das erste Zeitfenster scharf oder unscharf schaltet."
+practice = "Zählt bei der Aktion Schaltet die Bereiche scharf. Die Zentrale sendet eine Nachricht bei der Scharfschaltung und eine bei der Unscharfschaltung."
+usual = "Ein, wenn jemand wissen will, dass sich die Anlage selbst scharf geschaltet hat."
+wrong = "Aus: Niemand erhält den Hinweis. Ein ohne programmierte Nummern: Niemand erhält die Nachricht."
+
+[window_1_notice_minutes]
+what = "Die Hinweisminuten vor der automatischen Scharfschaltung des ersten Zeitfensters, von 0 bis 30."
+practice = "Zählt bei der Aktion Schaltet die Bereiche scharf. In dieser Zeit weist das Bedienteil darauf hin, dass der Benutzer die Scharfschaltung verlängern kann. Bei 0 ist die Verlängerung deaktiviert. Der Hinweis nutzt die blinkende ARM-LED."
+usual = "Einige Minuten, wenn der Benutzer verlängern kann. 0 in den anderen Fällen."
+wrong = "Bei 0 kann der Benutzer die Scharfschaltung nicht verlängern. Ein zu kurzer Wert lässt wenig Zeit zur Entscheidung."
+
+[window_1_overtime_hours]
+what = "Die im ersten Zeitfenster gewährten Überstunden, von 1 bis 3."
+practice = "Zählt bei der Aktion Schaltet die Bereiche scharf. Es ist das Maximum an Stunden, um die der Benutzer die automatische Scharfschaltung verschieben kann."
+usual = "1 oder 2 Stunden."
+wrong = "Ein zu niedriger Wert reicht für Personen nicht, die länger arbeiten. Ein hoher Wert lässt das Haus länger unscharf."
+
+[window_1_command]
+what = "Der Ausgang, den das erste Zeitfenster ein- und ausschaltet."
+practice = "Zählt bei der Aktion Steuert einen Ausgang. Von 1 bis 76 sind es Ausgänge. Von 77 bis 140 sind es Funk- und Bus-Aktoren, mit zwei Nummern pro Aktor."
+usual = "Die Nummer des Ausgangs, der das Licht oder die Bewässerung steuert."
+wrong = "Das Zeitfenster steuert ein anderes Gerät."
+
+[window_1_scenario]
+what = "Das Szenario, das das erste Zeitfenster ausführt, von 1 bis 10."
+practice = "Zählt bei der Aktion Führt ein Szenario aus. Das Szenario startet zur Startzeit."
+usual = "Die Nummer des benötigten Szenarios."
+wrong = "Das falsche Szenario startet."
+
+[window_1_codes]
+what = "Die Benutzercodes, die das erste Zeitfenster freigibt, von 1 bis 48."
+practice = "Zählt bei der Aktion Gibt die Codes frei. Gilt nur für Codes mit der Option temporär. Zur Startzeit werden sie freigegeben, zur Endzeit gesperrt."
+usual = "Die Codes von Personen, die nur zu bestimmten Zeiten eintreten dürfen, zum Beispiel die Reinigung."
+wrong = "Ein Code, der nicht temporär ist, ignoriert das Zeitfenster. Ein aus Versehen gewählter Code funktioniert zu den falschen Zeiten."
+
+[window_1_keys]
+what = "Die Schlüssel, die das erste Zeitfenster freigibt, von 1 bis 48."
+practice = "Zählt bei der Aktion Gibt die Schlüssel frei. Gilt nur für Näherungsschlüssel mit der Option temporär. Zur Startzeit werden sie freigegeben, zur Endzeit gesperrt."
+usual = "Die Schlüssel von Personen, die nur zu bestimmten Zeiten eintreten dürfen."
+wrong = "Ein Schlüssel, der nicht temporär ist, ignoriert das Zeitfenster. Ein aus Versehen gewählter Schlüssel funktioniert zu den falschen Zeiten."
+
+[window_1_remotes]
+what = "Die Handsender, die das erste Zeitfenster freigibt, von 1 bis 32."
+practice = "Zählt bei der Aktion Gibt die Handsender frei. Gilt nur für Handsender mit der Option temporär. Zur Startzeit werden sie freigegeben, zur Endzeit gesperrt."
+usual = "Die Handsender von Personen, die die Anlage nur zu bestimmten Zeiten nutzen dürfen."
+wrong = "Ein Handsender, der nicht temporär ist, ignoriert das Zeitfenster. Ein aus Versehen gewählter funktioniert zu den falschen Zeiten."
+
+[window_1_start_zone]
+what = "Die Zone, die in Ruhe sein muss, damit das erste Zeitfenster beginnt, von 0 bis 199."
+practice = "Das Zeitfenster beginnt nur, wenn diese Zone in Ruhe ist. Bei 0 gibt es keine Bedingung."
+usual = "0. Eine Zone dient zum Beispiel dazu, nicht scharf zu schalten, wenn eine Tür offen ist."
+wrong = "Das Zeitfenster beginnt nicht, wenn die Zone offen bleibt. Mit der falschen Zone prüft die Bedingung einen anderen Melder."
+
+[window_1_end_zone]
+what = "Die Zone, die in Ruhe sein muss, damit das erste Zeitfenster endet, von 0 bis 199."
+practice = "Das Zeitfenster endet nur, wenn diese Zone in Ruhe ist. Bei 0 gibt es keine Bedingung."
+usual = "0."
+wrong = "Das Zeitfenster endet nicht, wenn die Zone offen bleibt. Mit der falschen Zone prüft die Bedingung einen anderen Melder."
+
+[window_2_start_enabled]
+what = "Gibt an, ob das zweite Zeitfenster eine Startzeit hat."
+practice = "Bei ausgeschalteter Startzeit hat das Zeitfenster keine Aktivierungszeit."
+usual = "Ein für ein Zeitfenster, das zu einer genauen Uhrzeit beginnen muss."
+wrong = "Aus aus Versehen: Das Zeitfenster führt zu Beginn die Aktion nicht aus."
+
+[window_2_start_hour]
+what = "Die Startstunde des zweiten Zeitfensters, von 0 bis 23."
+practice = "Zu dieser Stunde führt die Zentrale die Aktivierungsaktion aus. Die Zentrale handelt nur zu dieser Stunde. Sie handelt nicht, wenn die Stunde schon vorbei ist."
+usual = "Die Stunde, zu der die Aktion beginnen soll, zum Beispiel 23 für die Nachtschaltung."
+wrong = "Die Aktion löst zur falschen Stunde aus. Verstellen Sie für Tests die Uhr oder die Startstunde."
+
+[window_2_start_minute]
+what = "Die Minuten der Startzeit des zweiten Zeitfensters, von 0 bis 59."
+practice = "Zusammen mit der Stunde ergibt sich der Zeitpunkt, zu dem die Aktivierungsaktion auslöst."
+usual = "00, oder die nötigen Minuten."
+wrong = "Die Aktion löst einige Minuten zu früh oder zu spät aus."
+
+[window_2_end_enabled]
+what = "Gibt an, ob das zweite Zeitfenster eine Endzeit hat."
+practice = "Bei ausgeschalteter Endzeit hat das Zeitfenster keine Deaktivierungszeit."
+usual = "Ein für eine Aktion, die zu einer genauen Uhrzeit enden muss."
+wrong = "Aus aus Versehen: Die Aktion wird am Ende des Zeitfensters nicht aufgehoben."
+
+[window_2_end_hour]
+what = "Die Endstunde des zweiten Zeitfensters, von 0 bis 23."
+practice = "Zu dieser Stunde führt die Zentrale die Deaktivierungsaktion aus. Zum Beispiel schaltet sie die Bereiche unscharf."
+usual = "Die Stunde, zu der die Aktion enden soll, zum Beispiel 7 für die Unscharfschaltung am Morgen."
+wrong = "Die Endaktion löst zur falschen Stunde aus."
+
+[window_2_end_minute]
+what = "Die Minuten der Endzeit des zweiten Zeitfensters, von 0 bis 59."
+practice = "Zusammen mit der Stunde ergibt sich der Zeitpunkt, zu dem die Deaktivierungsaktion auslöst."
+usual = "00, oder die nötigen Minuten."
+wrong = "Die Endaktion löst einige Minuten zu früh oder zu spät aus."
+
+[window_2_activity]
+what = "Die Aktion, die das zweite Zeitfenster ausführt."
+practice = "Nichts: tut nichts. Schaltet die Bereiche scharf: schaltet die Bereiche zu Beginn scharf und am Ende unscharf. Steuert einen Ausgang: schaltet einen Ausgang ein und aus. Gibt die Codes frei, Gibt die Schlüssel frei und Gibt die Handsender frei: gibt sie zu Beginn frei und sperrt sie am Ende. Führt ein Szenario aus: führt zu Beginn ein Szenario aus."
+usual = "Schaltet die Bereiche scharf für die automatische Scharfschaltung. Steuert einen Ausgang für Lichter oder Bewässerung."
+wrong = "Das Zeitfenster führt eine andere Aktion aus als gewollt. Die Parameter der richtigen Aktion haben keine Wirkung."
+
+[window_2_areas]
+what = "Die Bereiche, die im zweiten Zeitfenster scharf und unscharf geschaltet werden."
+practice = "Zählt bei der Aktion Schaltet die Bereiche scharf. Die Bereiche werden zur Startzeit scharf und zur Endzeit unscharf geschaltet."
+usual = "Die Bereiche, die nachts scharf geschaltet werden, zum Beispiel der Außenbereich."
+wrong = "Das Programm schaltet andere Bereiche scharf als gewollt."
+
+[window_2_forced]
+what = "Erlaubt dem zweiten Zeitfenster, auch bei offenen Zonen scharf zu schalten."
+practice = "Zählt bei der Aktion Schaltet die Bereiche scharf. Bei einer offenen Zone gelingt die Scharfschaltung trotzdem."
+usual = "Aus, wenn die Anlage vor einer offenen Zone warnen soll. Ein, wenn die Scharfschaltung nicht scheitern darf."
+wrong = "Aus: Bei einem offenen Fenster findet die automatische Scharfschaltung nicht statt. Ein: Die Anlage schaltet mit einer offenen Zone scharf."
+
+[window_2_notice_beep]
+what = "Schaltet den Hinweiston vor den Überstunden im zweiten Zeitfenster ein."
+practice = "Zählt bei der Aktion Schaltet die Bereiche scharf. Die Bedienteile geben in der Hinweiszeit alle drei Sekunden einen Signalton ab."
+usual = "Ein, wenn der Benutzer die Scharfschaltung verlängern kann."
+wrong = "Aus: Der Benutzer sieht nur die blinkende ARM-LED und hört den Hinweis nicht."
+
+[window_2_send_sms]
+what = "Sendet eine SMS, wenn das zweite Zeitfenster scharf oder unscharf schaltet."
+practice = "Zählt bei der Aktion Schaltet die Bereiche scharf. Die Zentrale sendet eine Nachricht bei der Scharfschaltung und eine bei der Unscharfschaltung."
+usual = "Ein, wenn jemand wissen will, dass sich die Anlage selbst scharf geschaltet hat."
+wrong = "Aus: Niemand erhält den Hinweis. Ein ohne programmierte Nummern: Niemand erhält die Nachricht."
+
+[window_2_notice_minutes]
+what = "Die Hinweisminuten vor der automatischen Scharfschaltung des zweiten Zeitfensters, von 0 bis 30."
+practice = "Zählt bei der Aktion Schaltet die Bereiche scharf. In dieser Zeit weist das Bedienteil darauf hin, dass der Benutzer die Scharfschaltung verlängern kann. Bei 0 ist die Verlängerung deaktiviert. Der Hinweis nutzt die blinkende ARM-LED."
+usual = "Einige Minuten, wenn der Benutzer verlängern kann. 0 in den anderen Fällen."
+wrong = "Bei 0 kann der Benutzer die Scharfschaltung nicht verlängern. Ein zu kurzer Wert lässt wenig Zeit zur Entscheidung."
+
+[window_2_overtime_hours]
+what = "Die im zweiten Zeitfenster gewährten Überstunden, von 1 bis 3."
+practice = "Zählt bei der Aktion Schaltet die Bereiche scharf. Es ist das Maximum an Stunden, um die der Benutzer die automatische Scharfschaltung verschieben kann."
+usual = "1 oder 2 Stunden."
+wrong = "Ein zu niedriger Wert reicht für Personen nicht, die länger arbeiten. Ein hoher Wert lässt das Haus länger unscharf."
+
+[window_2_command]
+what = "Der Ausgang, den das zweite Zeitfenster ein- und ausschaltet."
+practice = "Zählt bei der Aktion Steuert einen Ausgang. Von 1 bis 76 sind es Ausgänge. Von 77 bis 140 sind es Funk- und Bus-Aktoren, mit zwei Nummern pro Aktor."
+usual = "Die Nummer des Ausgangs, der das Licht oder die Bewässerung steuert."
+wrong = "Das Zeitfenster steuert ein anderes Gerät."
+
+[window_2_scenario]
+what = "Das Szenario, das das zweite Zeitfenster ausführt, von 1 bis 10."
+practice = "Zählt bei der Aktion Führt ein Szenario aus. Das Szenario startet zur Startzeit."
+usual = "Die Nummer des benötigten Szenarios."
+wrong = "Das falsche Szenario startet."
+
+[window_2_codes]
+what = "Die Benutzercodes, die das zweite Zeitfenster freigibt, von 1 bis 48."
+practice = "Zählt bei der Aktion Gibt die Codes frei. Gilt nur für Codes mit der Option temporär. Zur Startzeit werden sie freigegeben, zur Endzeit gesperrt."
+usual = "Die Codes von Personen, die nur zu bestimmten Zeiten eintreten dürfen, zum Beispiel die Reinigung."
+wrong = "Ein Code, der nicht temporär ist, ignoriert das Zeitfenster. Ein aus Versehen gewählter Code funktioniert zu den falschen Zeiten."
+
+[window_2_keys]
+what = "Die Schlüssel, die das zweite Zeitfenster freigibt, von 1 bis 48."
+practice = "Zählt bei der Aktion Gibt die Schlüssel frei. Gilt nur für Näherungsschlüssel mit der Option temporär. Zur Startzeit werden sie freigegeben, zur Endzeit gesperrt."
+usual = "Die Schlüssel von Personen, die nur zu bestimmten Zeiten eintreten dürfen."
+wrong = "Ein Schlüssel, der nicht temporär ist, ignoriert das Zeitfenster. Ein aus Versehen gewählter Schlüssel funktioniert zu den falschen Zeiten."
+
+[window_2_remotes]
+what = "Die Handsender, die das zweite Zeitfenster freigibt, von 1 bis 32."
+practice = "Zählt bei der Aktion Gibt die Handsender frei. Gilt nur für Handsender mit der Option temporär. Zur Startzeit werden sie freigegeben, zur Endzeit gesperrt."
+usual = "Die Handsender von Personen, die die Anlage nur zu bestimmten Zeiten nutzen dürfen."
+wrong = "Ein Handsender, der nicht temporär ist, ignoriert das Zeitfenster. Ein aus Versehen gewählter funktioniert zu den falschen Zeiten."
+
+[window_2_start_zone]
+what = "Die Zone, die in Ruhe sein muss, damit das zweite Zeitfenster beginnt, von 0 bis 199."
+practice = "Das Zeitfenster beginnt nur, wenn diese Zone in Ruhe ist. Bei 0 gibt es keine Bedingung."
+usual = "0. Eine Zone dient zum Beispiel dazu, nicht scharf zu schalten, wenn eine Tür offen ist."
+wrong = "Das Zeitfenster beginnt nicht, wenn die Zone offen bleibt. Mit der falschen Zone prüft die Bedingung einen anderen Melder."
+
+[window_2_end_zone]
+what = "Die Zone, die in Ruhe sein muss, damit das zweite Zeitfenster endet, von 0 bis 199."
+practice = "Das Zeitfenster endet nur, wenn diese Zone in Ruhe ist. Bei 0 gibt es keine Bedingung."
+usual = "0."
+wrong = "Das Zeitfenster endet nicht, wenn die Zone offen bleibt. Mit der falschen Zone prüft die Bedingung einen anderen Melder."

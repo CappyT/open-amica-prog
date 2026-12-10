@@ -1,0 +1,95 @@
+[serial_code]
+what = "El código de ocho cifras de la sirena de radio."
+practice = "La central obtiene el modelo de las primeras cifras. Un código vacío libera la posición. La central gestiona como máximo dos sirenas de radio."
+usual = "El código impreso en la sirena o en la caja."
+wrong = "Un código erróneo: la sirena no se reconoce."
+
+[model]
+what = "El tipo de sirena, obtenido del código. No se puede cambiar."
+practice = "El programador de PC obtiene el tipo de las primeras cifras del código. La central no lo guarda. El tipo decide qué campos valen."
+usual = "No hay ningún valor que elegir."
+wrong = "Un código erróneo da el tipo erróneo: las opciones mostradas no son las del dispositivo."
+
+[receiver]
+what = "El receptor de radio, de 1 a 4, que gestiona la sirena."
+practice = "El receptor debe ser de un tipo compatible con las sirenas de radio. El nivel de señal en el teclado ayuda a elegir."
+usual = "El receptor 1, si solo hay uno y es compatible."
+wrong = "Un receptor no compatible o lejano: la sirena no suena o no se supervisa."
+
+[tone]
+what = "Elige uno de los ocho sonidos de la sirena en caso de alarma."
+practice = "El sonido vale para todas las alarmas. El manual ofrece la elección en el menú de la sirena."
+usual = "El sonido que prefiere el instalador."
+wrong = "Un sonido demasiado parecido al de otras instalaciones cercanas: no se sabe de dónde viene la alarma."
+
+[tamper_report]
+what = "Indica si la central avisa del sabotaje de la sirena, es decir, apertura o arranque."
+practice = "Activado: el sabotaje genera una alarma con sirena o llamadas. Desactivado: el evento solo queda en el archivo de eventos."
+usual = "Activado."
+wrong = "Desactivado: nadie recibe aviso si alguien abre o arranca la sirena."
+
+[alarm_when_stay_armed]
+what = "Indica si la sirena suena también con una alarma durante el armado parcial."
+practice = "Desactivado: con el armado parcial, la sirena de radio queda muda."
+usual = "Depende del proyecto."
+wrong = "Desactivado por error: una alarma con el armado parcial no hace sonar la sirena."
+
+[armed_state_signal]
+what = "Elige cómo muestra la sirena que la instalación está armada."
+practice = "Sin señalización: no muestra nada. Piloto amarillo en el centro de la sirena: enciende el piloto amarillo. LED laterales y Todos los LED: encienden más LED."
+usual = "Sin señalización, o el modo que el usuario quiere ver desde fuera."
+wrong = "El modo erróneo para el tipo de sirena: la señal no se ve."
+
+[supervision]
+what = "Indica si la central avisa de una avería cuando la sirena no da señales."
+practice = "Activado: la falta de supervisión genera un aviso de avería. Desactivado: el evento solo queda en el archivo de eventos."
+usual = "Activado."
+wrong = "Desactivado: una sirena sin batería o rota pasa inadvertida."
+
+[volume]
+what = "El volumen de la sirena de radio: bajo, medio o alto."
+practice = "Vale para las sirenas de radio de tipo básico. Las sirenas PRO WT usan el volumen de su propia tabla."
+usual = "Alto, para una sirena exterior."
+wrong = "Demasiado bajo: la alarma no se oye. Demasiado alto en casa: molesta a los vecinos."
+
+[volume_wt]
+what = "El volumen de la sirena de radio PRO WT: bajo, medio o alto."
+practice = "Vale para las sirenas PRO WT, es decir, Mini Sirya Indoor y Sirya e-Sound Outdoor."
+usual = "Alto, para una sirena exterior."
+wrong = "Demasiado bajo: la alarma no se oye. Demasiado alto en casa: molesta a los vecinos."
+
+[supervision_hours]
+what = "Las horas sin señales tras las cuales la central avisa de la avería, de 2 a 15."
+practice = "Vale para las sirenas de radio de tipo básico. Las sirenas PRO WT usan el número de pings."
+usual = "8 horas."
+wrong = "Muy pocas: avisos de avería continuos y falsos. Demasiadas: una avería queda oculta mucho tiempo."
+
+[missed_pings]
+what = "Cuántos controles de radio perdidos (pings) hacen falta antes de que la central avise de la falta de conexión, de 3 a 15."
+practice = "Vale para las sirenas PRO WT. La sirena envía un ping a intervalos."
+usual = "3 pings."
+wrong = "Pocos pings e intervalo largo: se avisa de averías por un solo mensaje perdido."
+
+[ping_interval]
+what = "Cada cuántos segundos envía un ping la sirena PRO WT, de 1 a 100."
+practice = "La central cuenta los pings perdidos. El programador de PC da 25 segundos como valor inicial."
+usual = "25 segundos."
+wrong = "Un valor inadecuado: la avería se nota tarde o la batería se agota pronto."
+
+[repeater]
+what = "Indica si la sirena pasa por un repetidor de radio."
+practice = "Vale para las sirenas PRO WT. Con el repetidor activado, el campo Número de repetidor indica cuál. Hace falta si la sirena está lejos del receptor."
+usual = "Desactivado."
+wrong = "Activado sin repetidor: la sirena habla con un repetidor que no existe."
+
+[repeater_number]
+what = "El repetidor de radio, de 1 a 5, que usa la sirena. Cero indica ningún repetidor."
+practice = "El número es la posición en la tabla de repetidores. Vale para las sirenas PRO WT."
+usual = "Cero."
+wrong = "Un número sin repetidor programado: la sirena no llega a la central."
+
+[areas]
+what = "Las áreas que hacen sonar la sirena."
+practice = "La sirena suena ante una alarma en una de estas áreas."
+usual = "Las áreas en las que está instalado el módulo."
+wrong = "Falta un área: el módulo no reacciona a los eventos de esa área. Sobra un área: reacciona a eventos que no le corresponden."

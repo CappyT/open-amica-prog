@@ -1,0 +1,407 @@
+[code]
+what = "El código de 16 cifras hexadecimales de la llave de proximidad."
+practice = "El código es secreto: quien lo conoce puede copiar la llave. El teclado puede aprenderlo de un lector de llaves."
+usual = "Vacío para una posición libre."
+wrong = "Un código erróneo: la llave no se reconoce. Un código duplicado: dos posiciones responden a la misma llave."
+
+[description]
+what = "El nombre de la llave, de hasta 16 caracteres."
+practice = "El nombre aparece en el archivo de eventos y en el teclado. Sirve para saber quién ha armado o desarmado."
+usual = "El nombre de la persona que usa la llave."
+wrong = "Un nombre igual para varias llaves: en el archivo de eventos no se sabe qué llave ha actuado."
+
+[sms_on_arm_disarm]
+what = "Indica si la central envía un SMS en cada armado y desarmado hecho con esta llave."
+practice = "Hacen falta el módulo GSM y los números de teléfono programados. El SMS indica qué llave ha hecho la operación."
+usual = "Activado solo para llaves que exigen control, como la de una persona de servicio."
+wrong = "Activado para todas las llaves: muchos SMS inútiles. Activado sin módulo GSM: no sale ningún mensaje."
+
+[temporary]
+what = "Hace la llave temporal: la central la ignora, salvo en las franjas horarias de un programa horario."
+practice = "Un programa horario con la acción Habilita las llaves activa y desactiva la llave. Fuera de la franja, la llave no sirve."
+usual = "Desactivado para las llaves siempre válidas."
+wrong = "Activado sin programa horario: la llave no funciona nunca. Desactivado para una llave temporal: funciona siempre."
+
+[inserter_1_type]
+what = "Qué hace la llave en el lector de llaves 1."
+practice = "No se usa en este lector: no hace nada. Arma y desarma: arma y desarma. Solo arma: solo arma. Manda una salida: activa una salida. Inicia un escenario: inicia un escenario."
+usual = "Arma y desarma en el lector de la puerta principal."
+wrong = "Un tipo distinto del uso previsto: la llave hace otra acción. Con No se usa en este lector la llave no funciona aquí."
+
+[inserter_1_partial]
+what = "Indica si la llave en el lector de llaves 1 elige las áreas que armar con la parcialización."
+practice = "Activado: al mantener la llave cerca, los LED de área se encienden en secuencia. Se aleja la llave en el momento del estado deseado."
+usual = "Desactivado, si la llave arma siempre las mismas áreas."
+wrong = "Activado sin LED de área en el lector: la secuencia no se ve."
+
+[inserter_1_forced_arm]
+what = "Indica si la llave en el lector de llaves 1 arma también con zonas abiertas."
+practice = "Con las zonas abiertas, la central arma igualmente, en lugar de rechazar el armado."
+usual = "Desactivado."
+wrong = "Activado sin motivo: la instalación se arma con una ventana abierta y el usuario no se da cuenta."
+
+[inserter_1_duress]
+what = "Indica si el desarmado con la llave en el lector de llaves 1 envía una alarma de coacción."
+practice = "Para anularla, hay que acercar de nuevo la llave dentro del retardo de coacción, normalmente 20 segundos. También sirve un código de usuario."
+usual = "Desactivado, salvo petición del cliente."
+wrong = "Activado para un usuario que no conoce la regla: cada desarmado envía una falsa alarma."
+
+[inserter_1_patrol]
+what = "Indica si la central vuelve a armar sola las áreas tras un desarmado con la llave en el lector de llaves 1."
+practice = "El tiempo de espera es el parámetro Duración de la ronda, de 1 a 240 minutos. Úselo solo si hace falta el rearmado automático."
+usual = "Desactivado."
+wrong = "Activado para un usuario normal: la instalación se rearma mientras hay personas en casa."
+
+[inserter_1_areas]
+what = "Las áreas que la llave arma y desarma en el lector de llaves 1."
+practice = "Las áreas deben ser comunes a las de los LED del lector. Si no, la llave no opera."
+usual = "Las áreas en las que está instalado el módulo."
+wrong = "Falta un área: el módulo no reacciona a los eventos de esa área. Sobra un área: reacciona a eventos que no le corresponden."
+
+[inserter_1_command]
+what = "El número de la salida, de 1 a 76, que la llave manda en el lector de llaves 1."
+practice = "Un LED del lector debe estar asociado a esta salida. Cada paso de la llave enciende o apaga la salida."
+usual = "La salida de un mando a distancia, como la cancela."
+wrong = "Un número de salida erróneo: la llave manda otra carga."
+
+[inserter_1_scenario]
+what = "El número del escenario, de 1 a 10, que la llave inicia en el lector de llaves 1."
+practice = "El escenario es una secuencia de acciones programada en la central. La llave inicia el escenario con este número."
+usual = "El escenario que necesita el cliente."
+wrong = "Un escenario vacío: la llave no hace nada. Un escenario erróneo: la llave hace otra cosa."
+
+[inserter_2_type]
+what = "Qué hace la llave en el lector de llaves 2."
+practice = "No se usa en este lector: no hace nada. Arma y desarma: arma y desarma. Solo arma: solo arma. Manda una salida: activa una salida. Inicia un escenario: inicia un escenario."
+usual = "Arma y desarma en el lector de la puerta principal."
+wrong = "Un tipo distinto del uso previsto: la llave hace otra acción. Con No se usa en este lector la llave no funciona aquí."
+
+[inserter_2_partial]
+what = "Indica si la llave en el lector de llaves 2 elige las áreas que armar con la parcialización."
+practice = "Activado: al mantener la llave cerca, los LED de área se encienden en secuencia. Se aleja la llave en el momento del estado deseado."
+usual = "Desactivado, si la llave arma siempre las mismas áreas."
+wrong = "Activado sin LED de área en el lector: la secuencia no se ve."
+
+[inserter_2_forced_arm]
+what = "Indica si la llave en el lector de llaves 2 arma también con zonas abiertas."
+practice = "Con las zonas abiertas, la central arma igualmente, en lugar de rechazar el armado."
+usual = "Desactivado."
+wrong = "Activado sin motivo: la instalación se arma con una ventana abierta y el usuario no se da cuenta."
+
+[inserter_2_duress]
+what = "Indica si el desarmado con la llave en el lector de llaves 2 envía una alarma de coacción."
+practice = "Para anularla, hay que acercar de nuevo la llave dentro del retardo de coacción, normalmente 20 segundos. También sirve un código de usuario."
+usual = "Desactivado, salvo petición del cliente."
+wrong = "Activado para un usuario que no conoce la regla: cada desarmado envía una falsa alarma."
+
+[inserter_2_patrol]
+what = "Indica si la central vuelve a armar sola las áreas tras un desarmado con la llave en el lector de llaves 2."
+practice = "El tiempo de espera es el parámetro Duración de la ronda, de 1 a 240 minutos. Úselo solo si hace falta el rearmado automático."
+usual = "Desactivado."
+wrong = "Activado para un usuario normal: la instalación se rearma mientras hay personas en casa."
+
+[inserter_2_areas]
+what = "Las áreas que la llave arma y desarma en el lector de llaves 2."
+practice = "Las áreas deben ser comunes a las de los LED del lector. Si no, la llave no opera."
+usual = "Las áreas en las que está instalado el módulo."
+wrong = "Falta un área: el módulo no reacciona a los eventos de esa área. Sobra un área: reacciona a eventos que no le corresponden."
+
+[inserter_2_command]
+what = "El número de la salida, de 1 a 76, que la llave manda en el lector de llaves 2."
+practice = "Un LED del lector debe estar asociado a esta salida. Cada paso de la llave enciende o apaga la salida."
+usual = "La salida de un mando a distancia, como la cancela."
+wrong = "Un número de salida erróneo: la llave manda otra carga."
+
+[inserter_2_scenario]
+what = "El número del escenario, de 1 a 10, que la llave inicia en el lector de llaves 2."
+practice = "El escenario es una secuencia de acciones programada en la central. La llave inicia el escenario con este número."
+usual = "El escenario que necesita el cliente."
+wrong = "Un escenario vacío: la llave no hace nada. Un escenario erróneo: la llave hace otra cosa."
+
+[inserter_3_type]
+what = "Qué hace la llave en el lector de llaves 3."
+practice = "No se usa en este lector: no hace nada. Arma y desarma: arma y desarma. Solo arma: solo arma. Manda una salida: activa una salida. Inicia un escenario: inicia un escenario."
+usual = "Arma y desarma en el lector de la puerta principal."
+wrong = "Un tipo distinto del uso previsto: la llave hace otra acción. Con No se usa en este lector la llave no funciona aquí."
+
+[inserter_3_partial]
+what = "Indica si la llave en el lector de llaves 3 elige las áreas que armar con la parcialización."
+practice = "Activado: al mantener la llave cerca, los LED de área se encienden en secuencia. Se aleja la llave en el momento del estado deseado."
+usual = "Desactivado, si la llave arma siempre las mismas áreas."
+wrong = "Activado sin LED de área en el lector: la secuencia no se ve."
+
+[inserter_3_forced_arm]
+what = "Indica si la llave en el lector de llaves 3 arma también con zonas abiertas."
+practice = "Con las zonas abiertas, la central arma igualmente, en lugar de rechazar el armado."
+usual = "Desactivado."
+wrong = "Activado sin motivo: la instalación se arma con una ventana abierta y el usuario no se da cuenta."
+
+[inserter_3_duress]
+what = "Indica si el desarmado con la llave en el lector de llaves 3 envía una alarma de coacción."
+practice = "Para anularla, hay que acercar de nuevo la llave dentro del retardo de coacción, normalmente 20 segundos. También sirve un código de usuario."
+usual = "Desactivado, salvo petición del cliente."
+wrong = "Activado para un usuario que no conoce la regla: cada desarmado envía una falsa alarma."
+
+[inserter_3_patrol]
+what = "Indica si la central vuelve a armar sola las áreas tras un desarmado con la llave en el lector de llaves 3."
+practice = "El tiempo de espera es el parámetro Duración de la ronda, de 1 a 240 minutos. Úselo solo si hace falta el rearmado automático."
+usual = "Desactivado."
+wrong = "Activado para un usuario normal: la instalación se rearma mientras hay personas en casa."
+
+[inserter_3_areas]
+what = "Las áreas que la llave arma y desarma en el lector de llaves 3."
+practice = "Las áreas deben ser comunes a las de los LED del lector. Si no, la llave no opera."
+usual = "Las áreas en las que está instalado el módulo."
+wrong = "Falta un área: el módulo no reacciona a los eventos de esa área. Sobra un área: reacciona a eventos que no le corresponden."
+
+[inserter_3_command]
+what = "El número de la salida, de 1 a 76, que la llave manda en el lector de llaves 3."
+practice = "Un LED del lector debe estar asociado a esta salida. Cada paso de la llave enciende o apaga la salida."
+usual = "La salida de un mando a distancia, como la cancela."
+wrong = "Un número de salida erróneo: la llave manda otra carga."
+
+[inserter_3_scenario]
+what = "El número del escenario, de 1 a 10, que la llave inicia en el lector de llaves 3."
+practice = "El escenario es una secuencia de acciones programada en la central. La llave inicia el escenario con este número."
+usual = "El escenario que necesita el cliente."
+wrong = "Un escenario vacío: la llave no hace nada. Un escenario erróneo: la llave hace otra cosa."
+
+[inserter_4_type]
+what = "Qué hace la llave en el lector de llaves 4."
+practice = "No se usa en este lector: no hace nada. Arma y desarma: arma y desarma. Solo arma: solo arma. Manda una salida: activa una salida. Inicia un escenario: inicia un escenario."
+usual = "Arma y desarma en el lector de la puerta principal."
+wrong = "Un tipo distinto del uso previsto: la llave hace otra acción. Con No se usa en este lector la llave no funciona aquí."
+
+[inserter_4_partial]
+what = "Indica si la llave en el lector de llaves 4 elige las áreas que armar con la parcialización."
+practice = "Activado: al mantener la llave cerca, los LED de área se encienden en secuencia. Se aleja la llave en el momento del estado deseado."
+usual = "Desactivado, si la llave arma siempre las mismas áreas."
+wrong = "Activado sin LED de área en el lector: la secuencia no se ve."
+
+[inserter_4_forced_arm]
+what = "Indica si la llave en el lector de llaves 4 arma también con zonas abiertas."
+practice = "Con las zonas abiertas, la central arma igualmente, en lugar de rechazar el armado."
+usual = "Desactivado."
+wrong = "Activado sin motivo: la instalación se arma con una ventana abierta y el usuario no se da cuenta."
+
+[inserter_4_duress]
+what = "Indica si el desarmado con la llave en el lector de llaves 4 envía una alarma de coacción."
+practice = "Para anularla, hay que acercar de nuevo la llave dentro del retardo de coacción, normalmente 20 segundos. También sirve un código de usuario."
+usual = "Desactivado, salvo petición del cliente."
+wrong = "Activado para un usuario que no conoce la regla: cada desarmado envía una falsa alarma."
+
+[inserter_4_patrol]
+what = "Indica si la central vuelve a armar sola las áreas tras un desarmado con la llave en el lector de llaves 4."
+practice = "El tiempo de espera es el parámetro Duración de la ronda, de 1 a 240 minutos. Úselo solo si hace falta el rearmado automático."
+usual = "Desactivado."
+wrong = "Activado para un usuario normal: la instalación se rearma mientras hay personas en casa."
+
+[inserter_4_areas]
+what = "Las áreas que la llave arma y desarma en el lector de llaves 4."
+practice = "Las áreas deben ser comunes a las de los LED del lector. Si no, la llave no opera."
+usual = "Las áreas en las que está instalado el módulo."
+wrong = "Falta un área: el módulo no reacciona a los eventos de esa área. Sobra un área: reacciona a eventos que no le corresponden."
+
+[inserter_4_command]
+what = "El número de la salida, de 1 a 76, que la llave manda en el lector de llaves 4."
+practice = "Un LED del lector debe estar asociado a esta salida. Cada paso de la llave enciende o apaga la salida."
+usual = "La salida de un mando a distancia, como la cancela."
+wrong = "Un número de salida erróneo: la llave manda otra carga."
+
+[inserter_4_scenario]
+what = "El número del escenario, de 1 a 10, que la llave inicia en el lector de llaves 4."
+practice = "El escenario es una secuencia de acciones programada en la central. La llave inicia el escenario con este número."
+usual = "El escenario que necesita el cliente."
+wrong = "Un escenario vacío: la llave no hace nada. Un escenario erróneo: la llave hace otra cosa."
+
+[inserter_5_type]
+what = "Qué hace la llave en el lector de llaves 5."
+practice = "No se usa en este lector: no hace nada. Arma y desarma: arma y desarma. Solo arma: solo arma. Manda una salida: activa una salida. Inicia un escenario: inicia un escenario."
+usual = "Arma y desarma en el lector de la puerta principal."
+wrong = "Un tipo distinto del uso previsto: la llave hace otra acción. Con No se usa en este lector la llave no funciona aquí."
+
+[inserter_5_partial]
+what = "Indica si la llave en el lector de llaves 5 elige las áreas que armar con la parcialización."
+practice = "Activado: al mantener la llave cerca, los LED de área se encienden en secuencia. Se aleja la llave en el momento del estado deseado."
+usual = "Desactivado, si la llave arma siempre las mismas áreas."
+wrong = "Activado sin LED de área en el lector: la secuencia no se ve."
+
+[inserter_5_forced_arm]
+what = "Indica si la llave en el lector de llaves 5 arma también con zonas abiertas."
+practice = "Con las zonas abiertas, la central arma igualmente, en lugar de rechazar el armado."
+usual = "Desactivado."
+wrong = "Activado sin motivo: la instalación se arma con una ventana abierta y el usuario no se da cuenta."
+
+[inserter_5_duress]
+what = "Indica si el desarmado con la llave en el lector de llaves 5 envía una alarma de coacción."
+practice = "Para anularla, hay que acercar de nuevo la llave dentro del retardo de coacción, normalmente 20 segundos. También sirve un código de usuario."
+usual = "Desactivado, salvo petición del cliente."
+wrong = "Activado para un usuario que no conoce la regla: cada desarmado envía una falsa alarma."
+
+[inserter_5_patrol]
+what = "Indica si la central vuelve a armar sola las áreas tras un desarmado con la llave en el lector de llaves 5."
+practice = "El tiempo de espera es el parámetro Duración de la ronda, de 1 a 240 minutos. Úselo solo si hace falta el rearmado automático."
+usual = "Desactivado."
+wrong = "Activado para un usuario normal: la instalación se rearma mientras hay personas en casa."
+
+[inserter_5_areas]
+what = "Las áreas que la llave arma y desarma en el lector de llaves 5."
+practice = "Las áreas deben ser comunes a las de los LED del lector. Si no, la llave no opera."
+usual = "Las áreas en las que está instalado el módulo."
+wrong = "Falta un área: el módulo no reacciona a los eventos de esa área. Sobra un área: reacciona a eventos que no le corresponden."
+
+[inserter_5_command]
+what = "El número de la salida, de 1 a 76, que la llave manda en el lector de llaves 5."
+practice = "Un LED del lector debe estar asociado a esta salida. Cada paso de la llave enciende o apaga la salida."
+usual = "La salida de un mando a distancia, como la cancela."
+wrong = "Un número de salida erróneo: la llave manda otra carga."
+
+[inserter_5_scenario]
+what = "El número del escenario, de 1 a 10, que la llave inicia en el lector de llaves 5."
+practice = "El escenario es una secuencia de acciones programada en la central. La llave inicia el escenario con este número."
+usual = "El escenario que necesita el cliente."
+wrong = "Un escenario vacío: la llave no hace nada. Un escenario erróneo: la llave hace otra cosa."
+
+[inserter_6_type]
+what = "Qué hace la llave en el lector de llaves 6."
+practice = "No se usa en este lector: no hace nada. Arma y desarma: arma y desarma. Solo arma: solo arma. Manda una salida: activa una salida. Inicia un escenario: inicia un escenario."
+usual = "Arma y desarma en el lector de la puerta principal."
+wrong = "Un tipo distinto del uso previsto: la llave hace otra acción. Con No se usa en este lector la llave no funciona aquí."
+
+[inserter_6_partial]
+what = "Indica si la llave en el lector de llaves 6 elige las áreas que armar con la parcialización."
+practice = "Activado: al mantener la llave cerca, los LED de área se encienden en secuencia. Se aleja la llave en el momento del estado deseado."
+usual = "Desactivado, si la llave arma siempre las mismas áreas."
+wrong = "Activado sin LED de área en el lector: la secuencia no se ve."
+
+[inserter_6_forced_arm]
+what = "Indica si la llave en el lector de llaves 6 arma también con zonas abiertas."
+practice = "Con las zonas abiertas, la central arma igualmente, en lugar de rechazar el armado."
+usual = "Desactivado."
+wrong = "Activado sin motivo: la instalación se arma con una ventana abierta y el usuario no se da cuenta."
+
+[inserter_6_duress]
+what = "Indica si el desarmado con la llave en el lector de llaves 6 envía una alarma de coacción."
+practice = "Para anularla, hay que acercar de nuevo la llave dentro del retardo de coacción, normalmente 20 segundos. También sirve un código de usuario."
+usual = "Desactivado, salvo petición del cliente."
+wrong = "Activado para un usuario que no conoce la regla: cada desarmado envía una falsa alarma."
+
+[inserter_6_patrol]
+what = "Indica si la central vuelve a armar sola las áreas tras un desarmado con la llave en el lector de llaves 6."
+practice = "El tiempo de espera es el parámetro Duración de la ronda, de 1 a 240 minutos. Úselo solo si hace falta el rearmado automático."
+usual = "Desactivado."
+wrong = "Activado para un usuario normal: la instalación se rearma mientras hay personas en casa."
+
+[inserter_6_areas]
+what = "Las áreas que la llave arma y desarma en el lector de llaves 6."
+practice = "Las áreas deben ser comunes a las de los LED del lector. Si no, la llave no opera."
+usual = "Las áreas en las que está instalado el módulo."
+wrong = "Falta un área: el módulo no reacciona a los eventos de esa área. Sobra un área: reacciona a eventos que no le corresponden."
+
+[inserter_6_command]
+what = "El número de la salida, de 1 a 76, que la llave manda en el lector de llaves 6."
+practice = "Un LED del lector debe estar asociado a esta salida. Cada paso de la llave enciende o apaga la salida."
+usual = "La salida de un mando a distancia, como la cancela."
+wrong = "Un número de salida erróneo: la llave manda otra carga."
+
+[inserter_6_scenario]
+what = "El número del escenario, de 1 a 10, que la llave inicia en el lector de llaves 6."
+practice = "El escenario es una secuencia de acciones programada en la central. La llave inicia el escenario con este número."
+usual = "El escenario que necesita el cliente."
+wrong = "Un escenario vacío: la llave no hace nada. Un escenario erróneo: la llave hace otra cosa."
+
+[inserter_7_type]
+what = "Qué hace la llave en el lector de llaves 7."
+practice = "No se usa en este lector: no hace nada. Arma y desarma: arma y desarma. Solo arma: solo arma. Manda una salida: activa una salida. Inicia un escenario: inicia un escenario."
+usual = "Arma y desarma en el lector de la puerta principal."
+wrong = "Un tipo distinto del uso previsto: la llave hace otra acción. Con No se usa en este lector la llave no funciona aquí."
+
+[inserter_7_partial]
+what = "Indica si la llave en el lector de llaves 7 elige las áreas que armar con la parcialización."
+practice = "Activado: al mantener la llave cerca, los LED de área se encienden en secuencia. Se aleja la llave en el momento del estado deseado."
+usual = "Desactivado, si la llave arma siempre las mismas áreas."
+wrong = "Activado sin LED de área en el lector: la secuencia no se ve."
+
+[inserter_7_forced_arm]
+what = "Indica si la llave en el lector de llaves 7 arma también con zonas abiertas."
+practice = "Con las zonas abiertas, la central arma igualmente, en lugar de rechazar el armado."
+usual = "Desactivado."
+wrong = "Activado sin motivo: la instalación se arma con una ventana abierta y el usuario no se da cuenta."
+
+[inserter_7_duress]
+what = "Indica si el desarmado con la llave en el lector de llaves 7 envía una alarma de coacción."
+practice = "Para anularla, hay que acercar de nuevo la llave dentro del retardo de coacción, normalmente 20 segundos. También sirve un código de usuario."
+usual = "Desactivado, salvo petición del cliente."
+wrong = "Activado para un usuario que no conoce la regla: cada desarmado envía una falsa alarma."
+
+[inserter_7_patrol]
+what = "Indica si la central vuelve a armar sola las áreas tras un desarmado con la llave en el lector de llaves 7."
+practice = "El tiempo de espera es el parámetro Duración de la ronda, de 1 a 240 minutos. Úselo solo si hace falta el rearmado automático."
+usual = "Desactivado."
+wrong = "Activado para un usuario normal: la instalación se rearma mientras hay personas en casa."
+
+[inserter_7_areas]
+what = "Las áreas que la llave arma y desarma en el lector de llaves 7."
+practice = "Las áreas deben ser comunes a las de los LED del lector. Si no, la llave no opera."
+usual = "Las áreas en las que está instalado el módulo."
+wrong = "Falta un área: el módulo no reacciona a los eventos de esa área. Sobra un área: reacciona a eventos que no le corresponden."
+
+[inserter_7_command]
+what = "El número de la salida, de 1 a 76, que la llave manda en el lector de llaves 7."
+practice = "Un LED del lector debe estar asociado a esta salida. Cada paso de la llave enciende o apaga la salida."
+usual = "La salida de un mando a distancia, como la cancela."
+wrong = "Un número de salida erróneo: la llave manda otra carga."
+
+[inserter_7_scenario]
+what = "El número del escenario, de 1 a 10, que la llave inicia en el lector de llaves 7."
+practice = "El escenario es una secuencia de acciones programada en la central. La llave inicia el escenario con este número."
+usual = "El escenario que necesita el cliente."
+wrong = "Un escenario vacío: la llave no hace nada. Un escenario erróneo: la llave hace otra cosa."
+
+[inserter_8_type]
+what = "Qué hace la llave en el lector de llaves 8."
+practice = "No se usa en este lector: no hace nada. Arma y desarma: arma y desarma. Solo arma: solo arma. Manda una salida: activa una salida. Inicia un escenario: inicia un escenario."
+usual = "Arma y desarma en el lector de la puerta principal."
+wrong = "Un tipo distinto del uso previsto: la llave hace otra acción. Con No se usa en este lector la llave no funciona aquí."
+
+[inserter_8_partial]
+what = "Indica si la llave en el lector de llaves 8 elige las áreas que armar con la parcialización."
+practice = "Activado: al mantener la llave cerca, los LED de área se encienden en secuencia. Se aleja la llave en el momento del estado deseado."
+usual = "Desactivado, si la llave arma siempre las mismas áreas."
+wrong = "Activado sin LED de área en el lector: la secuencia no se ve."
+
+[inserter_8_forced_arm]
+what = "Indica si la llave en el lector de llaves 8 arma también con zonas abiertas."
+practice = "Con las zonas abiertas, la central arma igualmente, en lugar de rechazar el armado."
+usual = "Desactivado."
+wrong = "Activado sin motivo: la instalación se arma con una ventana abierta y el usuario no se da cuenta."
+
+[inserter_8_duress]
+what = "Indica si el desarmado con la llave en el lector de llaves 8 envía una alarma de coacción."
+practice = "Para anularla, hay que acercar de nuevo la llave dentro del retardo de coacción, normalmente 20 segundos. También sirve un código de usuario."
+usual = "Desactivado, salvo petición del cliente."
+wrong = "Activado para un usuario que no conoce la regla: cada desarmado envía una falsa alarma."
+
+[inserter_8_patrol]
+what = "Indica si la central vuelve a armar sola las áreas tras un desarmado con la llave en el lector de llaves 8."
+practice = "El tiempo de espera es el parámetro Duración de la ronda, de 1 a 240 minutos. Úselo solo si hace falta el rearmado automático."
+usual = "Desactivado."
+wrong = "Activado para un usuario normal: la instalación se rearma mientras hay personas en casa."
+
+[inserter_8_areas]
+what = "Las áreas que la llave arma y desarma en el lector de llaves 8."
+practice = "Las áreas deben ser comunes a las de los LED del lector. Si no, la llave no opera."
+usual = "Las áreas en las que está instalado el módulo."
+wrong = "Falta un área: el módulo no reacciona a los eventos de esa área. Sobra un área: reacciona a eventos que no le corresponden."
+
+[inserter_8_command]
+what = "El número de la salida, de 1 a 76, que la llave manda en el lector de llaves 8."
+practice = "Un LED del lector debe estar asociado a esta salida. Cada paso de la llave enciende o apaga la salida."
+usual = "La salida de un mando a distancia, como la cancela."
+wrong = "Un número de salida erróneo: la llave manda otra carga."
+
+[inserter_8_scenario]
+what = "El número del escenario, de 1 a 10, que la llave inicia en el lector de llaves 8."
+practice = "El escenario es una secuencia de acciones programada en la central. La llave inicia el escenario con este número."
+usual = "El escenario que necesita el cliente."
+wrong = "Un escenario vacío: la llave no hace nada. Un escenario erróneo: la llave hace otra cosa."

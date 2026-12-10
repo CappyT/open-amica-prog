@@ -1,0 +1,5 @@
+[code]
+what = "Le code qui ouvre les fonctions de Test de l'installation, pour essayer les capteurs et les dispositifs."
+practice = "On le saisit au clavier, comme les autres codes."
+usual = "Celui choisi par l'installateur. La valeur d'usine est 123123, ou 1231 avec des codes à 4 chiffres."
+wrong = "S'il reste celui d'usine, toute personne qui le connaît peut lancer les essais sur l'installation."

@@ -1,0 +1,23 @@
+[serial_code]
+what = "Le code à huit chiffres du répéteur radio."
+practice = "Un code vide libère la position. Le répéteur étend la portée des capteurs éloignés du récepteur."
+usual = "Le code imprimé sur le répéteur."
+wrong = "Un code erroné : le répéteur n'est pas reconnu."
+
+[receiver]
+what = "Le récepteur radio, de 1 à 4, qui gère le répéteur."
+practice = "Le récepteur reçoit les messages que le répéteur retransmet."
+usual = "Le récepteur 1, s'il n'y en a qu'un."
+wrong = "Un récepteur qui n'atteint pas le répéteur : les appareils derrière le répéteur ne sont pas reçus."
+
+[supervision]
+what = "Indique si la centrale signale un défaut quand le répéteur ne se manifeste pas."
+practice = "Activé : la perte de connexion radio déclenche un signalement de défaut. Désactivé : l'événement va seulement dans l'historique."
+usual = "Activé."
+wrong = "Désactivé : un répéteur défectueux passe inaperçu et les appareils derrière lui restent isolés."
+
+[tamper_report]
+what = "Indique si la centrale signale l'autoprotection du répéteur."
+practice = "Activé : l'ouverture ou l'arrachement déclenche une alarme avec sirène ou appels. Désactivé : l'événement va seulement dans l'historique."
+usual = "Activé."
+wrong = "Désactivé : personne n'est averti si quelqu'un ouvre le répéteur."

@@ -1,0 +1,83 @@
+[programmed]
+what = "Gibt an, ob der Raum in Gebrauch ist. Die Zentrale hat 8 Räume."
+practice = "Ein Raum, der nicht in Gebrauch ist, erscheint nicht auf dem Simplya-Bedienteil, in Amicaweb und in der App. Seine anderen Parameter zählen nicht."
+usual = "Ja für die Räume, die Sie nutzen. Nein für die anderen."
+wrong = "Bei Nein verschwindet ein konfigurierter Raum aus den Oberflächen. Bei Ja für einen leeren Raum bleibt ein nutzloser Eintrag."
+
+[description]
+what = "Der Text, der den Raum kennzeichnet. Höchstens 16 Zeichen."
+practice = "Er erscheint auf dem Simplya-Bedienteil, in Amicaweb und in der App."
+usual = "Der Raum, zum Beispiel Wohnzimmer oder Schlafzimmer."
+wrong = "Die Funktion ändert sich nicht. Es wird schwer zu erkennen, auf welchen Raum sich ein Befehl bezieht."
+
+[icon]
+what = "Die Nummer des Symbols, das den Raum darstellt. Der Wert 0 bedeutet: Raum nicht in Gebrauch."
+practice = "Für einen neuen Raum ist der Wert 1 gewählt."
+usual = "Das Symbol, das am besten zur Raumart passt."
+wrong = "Die Funktion ändert sich nicht. Das Symbol passt eventuell nicht zum Raum. Bei 0 gilt der Raum als nicht in Gebrauch."
+
+[map]
+what = "Die Nummer der Karte, zu der der Raum gehört."
+practice = "Das Programm des Herstellers speichert die Nummer und nutzt 1 für einen neuen Raum."
+usual = "1."
+wrong = "Es ist nicht bekannt, welche Wirkung ein anderer Wert hat."
+
+[thermostat]
+what = "Das Thermostat, das die Temperatur des Raums misst. Bei 0 hat der Raum kein Thermostat."
+practice = "Von 1 bis 32 ist es ein Funkaktor mit Thermostatfunktion. Ab 33 ist es ein Simplya-Bedienteil: die Nummer des Bedienteils plus 32. Ein Thermostat dient nur einem Raum."
+usual = "Das im Raum installierte Thermostat."
+wrong = "Mit dem falschen Thermostat folgt das Klima der Temperatur eines anderen Raums. Bei 0 hat der Raum keine Klimasteuerung."
+
+[climate_manager]
+what = "Das Simplya-Bedienteil, das das Klima des Raums auf seinem Display verwaltet. Bei 0 keins."
+practice = "Dort schalten Sie das Klima ein und aus, regeln die Temperatur und stellen die Zeitprogramme ein. Ein Simplya-Bedienteil verwaltet höchstens 5 Klimaanlagen."
+usual = "Das Simplya-Bedienteil, das im Raum ist oder dem Raum am nächsten."
+wrong = "Mit dem falschen Bedienteil regeln Sie das Klima an einem anderen Bedienteil. Bei 0 regelt es kein Bedienteil."
+
+[heating_output]
+what = "Der Ausgang der Zentrale, der den Heizkessel oder ein Magnetventil je nach Raumtemperatur einschaltet. Er gilt im Winterbetrieb. Bei 0 keiner."
+practice = "Der Ausgang muss als Befehl programmiert sein, mit der Option Ausgang für das Klima (Simplya) und der Art Heizung."
+usual = "Der Ausgang, der mit dem Heizkessel oder dem Ventil des Raums verbunden ist."
+wrong = "Mit dem falschen Ausgang schaltet das Thermostat eine andere Last ein. Bei 0 wird die Heizung nicht von der Zentrale gesteuert."
+
+[cooling_output]
+what = "Der Ausgang der Zentrale, der die Klimaanlage je nach Raumtemperatur einschaltet. Er gilt im Sommerbetrieb. Bei 0 keiner."
+practice = "Der Ausgang muss als Befehl programmiert sein, mit der Option Ausgang für das Klima (Simplya) und der Art Klimaanlage."
+usual = "Der Ausgang, der mit der Klimaanlage des Raums verbunden ist."
+wrong = "Mit dem falschen Ausgang schaltet das Thermostat eine andere Last ein. Bei 0 wird die Klimaanlage nicht von der Zentrale gesteuert."
+
+[remote_climate_command]
+what = "Der virtuelle Ausgang, der das Thermostat des Raums aus der Ferne über das Sprachmenü ein- und ausschaltet. Bei 0 keiner."
+practice = "Der Ausgang wird nicht verdrahtet. Er muss als Befehl der Art Fernsteuerung des Klimas programmiert sein. Per Telefon lässt sich die Temperatur nicht regeln."
+usual = "Ein dedizierter freier Ausgang, wenn Sie das Klima per Telefon ausschalten wollen."
+wrong = "Mit dem falschen Ausgang wirkt der Telefonbefehl auf eine andere Last. Bei 0 lässt sich das Thermostat nicht per Telefon steuern."
+
+[external_climate]
+what = "Gibt an, dass das Thermostat vom Typ mit externem Fühler ist. Das Programm des Herstellers setzt es selbst, je nach Thermostatmodell."
+practice = "Es gilt 1, wenn das Thermostat ein Funkaktor der Modelle mit externem Fühler ist, und sonst 0."
+usual = "Lassen Sie den Wert, den das Programm berechnet."
+wrong = "Bei einem Wert, der nicht zum Modell passt, kann der Raum das Thermostat falsch anzeigen."
+
+[zones]
+what = "Die Zonen, die zum Raum gehören."
+practice = "Das Handbuch erklärt nicht, wozu sie dienen. Wahrscheinlich gruppieren sie die Melder des Raums in den Oberflächen."
+usual = "Die Melder, die im Raum sind."
+wrong = "Es ist nicht bekannt, welche Wirkung eine falsche Wahl hat."
+
+[areas]
+what = "Die Bereiche, von 1 bis 32, die zum Raum gehören."
+practice = "Das Handbuch erklärt nicht, wozu sie dienen. Wahrscheinlich gruppieren sie die Bereiche des Raums in den Oberflächen."
+usual = "Die Bereiche, die den Raum abdecken."
+wrong = "Es ist nicht bekannt, welche Wirkung eine falsche Wahl hat."
+
+[commands]
+what = "Die verdrahteten Ausgänge, Befehle und Lichter, die zum Raum gehören."
+practice = "Es sind die Ausgänge, die als Befehl programmiert sind, zum Beispiel motorisierte Rollläden, Bewässerung und Lichter. Sie erscheinen im Raum am Bedienteil, in Amicaweb und in der App."
+usual = "Die Ausgänge, die Lasten des Raums steuern."
+wrong = "Mit einem Ausgang weniger erscheint dieser Befehl nicht im Raum. Mit einem Ausgang mehr erscheint ein Befehl eines anderen Raums."
+
+[rf_commands]
+what = "Die Ausgänge der Funkaktoren, die zum Raum gehören. Jeder Aktor hat zwei Ausgänge."
+practice = "Es sind die Lichter und Funkbefehle des Raums. Sie erscheinen im Raum am Bedienteil, in Amicaweb und in der App."
+usual = "Die Ausgänge der Funkaktoren, die Lasten des Raums steuern."
+wrong = "Mit einem Ausgang weniger erscheint dieser Befehl nicht im Raum. Mit einem Ausgang mehr erscheint ein Befehl eines anderen Raums."

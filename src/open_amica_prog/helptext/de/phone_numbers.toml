@@ -1,0 +1,89 @@
+[number]
+what = "Die Telefonnummer eines der 16 Speicher des Telefonbuchs. Die Zentrale ruft sie bei einem Alarm an oder erkennt sie, wenn sie anruft."
+practice = "Die Nummer hat höchstens 16 Zeichen. Außer Ziffern sind P (Pause von etwa 2 Sekunden), E (Pause, die die Ziffern davor vom Mobilnetz ausschließt, für Telefonanlagen), * und # erlaubt. Ein I am Ende verbirgt die Nummer der Zentrale für den Empfänger."
+usual = "Die Nummer eines Benutzers oder des Errichters. Nicht verwendete Speicher bleiben leer."
+wrong = "Eine falsche oder unvollständige Nummer: Niemand erhält den Anruf, oder eine fremde Person erhält ihn."
+
+[voice_events]
+what = "Welche Sprachereignisse von 1 bis 8 diese Nummer anrufen lassen. Jede Zone hat ein Sprachereignis, das Sie im Blatt der Zone wählen."
+practice = "Löst eine Zone Alarm aus, ruft die Zentrale nur die Nummern an, bei denen das Ereignis dieser Zone angehakt ist."
+usual = "Alle Ereignisse für Nummern, die jeden Alarm erfahren müssen. Wenige Ereignisse für Personen, die nur bestimmte Zonen kennen müssen."
+wrong = "Ein nicht angehaktes Ereignis: Diese Nummer wird für die Zonen, die dieses Ereignis verwenden, nicht angerufen."
+
+[sms_events]
+what = "Welche SMS-Ereignisse von 1 bis 8 eine SMS an diese Nummer senden lassen. Jede Zone hat ein SMS-Ereignis, das Sie im Blatt der Zone wählen. Sie brauchen das GSM-Modul."
+practice = "Löst eine Zone Alarm aus, sendet die Zentrale die SMS nur an die Nummern, bei denen das Ereignis dieser Zone angehakt ist."
+usual = "Wie bei den Sprachereignissen. Die SMS enthalten den Text des Ereignisses, die Bezeichnung der Zone und die Anlagendaten."
+wrong = "Ein nicht angehaktes Ereignis: Diese Nummer erhält die SMS für die Zonen, die dieses Ereignis verwenden, nicht."
+
+[special_voice_events]
+what = "Welche Systemmeldungen diese Nummer anrufen lassen: Bedrohungscode, Überfall, Sabotage, Batterie schwach, Ausfall der Telefonleitung oder Störung des GSM-Moduls, Netzausfall, Netzwiederkehr, Allgemeine Störung."
+practice = "Die Zentrale ruft nur die Nummern an, bei denen das Sonderereignis angehakt ist. Die Sprachnachrichten dieser Ereignisse sind werkseitig festgelegt und nicht änderbar."
+usual = "Bedrohungscode, Überfall und Sabotage für Personen, die eingreifen müssen. Netzausfall und Batterie schwach für Personen, die die Wartung machen."
+wrong = "Ein nicht angehakter Eintrag: Diese Nummer erfährt nichts von dieser Störung."
+
+[special_sms_events]
+what = "Welche Systemmeldungen eine SMS an diese Nummer senden lassen. Zusätzlich zu den Sprachmeldungen gibt es Scharf- und Unscharfschaltung, SIM-Guthaben niedrig, SIM läuft ab, Regelmäßige Testnachricht und Echo."
+practice = "Das Echo leitet an diese Nummer jede SMS weiter, die die Zentrale erhält und nicht versteht, auch die Nachrichten des Netzbetreibers. Das Handbuch warnt, dass es das Guthaben sehr schnell verbrauchen kann."
+usual = "Echo aus. Regelmäßige Testnachricht, SIM-Guthaben niedrig und SIM läuft ab für die Person, die die SIM verwaltet."
+wrong = "Echo ein: Die SMS des Netzbetreibers werden ständig weitergeleitet, und die SIM leert sich."
+
+[remote_voice_access]
+what = "Erlaubt dieser Nummer, die Zentrale anzurufen und das Sprachmenü zu verwenden. Im Menü schalten Sie scharf und unscharf, schließen Zonen aus, ändern Nummern und führen Befehle aus."
+practice = "Sie brauchen das GSM-Modul. Mit der Combivox-Cloud über GPRS oder über die Combivox-SIM ist der Sprach-Fernzugriff nicht mehr verfügbar, auch wenn er aktiviert ist."
+usual = "Ein für den Hauptbenutzer und für den Errichter."
+wrong = "Ein bei einer fremden Nummer: Der Anrufer kennt das Menü und muss noch den Code erraten, aber das Risiko besteht."
+
+[remote_sms_access]
+what = "Erlaubt dieser Nummer, der Zentrale Befehls-SMS zu senden: Scharfschaltung, Unscharfschaltung, Ein- und Ausschalten der Befehle."
+practice = "Die Zentrale erkennt diese SMS nur, wenn sie von einer Nummer kommen, bei der dieses Feld angehakt ist."
+usual = "Ein für Personen, die die Anlage per Telefon bedienen."
+wrong = "Aus: Die Befehls-SMS dieser Nummer werden ignoriert."
+
+[clip_output]
+what = "Die Nummer des verdrahteten Ausgangs von 1 bis 76, den diese Nummer mit einem kostenlosen Klingeln steuert (CLIP-Befehl)."
+practice = "Die Zentrale sieht die anrufende Nummer, legt auf und aktiviert den Ausgang. Der Ausgang muss als Befehl mit der Option Wird per Klingeln gesteuert programmiert sein."
+usual = "0 (kein Befehl). Ein Ausgang, zum Beispiel das Tor, für Personen, die es per Telefon öffnen."
+wrong = "Ein Ausgang, der nicht für CLIP programmiert ist: Das Klingeln bewirkt nichts."
+
+[clip_actuator]
+what = "Die Nummer des Funk- oder Bus-Befehls von 1 bis 64, den diese Nummer mit einem kostenlosen Klingeln steuert (CLIP-Befehl)."
+practice = "Ein Relais-Aktor mit zwei Ausgängen verwendet zwei Nummern: 1 und 2 für Aktor 1, 3 und 4 für Aktor 2, und so weiter bis 64."
+usual = "0 (kein Befehl)."
+wrong = "Eine Nummer, die nicht zum gewünschten Aktor passt, schaltet einen anderen Ausgang ein."
+
+[notice_sirens]
+what = "Die Bus-Sirenen, die als Hinweis ertönen, wenn diese Nummer die Zentrale anruft. Das gehört zur Funktion Wächteralarm im Empfang."
+practice = "Die Zentrale beendet den Anruf und lässt die gewählten Sirenen ertönen. Der Ton ist leiser als bei einem echten Alarm. Sie stoppen ihn am Bedienteil mit einem gültigen Code."
+usual = "Eine Sirene im Haus, dort wo der Wächter ist oder wer geweckt werden soll."
+wrong = "Keine Sirene gewählt: Der Anruf erzeugt keinen Hinweis."
+
+[notice_duration]
+what = "Wie viele Sekunden die Sirenen ertönen, wenn diese Nummer sie mit einem Anruf aktiviert."
+practice = "Das Feld geht von 1 bis 255 Sekunden. Sie können früher am Bedienteil, am Schlüsselleser oder am Handsender stoppen."
+usual = "Wenige Sekunden, genug um Aufmerksamkeit zu erregen."
+wrong = "Zu kurz: Der Hinweis bleibt unbemerkt. Zu lang: Er stört ohne Notwendigkeit."
+
+[notice_level]
+what = "Die Lautstärke des Hinweistons der Sirenen, die diese Nummer aktiviert: niedrig, mittel oder hoch."
+practice = "Die Stufe bleibt leiser als ein normaler Alarm."
+usual = "Mittel oder niedrig, je nach Größe des Hauses."
+wrong = "Zu niedrig: Man hört ihn nicht. Zu hoch: Er erschreckt den Zuhörer."
+
+[notice_tone]
+what = "Die Art des Hinweistons: Ton 1 oder Ton 2."
+practice = "Er hilft, den Hinweis vom Alarm zu unterscheiden."
+usual = "Der Ton, der sich am besten von den anderen Tönen der Anlage unterscheidet."
+wrong = "Kein Schaden, aber er kann mit anderen Signalen verwechselt werden."
+
+[notice_flashing]
+what = "Das Blitzleuchte der Sirene geht zusammen mit dem Hinweiston an."
+practice = "Es gilt nur für Sirenen, die ein Blitzleuchte haben."
+usual = "Ein, wenn der Hinweis auch aus der Ferne sichtbar sein soll."
+wrong = "Aus: Bei Sirenen mit Blitzleuchte bleibt nur der Ton."
+
+[guardian_alert]
+what = "Legt diese Nummer als Wächter fest. Bei einem Alarm klingelt die Zentrale nur, ohne Sprachnachricht. Der Wächteralarm lässt die Sirene einer anderen Combivox-Zentrale ertönen."
+practice = "Der Anruf verwendet nur das Mobilfunknetz. Die andere Zentrale erkennt die Nummer und aktiviert ihre Sirenen."
+usual = "Aus. Aktivieren Sie ihn nur für die Nummer einer anderen Combivox-Zentrale, zum Beispiel das Haus oder die Pförtnerloge."
+wrong = "Ein bei einem normalen Telefon: Wer abhebt, hört keine Nachricht."

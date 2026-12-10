@@ -1,0 +1,119 @@
+[zones]
+what = "Welche Zonen von 1 bis 64 den Alarmbericht an die Leitstelle senden."
+practice = "Die angehakte Zone sendet den Bericht, wenn sie Alarm auslöst. Sie blättern die Zonen in Gruppen zu 8."
+usual = "Alle Zonen, die die Leitstelle überwachen muss."
+wrong = "Eine nicht angehakte Zone: Der Alarm ertönt im Haus, aber die Leitstelle erfährt es nicht."
+
+[zone_tampers]
+what = "Welche Zonen den Sabotagebericht an die Leitstelle senden."
+practice = "Die Sabotage einer angehakten Zone erzeugt einen vom Alarm getrennten Bericht."
+usual = "Dieselben Zonen wie beim Alarmbericht."
+wrong = "Eine nicht angehakte Zone: Eine Sabotage des Melders erreicht die Leitstelle nicht."
+
+[areas]
+what = "Welche Bereiche von 1 bis 8 den Unscharfschaltungsbericht an die Leitstelle senden."
+practice = "Schaltet ein Benutzer einen angehakten Bereich unscharf, erfährt es die Leitstelle."
+usual = "Alle Bereiche, wenn die Leitstelle die Öffnungszeiten sehen muss."
+wrong = "Ein nicht angehakter Bereich: Die Leitstelle sieht nicht, wann er unscharf geschaltet wird."
+
+[arm_total]
+what = "Meldet der Leitstelle das Ereignis der Scharf- oder Unscharfschaltung der gesamten Anlage."
+practice = "Der Bericht startet, wenn alle Bereiche gemeinsam den Zustand wechseln."
+usual = "Ein, wenn die Leitstelle die Öffnungs- und Schließzeiten verfolgt."
+wrong = "Aus: Die Leitstelle sieht den Gesamtwechsel des Zustands nicht."
+
+[low_battery]
+what = "Meldet der Leitstelle die schwache Batterie der Zentrale oder des Bus-Netzteils."
+practice = "Der Bericht startet, wenn das Ereignis eintritt."
+usual = "Ein, wenn die Leitstelle dieses Ereignis kennen muss."
+wrong = "Aus: Das Ereignis bleibt im Haus, und die Leitstelle sieht es nicht."
+
+[mains_loss]
+what = "Meldet der Leitstelle den Netzausfall."
+practice = "Der Bericht startet nach der programmierten Verzögerung für den Netzausfall."
+usual = "Ein, wenn die Leitstelle dieses Ereignis kennen muss."
+wrong = "Aus: Das Ereignis bleibt im Haus, und die Leitstelle sieht es nicht."
+
+[robbery]
+what = "Meldet der Leitstelle den Überfallalarm."
+practice = "Der Bericht startet, wenn das Ereignis eintritt."
+usual = "Ein, wenn die Leitstelle dieses Ereignis kennen muss."
+wrong = "Aus: Das Ereignis bleibt im Haus, und die Leitstelle sieht es nicht."
+
+[duress]
+what = "Meldet der Leitstelle den Bedrohungsalarm."
+practice = "Der Bericht startet, wenn das Ereignis eintritt."
+usual = "Ein, wenn die Leitstelle dieses Ereignis kennen muss."
+wrong = "Aus: Das Ereignis bleibt im Haus, und die Leitstelle sieht es nicht."
+
+[line_loss]
+what = "Meldet der Leitstelle den Ausfall der Telefonleitung."
+practice = "Der Bericht startet, wenn das Ereignis eintritt."
+usual = "Ein, wenn die Leitstelle dieses Ereignis kennen muss."
+wrong = "Aus: Das Ereignis bleibt im Haus, und die Leitstelle sieht es nicht."
+
+[general_fault]
+what = "Meldet der Leitstelle die allgemeine Störung."
+practice = "Der Bericht startet, wenn das Ereignis eintritt."
+usual = "Ein, wenn die Leitstelle dieses Ereignis kennen muss."
+wrong = "Aus: Das Ereignis bleibt im Haus, und die Leitstelle sieht es nicht."
+
+[gsm_fault]
+what = "Meldet der Leitstelle die Störung des GSM-Moduls."
+practice = "Der Bericht startet, wenn das Ereignis eintritt."
+usual = "Ein, wenn die Leitstelle dieses Ereignis kennen muss."
+wrong = "Aus: Das Ereignis bleibt im Haus, und die Leitstelle sieht es nicht."
+
+[tamper_keypads]
+what = "Meldet der Leitstelle die Sabotage oder die Bus-Störung eines Bedienteils."
+practice = "Der Bericht startet, wenn das Modul Sabotage meldet oder die Verbindung am Bus verliert."
+usual = "Ein, wenn die Leitstelle diese Störung kennen muss."
+wrong = "Aus: Die Leitstelle sieht die Sabotage dieses Moduls nicht."
+
+[tamper_input_expanders]
+what = "Meldet der Leitstelle die Sabotage oder die Bus-Störung eines Eingangserweiterungsmoduls."
+practice = "Der Bericht startet, wenn das Modul Sabotage meldet oder die Verbindung am Bus verliert."
+usual = "Ein, wenn die Leitstelle diese Störung kennen muss."
+wrong = "Aus: Die Leitstelle sieht die Sabotage dieses Moduls nicht."
+
+[tamper_output_expanders]
+what = "Meldet der Leitstelle die Sabotage oder die Bus-Störung eines Ausgangserweiterungsmoduls."
+practice = "Der Bericht startet, wenn das Modul Sabotage meldet oder die Verbindung am Bus verliert."
+usual = "Ein, wenn die Leitstelle diese Störung kennen muss."
+wrong = "Aus: Die Leitstelle sieht die Sabotage dieses Moduls nicht."
+
+[tamper_power_supplies]
+what = "Meldet der Leitstelle die Sabotage oder die Bus-Störung eines Bus-Netzteils."
+practice = "Der Bericht startet, wenn das Modul Sabotage meldet oder die Verbindung am Bus verliert."
+usual = "Ein, wenn die Leitstelle diese Störung kennen muss."
+wrong = "Aus: Die Leitstelle sieht die Sabotage dieses Moduls nicht."
+
+[tamper_receivers]
+what = "Meldet der Leitstelle die Sabotage oder die Bus-Störung eines Bus-Funkempfängers."
+practice = "Der Bericht startet, wenn das Modul Sabotage meldet oder die Verbindung am Bus verliert."
+usual = "Ein, wenn die Leitstelle diese Störung kennen muss."
+wrong = "Aus: Die Leitstelle sieht die Sabotage dieses Moduls nicht."
+
+[tamper_sirens]
+what = "Meldet der Leitstelle die Sabotage oder die Bus-Störung einer Bus-Sirene."
+practice = "Der Bericht startet, wenn das Modul Sabotage meldet oder die Verbindung am Bus verliert."
+usual = "Ein, wenn die Leitstelle diese Störung kennen muss."
+wrong = "Aus: Die Leitstelle sieht die Sabotage dieses Moduls nicht."
+
+[tamper_inserters]
+what = "Meldet der Leitstelle die Sabotage oder die Bus-Störung eines Bus-Schlüssellesers."
+practice = "Der Bericht startet, wenn das Modul Sabotage meldet oder die Verbindung am Bus verliert."
+usual = "Ein, wenn die Leitstelle diese Störung kennen muss."
+wrong = "Aus: Die Leitstelle sieht die Sabotage dieses Moduls nicht."
+
+[tamper_panel]
+what = "Meldet der Leitstelle die Sabotage der Zentrale, also das Öffnen des Sabotageschalters."
+practice = "Der Bericht startet, wenn der Schalter auf der Platine der Zentrale den Zustand wechselt."
+usual = "Ein."
+wrong = "Aus: Das Öffnen der Zentrale benachrichtigt die Leitstelle nicht."
+
+[periodic_test]
+what = "Sendet der Leitstelle den Lebenszeichen-Test, ein Signal, das beweist, dass die Zentrale lebt."
+practice = "Sie brauchen das Testintervall in Stunden oder in 5-Minuten-Blöcken. Bei Intervall 0 startet der Test nicht."
+usual = "Ein, wenn die Leitstelle das Vorhandensein der Zentrale überwacht."
+wrong = "Aus: Die Leitstelle weiß nicht, ob die Zentrale noch verbunden ist."

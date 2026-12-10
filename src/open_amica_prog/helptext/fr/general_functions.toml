@@ -1,0 +1,77 @@
+[siren_duration]
+what = "Le nombre de minutes pendant lesquelles la sirène sonne en cas d'alarme."
+practice = "Cette durée s'applique à la sirène sur la carte. Elle s'applique aussi aux autres sirènes de l'installation : sirènes BUS sur les relais des alimentations et sirène radio. Le champ va de 1 à 9."
+usual = "3 minutes (valeur d'usine)."
+wrong = "Trop court : l'alarme passe inaperçue. Trop long : elle gêne le voisinage plus que nécessaire."
+
+[siren_on_stay_arm]
+what = "Le relais de la sirène sur la centrale se déclenche aussi si l'alarme survient avec la mise en service partielle."
+practice = "La mise en service partielle est celle avec des personnes dans la maison. Le champ concerne seulement le relais sur la carte."
+usual = "Activé, si l'alarme avec des personnes dans la maison doit aussi sonner."
+wrong = "Désactivé : avec la mise en service partielle, une intrusion ne fait pas sonner la sirène sur la carte."
+
+[siren_on_arm_disarm]
+what = "La sirène donne un bref signal à chaque mise en service et désarmement."
+practice = "Une impulsion d'environ 1 seconde à la mise en service et deux impulsions au désarmement. Cela fonctionne avec la commande externe sur entrée clé ou avec une télécommande 868 sur le récepteur BUS, si elles sont programmées."
+usual = "Activé, si on veut une confirmation sonore depuis l'extérieur de la maison."
+wrong = "Désactivé : aucun signal sonore à la mise en service et au désarmement par clé ou télécommande."
+
+[siren_areas]
+what = "Les secteurs, de 1 à 8, qui font sonner le relais de la sirène sur la centrale."
+practice = "Le relais se déclenche seulement si un secteur de cette liste est en alarme, à cause d'une de ses zones."
+usual = "Tous les secteurs."
+wrong = "Un secteur non coché : une alarme dans ce secteur ne fait pas sonner la sirène sur la carte."
+
+[code_attempts]
+what = "Le nombre de codes faux de suite qui bloquent le clavier."
+practice = "Pendant le blocage, les touches ne font rien. La valeur 0 désactive le blocage. Le champ va de 0 à 99."
+usual = "0 (valeur d'usine). Une valeur basse rend plus difficile de deviner un code."
+wrong = "Trop bas : un utilisateur distrait bloque le clavier. 0 : aucun frein pour celui qui essaie des codes au hasard."
+
+[keypad_lock_minutes]
+what = "Le nombre de minutes pendant lesquelles le clavier reste bloqué après trop de codes faux."
+practice = "Cela s'applique seulement si les tentatives sont différentes de 0. Le champ va de 1 à 240 minutes."
+usual = "10 minutes (valeur d'usine)."
+wrong = "Trop long : un utilisateur légitime attend longtemps. Trop court : le blocage freine peu."
+
+[battery_central]
+what = "Une valeur de niveau de la batterie de la centrale, de 0 à 100."
+practice = "Le logiciel de programmation du fabricant masque le champ. Le manuel ne le décrit pas."
+usual = "0, la valeur que le programme écrit d'usine."
+wrong = "Ce n'est pas clair. Ne le changez pas sans connaître l'effet."
+
+[battery_system]
+what = "Une valeur de niveau de la batterie du système, de 0 à 100."
+practice = "Le logiciel de programmation du fabricant masque le champ. Le manuel ne le décrit pas."
+usual = "0, la valeur que le programme écrit d'usine."
+wrong = "Ce n'est pas clair. Ne le changez pas sans connaître l'effet."
+
+[tamper_contact]
+what = "Le type de contact de l'interrupteur d'autoprotection sur la carte de la centrale : normalement ouvert ou normalement fermé."
+practice = "La valeur d'usine est normalement ouvert. L'interrupteur fourni va aux bornes C et NC. Si on change la valeur, on déplace la cosse faston de NC à NO."
+usual = "Normalement ouvert (valeur d'usine)."
+wrong = "La valeur ne correspond pas au raccordement : la centrale signale une autoprotection continue, ou n'en signale jamais."
+
+[language]
+what = "La langue des messages vocaux et de l'afficheur."
+practice = "Les langues disponibles sont l'italien, l'anglais, l'allemand, le français et l'espagnol."
+usual = "La langue de l'utilisateur."
+wrong = "Une langue que l'utilisateur ne comprend pas : les messages vocaux et l'afficheur ne servent à rien."
+
+[maintenance_months]
+what = "Après combien de mois l'avertissement de maintenance apparaît sur l'afficheur du clavier."
+practice = "L'avertissement invite l'utilisateur à appeler le technicien. La valeur 0 désactive l'avertissement. Le comptage repart après la remise à zéro depuis le menu de maintenance."
+usual = "12 mois, si l'installateur propose une révision annuelle. Le manuel n'indique pas de valeur d'usine."
+wrong = "0 : aucun rappel de maintenance. Une valeur trop haute : la révision saute."
+
+[maintenance_message]
+what = "Le texte de l'avertissement de maintenance, de 50 caractères au maximum."
+practice = "Il apparaît sur l'afficheur du clavier à l'échéance de la période de maintenance."
+usual = "Une brève invitation à appeler le technicien, avec une référence de contact."
+wrong = "Un texte trop long est coupé. Un texte vide laisse l'utilisateur sans instructions."
+
+[keypad_message]
+what = "Un message personnalisé, de 48 caractères au maximum, affiché sur la première ligne des claviers UNICA à la place du type de centrale."
+practice = "On le voit à l'état de repos. Il sert à mettre un nom ou un avis sur l'installation."
+usual = "Le nom du site ou vide."
+wrong = "Des données personnelles ou sensibles : toute personne qui passe devant le clavier les lit."

@@ -1,0 +1,185 @@
+[serial_code]
+what = "Der achtstellige, auf dem Melder aufgedruckte Code."
+practice = "Die Zentrale leitet das Modell aus den ersten Ziffern ab. Ein leerer Code macht den Platz frei."
+usual = "Der Code auf der Verpackung oder dem Melder."
+wrong = "Ein falscher Code: Der Melder wird nicht erkannt. Ein doppelter Code: Zwei Plätze antworten auf denselben Melder."
+
+[model]
+what = "Der aus dem Code abgeleitete Meldertyp. Er lässt sich nicht ändern."
+practice = "Das PC-Programm leitet den Typ aus den ersten Ziffern des Codes ab. Die Zentrale speichert ihn nicht. Der Typ bestimmt, welche Felder gelten."
+usual = "Kein Wert zu wählen."
+wrong = "Ein falscher Code ergibt den falschen Typ: Die angezeigten Optionen sind nicht die des Geräts."
+
+[receiver]
+what = "Der Funkempfänger, von 1 bis 4, der den Melder verwaltet."
+practice = "Bei mehreren Empfängern wählen Sie den, der den Melder am besten empfängt. Die Signalstärke am Bedienteil hilft bei der Wahl."
+usual = "Empfänger 1, wenn es nur einen gibt."
+wrong = "Ein Empfänger, der den Melder nicht erreicht: Die Alarme kommen nicht an."
+
+[supervision]
+what = "Gibt an, ob die Zentrale eine Störung meldet, wenn sich der Melder nicht meldet."
+practice = "Ein: Das Ausbleiben der Überwachung löst eine Störungsmeldung aus. Aus: Das Ereignis geht nur ins Ereignisarchiv."
+usual = "Ein."
+wrong = "Aus: Ein Melder ohne Batterie oder defekt fällt nicht auf."
+
+[microwave_disabled]
+what = "Schaltet die Mikrowelle des Melders aus."
+practice = "Der Melder nutzt nur die anderen Melderen. Der Name stammt aus dem PC-Programm. Das Handbuch beschreibt ihn nicht."
+usual = "Aus."
+wrong = "Ohne Grund ein: Der Melder ist weniger empfindlich."
+
+[microwave_disabled_when_disarmed]
+what = "Schaltet die Mikrowelle aus, wenn die Anlage unscharf ist."
+practice = "Der Melder spart Batterie oder vermeidet falsche Signale bei ausgeschalteter Anlage. Das Handbuch beschreibt ihn nicht."
+usual = "Wie im Projekt vorgesehen."
+wrong = "Ohne Grund ein: Die Mikrowelle ist direkt nach der Scharfschaltung nicht bereit."
+
+[inertial_disabled]
+what = "Schaltet den Trägheits-Abreißschutz des Melders aus."
+practice = "Der Abreißschutz meldet, wenn jemand den Melder abnimmt oder bewegt. Das Handbuch beschreibt ihn nicht."
+usual = "Aus."
+wrong = "Ein: Niemand wird gewarnt, wenn der Melder von der Wand gerissen wird."
+
+[supervision_hours]
+what = "Die Stunden ohne Signal, nach denen die Zentrale die Störung meldet, von 1 bis 15."
+practice = "Gilt für Melder mit nicht erkanntem Typ. Die anderen nutzen die Anzahl der Pings."
+usual = "8 Stunden."
+wrong = "Zu wenige: ständige und falsche Störungsmeldungen. Zu viele: Eine Störung bleibt lange verborgen."
+
+[missed_pings]
+what = "Wie viele Pings fehlen dürfen, bevor die Zentrale den Verbindungsverlust meldet, von 3 bis 15."
+practice = "Der Melder sendet in Abständen einen Ping. Gilt für die neueren Funkmodelle."
+usual = "3 Pings."
+wrong = "Wenige Pings und langer Abstand: Störungen werden wegen einer einzigen verlorenen Nachricht gemeldet."
+
+[ping_interval]
+what = "Alle wie viele Sekunden der Melder einen Ping sendet, von 1 bis 100."
+practice = "Die Zentrale zählt die fehlenden Pings. Das PC-Programm gibt 25 Sekunden als Startwert."
+usual = "25 Sekunden."
+wrong = "Ein ungeeigneter Wert: Die Störung fällt spät auf, oder die Batterie ist früh leer."
+
+[repeater]
+what = "Gibt an, ob der Melder über einen Funkrepeater läuft."
+practice = "Bei eingeschaltetem Repeater gibt das Feld Repeater-Nummer an, welcher. Nötig, wenn der Melder weit vom Empfänger entfernt ist."
+usual = "Aus."
+wrong = "Ein ohne Repeater: Der Melder spricht mit einem Repeater, den es nicht gibt."
+
+[repeater_number]
+what = "Der Funkrepeater, von 1 bis 5, den der Melder nutzt."
+practice = "Gilt, wenn der Melder einen Repeater nutzt. Die Nummer ist der Platz in der Repeater-Tabelle."
+usual = "Der dem Melder nächste Repeater."
+wrong = "Eine Nummer ohne programmierten Repeater: Der Melder erreicht die Zentrale nicht."
+
+[aux_zone]
+what = "Die Funkzone, von 1 bis 64, für den Zusatzeingang. Null nutzt die Zone des Melders."
+practice = "Ein Zusatzkontakt des Melders kann einen Alarm auf einer anderen Zone auslösen. Das Handbuch beschreibt ihn nicht."
+usual = "Null."
+wrong = "Eine falsche Zone: Der Alarm des Zusatzeingangs kommt bei der Zone eines anderen Melders an."
+
+[main_input]
+what = "Gibt an, ob der Tacto den internen Kontakt oder den externen Eingang nutzt."
+practice = "Nur für den Melder Tacto. Der Name stammt aus dem PC-Programm: internen Reed-Kontakt oder EXT-Eingang freigeben."
+usual = "Wie bei der Installation des Kontakts."
+wrong = "Aus bei einem benötigten Kontakt: Die Tür oder das Fenster ist nicht überwacht."
+
+[aux_input]
+what = "Gibt an, ob der Melder den Zusatzeingang nutzt."
+practice = "Für die Melder Tacto und Vibro. Die Impulszahl und die Zone des Eingangs hängen von dieser Wahl ab."
+usual = "Ein, wenn ein Kontakt am AUX-Eingang angeschlossen ist."
+wrong = "Aus bei angeschlossenem Kontakt: Der Eingang löst keine Alarme aus."
+
+[velar_aux_input]
+what = "Gibt an, ob der Velar den Zusatzeingang nutzt."
+practice = "Nur für den Melder Velar."
+usual = "Ein, wenn ein Kontakt am AUX-Eingang angeschlossen ist."
+wrong = "Aus bei angeschlossenem Kontakt: Der Eingang löst keine Alarme aus."
+
+[aux_pulses]
+what = "Wie viele Impulse am Zusatzeingang den Alarm auslösen, von 1 bis 15."
+practice = "Gilt für den Zusatzeingang. Nötig für Melder, die Impulse geben, wie ein Zähler oder ein Rollladen."
+usual = "Wie im Projekt vorgesehen."
+wrong = "Zu hoch: Der Alarm löst spät oder nie aus. Zu niedrig: Er löst bei einem einzigen zufälligen Impuls aus."
+
+[led_always]
+what = "Gibt an, ob die LED des Melders immer anzeigt."
+practice = "Ein: Die LED zeigt immer an. Aus: Die LED zeigt nur während des Gehtests an."
+usual = "Aus, damit die LED von außen nicht sichtbar ist."
+wrong = "Ein: Die LED zeigt, dass der Melder aktiv ist. Ein Eindringling sieht sie."
+
+[led_mode]
+what = "Wann die LED des Melders anzeigt."
+practice = "Nur im Gehtest: Die LED zeigt im Test an. Immer aktiv: zeigt immer an. Nur im Alarmfall: zeigt nur den Alarm an."
+usual = "Nur im Gehtest."
+wrong = "Immer aktiv: Die LED zeigt einem Eindringling, dass der Melder aktiv ist."
+
+[shock_sensitivity]
+what = "Die Stoßempfindlichkeit des Vibro: niedrig, mittel, normal oder hoch."
+practice = "Eine hohe Empfindlichkeit löst bei leichten Stößen aus. Eine niedrige löst nur bei starken Schlägen aus."
+usual = "Normal. Sie wird mit einem Test eingestellt."
+wrong = "Zu hoch: Fehlalarme bei Wind oder Verkehr. Zu niedrig: Ein echter Schlag löst nicht aus."
+
+[shock_pulses]
+what = "Wie viele Stöße den Alarm des Vibro auslösen, von 1 bis 8."
+practice = "Je mehr Stöße nötig sind, desto weniger Fehlalarme gibt es. Ein einzelner Stoß löst sofort aus."
+usual = "Wie im Test vor Ort ermittelt."
+wrong = "Zu wenige: Fehlalarme. Zu viele: Ein kurzer Einbruchversuch löst nicht aus."
+
+[ir_high]
+what = "Gibt an, ob der Velar die hohe Infrarot-Empfindlichkeit nutzt."
+practice = "Hoch: erkennt besser, kann aber mehr Fehlalarme geben. Normal: weniger empfindlich."
+usual = "Normal, außer in kalten oder großen Räumen."
+wrong = "Hoch in einem Raum mit Wärmequellen: Fehlalarme."
+
+[tauro_ir_high]
+what = "Gibt an, ob der Tauro IR die hohe Infrarot-Empfindlichkeit nutzt."
+practice = "Hoch: erkennt besser, kann aber mehr Fehlalarme geben. Normal: weniger empfindlich."
+usual = "Normal, außer in kalten oder großen Räumen."
+wrong = "Hoch in einem Raum mit Wärmequellen: Fehlalarme."
+
+[ir_upper_high]
+what = "Gibt an, ob der obere Infrarotsensor die hohe Empfindlichkeit nutzt."
+practice = "Für die Melder Praesidio und Scudo, die zwei Infrarotsensoren haben. Hoch: empfindlicher."
+usual = "Wie im Test vor Ort ermittelt."
+wrong = "Hoch bei Wärmequellen über der Erfassungslinie: Fehlalarme."
+
+[ir_lower_high]
+what = "Gibt an, ob der untere Infrarotsensor die hohe Empfindlichkeit nutzt."
+practice = "Für die Melder Praesidio und Scudo, die zwei Infrarotsensoren haben. Hoch: empfindlicher."
+usual = "Wie im Test vor Ort ermittelt."
+wrong = "Hoch bei Tieren: Fehlalarme. Wählen Sie dann den PET-Modus."
+
+[microwave_range]
+what = "Die Reichweite der Mikrowelle, von 10% bis 100%."
+practice = "Für die Melder Praesidio und Scudo. Eine hohe Reichweite sieht weiter. Eine niedrige vermeidet Fehlalarme außerhalb des Raums."
+usual = "Wie im Test vor Ort ermittelt."
+wrong = "Zu hoch: Die Mikrowelle sieht durch die Wände und gibt Fehlalarme. Zu niedrig: Sie deckt den Raum nicht ab."
+
+[alarm_mode]
+what = "Der Erkennungsmodus: Standard oder PET."
+practice = "Der PET-Modus verlangt, dass beide Infrarotsensoren und die Mikrowelle den Eindringling zusammen sehen. Er dient für Häuser mit Tieren."
+usual = "Standard. PET-Modus, wo Hunde oder Katzen leben."
+wrong = "PET ohne Tiere: Ein Eindringling wird schwerer erkannt."
+
+[sleep_time]
+what = "Die Pause des Melders nach einem Alarm: Immer aktiv, 30, 60 oder 120 Sekunden."
+practice = "Nach einem Alarm pausiert der Melder für diese Zeit. Das Handbuch beschreibt sie nicht."
+usual = "Eine Zeit, die einen zweiten Alarm nicht verbirgt."
+wrong = "Zu lang: Ein zweiter Durchgang des Eindringlings wird nicht gesehen."
+
+[tauro_sleep_time]
+what = "Die Pause des Tauro IR nach einem Alarm: Immer aktiv, 30, 60 oder 120 Sekunden."
+practice = "Nach einem Alarm pausiert der Melder für diese Zeit. Das Handbuch beschreibt sie nicht."
+usual = "Eine Zeit, die einen zweiten Alarm nicht verbirgt."
+wrong = "Zu lang: Ein zweiter Durchgang des Eindringlings wird nicht gesehen."
+
+[buzzer]
+what = "Gibt an, ob der Praesidio einen Signalton abgibt."
+practice = "Das PC-Programm bietet diese Option nur für den Praesidio. Das Handbuch beschreibt sie nicht."
+usual = "Wie im Projekt vorgesehen."
+wrong = "Ein in einem Raum, in dem der Signalton stört."
+
+[mask]
+what = "Gibt an, ob der Melder meldet, dass ihn jemand abdeckt."
+practice = "Es ist die Maskierungsschutz-Funktion. Ein abgedeckter Melder sieht nichts."
+usual = "Ein."
+wrong = "Aus: Ein Eindringling deckt den Melder ab und geht ohne Alarm vorbei."

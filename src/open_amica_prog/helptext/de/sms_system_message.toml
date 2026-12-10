@@ -1,0 +1,5 @@
+[text]
+what = "Der Text, der die Anlage in allen SMS kennzeichnet, mit höchstens 48 Zeichen. Er enthält meist den Namen oder die Adresse."
+practice = "Die Zentrale fügt ihn am Ende der Zonenalarm-SMS und der SMS der Sondermeldungen an."
+usual = "Der Name des Objekts und die Straße, ohne überflüssige personenbezogene Daten."
+wrong = "Leer: Wer mehrere Anlagen betreut, erkennt nicht, woher die SMS kommt. Zu lang: Der Text wird abgeschnitten."

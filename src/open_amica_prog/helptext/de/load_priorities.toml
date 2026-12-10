@@ -1,0 +1,23 @@
+[load]
+what = "Der mit der Last verbundene Ausgang. Null lässt den Platz leer."
+practice = "Von 1 bis 64: Ausgänge der Aktoren. Von 101 bis 176: Ausgänge 1 bis 76 der Zentrale, plus 100. Von 65 bis 100: nicht erlaubt."
+usual = "Die Last mit dem höchsten Prioritätsindex wird zuerst abgeschaltet: Die unwichtigste Last gehört auf den letzten Platz."
+wrong = "Eine wichtige Last ganz hinten: Sie wird zuerst abgeschaltet. Ein falscher Ausgang: Die Zentrale schaltet eine andere Last ab."
+
+[manual_only]
+what = "Gibt an, dass die Zentrale diese Last nie selbst abschaltet."
+practice = "Nur der Benutzer kann sie abschalten, am Bedienteil oder in der App. Die Zentrale behandelt sie als Last, die nicht selbst abgeschaltet wird."
+usual = "Ein für lebenswichtige Lasten, wie einen Kühlschrank oder ein medizinisches Gerät."
+wrong = "Ein für alle: Die Zentrale hat keine Lasten zum Abschalten, und der Zähler löst aus."
+
+[count_in_total]
+what = "Gibt an, ob die Leistung dieser Last in die Gesamtsumme für die Schwelle eingeht."
+practice = "Die Zentrale addiert die Leistung der Module mit dieser Option. Ein Modul vor anderen zählt nur einmal: Die anderen werden hier ausgeschaltet."
+usual = "Ein für ein Modul, das selbst misst. Aus für ein Modul hinter einem anderen, das schon gezählt wird."
+wrong = "Ein für zwei Module in Reihe: Dieselbe Leistung zählt doppelt, und die Zentrale schaltet Lasten ohne Bedarf ab."
+
+[auto_restore]
+what = "Gibt an, ob die Zentrale die Last nach der Wiederzuschaltzeit selbst wieder zuschaltet."
+practice = "Ein: Nach der Wartezeit versucht die Zentrale, die Last wieder zuzuschalten. Aus: Die Last kommt nur zurück, wenn die Gesamtleistung es erlaubt."
+usual = "Ein für Lasten, die nach dem Abschalten aus bleiben, wie ein Warmwasserbereiter."
+wrong = "Ein für eine Last, die sich selbst wieder einschaltet: Die Zentrale schaltet sie zweimal zu."

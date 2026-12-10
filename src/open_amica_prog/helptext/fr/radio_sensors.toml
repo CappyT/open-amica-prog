@@ -1,0 +1,185 @@
+[serial_code]
+what = "Le code à huit chiffres imprimé sur le capteur."
+practice = "La centrale déduit le modèle des premiers chiffres. Un code vide libère la position."
+usual = "Le code de la boîte ou du capteur."
+wrong = "Un code erroné : le capteur n'est pas reconnu. Un code en double : deux positions répondent au même capteur."
+
+[model]
+what = "Le type de capteur, déduit du code. Il ne peut pas être changé."
+practice = "Le logiciel de programmation PC déduit le type des premiers chiffres du code. La centrale ne l'enregistre pas. Le type décide quels champs s'appliquent."
+usual = "Aucune valeur à choisir."
+wrong = "Un code erroné donne le mauvais type : les options affichées ne sont pas celles de l'appareil."
+
+[receiver]
+what = "Le récepteur radio, de 1 à 4, qui gère le capteur."
+practice = "Avec plusieurs récepteurs, choisissez celui qui reçoit le mieux le capteur. Le niveau de signal affiché sur le clavier aide à choisir."
+usual = "Le récepteur 1, s'il n'y en a qu'un."
+wrong = "Un récepteur qui n'atteint pas le capteur : les alarmes n'arrivent pas."
+
+[supervision]
+what = "Indique si la centrale signale un défaut quand le capteur ne se manifeste pas."
+practice = "Activé : l'absence de supervision déclenche un signalement de défaut. Désactivé : l'événement va seulement dans l'historique des événements."
+usual = "Activé."
+wrong = "Désactivé : un capteur sans pile ou défectueux passe inaperçu."
+
+[microwave_disabled]
+what = "Éteint l'hyperfréquence du capteur."
+practice = "Le capteur utilise seulement les autres détecteurs. Le nom vient du logiciel de programmation PC. Le manuel ne le décrit pas."
+usual = "Désactivé."
+wrong = "Activé sans raison : le capteur est moins sensible."
+
+[microwave_disabled_when_disarmed]
+what = "Éteint l'hyperfréquence quand l'installation est désarmée."
+practice = "Le capteur économise la pile ou évite de faux signaux quand l'installation est éteinte. Le manuel ne le décrit pas."
+usual = "Selon le projet."
+wrong = "Activé sans raison : l'hyperfréquence n'est pas prête juste après la mise en service."
+
+[inertial_disabled]
+what = "Désactive l'anti-arrachement inertiel du capteur."
+practice = "L'anti-arrachement signale si quelqu'un détache ou déplace le capteur. Le manuel ne le décrit pas."
+usual = "Désactivé."
+wrong = "Activé : personne n'est averti si le capteur est arraché du mur."
+
+[supervision_hours]
+what = "Les heures sans signal après lesquelles la centrale signale le défaut, de 1 à 15."
+practice = "Elles s'appliquent aux capteurs d'un type non reconnu. Les autres utilisent le nombre de pings."
+usual = "8 heures."
+wrong = "Trop peu : signalements de défaut continus et faux. Trop : un défaut reste longtemps caché."
+
+[missed_pings]
+what = "Nombre de pings manqués avant que la centrale signale la perte de connexion, de 3 à 15."
+practice = "Le capteur envoie un ping à intervalles réguliers. Cela s'applique aux modèles radio les plus récents."
+usual = "3 pings."
+wrong = "Peu de pings et un intervalle long : des défauts signalés pour un seul message perdu."
+
+[ping_interval]
+what = "Nombre de secondes entre deux pings du capteur, de 1 à 100."
+practice = "La centrale compte les pings manqués. Le logiciel de programmation PC donne 25 secondes comme valeur initiale."
+usual = "25 secondes."
+wrong = "Une valeur inadaptée : le défaut est remarqué tard ou la pile se décharge vite."
+
+[repeater]
+what = "Indique si le capteur passe par un répéteur radio."
+practice = "Avec le répéteur activé, le champ Numéro du répéteur indique lequel. Utile si le capteur est loin du récepteur."
+usual = "Désactivé."
+wrong = "Activé sans répéteur : le capteur parle à un répéteur qui n'existe pas."
+
+[repeater_number]
+what = "Le répéteur radio, de 1 à 5, que le capteur utilise."
+practice = "Il s'applique si le capteur utilise un répéteur. Le numéro est la position dans le tableau des répéteurs."
+usual = "Le répéteur le plus proche du capteur."
+wrong = "Un numéro sans répéteur programmé : le capteur n'atteint pas la centrale."
+
+[aux_zone]
+what = "La zone radio, de 1 à 64, de l'entrée auxiliaire. Zéro utilise la zone du capteur."
+practice = "Un contact auxiliaire du capteur peut donner une alarme sur une autre zone. Le manuel ne le décrit pas."
+usual = "Zéro."
+wrong = "Une zone erronée : l'alarme de l'entrée auxiliaire arrive sur la zone d'un autre capteur."
+
+[main_input]
+what = "Indique si le Tacto utilise le contact interne ou l'entrée externe."
+practice = "Seulement pour le capteur Tacto. Le nom vient du logiciel de programmation PC : il active le contact reed interne ou l'entrée EXT."
+usual = "Selon l'installation du contact."
+wrong = "Désactivé avec un contact nécessaire : la porte ou la fenêtre n'est pas surveillée."
+
+[aux_input]
+what = "Indique si le capteur utilise l'entrée auxiliaire."
+practice = "Pour les capteurs Tacto et Vibro. Le nombre d'impulsions et la zone de l'entrée dépendent de ce choix."
+usual = "Activé si un contact est raccordé à l'entrée AUX."
+wrong = "Désactivé avec un contact raccordé : l'entrée ne génère aucune alarme."
+
+[velar_aux_input]
+what = "Indique si le Velar utilise l'entrée auxiliaire."
+practice = "Seulement pour le capteur Velar."
+usual = "Activé si un contact est raccordé à l'entrée AUX."
+wrong = "Désactivé avec un contact raccordé : l'entrée ne génère aucune alarme."
+
+[aux_pulses]
+what = "Nombre d'impulsions sur l'entrée auxiliaire qui déclenchent l'alarme, de 1 à 15."
+practice = "Il s'applique à l'entrée auxiliaire. Utile pour les capteurs qui donnent des impulsions, comme un compteur ou un volet roulant."
+usual = "Selon le projet."
+wrong = "Trop haut : l'alarme se déclenche tard ou jamais. Trop bas : elle se déclenche avec une seule impulsion fortuite."
+
+[led_always]
+what = "Indique si la LED du capteur signale toujours."
+practice = "Activé : la LED signale toujours. Désactivé : la LED signale seulement pendant le test de passage."
+usual = "Désactivé, pour que la LED ne soit pas visible de l'extérieur."
+wrong = "Activé : la LED montre que le capteur est actif. Un intrus la voit."
+
+[led_mode]
+what = "Quand la LED du capteur signale."
+practice = "Seulement en test de passage : la LED signale pendant le test. Toujours actif : elle signale toujours. Seulement en cas d'alarme : elle signale seulement l'alarme."
+usual = "Seulement en test de passage."
+wrong = "Toujours allumée : la LED montre à un intrus que le capteur est actif."
+
+[shock_sensitivity]
+what = "La sensibilité du Vibro aux chocs : basse, moyenne, normale ou élevée."
+practice = "Une sensibilité élevée se déclenche avec de légers chocs. Une sensibilité basse se déclenche seulement avec des coups forts."
+usual = "Normale. Elle se règle par un essai."
+wrong = "Trop élevée : fausses alarmes avec le vent ou la circulation. Trop basse : un vrai coup ne déclenche pas."
+
+[shock_pulses]
+what = "Nombre de chocs qui déclenchent l'alarme du Vibro, de 1 à 8."
+practice = "Plus il faut de chocs, moins il y a de fausses alarmes. Un seul choc déclenche aussitôt."
+usual = "Selon l'essai sur place."
+wrong = "Trop peu : fausses alarmes. Trop : une courte tentative d'effraction ne déclenche pas."
+
+[ir_high]
+what = "Indique si le Velar utilise la sensibilité élevée de l'infrarouge."
+practice = "Élevée : détecte mieux, mais peut donner plus de fausses alarmes. Normale : moins sensible."
+usual = "Normale, sauf pièces froides ou grandes."
+wrong = "Élevée dans une pièce avec des sources de chaleur : fausses alarmes."
+
+[tauro_ir_high]
+what = "Indique si le Tauro IR utilise la sensibilité élevée de l'infrarouge."
+practice = "Élevée : détecte mieux, mais peut donner plus de fausses alarmes. Normale : moins sensible."
+usual = "Normale, sauf pièces froides ou grandes."
+wrong = "Élevée dans une pièce avec des sources de chaleur : fausses alarmes."
+
+[ir_upper_high]
+what = "Indique si le détecteur infrarouge haut utilise la sensibilité élevée."
+practice = "Pour les capteurs Praesidio et Scudo, qui ont deux infrarouges. Élevée : plus sensible."
+usual = "Selon l'essai sur place."
+wrong = "Élevée avec des sources de chaleur au-dessus de la ligne de détection : fausses alarmes."
+
+[ir_lower_high]
+what = "Indique si le détecteur infrarouge bas utilise la sensibilité élevée."
+practice = "Pour les capteurs Praesidio et Scudo, qui ont deux infrarouges. Élevée : plus sensible."
+usual = "Selon l'essai sur place."
+wrong = "Élevée avec des animaux : fausses alarmes. Dans ce cas, choisissez le mode PET."
+
+[microwave_range]
+what = "La portée de l'hyperfréquence, de 10 % à 100 %."
+practice = "Pour les capteurs Praesidio et Scudo. Une portée haute voit plus loin. Une portée basse évite les fausses alarmes hors de la pièce."
+usual = "Selon l'essai sur place."
+wrong = "Trop haute : l'hyperfréquence voit au-delà des murs et donne de fausses alarmes. Trop basse : elle ne couvre pas la pièce."
+
+[alarm_mode]
+what = "Le mode de détection : standard ou PET."
+practice = "Le mode PET demande que les deux infrarouges et l'hyperfréquence voient l'intrus ensemble. Utile dans les maisons avec animaux."
+usual = "Standard. PET là où vivent des chiens ou des chats."
+wrong = "PET sans animaux : un intrus est détecté plus difficilement."
+
+[sleep_time]
+what = "La pause du capteur après une alarme : Toujours actif (aucune pause), 30, 60 ou 120 secondes."
+practice = "Après une alarme, le capteur reste en pause pendant ce temps. Le manuel ne le décrit pas."
+usual = "Un temps qui ne cache pas une deuxième alarme."
+wrong = "Trop long : un deuxième passage de l'intrus n'est pas vu."
+
+[tauro_sleep_time]
+what = "La pause du Tauro IR après une alarme : Toujours actif (aucune pause), 30, 60 ou 120 secondes."
+practice = "Après une alarme, le capteur reste en pause pendant ce temps. Le manuel ne le décrit pas."
+usual = "Un temps qui ne cache pas une deuxième alarme."
+wrong = "Trop long : un deuxième passage de l'intrus n'est pas vu."
+
+[buzzer]
+what = "Indique si le Praesidio émet un bip."
+practice = "Le logiciel de programmation PC propose cette option seulement pour le Praesidio. Le manuel ne la décrit pas."
+usual = "Selon le projet."
+wrong = "Activé dans une pièce où le bip dérange."
+
+[mask]
+what = "Indique si le capteur signale que quelqu'un le couvre."
+practice = "C'est la fonction anti-masquage. Un capteur couvert ne voit rien."
+usual = "Activé."
+wrong = "Désactivé : un intrus couvre le capteur et passe sans alarme."

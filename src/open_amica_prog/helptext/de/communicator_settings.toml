@@ -1,0 +1,155 @@
+[calls]
+what = "Wie oft die Zentrale bei einem Alarm die Runde der Sprachanrufe an alle Nummern des Telefonbuchs wiederholt."
+practice = "Eine Nummer, die mit der Taste # am Telefon bestätigt, wird in den folgenden Runden nicht mehr angerufen."
+usual = "2 (Werkswert). Das Feld geht von 1 bis 9."
+wrong = "Zu niedrig: Ist das Telefon in der ersten Runde aus, antwortet niemand. Zu hoch: Die Leitung bleibt länger belegt."
+
+[message_repeats]
+what = "Wie oft die Zentrale die Sprach-Alarmnachricht wiederholt, nachdem die Nummer abgehoben hat."
+practice = "Drückt der Angerufene # am Telefon, stoppt die Nachricht, und der Anruf endet sofort."
+usual = "3 (Werkswert). Das Feld geht von 1 bis 9."
+wrong = "Zu niedrig: Der Angerufene kann die Nachricht verpassen. Zu hoch: Der Anruf dauert länger als nötig."
+
+[sms_count]
+what = "Wie viele SMS die Zentrale bei einem Alarm an dieselbe Nummer sendet. Sie brauchen das GSM-Modul."
+practice = "Die SMS geht sofort vor dem Sprachanruf raus. Bestätigt die Nummer den Anruf mit #, werden die übrigen SMS nicht mehr gesendet."
+usual = "1 (Werkswert). Das Feld geht von 1 bis 9."
+wrong = "Zu hoch: Es verbraucht das Guthaben der SIM und füllt das Telefon mit gleichen Nachrichten."
+
+[rings]
+what = "Nach wie vielen Klingelzeichen die Zentrale einen eingehenden Anruf am Festnetz annimmt. Sie brauchen das optionale Telefonleitungsmodul."
+practice = "Die Zentrale nimmt ab und fragt den Code ab. Von dort bedient der Benutzer die Anlage mit dem Sprachmenü."
+usual = "0 (Werkswert): Die Zentrale nimmt am Festnetz nie ab. Das Feld geht von 0 bis 15."
+wrong = "Ein niedriger Wert lässt die Zentrale vor einem Anrufbeantworter oder Fax an derselben Leitung abheben."
+
+[dial_type]
+what = "Wie die Zentrale die Nummer im Festnetz wählt: mit Tonwahl (Mehrfrequenz) oder mit Impulswahl (dekadisch). Sie brauchen das Telefonleitungsmodul."
+practice = "Moderne Leitungen akzeptieren die Tonwahl. Die Impulswahl ist nur bei sehr alten Telefonanlagen nötig."
+usual = "Tonwahl."
+wrong = "Akzeptiert die Leitung die gewählte Art nicht, wird die Nummer nicht gewählt, und niemand erhält den Anruf."
+
+[skip_answering_machine]
+what = "Erlaubt, einen Anrufbeantworter, ein Fax oder eine Telefonanlage am Festnetz zu überwinden, wenn Sie die Zentrale von außen anrufen."
+practice = "Sie rufen die Leitung an und legen nach dem ersten Klingeln auf. Nach 4 oder 5 Sekunden rufen Sie innerhalb von 60 Sekunden erneut an. Die Zentrale nimmt beim ersten Klingeln ab."
+usual = "Ein nur, wenn an der Leitung ein Anrufbeantworter oder Fax hängt."
+wrong = "Aus bei einem Anrufbeantworter: Der Anrufbeantworter antwortet zuerst, und die Zentrale ist nicht erreichbar."
+
+[line_check]
+what = "Die Zentrale prüft ständig anhand der Spannung, ob die Festnetz-Telefonleitung vorhanden ist."
+practice = "Fehlt die Leitung, meldet die Zentrale den Ausfall der Telefonleitung."
+usual = "Ein. Sie schalten ihn nur aus, wenn die Prüfung andere Geräte an derselben Leitung stört, etwa Modem oder Fax."
+wrong = "Aus: Eine Unterbrechung der Leitung wird nicht bemerkt."
+
+[gsm_use]
+what = "Wie die Zentrale das GSM-Modul verwendet, wenn sie auch das Festnetzmodul hat. Hauptleitung wechselt zwischen den beiden Leitungen. Reserveleitung verwendet das GSM-Modul nur, wenn das Festnetz fehlt."
+practice = "Hauptleitung: Jede Anrufrunde wechselt zwischen GSM und Festnetz. Der Alarm kommt auch an, wenn das Festnetz sabotiert ist."
+usual = "Hauptleitung, weil sie einen Schnitt der Festnetzleitung übersteht."
+wrong = "Bei Reserveleitung und einem Festnetz, das gesund scheint, aber nicht funktioniert, starten die Anrufe möglicherweise nicht."
+
+[credit_check]
+what = "Die Zentrale liest das Restguthaben einer Prepaid-SIM aus."
+practice = "Liegt das Guthaben unter der Schwelle, sendet die Zentrale eine SMS SIM-Guthaben niedrig an die freigegebenen Nummern."
+usual = "Ein nur bei einer Prepaid-SIM. Der Netzbetreiber kann den Dienst aussetzen oder ändern."
+wrong = "Ein bei einer SIM ohne Prepaid: Die Versuche, das Guthaben zu lesen, können Kosten verursachen."
+
+[tone_check]
+what = "Welche Töne der Festnetzleitung die Zentrale vor und während des Anrufs prüft. Sie brauchen das Telefonleitungsmodul."
+practice = "Alle Töne: Sie wartet auf den Freiton und erkennt die Stimme des Angerufenen. Nur einige Töne: Sie sucht den Freiton nicht und wählt nach 5 Sekunden. Keine Prüfung: Sie prüft nichts und sendet die Nachricht nach 5 Sekunden."
+usual = "Alle Töne. Sie wechseln zu Nur einige Töne oder Keine Prüfung, wenn die Leitung einen ungewöhnlichen Ton hat, zum Beispiel hinter einer Telefonanlage."
+wrong = "Bei Alle Töne und einem ungewöhnlichen Ton wählt die Zentrale nie. Bei Keine Prüfung kann die Nachricht starten, obwohl niemand abgehoben hat."
+
+[multicontrol_number]
+what = "Die Nummer des GSM-Modems des Systems Combivox Multicontrol. Multicontrol fragt die Zentrale ab und überwacht Signal, SIM-Guthaben und Funktion."
+practice = "Das Feld bleibt leer, wenn die Anlage Multicontrol nicht verwendet."
+usual = "Leer."
+wrong = "Eine falsche Nummer verhindert, dass Multicontrol die Zentrale überwacht."
+
+[credit_threshold]
+what = "Das Guthaben der Prepaid-SIM, unter dem die Zentrale die SMS SIM-Guthaben niedrig sendet."
+practice = "Der Wert ist in Euro. Er gilt nur bei aktiver Guthabenprüfung."
+usual = "3 Euro (Werkswert)."
+wrong = "Zu niedrig: Die Meldung kommt, wenn das Aufladen schon dringend ist. Zu hoch: Die Meldung kommt immer."
+
+[international_prefix]
+what = "Die internationale Vorwahl des Landes, in dem die Zentrale steht, ohne führende Nullen und ohne Pluszeichen."
+practice = "Das GSM-Modul verwendet sie, um die Nummern zu verarbeiten. In Italien ist sie 39."
+usual = "39 für Italien. In Italien ändern Sie sie nicht."
+wrong = "Eine falsche Vorwahl kann die Erkennung der Nummern und die Anrufe scheitern lassen."
+
+[sim_expiry_enabled]
+what = "Die Zentrale merkt sich das Ablaufdatum der Prepaid-SIM und warnt, wenn es erreicht ist."
+practice = "Am eingestellten Datum meldet die Zentrale eine Störung und sendet eine SMS an die freigegebenen Nummern. Ohne eingestelltes Datum ist die Funktion aus."
+usual = "Ein bei einer Prepaid-SIM. Wählen Sie am besten ein Datum einige Tage vor dem echten Ablauf."
+wrong = "Aus: keine Warnung, und die SIM kann ablaufen, ohne dass es jemand bemerkt."
+
+[sim_expiry_day]
+what = "Der Tag des Monats, an dem die SIM abläuft."
+practice = "Er gilt nur bei aktivem SIM-Ablauf. Nach einer Aufladung aktualisieren Sie ihn von Hand, wenn die automatische Aktualisierung aus ist."
+usual = "Ein Tag vor dem echten Ablauf, um Zeit zum Aufladen zu haben."
+wrong = "Ein falsches Datum lässt die Warnung zu spät oder zu früh kommen."
+
+[sim_expiry_month]
+what = "Der Monat, in dem die SIM abläuft."
+practice = "Lesen Sie ihn zusammen mit Tag und Jahr. Er gilt nur bei aktivem SIM-Ablauf."
+usual = "Der Monat des echten Ablaufs."
+wrong = "Ein falsches Datum lässt die Warnung zu spät oder zu früh kommen."
+
+[sim_expiry_year]
+what = "Das Jahr, in dem die SIM abläuft, gezählt ab 2000. Der Wert 26 steht für 2026."
+practice = "Das Programm des Herstellers speichert auch das Jahr. Das Handbuch nennt nur Tag und Monat."
+usual = "Das Jahr des echten Ablaufs, zweistellig."
+wrong = "Ein Jahr in der Vergangenheit löst sofort die Ablaufwarnung aus."
+
+[sim_auto_extension]
+what = "Um wie viele Monate die Zentrale den Ablauf der SIM verschiebt, wenn sie nach einer Aufladung das Guthaben steigen sieht."
+practice = "Es funktioniert nur mit einem gültigen Ablaufdatum. Der Wert 0 schaltet die automatische Aktualisierung aus."
+usual = "Die Zahl der Monate Gültigkeit, die der Netzbetreiber bei jeder Aufladung gibt. Das Feld geht von 0 bis 12."
+wrong = "Ein falscher Wert verschiebt das Datum über den echten Ablauf hinaus oder davor."
+
+[test_sms_enabled]
+what = "Die Zentrale sendet eine Test-SMS an die freigegebenen Nummern, um zu melden, dass sie funktioniert."
+practice = "Die Nachricht geht zur eingestellten Uhrzeit alle 30 Tage raus. Jede Nummer erhält sie nur, wenn sie das Ereignis Regelmäßige Testnachricht in den speziellen SMS aktiviert hat."
+usual = "Ein bei einer Kontrollnummer, meist der des Errichters oder des Verwalters."
+wrong = "Aus: Niemand weiß, ob der Mobilfunkteil noch lebt, bis ein Alarm auslöst."
+
+[test_sms_hour]
+what = "Die Uhrzeit, zu der die Test-SMS startet."
+practice = "Sie gilt nur bei aktivem SMS-Test."
+usual = "Eine Uhrzeit, zu der jemand auf das Telefon schaut."
+wrong = "Eine ungünstige Uhrzeit lässt die Nachricht nachts ankommen."
+
+[test_sms_minute]
+what = "Die Minuten der Uhrzeit, zu der die Test-SMS startet."
+practice = "Sie gilt nur bei aktivem SMS-Test."
+usual = "Ein beliebiger Wert. Sie lassen den Wert, der zur gewählten Stunde folgt."
+wrong = "Ein Wert außerhalb des Feldes von 0 bis 59 wird nicht akzeptiert."
+
+[anti_jammer]
+what = "Empfindlichkeitsstufe der Überwachung gegen GSM-Störsender, die Jammer. Der Wert Aus schaltet die Funktion aus."
+practice = "Das Handbuch beschreibt die Überwachung mit einem zweiten Combivox-Wählgerät. Das Handbuch erklärt die Stufen Hoch, Mittel und Niedrig nicht."
+usual = "Das Programm des Herstellers startet mit Hoch."
+wrong = "Zu empfindlich: möglicherweise falsche Voralarme. Zu unempfindlich: Eine echte Störung wird möglicherweise nicht erkannt."
+
+[country]
+what = "Das Land der Telefonleitung."
+practice = "Der Wert wählt die Regeln des Landes, wahrscheinlich die Leitungstöne. Das Handbuch sagt nicht, was sich ändert."
+usual = "Italien."
+wrong = "Ein falsches Land kann die Töne der Festnetzleitung falsch erkennen lassen."
+
+[jammer_number]
+what = "Die Nummer des entfernten Wählgeräts, das das GSM-Modul der Zentrale gegen GSM-Störsender überwacht."
+practice = "Die Zentrale klingelt regelmäßig bei dieser Nummer an. Das Wählgerät erkennt die Nummer, legt auf und es entstehen keine Kosten. Ohne Klingeln löst das Wählgerät den Voralarm aus."
+usual = "Leer, wenn es kein zweites Combivox-Wählgerät gibt. Bei den SIM entfernen Sie den Anrufbeantworter und jede Rufumleitung."
+wrong = "Eine falsche Nummer lässt ein fremdes Telefon klingeln oder löst am Wählgerät Fehlalarme aus."
+
+[jammer_interval]
+what = "Alle wie viele Minuten die Zentrale das Kontrollklingeln zum entfernten Wählgerät sendet."
+practice = "Das Wählgerät muss länger auf das Klingeln warten als dieses Intervall. Bei zu viel Verkehr kann die Zentrale das Klingeln verzögern."
+usual = "15 Minuten (Werkswert). Das Feld geht von 5 bis 240."
+wrong = "Zu niedrig bei viel Verkehr: Das Klingeln kommt verspätet, und das Wählgerät gibt Fehlalarme."
+
+[jammer_confirm]
+what = "Wie die Zentrale auf den Voralarm-Anruf des entfernten Wählgeräts antwortet."
+practice = "Das Klingeln genügt: Sie legt auf und ruft innerhalb einer Minute zurück, ohne Kosten. Eine Antwort ist nötig: Sie nimmt ab und sendet Bestätigungstöne, aber der Anruf kostet."
+usual = "Das Klingeln genügt (Werkswert). Eine Antwort ist nötig ist sicherer, weil sie beweist, dass das GSM-Netz funktioniert."
+wrong = "Eine andere Art als die vom Wählgerät erwartete löst den Alarm auch bei gesunder Zentrale aus."

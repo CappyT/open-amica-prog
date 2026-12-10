@@ -1,0 +1,263 @@
+[description]
+what = "El nombre del programa horario. Como máximo 16 caracteres."
+practice = "El nombre ayuda a reconocer el programa en la lista."
+usual = "Lo que hace el programa, por ejemplo Armado noche."
+wrong = "El funcionamiento no cambia. Cuesta entender para qué sirve el programa."
+
+[enabled]
+what = "Activa o desactiva el programa."
+practice = "Desactivado: el programa no se ejecuta hasta la próxima activación. Los ajustes quedan guardados."
+usual = "Activado para un programa en uso."
+wrong = "Desactivado por error: el programa no hace nada. Activado para un programa de prueba: salta cuando no hace falta."
+
+[weekdays]
+what = "Los días de la semana en los que vale el programa."
+practice = "El programa salta solo en los días elegidos, de lunes a domingo."
+usual = "Los días en que la casa sigue ese horario, por ejemplo de lunes a viernes para un programa de trabajo."
+wrong = "El programa no salta en los días que hacen falta, o salta en días en que no debe."
+
+[holidays]
+what = "Los periodos de festivos en los que el programa está parado."
+practice = "En cada uno de los periodos elegidos, del 1 al 16, el programa no se ejecuta. Fuera de los periodos se ejecuta como siempre."
+usual = "Ninguno, o los periodos en que la casa está vacía o sigue otro ritmo."
+wrong = "Un periodo elegido por error detiene el programa cuando hace falta. Un periodo que falta lo deja ejecutarse en los días festivos."
+
+[window_1_start_enabled]
+what = "Indica si la primera franja tiene una hora de inicio."
+practice = "Con la hora de inicio desactivada, la franja no tiene hora de activación."
+usual = "Activado para una franja que debe empezar a una hora precisa."
+wrong = "Desactivado por error: la franja no hace la acción al inicio."
+
+[window_1_start_hour]
+what = "La hora de inicio de la primera franja, de 0 a 23."
+practice = "A esta hora la central ejecuta la acción de activación. La central actúa solo a esa hora. No actúa si la hora ya ha pasado."
+usual = "La hora en que debe empezar la acción, por ejemplo 23 para el armado nocturno."
+wrong = "La acción salta a la hora equivocada. Para las pruebas, cambie el reloj o la hora de inicio."
+
+[window_1_start_minute]
+what = "Los minutos de la hora de inicio de la primera franja, de 0 a 59."
+practice = "Junto con la hora, da el momento en que salta la acción de activación."
+usual = "00, o los minutos que hagan falta."
+wrong = "La acción salta unos minutos antes o después."
+
+[window_1_end_enabled]
+what = "Indica si la primera franja tiene una hora de fin."
+practice = "Con la hora de fin desactivada, la franja no tiene hora de desactivación."
+usual = "Activado para una acción que debe terminar a una hora precisa."
+wrong = "Desactivado por error: la acción no se anula al final de la franja."
+
+[window_1_end_hour]
+what = "La hora de fin de la primera franja, de 0 a 23."
+practice = "A esta hora la central ejecuta la acción de desactivación. Por ejemplo, desarma las áreas."
+usual = "La hora en que debe terminar la acción, por ejemplo 7 para el desarmado de la mañana."
+wrong = "La acción de fin salta a la hora equivocada."
+
+[window_1_end_minute]
+what = "Los minutos de la hora de fin de la primera franja, de 0 a 59."
+practice = "Junto con la hora, da el momento en que salta la acción de desactivación."
+usual = "00, o los minutos que hagan falta."
+wrong = "La acción de fin salta unos minutos antes o después."
+
+[window_1_activity]
+what = "La acción que ejecuta la primera franja."
+practice = "Nada: no hace nada. Arma las áreas: arma las áreas al inicio y las desarma al final. Manda una salida: enciende y apaga una salida o un actuador. Habilita los códigos, Habilita las llaves y Habilita los mandos a distancia: los habilita al inicio y los deshabilita al final. Ejecuta un escenario: ejecuta un escenario al inicio."
+usual = "Arma las áreas para el armado automático. Manda una salida para luces o riego."
+wrong = "La franja hace una acción distinta de la deseada. Los parámetros de la acción correcta no tienen efecto."
+
+[window_1_areas]
+what = "Las áreas que armar y desarmar en la primera franja."
+practice = "Cuenta con la acción Arma las áreas. Las áreas se arman a la hora de inicio y se desarman a la hora de fin."
+usual = "Las áreas que se arman de noche, por ejemplo el perímetro."
+wrong = "El programa arma áreas distintas de las deseadas."
+
+[window_1_forced]
+what = "Permite que la primera franja arme también con zonas abiertas."
+practice = "Cuenta con la acción Arma las áreas. Con una zona abierta, el armado se realiza igualmente."
+usual = "Desactivado, si la instalación debe avisar de una zona abierta. Activado si el armado no debe fallar."
+wrong = "Desactivado: con una ventana abierta, el armado automático no se produce. Activado: la instalación se arma con una zona abierta."
+
+[window_1_notice_beep]
+what = "Habilita el pitido de aviso antes de la hora extra en la primera franja."
+practice = "Cuenta con la acción Arma las áreas. Los teclados emiten un pitido cada tres segundos durante el tiempo de aviso."
+usual = "Activado si el usuario puede pedir horas extra y aplazar el armado."
+wrong = "Desactivado: el usuario solo ve parpadear el LED ARM y no oye el aviso."
+
+[window_1_send_sms]
+what = "Envía un SMS cuando la primera franja arma o desarma."
+practice = "Cuenta con la acción Arma las áreas. La central envía un mensaje al armar y otro al desarmar."
+usual = "Activado si alguien quiere saber que la instalación se ha armado sola."
+wrong = "Desactivado: nadie recibe el aviso. Activado sin números programados: nadie recibe el mensaje."
+
+[window_1_notice_minutes]
+what = "Los minutos de aviso antes del armado automático de la primera franja, de 0 a 30."
+practice = "Cuenta con la acción Arma las áreas. En este tiempo el teclado avisa de que el usuario puede pedir horas extra y aplazar el armado. Con 0 las horas extra están deshabilitadas. El aviso usa el LED ARM parpadeante."
+usual = "Unos minutos, si el usuario puede pedir horas extra. 0 en los demás casos."
+wrong = "Con 0, el usuario no puede aplazar el armado. Un valor demasiado corto da poco tiempo para decidir."
+
+[window_1_overtime_hours]
+what = "Las horas extra concedidas en la primera franja, de 1 a 3."
+practice = "Cuenta con la acción Arma las áreas. Es el máximo de horas que el usuario puede aplazar el armado automático."
+usual = "1 o 2 horas."
+wrong = "Un valor demasiado bajo no basta para quien trabaja más tiempo. Un valor alto deja la casa sin armar más tiempo."
+
+[window_1_command]
+what = "La salida o el actuador que la primera franja enciende y apaga."
+practice = "Cuenta con la acción Manda una salida. De 1 a 76 son las salidas. De 77 a 140 son los actuadores de radio y de bus, con dos números por actuador."
+usual = "El número de la salida que manda la luz o el riego."
+wrong = "La franja manda otro dispositivo."
+
+[window_1_scenario]
+what = "El escenario que ejecuta la primera franja, de 1 a 10."
+practice = "Cuenta con la acción Ejecuta un escenario. El escenario arranca a la hora de inicio."
+usual = "El número del escenario que hace falta."
+wrong = "Arranca el escenario equivocado."
+
+[window_1_codes]
+what = "Los códigos de usuario que habilita la primera franja, de 1 a 48."
+practice = "Cuenta con la acción Habilita los códigos. Solo vale para los códigos con la opción temporal. A la hora de inicio se habilitan y a la hora de fin se deshabilitan."
+usual = "Los códigos de quien puede entrar solo a ciertas horas, por ejemplo el servicio de limpieza."
+wrong = "Un código que no es temporal ignora la franja. Un código elegido por error funciona en horarios equivocados."
+
+[window_1_keys]
+what = "Las llaves que habilita la primera franja, de 1 a 48."
+practice = "Cuenta con la acción Habilita las llaves. Solo vale para las llaves de proximidad con la opción temporal. A la hora de inicio se habilitan y a la hora de fin se deshabilitan."
+usual = "Las llaves de quien puede entrar solo a ciertas horas."
+wrong = "Una llave que no es temporal ignora la franja. Una llave elegida por error funciona en horarios equivocados."
+
+[window_1_remotes]
+what = "Los mandos a distancia que habilita la primera franja, de 1 a 32."
+practice = "Cuenta con la acción Habilita los mandos a distancia. Solo vale para los mandos con la opción temporal. A la hora de inicio se habilitan y a la hora de fin se deshabilitan."
+usual = "Los mandos a distancia de quien puede usar la instalación solo a ciertas horas."
+wrong = "Un mando a distancia que no es temporal ignora la franja. Uno elegido por error funciona en horarios equivocados."
+
+[window_1_start_zone]
+what = "La zona que debe estar en reposo para que empiece la primera franja, de 0 a 199."
+practice = "La franja empieza solo si esta zona está en reposo. Con 0 no hay ninguna condición."
+usual = "0. Una zona sirve, por ejemplo, para no armar si una puerta está abierta."
+wrong = "La franja no empieza si la zona sigue abierta. Con la zona equivocada, la condición mira otro sensor."
+
+[window_1_end_zone]
+what = "La zona que debe estar en reposo para que termine la primera franja, de 0 a 199."
+practice = "La franja termina solo si esta zona está en reposo. Con 0 no hay ninguna condición."
+usual = "0."
+wrong = "La franja no termina si la zona sigue abierta. Con la zona equivocada, la condición mira otro sensor."
+
+[window_2_start_enabled]
+what = "Indica si la segunda franja tiene una hora de inicio."
+practice = "Con la hora de inicio desactivada, la franja no tiene hora de activación."
+usual = "Activado para una franja que debe empezar a una hora precisa."
+wrong = "Desactivado por error: la franja no hace la acción al inicio."
+
+[window_2_start_hour]
+what = "La hora de inicio de la segunda franja, de 0 a 23."
+practice = "A esta hora la central ejecuta la acción de activación. La central actúa solo a esa hora. No actúa si la hora ya ha pasado."
+usual = "La hora en que debe empezar la acción, por ejemplo 23 para el armado nocturno."
+wrong = "La acción salta a la hora equivocada. Para las pruebas, cambie el reloj o la hora de inicio."
+
+[window_2_start_minute]
+what = "Los minutos de la hora de inicio de la segunda franja, de 0 a 59."
+practice = "Junto con la hora, da el momento en que salta la acción de activación."
+usual = "00, o los minutos que hagan falta."
+wrong = "La acción salta unos minutos antes o después."
+
+[window_2_end_enabled]
+what = "Indica si la segunda franja tiene una hora de fin."
+practice = "Con la hora de fin desactivada, la franja no tiene hora de desactivación."
+usual = "Activado para una acción que debe terminar a una hora precisa."
+wrong = "Desactivado por error: la acción no se anula al final de la franja."
+
+[window_2_end_hour]
+what = "La hora de fin de la segunda franja, de 0 a 23."
+practice = "A esta hora la central ejecuta la acción de desactivación. Por ejemplo, desarma las áreas."
+usual = "La hora en que debe terminar la acción, por ejemplo 7 para el desarmado de la mañana."
+wrong = "La acción de fin salta a la hora equivocada."
+
+[window_2_end_minute]
+what = "Los minutos de la hora de fin de la segunda franja, de 0 a 59."
+practice = "Junto con la hora, da el momento en que salta la acción de desactivación."
+usual = "00, o los minutos que hagan falta."
+wrong = "La acción de fin salta unos minutos antes o después."
+
+[window_2_activity]
+what = "La acción que ejecuta la segunda franja."
+practice = "Nada: no hace nada. Arma las áreas: arma las áreas al inicio y las desarma al final. Manda una salida: enciende y apaga una salida o un actuador. Habilita los códigos, Habilita las llaves y Habilita los mandos a distancia: los habilita al inicio y los deshabilita al final. Ejecuta un escenario: ejecuta un escenario al inicio."
+usual = "Arma las áreas para el armado automático. Manda una salida para luces o riego."
+wrong = "La franja hace una acción distinta de la deseada. Los parámetros de la acción correcta no tienen efecto."
+
+[window_2_areas]
+what = "Las áreas que armar y desarmar en la segunda franja."
+practice = "Cuenta con la acción Arma las áreas. Las áreas se arman a la hora de inicio y se desarman a la hora de fin."
+usual = "Las áreas que se arman de noche, por ejemplo el perímetro."
+wrong = "El programa arma áreas distintas de las deseadas."
+
+[window_2_forced]
+what = "Permite que la segunda franja arme también con zonas abiertas."
+practice = "Cuenta con la acción Arma las áreas. Con una zona abierta, el armado se realiza igualmente."
+usual = "Desactivado, si la instalación debe avisar de una zona abierta. Activado si el armado no debe fallar."
+wrong = "Desactivado: con una ventana abierta, el armado automático no se produce. Activado: la instalación se arma con una zona abierta."
+
+[window_2_notice_beep]
+what = "Habilita el pitido de aviso antes de la hora extra en la segunda franja."
+practice = "Cuenta con la acción Arma las áreas. Los teclados emiten un pitido cada tres segundos durante el tiempo de aviso."
+usual = "Activado si el usuario puede pedir horas extra y aplazar el armado."
+wrong = "Desactivado: el usuario solo ve parpadear el LED ARM y no oye el aviso."
+
+[window_2_send_sms]
+what = "Envía un SMS cuando la segunda franja arma o desarma."
+practice = "Cuenta con la acción Arma las áreas. La central envía un mensaje al armar y otro al desarmar."
+usual = "Activado si alguien quiere saber que la instalación se ha armado sola."
+wrong = "Desactivado: nadie recibe el aviso. Activado sin números programados: nadie recibe el mensaje."
+
+[window_2_notice_minutes]
+what = "Los minutos de aviso antes del armado automático de la segunda franja, de 0 a 30."
+practice = "Cuenta con la acción Arma las áreas. En este tiempo el teclado avisa de que el usuario puede pedir horas extra y aplazar el armado. Con 0 las horas extra están deshabilitadas. El aviso usa el LED ARM parpadeante."
+usual = "Unos minutos, si el usuario puede pedir horas extra. 0 en los demás casos."
+wrong = "Con 0, el usuario no puede aplazar el armado. Un valor demasiado corto da poco tiempo para decidir."
+
+[window_2_overtime_hours]
+what = "Las horas extra concedidas en la segunda franja, de 1 a 3."
+practice = "Cuenta con la acción Arma las áreas. Es el máximo de horas que el usuario puede aplazar el armado automático."
+usual = "1 o 2 horas."
+wrong = "Un valor demasiado bajo no basta para quien trabaja más tiempo. Un valor alto deja la casa sin armar más tiempo."
+
+[window_2_command]
+what = "La salida o el actuador que la segunda franja enciende y apaga."
+practice = "Cuenta con la acción Manda una salida. De 1 a 76 son las salidas. De 77 a 140 son los actuadores de radio y de bus, con dos números por actuador."
+usual = "El número de la salida que manda la luz o el riego."
+wrong = "La franja manda otro dispositivo."
+
+[window_2_scenario]
+what = "El escenario que ejecuta la segunda franja, de 1 a 10."
+practice = "Cuenta con la acción Ejecuta un escenario. El escenario arranca a la hora de inicio."
+usual = "El número del escenario que hace falta."
+wrong = "Arranca el escenario equivocado."
+
+[window_2_codes]
+what = "Los códigos de usuario que habilita la segunda franja, de 1 a 48."
+practice = "Cuenta con la acción Habilita los códigos. Solo vale para los códigos con la opción temporal. A la hora de inicio se habilitan y a la hora de fin se deshabilitan."
+usual = "Los códigos de quien puede entrar solo a ciertas horas, por ejemplo el servicio de limpieza."
+wrong = "Un código que no es temporal ignora la franja. Un código elegido por error funciona en horarios equivocados."
+
+[window_2_keys]
+what = "Las llaves que habilita la segunda franja, de 1 a 48."
+practice = "Cuenta con la acción Habilita las llaves. Solo vale para las llaves de proximidad con la opción temporal. A la hora de inicio se habilitan y a la hora de fin se deshabilitan."
+usual = "Las llaves de quien puede entrar solo a ciertas horas."
+wrong = "Una llave que no es temporal ignora la franja. Una llave elegida por error funciona en horarios equivocados."
+
+[window_2_remotes]
+what = "Los mandos a distancia que habilita la segunda franja, de 1 a 32."
+practice = "Cuenta con la acción Habilita los mandos a distancia. Solo vale para los mandos con la opción temporal. A la hora de inicio se habilitan y a la hora de fin se deshabilitan."
+usual = "Los mandos a distancia de quien puede usar la instalación solo a ciertas horas."
+wrong = "Un mando a distancia que no es temporal ignora la franja. Uno elegido por error funciona en horarios equivocados."
+
+[window_2_start_zone]
+what = "La zona que debe estar en reposo para que empiece la segunda franja, de 0 a 199."
+practice = "La franja empieza solo si esta zona está en reposo. Con 0 no hay ninguna condición."
+usual = "0. Una zona sirve, por ejemplo, para no armar si una puerta está abierta."
+wrong = "La franja no empieza si la zona sigue abierta. Con la zona equivocada, la condición mira otro sensor."
+
+[window_2_end_zone]
+what = "La zona que debe estar en reposo para que termine la segunda franja, de 0 a 199."
+practice = "La franja termina solo si esta zona está en reposo. Con 0 no hay ninguna condición."
+usual = "0."
+wrong = "La franja no termina si la zona sigue abierta. Con la zona equivocada, la condición mira otro sensor."

@@ -1,0 +1,70 @@
+[type]
+what = "Was diese Aktion tut. Ein Szenario führt bis zu 16 Aktionen nacheinander aus."
+practice = "Schaltet Bereiche scharf und Schaltet Bereiche unscharf wirken auf Bereiche. Schaltet einen Ausgang ein, Schaltet einen Ausgang aus und Schaltet einen Ausgang für eine Zeit ein wirken auf einen Ausgang. Schließt eine Zone aus und Nimmt eine Zone wieder auf wirken auf eine Zone. Aktiviert den Gong einer Zone und Deaktiviert den Gong einer Zone wirken auf den Gong. Wartet vor der nächsten Aktion hält das Szenario an. Startet ein anderes Szenario startet ein weiteres Szenario."
+usual = "Immer nur ein Szenario: Startet ein weiteres, während eines läuft, ignoriert die Zentrale es."
+wrong = "Eine falsche Art führt eine andere Aktion aus als gewollt, zum Beispiel schaltet sie ein Licht aus statt ein."
+
+[forced]
+what = "Für die Aktion Schaltet Bereiche scharf: schaltet auch bei offenen Zonen scharf."
+practice = "Die offenen Zonen bleiben ausgeschlossen, bis sie wieder in Ruhe sind."
+usual = "Nein."
+wrong = "Bei Ja schaltet das Szenario mit einem offenen Fenster scharf, das dann unüberwacht bleibt."
+
+[stay]
+what = "Für die Aktion Schaltet Bereiche scharf: schaltet mit Teilscharfschaltung scharf, für Personen, die im Haus bleiben."
+practice = "Das Benutzerhandbuch beschreibt die Teilscharfschaltung. Die Sirene kann sich je nach Sirenenoptionen anders verhalten."
+usual = "Ja für ein Szenario Nacht. Nein für ein Szenario Ich gehe."
+wrong = "Bei Nein schaltet das Szenario Nacht scharf, als wäre das Haus leer. Bei Ja schaltet das Szenario Ich gehe mit Teilscharfschaltung scharf."
+
+[areas]
+what = "Die Bereiche, von 1 bis 8, die die Aktion scharf oder unscharf schaltet."
+practice = "Die Aktion wirkt nur auf die gewählten Bereiche."
+usual = "Alle Bereiche für ein Szenario Ich gehe. Nur die Außenbereiche für ein Szenario Nacht."
+wrong = "Mit einem Bereich weniger bleibt dieser Bereich unverändert. Mit einem Bereich mehr schalten Sie ihn ungewollt scharf oder unscharf."
+
+[zone]
+what = "Die Zone, von 1 bis 199, auf die die Ausschluss- oder Gong-Aktion wirkt."
+practice = "Schließt eine Zone aus schließt die Zone dauerhaft aus. Nimmt eine Zone wieder auf nimmt sie wieder auf. Die Gong-Aktionen schalten den Gong der Zone."
+usual = "Eine Durchgangszone für den Gong. Eine defekte oder auszuschließende Zone für den Ausschluss."
+wrong = "Mit einer falschen Zone schließen Sie den falschen Melder aus oder nehmen ihn auf. Eine ausgeschlossene Zone bleibt unüberwacht, bis Sie sie wieder aufnehmen."
+
+[delay]
+what = "Für die Aktion Wartet vor der nächsten Aktion: die Wartezeit, von 1 bis 240 Sekunden, vor der nächsten Aktion."
+practice = "Das Szenario hält für diese Zeit an und führt dann die nächste Aktion aus."
+usual = "Die nötige Zeit, zum Beispiel die Ausgangszeit nach dem Ausschalten der Lichter."
+wrong = "Zu kurz: Die nächste Aktion startet sofort. Zu lang: Das Szenario bleibt belegt und ignoriert andere."
+
+[scenario]
+what = "Für die Aktion Startet ein anderes Szenario: das zu startende Szenario, von 1 bis 10."
+practice = "Diese Aktion startet ein anderes Szenario."
+wrong = "Mit dem falschen Szenario startet eine andere Abfolge."
+
+[output]
+what = "Für Befehlsaktionen: der zu steuernde Ausgang. Von 1 bis 76 sind es die verdrahteten Ausgänge der Zentrale und der Erweiterungsmodule."
+practice = "Bei 0 geht der Befehl an einen Funkaktor: Wählen Sie den Aktor und seine Taste in den folgenden Feldern."
+usual = "Ein Ausgang, der als Befehl programmiert ist."
+wrong = "Mit einem falschen Ausgang schalten Sie eine andere Last ein oder aus, zum Beispiel das falsche Licht."
+
+[radio_activator]
+what = "Für einen Funkbefehl: der Aktor, von 1 bis 32."
+practice = "Es ist die Nummer des Funkaktors, der in den Funkmodulen programmiert ist."
+usual = "Der Aktor, der die gewünschte Last steuert."
+wrong = "Mit einem falschen Aktor steuern Sie eine andere Last."
+
+[radio_button]
+what = "Für einen Funkbefehl: der Ausgang des Aktors, 1 oder 2."
+practice = "Ein Aktor mit zwei Ausgängen hat Taste 1 und Taste 2. Ein Aktor mit einem Ausgang nutzt Taste 1."
+usual = "Die Taste, die mit der gewünschten Last verbunden ist."
+wrong = "Mit der falschen Taste steuern Sie den anderen Ausgang desselben Aktors."
+
+[dimmer]
+what = "Für einen Funkaktor mit einem dimmbaren Ausgang: die Lichtstufe, von 1 bis 7."
+practice = "Stufe 1 ist die niedrigste, 7 die höchste."
+usual = "7 für volles Licht. Ein niedriger Wert für Stimmungslicht."
+wrong = "Die falsche Stufe gibt zu viel oder zu wenig Licht."
+
+[duration]
+what = "Für die Aktion Schaltet einen Ausgang für eine Zeit ein: wie lange der Ausgang eingeschaltet bleibt, von 1 bis 240 Sekunden."
+practice = "Nach Ablauf der Zeit schaltet sich der Ausgang selbst aus."
+usual = "Die nötige Zeit, zum Beispiel 60 Sekunden für ein Orientierungslicht."
+wrong = "Zu kurz: Die Last schaltet sich sofort aus. Zu lang: Die Last bleibt länger an als nötig."

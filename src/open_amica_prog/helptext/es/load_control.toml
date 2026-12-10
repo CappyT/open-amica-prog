@@ -1,0 +1,29 @@
+[power_limit]
+what = "El consumo máximo de la instalación eléctrica antes de que la central desconecte las cargas."
+practice = "Se cuenta en centenas de vatios, hasta 21 kW. La central suma la potencia de las cargas controladas y las desconecta si supera el umbral."
+usual = "Por debajo del umbral del contador, que suele saltar al 30-40% de la potencia contratada."
+wrong = "Demasiado alto: el contador salta antes que las cargas. Demasiado bajo: la central desconecta las cargas sin necesidad."
+
+[shed_delay]
+what = "Cuántos segundos espera la central antes de desconectar una carga no prioritaria tras superar el umbral."
+practice = "En este tiempo el usuario puede desconectar a mano la carga que quiera. El aviso local suena durante el mismo periodo."
+usual = "Un tiempo breve, pero inferior al que tolera el contador."
+wrong = "Demasiado largo: el contador salta antes de la desconexión. Demasiado corto: el usuario no tiene tiempo de intervenir."
+
+[restore_delay]
+what = "Cuántos minutos espera la central antes de volver a conectar una carga desconectada."
+practice = "Tras la espera, la central vuelve a conectar la carga y controla el consumo. Si se supera el umbral, la desconecta de nuevo, hasta tres veces."
+usual = "Unos minutos."
+wrong = "Demasiado corto: la carga se desconecta y se vuelve a conectar sin parar. Demasiado largo: el usuario se queda mucho tiempo sin la carga."
+
+[local_alert]
+what = "Indica si los teclados del bus emiten un pitido cuando el consumo supera el umbral."
+practice = "El pitido intermitente avisa al usuario antes de la desconexión automática. El usuario puede quitar una carga a mano."
+usual = "Activado."
+wrong = "Desactivado: nadie oye el aviso y las cargas se desconectan sin previo aviso."
+
+[local_alert_duration]
+what = "La duración en segundos del pitido en el teclado."
+practice = "Solo vale si el aviso local está activado. El manual no indica el máximo. El programador de PC acepta de 1 a 20 segundos."
+usual = "Unos segundos, dentro del retardo de desconexión."
+wrong = "Más largo que el retardo de desconexión: el pitido continúa tras la desconexión."

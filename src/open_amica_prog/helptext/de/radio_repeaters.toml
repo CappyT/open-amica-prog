@@ -1,0 +1,23 @@
+[serial_code]
+what = "Der achtstellige Code des Funkrepeaters."
+practice = "Ein leerer Code macht den Platz frei. Der Repeater vergrößert die Reichweite von Meldern, die weit vom Empfänger entfernt sind."
+usual = "Der auf dem Repeater aufgedruckte Code."
+wrong = "Ein falscher Code: Der Repeater wird nicht erkannt."
+
+[receiver]
+what = "Der Funkempfänger, von 1 bis 4, der den Repeater verwaltet."
+practice = "Der Empfänger nimmt die Nachrichten an, die der Repeater weiterleitet."
+usual = "Empfänger 1, wenn es nur einen gibt."
+wrong = "Ein Empfänger, der den Repeater nicht erreicht: Die Geräte hinter dem Repeater kommen nicht an."
+
+[supervision]
+what = "Gibt an, ob die Zentrale eine Störung meldet, wenn sich der Repeater nicht meldet."
+practice = "Ein: Der Ausfall der Funkverbindung löst eine Störungsmeldung aus. Aus: Das Ereignis geht nur ins Archiv."
+usual = "Ein."
+wrong = "Aus: Ein defekter Repeater fällt nicht auf, und die Geräte hinter ihm bleiben isoliert."
+
+[tamper_report]
+what = "Gibt an, ob die Zentrale die Sabotage des Repeaters meldet."
+practice = "Ein: Das Öffnen oder Abreißen löst einen Alarm mit Sirene oder Anrufen aus. Aus: Das Ereignis geht nur ins Archiv."
+usual = "Ein."
+wrong = "Aus: Niemand wird gewarnt, wenn jemand den Repeater öffnet."

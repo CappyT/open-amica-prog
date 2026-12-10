@@ -1,0 +1,5 @@
+[code]
+what = "Der Code, der die Funktionen des Anlagentests öffnet, um Melder und Geräte zu prüfen."
+practice = "Sie geben ihn am Bedienteil ein, wie die anderen Codes."
+usual = "Der vom Errichter gewählte Code. Der Werkswert ist 123123, oder 1231 bei Codes mit 4 Stellen."
+wrong = "Bleibt es der Werkscode, kann jeder, der ihn kennt, Tests an der Anlage starten."

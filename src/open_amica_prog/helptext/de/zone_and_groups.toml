@@ -1,0 +1,23 @@
+[first_zone]
+what = "Die erste Zone des Paares, von 1 bis 199. Bei 0 ist die Gruppe aus."
+practice = "Der Gruppenalarm startet nur, wenn beide Zonen innerhalb der Dauer auslösen. Die Nummer ist die der Zone, nicht die der Softwarezone."
+usual = "Zwei Melder, die denselben Raum abdecken, um Fehlalarme zu vermeiden."
+wrong = "Bei einer falschen Zone löst das Paar nie aus oder löst mit Melder aus, die nicht dazugehören. Bei 0 tut die Gruppe nichts."
+
+[second_zone]
+what = "Die zweite Zone des Paares, von 1 bis 199. Bei 0 ist die Gruppe aus. Bei 200 gilt eine beliebige andere Zone."
+practice = "Bei 200 startet der Alarm, wenn die erste Zone und eine beliebige Zone der Zentrale innerhalb der Dauer auslösen."
+usual = "Der zweite Melder desselben Raums."
+wrong = "Bei einer falschen Zone löst das Paar nie aus. Bei 200 vervollständigt jeder beliebige andere Melder das Paar."
+
+[duration]
+what = "Das Höchstintervall von 1 bis 240 Sekunden zwischen der Auslösung der einen Zone und der der anderen."
+practice = "Löst die zweite Zone nicht innerhalb des Intervalls aus, vergisst die Zentrale die erste. Die erste Zone muss in Ruhe sein, bevor es neu startet."
+usual = "10 bis 30 Sekunden, je nach Raumgröße. Das Handbuch zeigt 10 als Beispiel."
+wrong = "Zu kurz: Ein langsamer Eindringling vervollständigt das Paar nicht. Zu lang: Zwei Fehlauslösungen mit großem zeitlichem Abstand lösen Alarm aus."
+
+[directional]
+what = "Legt fest, ob die Reihenfolge der Auslösung der beiden Zonen zählt."
+practice = "Ja: Zuerst muss die erste Zone auslösen, dann die zweite. Nein: Jede Reihenfolge gilt."
+usual = "Nein. Ja ist für einen Weg mit vorgeschriebener Richtung nötig, zum Beispiel von außen nach innen."
+wrong = "Bei Ja und umgekehrter Reihenfolge startet der Alarm nicht. Bei Nein zählt die Reihenfolge nicht."

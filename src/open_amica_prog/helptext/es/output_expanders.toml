@@ -1,0 +1,23 @@
+[installed]
+what = "Indica que el módulo de expansión de salidas está programado en la central."
+practice = "La central gestiona solo los módulos que ha reconocido con la búsqueda de módulos. Un módulo que no está en la lista no funciona bien."
+usual = "Activado para cada módulo conectado. Desactivado para las direcciones libres."
+wrong = "Desactivado para un módulo conectado: la central no lo gestiona. Activado para una dirección libre: la central busca un módulo que no existe."
+
+[tamper_report]
+what = "Indica si la central avisa cuando se abre el contacto antisabotaje del módulo de expansión."
+practice = "Activado: la apertura genera un aviso de alarma, con sirena o llamadas. Desactivado: el evento solo queda en el archivo de eventos."
+usual = "Activado."
+wrong = "Desactivado: nadie recibe aviso si alguien abre el módulo."
+
+[bus_fault_report]
+what = "Indica si la central avisa cuando el módulo de expansión de salidas no responde en el bus."
+practice = "Activado: un corte de cables o una avería en el bus genera un aviso de alarma, con sirena o llamadas. Desactivado: el evento solo queda en el archivo de eventos."
+usual = "Activado."
+wrong = "Desactivado: nadie recibe aviso si el módulo se desconecta."
+
+[areas]
+what = "Las áreas a las que pertenece el módulo de expansión."
+practice = "Las salidas del módulo de expansión se programan aparte, en la tabla de salidas. Este campo no cambia sus reglas."
+usual = "Las áreas en las que está instalado el módulo."
+wrong = "Falta un área: el módulo no reacciona a los eventos de esa área. Sobra un área: reacciona a eventos que no le corresponden."

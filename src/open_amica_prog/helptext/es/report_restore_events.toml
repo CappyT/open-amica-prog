@@ -1,0 +1,113 @@
+[zones]
+what = "Qué zonas, de 1 a 64, envían a la central receptora el informe de fin de alarma."
+practice = "La zona marcada envía el informe cuando vuelve a reposo. Las zonas se recorren en grupos de 8."
+usual = "Las mismas zonas del informe de alarma."
+wrong = "Una zona sin marcar: la central receptora ve la alarma pero no sabe cuándo termina."
+
+[zone_tampers]
+what = "Qué zonas envían a la central receptora el informe de fin de sabotaje."
+practice = "El informe sale cuando el sabotaje de una zona marcada se restablece."
+usual = "Las mismas zonas del informe de sabotaje."
+wrong = "Una zona sin marcar: la central receptora no sabe cuándo el sensor vuelve a estar íntegro."
+
+[areas]
+what = "Qué áreas, de 1 a 8, envían a la central receptora el informe de armado."
+practice = "Cuando un usuario arma un área marcada, la central receptora lo sabe."
+usual = "Las mismas áreas del informe de desarmado."
+wrong = "Un área sin marcar: la central receptora no ve cuándo se arma."
+
+[arm_total]
+what = "Avisa a la central receptora del armado de toda la instalación."
+practice = "El informe sale cuando todas las áreas figuran como armadas."
+usual = "Activado si la central receptora sigue los horarios de apertura y cierre."
+wrong = "Desactivado: la central receptora no ve el armado total."
+
+[low_battery]
+what = "Avisa a la central receptora del fin de este evento: la batería baja de la central o de la fuente de alimentación del BUS."
+practice = "El informe sale cuando la condición vuelve a la normalidad."
+usual = "Como en el informe de alarma del mismo evento."
+wrong = "Desactivado: la central receptora ve el evento pero no sabe cuándo termina."
+
+[mains_loss]
+what = "Avisa a la central receptora del fin de este evento: la falta de corriente de red."
+practice = "El informe sale cuando la condición vuelve a la normalidad."
+usual = "Como en el informe de alarma del mismo evento."
+wrong = "Desactivado: la central receptora ve el evento pero no sabe cuándo termina."
+
+[robbery]
+what = "Avisa a la central receptora del fin de este evento: la alarma de atraco."
+practice = "El informe sale cuando la condición vuelve a la normalidad."
+usual = "Como en el informe de alarma del mismo evento."
+wrong = "Desactivado: la central receptora ve el evento pero no sabe cuándo termina."
+
+[duress]
+what = "Avisa a la central receptora del fin de este evento: la alarma de coacción."
+practice = "El informe sale cuando la condición vuelve a la normalidad."
+usual = "Como en el informe de alarma del mismo evento."
+wrong = "Desactivado: la central receptora ve el evento pero no sabe cuándo termina."
+
+[line_loss]
+what = "Avisa a la central receptora del fin de este evento: la falta de línea telefónica."
+practice = "El informe sale cuando la condición vuelve a la normalidad."
+usual = "Como en el informe de alarma del mismo evento."
+wrong = "Desactivado: la central receptora ve el evento pero no sabe cuándo termina."
+
+[general_fault]
+what = "Avisa a la central receptora del fin de este evento: la avería general."
+practice = "El informe sale cuando la condición vuelve a la normalidad."
+usual = "Como en el informe de alarma del mismo evento."
+wrong = "Desactivado: la central receptora ve el evento pero no sabe cuándo termina."
+
+[gsm_fault]
+what = "Avisa a la central receptora del fin de este evento: la avería del módulo GSM."
+practice = "El informe sale cuando la condición vuelve a la normalidad."
+usual = "Como en el informe de alarma del mismo evento."
+wrong = "Desactivado: la central receptora ve el evento pero no sabe cuándo termina."
+
+[tamper_keypads]
+what = "Avisa a la central receptora del fin del sabotaje o de la avería del BUS de un teclado."
+practice = "El informe sale cuando la condición vuelve a la normalidad."
+usual = "Como en el informe de alarma del mismo módulo."
+wrong = "Desactivado: la central receptora ve la avería pero no sabe cuándo termina."
+
+[tamper_input_expanders]
+what = "Avisa a la central receptora del fin del sabotaje o de la avería del BUS de un módulo de expansión de entradas."
+practice = "El informe sale cuando la condición vuelve a la normalidad."
+usual = "Como en el informe de alarma del mismo módulo."
+wrong = "Desactivado: la central receptora ve la avería pero no sabe cuándo termina."
+
+[tamper_output_expanders]
+what = "Avisa a la central receptora del fin del sabotaje o de la avería del BUS de un módulo de expansión de salidas."
+practice = "El informe sale cuando la condición vuelve a la normalidad."
+usual = "Como en el informe de alarma del mismo módulo."
+wrong = "Desactivado: la central receptora ve la avería pero no sabe cuándo termina."
+
+[tamper_power_supplies]
+what = "Avisa a la central receptora del fin del sabotaje o de la avería del BUS de una fuente de alimentación del BUS."
+practice = "El informe sale cuando la condición vuelve a la normalidad."
+usual = "Como en el informe de alarma del mismo módulo."
+wrong = "Desactivado: la central receptora ve la avería pero no sabe cuándo termina."
+
+[tamper_receivers]
+what = "Avisa a la central receptora del fin del sabotaje o de la avería del BUS de un receptor de radio del BUS."
+practice = "El informe sale cuando la condición vuelve a la normalidad."
+usual = "Como en el informe de alarma del mismo módulo."
+wrong = "Desactivado: la central receptora ve la avería pero no sabe cuándo termina."
+
+[tamper_sirens]
+what = "Avisa a la central receptora del fin del sabotaje o de la avería del BUS de una sirena del BUS."
+practice = "El informe sale cuando la condición vuelve a la normalidad."
+usual = "Como en el informe de alarma del mismo módulo."
+wrong = "Desactivado: la central receptora ve la avería pero no sabe cuándo termina."
+
+[tamper_inserters]
+what = "Avisa a la central receptora del fin del sabotaje o de la avería del BUS de un lector de llaves del BUS."
+practice = "El informe sale cuando la condición vuelve a la normalidad."
+usual = "Como en el informe de alarma del mismo módulo."
+wrong = "Desactivado: la central receptora ve la avería pero no sabe cuándo termina."
+
+[tamper_panel]
+what = "Avisa a la central receptora del fin del sabotaje de la central."
+practice = "El informe sale cuando el interruptor antisabotaje vuelve a reposo."
+usual = "Como en el informe de alarma."
+wrong = "Desactivado: la central receptora no sabe cuándo se ha vuelto a cerrar la central."

@@ -1,0 +1,155 @@
+[calls]
+what = "Cuántas veces la central repite el ciclo de llamadas de voz a todos los números de la agenda durante una alarma."
+practice = "Un número que confirma con la tecla # en el teléfono ya no se llama en los ciclos siguientes."
+usual = "2 (valor de fábrica). El campo va de 1 a 9."
+wrong = "Demasiado bajo: si el teléfono está apagado en el primer ciclo, nadie responde. Demasiado alto: la línea queda ocupada más tiempo."
+
+[message_repeats]
+what = "Cuántas veces la central repite el mensaje de voz de alarma después de que el número haya respondido."
+practice = "Si quien responde pulsa # en el teléfono, el mensaje se detiene y la llamada se cierra enseguida."
+usual = "3 (valor de fábrica). El campo va de 1 a 9."
+wrong = "Demasiado bajo: quien responde puede perder el mensaje. Demasiado alto: la llamada dura más de lo necesario."
+
+[sms_count]
+what = "Cuántos SMS envía la central al mismo número durante una alarma. Hace falta el módulo GSM."
+practice = "El SMS sale justo antes de la llamada de voz. Si el número confirma la llamada con #, los SMS restantes no se envían."
+usual = "1 (valor de fábrica). El campo va de 1 a 9."
+wrong = "Demasiado alto: gasta el saldo de la SIM y llena el teléfono de mensajes iguales."
+
+[rings]
+what = "Después de cuántos tonos de llamada responde la central a una llamada entrante en la línea fija. Hace falta el módulo opcional de línea telefónica."
+practice = "La central responde y pide el código. Desde ahí el usuario controla la instalación con el menú de voz."
+usual = "0 (valor de fábrica): la central nunca responde en la línea fija. El campo va de 0 a 15."
+wrong = "Un valor bajo hace que la central responda antes que un contestador o un fax de la misma línea."
+
+[dial_type]
+what = "El modo en que la central marca el número en la línea fija: por tonos (multifrecuencia) o por impulsos (decádica). Hace falta el módulo de línea telefónica."
+practice = "Las líneas modernas aceptan los tonos. La marcación por impulsos solo sirve con centralitas muy antiguas."
+usual = "Por tonos."
+wrong = "Si la línea no acepta el tipo elegido, el número no se marca y nadie recibe la llamada."
+
+[skip_answering_machine]
+what = "Permite superar un contestador, un fax o una centralita de la línea fija cuando se llama a la central desde el exterior."
+practice = "Se llama a la línea y se cuelga tras el primer tono. Pasados 4 o 5 segundos se vuelve a llamar antes de 60 segundos. La central responde al primer tono."
+usual = "Activado solo si en la línea hay un contestador o un fax."
+wrong = "Desactivado con un contestador: el contestador responde primero y no se puede llegar a la central."
+
+[line_check]
+what = "La central comprueba de forma continua, con la tensión, que la línea telefónica fija esté presente."
+practice = "Si falta la línea, la central señala la falta de línea."
+usual = "Activado. Se apaga solo si la comprobación molesta a otros aparatos de la misma línea, como módem o fax."
+wrong = "Desactivado: un corte de la línea no se detecta."
+
+[gsm_use]
+what = "Cómo usa la central el módulo GSM cuando tiene también el módulo de línea fija. Línea principal alterna las dos líneas. Línea de reserva usa el GSM solo si falta la línea fija."
+practice = "Línea principal: cada ciclo de llamadas alterna GSM y línea fija. La alarma llega aunque la línea fija esté saboteada."
+usual = "Línea principal, porque resiste al corte de la línea fija."
+wrong = "Con Línea de reserva y una línea fija que parece sana pero no funciona, las llamadas pueden no salir."
+
+[credit_check]
+what = "La central lee el saldo restante de una SIM de prepago."
+practice = "Con el saldo por debajo del umbral, la central envía un SMS de saldo bajo a los números habilitados."
+usual = "Activado solo con SIM de prepago. El operador puede suspender o cambiar el servicio."
+wrong = "Activado con una SIM que no es de prepago: los intentos de leer el saldo pueden costar."
+
+[tone_check]
+what = "Qué tonos de la línea fija controla la central antes y durante la llamada. Hace falta el módulo de línea telefónica."
+practice = "Todos los tonos: espera el tono de llamada y reconoce la voz de quien responde. Solo algunos tonos: no busca el tono de llamada y marca tras 5 segundos. Sin comprobación: no controla nada y envía el mensaje tras 5 segundos."
+usual = "Todos los tonos. Se pasa a Solo algunos tonos o Sin comprobación si la línea tiene un tono inusual, por ejemplo detrás de una centralita."
+wrong = "Con Todos los tonos y un tono inusual la central nunca marca. Con Sin comprobación el mensaje puede salir cuando nadie ha respondido."
+
+[multicontrol_number]
+what = "El número del módem GSM del sistema Combivox Multicontrol. Multicontrol consulta la central y controla su señal, el saldo de la SIM y el funcionamiento."
+practice = "El campo queda vacío si la instalación no usa Multicontrol."
+usual = "Vacío."
+wrong = "Un número equivocado impide a Multicontrol controlar la central."
+
+[credit_threshold]
+what = "El saldo de la SIM de prepago por debajo del cual la central envía el SMS de saldo bajo."
+practice = "El valor está en euros. Vale solo con el control de saldo activo."
+usual = "3 euros (valor de fábrica)."
+wrong = "Demasiado bajo: el aviso llega cuando la recarga ya es urgente. Demasiado alto: el aviso llega siempre."
+
+[international_prefix]
+what = "El prefijo internacional del país donde está la central, sin ceros iniciales y sin el signo más."
+practice = "El módulo GSM lo usa para gestionar los números. En Italia es 39."
+usual = "39 para Italia. No se cambia en Italia."
+wrong = "Un prefijo equivocado puede hacer fallar el reconocimiento de los números y las llamadas."
+
+[sim_expiry_enabled]
+what = "La central recuerda la fecha de caducidad de la SIM de prepago y avisa cuando llega."
+practice = "En la fecha fijada la central señala una anomalía y envía un SMS a los números habilitados. Sin una fecha fijada la función está apagada."
+usual = "Activado con SIM de prepago. Conviene elegir una fecha unos días antes de la caducidad real."
+wrong = "Desactivado: ningún aviso, y la SIM puede caducar sin que nadie se dé cuenta."
+
+[sim_expiry_day]
+what = "El día del mes en que caduca la SIM."
+practice = "Vale solo con la caducidad de la SIM activa. Hay que actualizarlo a mano tras una recarga, si la actualización automática está apagada."
+usual = "Un día antes de la caducidad real, para tener tiempo de recargar."
+wrong = "Una fecha equivocada hace que el aviso llegue demasiado tarde o demasiado pronto."
+
+[sim_expiry_month]
+what = "El mes en que caduca la SIM."
+practice = "Debe leerse junto con el día y el año. Vale solo con la caducidad de la SIM activa."
+usual = "El mes de la caducidad real."
+wrong = "Una fecha equivocada hace que el aviso llegue demasiado tarde o demasiado pronto."
+
+[sim_expiry_year]
+what = "El año en que caduca la SIM, contado desde 2000. El valor 26 indica 2026."
+practice = "El programa del fabricante guarda también el año. El manual habla solo de día y mes."
+usual = "El año de la caducidad real, con dos cifras."
+wrong = "Un año pasado hace saltar enseguida el aviso de caducidad."
+
+[sim_auto_extension]
+what = "De cuántos meses desplaza la central la caducidad de la SIM cuando ve subir el saldo tras una recarga."
+practice = "Funciona solo con una fecha de caducidad válida. El valor 0 apaga la actualización automática."
+usual = "El número de meses de validez que da el operador con cada recarga. El campo va de 0 a 12."
+wrong = "Un valor equivocado desplaza la fecha más allá o más acá de la caducidad real."
+
+[test_sms_enabled]
+what = "La central envía un SMS de prueba a los números habilitados, para indicar que funciona."
+practice = "El mensaje sale a la hora fijada, cada 30 días. Cada número lo recibe solo si tiene habilitado el evento Prueba en los SMS especiales."
+usual = "Activado en un número de control, normalmente el del instalador o el del administrador."
+wrong = "Desactivado: nadie sabe si la parte GSM sigue viva hasta que salta una alarma."
+
+[test_sms_hour]
+what = "La hora a la que sale el SMS de prueba."
+practice = "Vale solo con la prueba SMS activa."
+usual = "Una hora en que alguien mira el teléfono."
+wrong = "Una hora incómoda hace que el mensaje llegue de noche."
+
+[test_sms_minute]
+what = "Los minutos de la hora a la que sale el SMS de prueba."
+practice = "Vale solo con la prueba SMS activa."
+usual = "Cualquier valor. Se deja el que sigue a la hora elegida."
+wrong = "Un valor fuera del campo de 0 a 59 no se acepta."
+
+[anti_jammer]
+what = "Nivel de sensibilidad del control contra los inhibidores de frecuencia GSM, los jammer. El valor Apagado desactiva la función."
+practice = "El manual describe el control con un segundo marcador remoto Combivox. El manual no explica los niveles Alta, Media y Baja."
+usual = "El programa del fabricante parte con Alta."
+wrong = "Demasiado sensible puede dar falsas prealarmas. Poco sensible puede no ver una interferencia real."
+
+[country]
+what = "El país de la línea telefónica."
+practice = "El valor elige las reglas del país, probablemente los tonos de línea. El manual no dice qué cambia."
+usual = "Italia."
+wrong = "Un país equivocado puede hacer que se reconozcan mal los tonos de la línea fija."
+
+[jammer_number]
+what = "El número del marcador remoto que controla el módulo GSM de la central contra los inhibidores GSM."
+practice = "La central da un timbrazo periódico a este número. El marcador remoto reconoce el número, cuelga y no cuesta nada. Sin timbrazos el marcador remoto da la prealarma."
+usual = "Vacío si no hay un segundo marcador remoto Combivox. En las SIM hay que quitar el contestador y cualquier desvío de llamadas."
+wrong = "Un número equivocado hace sonar un teléfono ajeno o provoca falsas alarmas en el marcador remoto."
+
+[jammer_interval]
+what = "Cada cuántos minutos la central hace el timbrazo de control hacia el marcador remoto."
+practice = "El marcador remoto debe esperar el timbrazo más tiempo que este intervalo. Con demasiado tráfico la central puede retrasar el timbrazo."
+usual = "15 minutos (valor de fábrica). El campo va de 5 a 240."
+wrong = "Demasiado bajo con mucho tráfico: el timbrazo llega con retraso y el marcador remoto da falsas alarmas."
+
+[jammer_confirm]
+what = "Cómo responde la central a la llamada de prealarma del marcador remoto."
+practice = "Basta el timbrazo: cuelga y vuelve a llamar antes de un minuto, sin coste. Hace falta la respuesta: responde y envía los tonos de confirmación, pero la llamada cuesta."
+usual = "Basta el timbrazo (valor de fábrica). Hace falta la respuesta es más segura porque prueba que la red GSM funciona."
+wrong = "Un tipo distinto del que espera el marcador remoto hace saltar la alarma aunque la central esté sana."

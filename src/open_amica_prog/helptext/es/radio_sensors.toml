@@ -1,0 +1,185 @@
+[serial_code]
+what = "El código de ocho cifras impreso en el sensor."
+practice = "La central obtiene el modelo de las primeras cifras. Un código vacío libera la posición."
+usual = "El código de la caja o del sensor."
+wrong = "Un código erróneo: el sensor no se deja reconocer. Un código duplicado: dos posiciones responden al mismo sensor."
+
+[model]
+what = "El tipo de sensor, obtenido del código. No se puede cambiar."
+practice = "El programador de PC obtiene el tipo de las primeras cifras del código. La central no lo guarda. El tipo decide qué campos valen."
+usual = "No hay ningún valor que elegir."
+wrong = "Un código erróneo da el tipo erróneo: las opciones mostradas no son las del dispositivo."
+
+[receiver]
+what = "El receptor de radio, de 1 a 4, que gestiona el sensor."
+practice = "Con varios receptores, elija el que recibe mejor el sensor. El nivel de señal en el teclado ayuda a elegir."
+usual = "El receptor 1, si solo hay uno."
+wrong = "Un receptor que no alcanza el sensor: las alarmas no llegan."
+
+[supervision]
+what = "Indica si la central avisa de una avería cuando el sensor no da señales."
+practice = "Activado: la falta de supervisión genera un aviso de avería. Desactivado: el evento solo queda en el archivo de eventos."
+usual = "Activado."
+wrong = "Desactivado: un sensor sin batería o roto pasa inadvertido."
+
+[microwave_disabled]
+what = "Apaga la microonda del sensor."
+practice = "El sensor usa solo los demás detectores. El nombre es el del programador de PC. El manual no lo describe."
+usual = "Desactivado."
+wrong = "Activado sin motivo: el sensor es menos sensible."
+
+[microwave_disabled_when_disarmed]
+what = "Apaga la microonda cuando la instalación está desarmada."
+practice = "El sensor ahorra batería o evita falsas señales con la instalación apagada. El manual no lo describe."
+usual = "Según el proyecto."
+wrong = "Activado sin motivo: la microonda no está lista justo después del armado."
+
+[inertial_disabled]
+what = "Apaga el antiarranque inercial del sensor."
+practice = "El antiarranque avisa si alguien arranca o mueve el sensor. El manual no lo describe."
+usual = "Desactivado."
+wrong = "Activado: nadie recibe aviso si arrancan el sensor de la pared."
+
+[supervision_hours]
+what = "Las horas sin señales tras las cuales la central avisa de la avería, de 1 a 15."
+practice = "Vale para los sensores con un tipo no reconocido. Los demás usan el número de pings."
+usual = "8 horas."
+wrong = "Muy pocas: avisos de avería continuos y falsos. Demasiadas: una avería queda oculta mucho tiempo."
+
+[missed_pings]
+what = "Cuántos controles de radio perdidos (pings) hacen falta antes de que la central avise de la falta de conexión, de 3 a 15."
+practice = "El sensor envía un ping a intervalos. Vale para los modelos de radio más nuevos."
+usual = "3 pings."
+wrong = "Pocos pings e intervalo largo: se avisa de averías por un solo mensaje perdido."
+
+[ping_interval]
+what = "Cada cuántos segundos envía un ping el sensor, de 1 a 100."
+practice = "La central cuenta los pings perdidos. El programador de PC da 25 segundos como valor inicial."
+usual = "25 segundos."
+wrong = "Un valor inadecuado: la avería se nota tarde o la batería se agota pronto."
+
+[repeater]
+what = "Indica si el sensor pasa por un repetidor de radio."
+practice = "Con el repetidor activado, el campo Número de repetidor indica cuál. Hace falta si el sensor está lejos del receptor."
+usual = "Desactivado."
+wrong = "Activado sin repetidor: el sensor habla con un repetidor que no existe."
+
+[repeater_number]
+what = "El repetidor de radio, de 1 a 5, que usa el sensor."
+practice = "Vale si el sensor usa un repetidor. El número es la posición en la tabla de repetidores."
+usual = "El repetidor más cercano al sensor."
+wrong = "Un número sin repetidor programado: el sensor no llega a la central."
+
+[aux_zone]
+what = "La zona de radio, de 1 a 64, para la entrada auxiliar. Cero usa la zona del sensor."
+practice = "Un contacto auxiliar del sensor puede dar una alarma en una zona distinta. El manual no lo describe."
+usual = "Cero."
+wrong = "Una zona equivocada: la alarma de la entrada auxiliar llega a la zona de otro sensor."
+
+[main_input]
+what = "Indica si el Tacto usa el contacto interno o la entrada externa."
+practice = "Solo para el sensor Tacto. El nombre es el del programador de PC: habilita el reed interno o la entrada EXT."
+usual = "Según la instalación del contacto."
+wrong = "Desactivado con un contacto que hace falta: la puerta o la ventana no está vigilada."
+
+[aux_input]
+what = "Indica si el sensor usa la entrada auxiliar."
+practice = "Para los sensores Tacto y Vibro. El número de impulsos y la zona de la entrada dependen de esta elección."
+usual = "Activado si hay un contacto conectado a la entrada AUX."
+wrong = "Desactivado con un contacto conectado: la entrada no genera alarmas."
+
+[velar_aux_input]
+what = "Indica si el Velar usa la entrada auxiliar."
+practice = "Solo para el sensor Velar."
+usual = "Activado si hay un contacto conectado a la entrada AUX."
+wrong = "Desactivado con un contacto conectado: la entrada no genera alarmas."
+
+[aux_pulses]
+what = "Cuántos impulsos en la entrada auxiliar disparan la alarma, de 1 a 15."
+practice = "Vale para la entrada auxiliar. Sirve para sensores que dan impulsos, como un contador o una persiana."
+usual = "Según el proyecto."
+wrong = "Demasiado alto: la alarma salta tarde o nunca. Demasiado bajo: salta con un solo impulso casual."
+
+[led_always]
+what = "Indica si el LED del sensor señala siempre."
+practice = "Activado: el LED señala siempre. Desactivado: el LED señala solo durante la prueba de paso."
+usual = "Desactivado, para que no se vea el LED desde fuera."
+wrong = "Activado: el LED muestra que el sensor está activo. Un intruso lo ve."
+
+[led_mode]
+what = "Cuándo señala el LED del sensor."
+practice = "Solo en la prueba de paso: el LED señala en la prueba. Siempre activo: señala siempre. Solo en caso de alarma: señala solo la alarma."
+usual = "Solo en la prueba de paso."
+wrong = "Siempre encendido: el LED muestra a un intruso que el sensor está activo."
+
+[shock_sensitivity]
+what = "La sensibilidad del Vibro al golpe: baja, media, normal o alta."
+practice = "Una sensibilidad alta salta con golpes leves. Una baja salta solo con golpes fuertes."
+usual = "Normal. Se ajusta con una prueba."
+wrong = "Demasiado alta: falsas alarmas con el viento o el tráfico. Demasiado baja: un golpe real no salta."
+
+[shock_pulses]
+what = "Cuántos golpes disparan la alarma del Vibro, de 1 a 8."
+practice = "Cuantos más golpes hacen falta, menos falsas alarmas hay. Un solo golpe salta al instante."
+usual = "Según la prueba en el lugar."
+wrong = "Muy pocos: falsas alarmas. Demasiados: un intento de efracción breve no salta."
+
+[ir_high]
+what = "Indica si el Velar usa la sensibilidad alta del infrarrojo."
+practice = "Alta: detecta mejor pero puede dar más falsas alarmas. Normal: menos sensible."
+usual = "Normal, salvo en ambientes fríos o amplios."
+wrong = "Alta en una estancia con fuentes de calor: falsas alarmas."
+
+[tauro_ir_high]
+what = "Indica si el Tauro IR usa la sensibilidad alta del infrarrojo."
+practice = "Alta: detecta mejor pero puede dar más falsas alarmas. Normal: menos sensible."
+usual = "Normal, salvo en ambientes fríos o amplios."
+wrong = "Alta en una estancia con fuentes de calor: falsas alarmas."
+
+[ir_upper_high]
+what = "Indica si el detector infrarrojo alto usa la sensibilidad alta."
+practice = "Para los sensores Praesidio y Scudo, que tienen dos infrarrojos. Alta: más sensible."
+usual = "Según la prueba en el lugar."
+wrong = "Alta con fuentes de calor sobre la línea de detección: falsas alarmas."
+
+[ir_lower_high]
+what = "Indica si el detector infrarrojo bajo usa la sensibilidad alta."
+practice = "Para los sensores Praesidio y Scudo, que tienen dos infrarrojos. Alta: más sensible."
+usual = "Según la prueba en el lugar."
+wrong = "Alta con animales: falsas alarmas. En ese caso, elija el modo PET."
+
+[microwave_range]
+what = "El alcance de la microonda, del 10% al 100%."
+practice = "Para los sensores Praesidio y Scudo. Un alcance alto mira más lejos. Uno bajo evita falsas alarmas fuera de la estancia."
+usual = "Según la prueba en el lugar."
+wrong = "Demasiado alto: la microonda ve más allá de las paredes y da falsas alarmas. Demasiado bajo: no cubre la estancia."
+
+[alarm_mode]
+what = "El modo de detección: Estándar o Modo PET."
+practice = "El modo PET exige que los dos infrarrojos y la microonda vean juntos al intruso. Sirve en casas con animales."
+usual = "Estándar. PET donde viven perros o gatos."
+wrong = "PET sin animales: un intruso se detecta con más dificultad."
+
+[sleep_time]
+what = "El tiempo de inhibición tras una alarma: Siempre activo (sin pausa), 30, 60 o 120 segundos."
+practice = "Tras una alarma, el sensor queda en pausa durante este tiempo. El manual no lo describe."
+usual = "Un tiempo que no oculte una segunda alarma."
+wrong = "Demasiado largo: un segundo paso del intruso no se ve."
+
+[tauro_sleep_time]
+what = "El tiempo de inhibición del Tauro IR tras una alarma: Siempre activo (sin pausa), 30, 60 o 120 segundos."
+practice = "Tras una alarma, el sensor queda en pausa durante este tiempo. El manual no lo describe."
+usual = "Un tiempo que no oculte una segunda alarma."
+wrong = "Demasiado largo: un segundo paso del intruso no se ve."
+
+[buzzer]
+what = "Indica si el Praesidio emite un pitido."
+practice = "El programador de PC ofrece esta opción solo para el Praesidio. El manual no la describe."
+usual = "Según el proyecto."
+wrong = "Activado en una estancia donde el pitido molesta."
+
+[mask]
+what = "Indica si el sensor avisa de que alguien lo tapa."
+practice = "Es la función antienmascaramiento. Un sensor tapado no ve."
+usual = "Activado."
+wrong = "Desactivado: un intruso tapa el sensor y pasa sin alarma."

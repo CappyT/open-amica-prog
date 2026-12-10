@@ -1,0 +1,23 @@
+[first_zone]
+what = "La primera zona de la pareja, de 1 a 199. Con 0 el grupo está apagado."
+practice = "La alarma del grupo salta solo cuando se activan las dos zonas dentro de la duración. El número es el de la zona, no el de la zona software."
+usual = "Dos sensores que cubren la misma estancia, para evitar falsas alarmas."
+wrong = "Con una zona equivocada la pareja nunca se activa, o se activa con sensores que no tienen relación. Con 0 el grupo no hace nada."
+
+[second_zone]
+what = "La segunda zona de la pareja, de 1 a 199. Con 0 el grupo está apagado. Con 200 vale cualquier otra zona."
+practice = "Con 200 la alarma salta cuando se activa la primera zona y cualquier zona de la central, dentro de la duración."
+usual = "El segundo sensor de la misma estancia."
+wrong = "Con una zona equivocada la pareja nunca se activa. Con 200 cualquier otro sensor completa la pareja."
+
+[duration]
+what = "El intervalo máximo, de 1 a 240 segundos, entre la activación de una zona y la activación de la otra."
+practice = "Si la segunda zona no se activa dentro del intervalo, la central olvida la primera. La primera zona debe volver a reposo antes de empezar de nuevo."
+usual = "De 10 a 30 segundos, según el tamaño de la estancia. El manual muestra 10 como ejemplo."
+wrong = "Demasiado corto: un intruso lento no completa la pareja. Demasiado largo: dos falsas activaciones separadas en el tiempo dan alarma."
+
+[directional]
+what = "Indica si cuenta el orden de activación de las dos zonas."
+practice = "Sí: debe activarse primero la primera zona y después la segunda. No: vale cualquier orden."
+usual = "No. Sí sirve para un recorrido con sentido obligado, por ejemplo del exterior hacia el interior."
+wrong = "Con Sí y las zonas en orden inverso la alarma no salta. Con No el orden no cuenta."

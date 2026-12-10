@@ -1,0 +1,257 @@
+[serial_code]
+what = "Der achtstellige Code des Aktors oder des Thermostats."
+practice = "Die Zentrale leitet das Modell aus den ersten Ziffern ab. Ein leerer Code macht den Platz frei. Funk und Bus teilen sich die 32 Plätze."
+usual = "Der auf dem Modul oder der Verpackung aufgedruckte Code."
+wrong = "Ein falscher Code: Das Modul wird nicht erkannt. Ein doppelter Code: Zwei Plätze antworten auf dasselbe Modul."
+
+[model]
+what = "Der aus dem Code abgeleitete Modultyp. Er lässt sich nicht ändern."
+practice = "Das PC-Programm leitet den Typ aus den ersten Ziffern des Codes ab. Die Zentrale speichert ihn nicht. Der Typ bestimmt, welche Felder gelten."
+usual = "Kein Wert zu wählen."
+wrong = "Ein falscher Code ergibt den falschen Typ: Die angezeigten Optionen sind nicht die des Geräts."
+
+[receiver]
+what = "Der Funkempfänger, von 1 bis 4, der den Aktor verwaltet. Null bedeutet ein Modul am Bus."
+practice = "Bei mehreren Empfängern wählen Sie den, der den Aktor am besten erreicht. Ein Modul am Bus nutzt keinen Empfänger."
+usual = "Null für Module am Bus. Empfänger 1 für einen Funkaktor, wenn es nur einen gibt."
+wrong = "Ein Empfänger, der den Aktor nicht erreicht: Die Befehle kommen nicht an."
+
+[two_outputs]
+what = "Gibt an, ob der Aktor zwei Ausgänge statt einem hat."
+practice = "Ein Aktor mit zwei Ausgängen hat getrennte Parameter für die zwei Ausgänge. Ein Steckdosen-Aktor hat nur einen Ausgang."
+usual = "Wie beim Modell des Aktors."
+wrong = "Die falsche Art: Die Zentrale nutzt einen Ausgang, den es nicht gibt, oder ignoriert einen."
+
+[ping_interval]
+what = "Alle wie viele Sekunden das Modul einen Ping sendet, von 1 bis 100."
+practice = "Die Zentrale zählt die fehlenden Pings. Das PC-Programm gibt 25 Sekunden als Startwert."
+usual = "25 Sekunden."
+wrong = "Ein ungeeigneter Wert: Die Störung fällt spät auf, oder die Batterie ist früh leer."
+
+[repeater_number]
+what = "Der Funkrepeater, von 1 bis 5, den das Modul nutzt. Null bedeutet keinen Repeater."
+practice = "Die Nummer ist der Platz in der Repeater-Tabelle. Nötig, wenn das Modul weit vom Empfänger entfernt ist."
+usual = "Null."
+wrong = "Eine Nummer ohne programmierten Repeater: Das Modul erreicht die Zentrale nicht."
+
+[function]
+what = "Was das Modul steuert: Rollläden, Lichter oder anderes."
+practice = "Gilt nur für Module mit Dimmer, Hutschiene und Laststeuerung. Die anderen Module leiten den Wert aus dem Modell ab. Das Handbuch beschreibt sie nicht."
+usual = "Wie bei der angeschlossenen Last."
+wrong = "Lichter für einen Rollladen: Die zwei Ausgänge sperren sich nicht gegenseitig, und der Motor kann kaputtgehen."
+
+[temperature_offset]
+what = "Die Korrektur der vom Thermostat gemessenen Temperatur, von -7 bis 7."
+practice = "Der Wert wird zur Messung addiert. Nötig, wenn der Fühler immer höher oder niedriger als die echte Temperatur liest."
+usual = "Null."
+wrong = "Eine falsche Korrektur: Das Thermostat schaltet das Klima zum falschen Zeitpunkt ein und aus."
+
+[shutter_module]
+what = "Gibt an, ob das Modul mit den zwei Ausgängen einen Rollladen steuert."
+practice = "Die zwei Ausgänge werden zu Auf und Ab, als Impuls, mit gleicher Dauer. Der Name des Rollladens endet auf _U und _D."
+usual = "Ein für ein Modul, das an einen Motor angeschlossen ist."
+wrong = "Ein für zwei Lichter: Die Ausgänge verhalten sich wie ein Rollladen."
+
+[dc]
+what = "Gibt an, ob die Ausgänge des Moduls mit Dimmer mit Gleichstrom statt Wechselstrom arbeiten."
+practice = "Gilt für beide Ausgänge. Die Stromart muss die der Last sein."
+usual = "Wechselstrom, für Netzlasten mit 220 V."
+wrong = "Die falsche Art für die Last: Die Last kann kaputtgehen."
+
+[low_power]
+what = "Gibt an, ob der Rollladenmotor mit geringer Leistung arbeitet."
+practice = "Gilt für Module mit der Funktion Steuert Rollläden. Der Name stammt aus dem PC-Programm. Das Handbuch beschreibt ihn nicht."
+usual = "Wie beim angeschlossenen Motor."
+wrong = "Ein bei einem starken Motor: Der Rollladen bewegt sich eventuell nicht."
+
+[aux_keys]
+what = "Was die zwei Zusatztasten des Rollladenmoduls bewirken."
+practice = "Öffnet und schließt alles: Die Tasten steuern alle Rollläden. Stoppt den Rollladen: Die Tasten halten den fahrenden Rollladen an."
+usual = "Wie vom Kunden gewünscht."
+wrong = "Die falsche Funktion: Die Taste führt eine Aktion aus, die der Benutzer nicht erwartet."
+
+[aux_zone_1]
+what = "Gibt an, ob der erste Zusatzeingang des Moduls zu einer Zone der Zentrale wird."
+practice = "Für die Module für die Dose 503. Das Handbuch beschreibt ihn nicht."
+usual = "Wie beim Anschluss des Eingangs."
+wrong = "Ein ohne angeschlossenen Kontakt: Die Zone bleibt offen oder meldet Fehlalarme."
+
+[pulse_zone_2]
+what = "Gibt an, ob der zweite Eingang des Rollladenmoduls eine Impulszone ist."
+practice = "Für die Rollladenmodule für die Dose 503. Das Handbuch beschreibt ihn nicht."
+usual = "Wie beim Anschluss des Eingangs."
+wrong = "Ein ohne angeschlossenen Kontakt: Die Zone meldet Fehlalarme."
+
+[aux_zone_2]
+what = "Gibt an, ob der zweite Zusatzeingang des Lichtmoduls zu einer Zone der Zentrale wird."
+practice = "Für die Lichtmodule für die Dose 503. Das Handbuch beschreibt ihn nicht."
+usual = "Wie beim Anschluss des Eingangs."
+wrong = "Ein ohne angeschlossenen Kontakt: Die Zone bleibt offen oder meldet Fehlalarme."
+
+[out1_command_type]
+what = "Die Befehlsart von Ausgang 1, von 0 bis 10."
+practice = "Die Art gruppiert die Befehle und wählt das Symbol am Bedienteil und in der App. Gilt, wenn der Ausgang nicht unter Laststeuerung steht."
+usual = "Die Art, die die Last beschreibt, zum Beispiel Licht."
+wrong = "Der Befehl funktioniert trotzdem. Er erscheint in der falschen Gruppe und mit dem falschen Symbol."
+
+[out1_load_type]
+what = "Die Lastart von Ausgang 1, wenn der Ausgang unter Laststeuerung steht."
+practice = "Sie beschreibt das Gerät, das das Modul steuert, zum Beispiel Backofen oder Waschmaschine."
+usual = "Die Art des echten Geräts."
+wrong = "Die Last wird in den Programmen und Apps falsch beschrieben."
+
+[out1_load_control]
+what = "Zeigt an, ob Ausgang 1 unter Laststeuerung steht. Er wird gelesen, nicht geändert."
+practice = "Das PC-Programm setzt dieses Bit bei jedem Schreiben zurück, es bleibt also nie gesetzt. Die Laststeuerung hängt vom Modell des Moduls ab."
+usual = "Kein Wert zu wählen."
+wrong = "Ein gesetztes Bit in einem Abbild anderer Herkunft: Das PC-Programm löscht es beim ersten Schreiben."
+
+[out1_pulse]
+what = "Gibt an, ob Ausgang 1 als Impuls statt bistabil arbeitet."
+practice = "Bistabil: Der Ausgang bleibt, wie er gesteuert wurde. Impuls: Er aktiviert sich für die Dauer und kehrt dann in den Ruhezustand zurück. Gilt für Aktoren mit zwei Ausgängen."
+usual = "Bistabil für Lichter. Impuls für ein Tor oder eine Türklingel."
+wrong = "Impuls für ein Licht: Es schaltet sich nach der Zeit selbst aus."
+
+[out1_clip]
+what = "Gibt an, ob Ausgang 1 per kostenlosem Klingeln gesteuert wird."
+practice = "Es ist die CLIP-Funktion, die Aktivierung ohne Kosten. Es braucht die für diesen Befehl programmierten Telefonnummern."
+usual = "Aus."
+wrong = "Ein ohne programmierte Telefonnummern: Kein Anruf aktiviert den Ausgang."
+
+[out1_climate]
+what = "Macht Ausgang 1 nur durch das Thermostat des Simplya-Bedienteils nutzbar."
+practice = "Das Klimasystem nutzt den Ausgang für Heizung oder Kühlung je nach Temperatur. Mit dieser Option steuert der Benutzer ihn nicht von Hand."
+usual = "Aus, außer bei den Ausgängen für Heizkessel oder Klimaanlage."
+wrong = "Aus Versehen ein: Der Benutzer steuert den Ausgang nicht mehr von Hand."
+
+[out1_event_mode]
+what = "Die Art, wie die Zentrale die Ereignisse von Ausgang 1 kombiniert."
+practice = "Ein Ereignis genügt: Jedes Ereignis aktiviert den Ausgang. Alle Ereignisse sind nötig: Alle Ereignisse müssen zusammen eintreten. Zählt nur, wenn der Ausgang mehr als ein Ereignis hat."
+usual = "Ein Ereignis genügt."
+wrong = "Bei Alle Ereignisse sind nötig hält ein Ereignis, das nicht zusammen mit den anderen eintritt, den Ausgang 1 aus."
+
+[out1_duration]
+what = "Die Sekunden, von 1 bis 240, die der Impuls-Ausgang 1 aktiv bleibt."
+practice = "Nach dieser Zeit kehrt der Ausgang in den Ruhezustand zurück. Zählt nur, wenn der Aktor zwei Ausgänge hat und der Ausgang ein Impuls ist."
+usual = "Die Zeit, die das Gerät braucht."
+wrong = "Zu kurz: Das Gerät hat keine Zeit zu reagieren. Zu lang: Der Ausgang bleibt länger aktiv als nötig."
+
+[out1_dimmable]
+what = "Gibt an, ob das Licht von Ausgang 1 in mehreren Stufen geregelt wird."
+practice = "Bei einer dimmbaren Last hat der Ausgang sieben Leistungsstufen. Gilt für Module mit Dimmer und Hutschiene, nicht mit der Funktion Steuert Rollläden."
+usual = "Aus, außer bei dimmbaren Lasten."
+wrong = "Ein bei einer nicht dimmbaren Last: Das Licht kann flackern oder kaputtgehen."
+
+[out1_remote_load_activation]
+what = "Gibt an, ob die Last von Ausgang 1 nach einem Abschalten aus der Ferne wieder zugeschaltet werden kann."
+practice = "Gilt für Laststeuerungsmodule. Der Name stammt aus dem PC-Programm. Das Handbuch beschreibt ihn nicht."
+usual = "Wie im Projekt vorgesehen."
+wrong = "Aus: Nach einem Abschalten kommt die Last nur von Hand vor Ort zurück."
+
+[out1_timed_by_zone]
+what = "Schaltet Ausgang 1 für die Dauer ein, wenn eine Zone auslöst."
+practice = "Das Feld Bereiche gibt an, woher die Aktivierung kommt. Nötig für automatische Lichter."
+usual = "Aus."
+wrong = "Der Ausgang schaltet sich aus einem Grund ein, den Sie nicht wollten, oder er schaltet sich nicht ein, wenn die Zone auslöst."
+
+[out1_voltage]
+what = "Die Betriebsspannung von Ausgang 1, von 1 bis 250 Volt."
+practice = "Die Zentrale nutzt sie, um die Leistung der gesteuerten Lasten zu berechnen. Das Handbuch beschreibt das Feld nicht."
+usual = "Die Netzspannung, meist 230 Volt."
+wrong = "Ein falscher Wert: Die Leistungsberechnung ist falsch."
+
+[out1_areas]
+what = "Die Bereiche von Ausgang 1."
+practice = "Das PC-Programm bietet dieses Feld für jeden Ausgang. Das Handbuch beschreibt es nicht."
+usual = "Die Bereiche, in denen das Modul installiert ist."
+wrong = "Ein fehlender Bereich: Das Modul reagiert nicht auf Ereignisse dieses Bereichs. Ein zusätzlicher Bereich: Es reagiert auf Ereignisse, die es nicht betreffen."
+
+[out1_description]
+what = "Der Name von Ausgang 1, bis zu 16 Zeichen."
+practice = "Der Name erscheint dort, wo der Benutzer einen Befehl wählt, zum Beispiel am Bedienteil oder in der App."
+usual = "Was der Ausgang steuert, zum Beispiel Licht Wohnzimmer."
+wrong = "Die Funktion ändert sich nicht. Der Benutzer erkennt den richtigen Befehl nur schwer."
+
+[out2_command_type]
+what = "Die Befehlsart von Ausgang 2, von 0 bis 10."
+practice = "Die Art gruppiert die Befehle und wählt das Symbol am Bedienteil und in der App. Gilt, wenn der Ausgang nicht unter Laststeuerung steht."
+usual = "Die Art, die die Last beschreibt, zum Beispiel Licht."
+wrong = "Der Befehl funktioniert trotzdem. Er erscheint in der falschen Gruppe und mit dem falschen Symbol."
+
+[out2_load_type]
+what = "Die Lastart von Ausgang 2, wenn der Ausgang unter Laststeuerung steht."
+practice = "Sie beschreibt das Gerät, das das Modul steuert, zum Beispiel Backofen oder Waschmaschine."
+usual = "Die Art des echten Geräts."
+wrong = "Die Last wird in den Programmen und Apps falsch beschrieben."
+
+[out2_load_control]
+what = "Zeigt an, ob Ausgang 2 unter Laststeuerung steht. Er wird gelesen, nicht geändert."
+practice = "Das PC-Programm setzt dieses Bit bei jedem Schreiben zurück, es bleibt also nie gesetzt. Die Laststeuerung hängt vom Modell des Moduls ab."
+usual = "Kein Wert zu wählen."
+wrong = "Ein gesetztes Bit in einem Abbild anderer Herkunft: Das PC-Programm löscht es beim ersten Schreiben."
+
+[out2_pulse]
+what = "Gibt an, ob Ausgang 2 als Impuls statt bistabil arbeitet."
+practice = "Bistabil: Der Ausgang bleibt, wie er gesteuert wurde. Impuls: Er aktiviert sich für die Dauer und kehrt dann in den Ruhezustand zurück. Gilt für Aktoren mit zwei Ausgängen."
+usual = "Bistabil für Lichter. Impuls für ein Tor oder eine Türklingel."
+wrong = "Impuls für ein Licht: Es schaltet sich nach der Zeit selbst aus."
+
+[out2_clip]
+what = "Gibt an, ob Ausgang 2 per kostenlosem Klingeln gesteuert wird."
+practice = "Es ist die CLIP-Funktion, die Aktivierung ohne Kosten. Es braucht die für diesen Befehl programmierten Telefonnummern."
+usual = "Aus."
+wrong = "Ein ohne programmierte Telefonnummern: Kein Anruf aktiviert den Ausgang."
+
+[out2_climate]
+what = "Macht Ausgang 2 nur durch das Thermostat des Simplya-Bedienteils nutzbar."
+practice = "Das Klimasystem nutzt den Ausgang für Heizung oder Kühlung je nach Temperatur. Mit dieser Option steuert der Benutzer ihn nicht von Hand."
+usual = "Aus, außer bei den Ausgängen für Heizkessel oder Klimaanlage."
+wrong = "Aus Versehen ein: Der Benutzer steuert den Ausgang nicht mehr von Hand."
+
+[out2_event_mode]
+what = "Die Art, wie die Zentrale die Ereignisse von Ausgang 2 kombiniert."
+practice = "Ein Ereignis genügt: Jedes Ereignis aktiviert den Ausgang. Alle Ereignisse sind nötig: Alle Ereignisse müssen zusammen eintreten. Zählt nur, wenn der Ausgang mehr als ein Ereignis hat."
+usual = "Ein Ereignis genügt."
+wrong = "Bei Alle Ereignisse sind nötig hält ein Ereignis, das nicht zusammen mit den anderen eintritt, den Ausgang 2 aus."
+
+[out2_duration]
+what = "Die Sekunden, von 1 bis 240, die der Impuls-Ausgang 2 aktiv bleibt."
+practice = "Nach dieser Zeit kehrt der Ausgang in den Ruhezustand zurück. Zählt nur, wenn der Aktor zwei Ausgänge hat und der Ausgang ein Impuls ist."
+usual = "Die Zeit, die das Gerät braucht."
+wrong = "Zu kurz: Das Gerät hat keine Zeit zu reagieren. Zu lang: Der Ausgang bleibt länger aktiv als nötig."
+
+[out2_dimmable]
+what = "Gibt an, ob das Licht von Ausgang 2 in mehreren Stufen geregelt wird."
+practice = "Bei einer dimmbaren Last hat der Ausgang sieben Leistungsstufen. Gilt für Module mit Dimmer und Hutschiene, nicht mit der Funktion Steuert Rollläden."
+usual = "Aus, außer bei dimmbaren Lasten."
+wrong = "Ein bei einer nicht dimmbaren Last: Das Licht kann flackern oder kaputtgehen."
+
+[out2_remote_load_activation]
+what = "Gibt an, ob die Last von Ausgang 2 nach einem Abschalten aus der Ferne wieder zugeschaltet werden kann."
+practice = "Gilt für Laststeuerungsmodule. Der Name stammt aus dem PC-Programm. Das Handbuch beschreibt ihn nicht."
+usual = "Wie im Projekt vorgesehen."
+wrong = "Aus: Nach einem Abschalten kommt die Last nur von Hand vor Ort zurück."
+
+[out2_timed_by_zone]
+what = "Schaltet Ausgang 2 für die Dauer ein, wenn eine Zone auslöst."
+practice = "Das Feld Bereiche gibt an, woher die Aktivierung kommt. Nötig für automatische Lichter."
+usual = "Aus."
+wrong = "Der Ausgang schaltet sich aus einem Grund ein, den Sie nicht wollten, oder er schaltet sich nicht ein, wenn die Zone auslöst."
+
+[out2_voltage]
+what = "Die Betriebsspannung von Ausgang 2, von 1 bis 250 Volt."
+practice = "Die Zentrale nutzt sie, um die Leistung der gesteuerten Lasten zu berechnen. Das Handbuch beschreibt das Feld nicht."
+usual = "Die Netzspannung, meist 230 Volt."
+wrong = "Ein falscher Wert: Die Leistungsberechnung ist falsch."
+
+[out2_areas]
+what = "Die Bereiche von Ausgang 2."
+practice = "Das PC-Programm bietet dieses Feld für jeden Ausgang. Das Handbuch beschreibt es nicht."
+usual = "Die Bereiche, in denen das Modul installiert ist."
+wrong = "Ein fehlender Bereich: Das Modul reagiert nicht auf Ereignisse dieses Bereichs. Ein zusätzlicher Bereich: Es reagiert auf Ereignisse, die es nicht betreffen."
+
+[out2_description]
+what = "Der Name von Ausgang 2, bis zu 16 Zeichen."
+practice = "Der Name erscheint dort, wo der Benutzer einen Befehl wählt, zum Beispiel am Bedienteil oder in der App."
+usual = "Was der Ausgang steuert, zum Beispiel Licht Wohnzimmer."
+wrong = "Die Funktion ändert sich nicht. Der Benutzer erkennt den richtigen Befehl nur schwer."

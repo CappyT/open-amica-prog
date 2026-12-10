@@ -1,0 +1,77 @@
+[installed]
+what = "Indique que la sirène est programmée dans la centrale."
+practice = "La centrale gère seulement les modules qu'elle a reconnus avec la recherche de modules. Un module hors de la liste ne fonctionne pas bien."
+usual = "Activé pour chaque module raccordé. Désactivé pour les adresses libres."
+wrong = "Désactivé pour un module raccordé : la centrale ne le gère pas. Activé pour une adresse libre : la centrale cherche un module qui n'existe pas."
+
+[tamper_report]
+what = "Indique si la centrale signale l'ouverture du contact d'autoprotection de la sirène."
+practice = "Activé : l'ouverture génère un signalement d'alarme, avec sirène ou appels. Désactivé : l'événement va seulement dans l'historique des événements."
+usual = "Activé."
+wrong = "Désactivé : personne n'est averti si quelqu'un ouvre le module."
+
+[bus_fault_report]
+what = "Indique si la centrale signale que la sirène ne répond pas sur le bus."
+practice = "Activé : une coupure de fils ou un défaut du bus génère un signalement d'alarme, avec sirène ou appels. Désactivé : l'événement va seulement dans l'historique des événements."
+usual = "Activé."
+wrong = "Désactivé : personne n'est averti si le module se déconnecte."
+
+[arm_signal]
+what = "Choisit comment la sirène signale la mise en service et le désarmement par clé ou par télécommande."
+practice = "Aucune signalisation : elle reste muette. Sirène à pleine puissance : elle sonne au maximum, une impulsion pour armer et deux pour désarmer. Feu clignotant seulement : elle clignote. Tonalité plus basse et moins gênante : elle sonne plus doucement."
+usual = "Tonalité plus basse et moins gênante ou Feu clignotant seulement, pour ne pas gêner les voisins."
+wrong = "Sirène à pleine puissance à chaque mise en service : elle gêne ceux qui habitent près."
+
+[alarm_when_stay_armed]
+what = "Indique si la sirène sonne aussi pour une alarme pendant la mise en service partielle."
+practice = "Activé : la sirène sonne pour tout type de mise en service. Désactivé : avec la mise en service partielle, les personnes dans la maison n'entendent pas la sirène."
+usual = "Cela dépend du projet : activé si la sirène doit avertir aussi la nuit, maison habitée."
+wrong = "Désactivé par erreur : une alarme en mise en service partielle ne fait pas sonner la sirène."
+
+[tone]
+what = "Choisit un des huit sons de la sirène en cas d'alarme."
+practice = "Avec la sirène raccordée, la touche carillon du clavier fait écouter le son choisi pendant la programmation."
+usual = "Le son que l'installateur préfère. Aucune valeur n'est obligatoire."
+wrong = "Un son trop semblable à celui d'autres installations voisines : on ne comprend pas d'où vient l'alarme."
+
+[armed_state_signal]
+what = "Choisit comment la sirène montre que l'installation est armée."
+practice = "Aucune signalisation : elle ne montre rien. Voyant jaune au centre de la sirène : allume le voyant jaune. LED latérales et Toutes les LED : allument plusieurs LED."
+usual = "Aucune signalisation, ou le mode que l'utilisateur veut voir de l'extérieur."
+wrong = "Le mauvais mode pour le type de sirène : le signalement ne se voit pas."
+
+[areas]
+what = "Les secteurs qui font sonner la sirène."
+practice = "La sirène sonne pour une alarme dans un de ces secteurs. Elle signale aussi la mise en service et le désarmement de ces secteurs."
+usual = "Les secteurs où le module est installé."
+wrong = "Un secteur manquant : le module ne réagit pas aux événements de ce secteur. Un secteur en trop : il réagit à des événements qui ne le concernent pas."
+
+[tone_2]
+what = "Le son de la sirène pour les secteurs du second groupe."
+practice = "La sirène peut utiliser un son différent pour un second groupe de secteurs. Le logiciel de programmation PC montre cette option."
+usual = "Le même son que le premier groupe, s'il n'y a pas besoin de distinguer."
+wrong = "Un son différent sans secteurs dans le second groupe : il n'a pas d'effet."
+
+[areas_2]
+what = "Les secteurs du second groupe, qui utilisent le second son."
+practice = "Une alarme dans ces secteurs fait sonner la sirène avec le second son."
+usual = "Vide, s'il n'y a pas besoin d'un second son."
+wrong = "Des secteurs choisis ici et dans le premier groupe : on ne sait pas quel son s'applique."
+
+[approach_regulation]
+what = "Un temps de 1 à 7 secondes pour le réglage de l'approche. Zéro l'exclut."
+practice = "Le logiciel de programmation PC offre ce réglage pour la sirène. Le manuel ne le décrit pas."
+usual = "Exclu."
+wrong = "Une valeur inadaptée à la sirène : l'effet est inconnu."
+
+[alarm_memory_signal]
+what = "Indique si la sirène montre qu'il y a eu une alarme."
+practice = "Le logiciel de programmation PC offre cette option pour la sirène. Le manuel ne la décrit pas."
+usual = "Selon le projet."
+wrong = "Activé alors que la sirène ne le prend pas en charge : aucun effet."
+
+[standby_signal]
+what = "Indique si la sirène montre par un signal qu'elle est en veille."
+practice = "Le logiciel de programmation PC offre cette option pour la sirène. Le manuel ne la décrit pas."
+usual = "Selon le projet."
+wrong = "Activé alors que la sirène ne le prend pas en charge : aucun effet."

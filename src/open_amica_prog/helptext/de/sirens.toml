@@ -1,0 +1,77 @@
+[installed]
+what = "Legt fest, dass die Sirene in der Zentrale programmiert ist."
+practice = "Die Zentrale verwaltet nur die Module, die sie mit der Modulsuche erkannt hat. Ein Modul außerhalb der Liste funktioniert nicht richtig."
+usual = "Ein für jedes angeschlossene Modul. Aus für freie Adressen."
+wrong = "Aus bei einem angeschlossenen Modul: Die Zentrale verwaltet es nicht. Ein bei einer freien Adresse: Die Zentrale sucht ein Modul, das es nicht gibt."
+
+[tamper_report]
+what = "Legt fest, ob die Zentrale das Öffnen des Sabotagekontakts der Sirene meldet."
+practice = "Ein: Das Öffnen erzeugt eine Alarmmeldung, mit Sirene oder Anrufen. Aus: Das Ereignis geht nur ins Ereignisarchiv."
+usual = "Ein."
+wrong = "Aus: Niemand wird benachrichtigt, wenn jemand das Modul öffnet."
+
+[bus_fault_report]
+what = "Legt fest, ob die Zentrale meldet, dass die Sirene am Bus nicht antwortet."
+practice = "Ein: Ein Leitungsbruch oder eine Störung am Bus erzeugt eine Alarmmeldung, mit Sirene oder Anrufen. Aus: Das Ereignis geht nur ins Ereignisarchiv."
+usual = "Ein."
+wrong = "Aus: Niemand wird benachrichtigt, wenn sich das Modul trennt."
+
+[arm_signal]
+what = "Wählt, wie die Sirene die Scharf- und Unscharfschaltung per Schlüssel oder Handsender meldet."
+practice = "Keine Anzeige: Sie bleibt stumm. Sirene mit voller Leistung: Sie ertönt mit voller Lautstärke, ein Impuls zum Scharfschalten und zwei zum Unscharfschalten. Nur die Blitzleuchte: Sie blinkt. Tieferer, weniger störender Ton: Sie ertönt leiser."
+usual = "Tieferer, weniger störender Ton oder Nur die Blitzleuchte, um die Nachbarn nicht zu stören."
+wrong = "Sirene mit voller Leistung bei jeder Scharfschaltung: Sie stört die Anwohner."
+
+[alarm_when_stay_armed]
+what = "Legt fest, ob die Sirene auch bei einem Alarm während der Teilscharfschaltung ertönt."
+practice = "Ein: Die Sirene ertönt bei jeder Art der Scharfschaltung. Aus: Bei der Teilscharfschaltung hören die Personen im Haus die Sirene nicht."
+usual = "Es hängt vom Projekt ab: Ein, wenn die Sirene auch nachts bei bewohntem Haus warnen soll."
+wrong = "Versehentlich aus: Ein Alarm bei der Teilscharfschaltung lässt die Sirene nicht ertönen."
+
+[tone]
+what = "Wählt einen der acht Töne der Sirene bei einem Alarm."
+practice = "Bei angeschlossener Sirene lässt die Gong-Taste des Bedienteils den gewählten Ton während der Programmierung hören."
+usual = "Der Ton, den der Errichter bevorzugt. Kein Wert ist zwingend."
+wrong = "Ein Ton, der anderen Anlagen in der Nähe zu ähnlich ist: Man erkennt nicht, woher der Alarm kommt."
+
+[armed_state_signal]
+what = "Wählt, wie die Sirene anzeigt, dass die Anlage scharf ist."
+practice = "Keine Anzeige: Die Sirene zeigt nichts an. Gelbe Leuchte in der Mitte der Sirene schaltet diese Leuchte ein. Seitliche LEDs und Alle LEDs schalten mehrere LEDs ein."
+usual = "Keine Anzeige, oder der Modus, den der Benutzer von außen sehen will."
+wrong = "Der falsche Modus für die Art der Sirene: Die Anzeige ist nicht zu sehen."
+
+[areas]
+what = "Die Bereiche, die die Sirene ertönen lassen."
+practice = "Die Sirene ertönt bei einem Alarm in einem dieser Bereiche. Sie meldet auch die Scharf- und Unscharfschaltung dieser Bereiche."
+usual = "Die Bereiche, in denen das Modul installiert ist."
+wrong = "Ein fehlender Bereich: Das Modul reagiert nicht auf die Ereignisse dieses Bereichs. Ein Bereich zu viel: Es reagiert auf Ereignisse, die es nichts angehen."
+
+[tone_2]
+what = "Der Ton der Sirene für die Bereiche der zweiten Gruppe."
+practice = "Die Sirene kann für eine zweite Gruppe von Bereichen einen anderen Ton verwenden. Die PC-Programmierung zeigt diese Option an."
+usual = "Derselbe Ton wie bei der ersten Gruppe, wenn keine Unterscheidung nötig ist."
+wrong = "Ein anderer Ton ohne Bereiche in der zweiten Gruppe: keine Wirkung."
+
+[areas_2]
+what = "Die Bereiche der zweiten Gruppe, die den zweiten Ton verwenden."
+practice = "Ein Alarm in diesen Bereichen lässt die Sirene mit dem zweiten Ton ertönen."
+usual = "Leer, wenn kein zweiter Ton nötig ist."
+wrong = "Bereiche, die hier und in der ersten Gruppe gewählt sind: Es ist nicht klar, welcher Ton gilt."
+
+[approach_regulation]
+what = "Eine Zeit von 1 bis 7 Sekunden für die Annäherungsregelung. Null schließt sie aus."
+practice = "Die PC-Programmierung bietet diese Regelung für die Sirene an. Das Handbuch beschreibt sie nicht."
+usual = "Ausgeschlossen."
+wrong = "Ein für die Sirene ungeeigneter Wert: Die Wirkung ist unbekannt."
+
+[alarm_memory_signal]
+what = "Legt fest, ob die Sirene anzeigt, dass es einen Alarm gab."
+practice = "Die PC-Programmierung bietet diese Option für die Sirene an. Das Handbuch beschreibt sie nicht."
+usual = "Wie im Projekt vorgesehen."
+wrong = "Ein, ohne dass die Sirene es unterstützt: keine Wirkung."
+
+[standby_signal]
+what = "Legt fest, ob die Sirene mit einem Signal anzeigt, dass sie in Bereitschaft ist."
+practice = "Die PC-Programmierung bietet diese Option für die Sirene an. Das Handbuch beschreibt sie nicht."
+usual = "Wie im Projekt vorgesehen."
+wrong = "Ein, ohne dass die Sirene es unterstützt: keine Wirkung."

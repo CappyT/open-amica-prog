@@ -1,0 +1,263 @@
+[description]
+what = "Le nom du programme horaire. Au maximum 16 caractères."
+practice = "Le nom aide à reconnaître le programme dans la liste."
+usual = "Ce que le programme fait, par exemple Mise en service de nuit."
+wrong = "Le fonctionnement ne change pas. Il est difficile de savoir à quoi sert le programme."
+
+[enabled]
+what = "Active ou désactive le programme."
+practice = "Désactivé : le programme ne tourne pas, jusqu'à la prochaine activation. Les réglages restent enregistrés."
+usual = "Activé pour un programme utilisé."
+wrong = "Désactivé par erreur : le programme ne fait rien. Activé pour un programme d'essai : il se déclenche quand ce n'est pas utile."
+
+[weekdays]
+what = "Les jours de la semaine où le programme s'applique."
+practice = "Le programme se déclenche seulement les jours choisis, du lundi au dimanche."
+usual = "Les jours où la maison suit cet horaire, par exemple lundi-vendredi pour un programme de travail."
+wrong = "Le programme ne se déclenche pas les jours nécessaires, ou se déclenche des jours où il ne doit pas."
+
+[holidays]
+what = "Les jours fériés pendant lesquels le programme est arrêté."
+practice = "Dans chacun des jours fériés choisis, de 1 à 16, le programme ne tourne pas. Hors des jours fériés, il tourne comme d'habitude."
+usual = "Aucun, ou les jours fériés où la maison est vide ou suit un autre rythme."
+wrong = "Un jour férié choisi par erreur arrête le programme quand il est nécessaire. Un jour férié manquant le fait tourner les jours de fête."
+
+[window_1_start_enabled]
+what = "Indique si la première plage a une heure de début."
+practice = "Avec l'heure de début désactivée, la plage n'a pas d'heure d'activation."
+usual = "Activé pour une plage qui doit commencer à une heure précise."
+wrong = "Désactivé par erreur : la plage ne fait pas l'action au début."
+
+[window_1_start_hour]
+what = "L'heure de début de la première plage, de 0 à 23."
+practice = "À cette heure, la centrale exécute l'action d'activation. Elle agit seulement à cette heure et n'agit pas si l'heure est déjà passée."
+usual = "L'heure où l'action doit commencer, par exemple 23 pour la mise en service de nuit."
+wrong = "L'action se déclenche à la mauvaise heure. Pour les essais, déplacez l'horloge ou l'heure de début."
+
+[window_1_start_minute]
+what = "Les minutes de l'heure de début de la première plage, de 0 à 59."
+practice = "Avec l'heure, elles donnent le moment où l'action d'activation se déclenche."
+usual = "00, ou les minutes nécessaires."
+wrong = "L'action se déclenche quelques minutes trop tôt ou trop tard."
+
+[window_1_end_enabled]
+what = "Indique si la première plage a une heure de fin."
+practice = "Avec l'heure de fin désactivée, la plage n'a pas d'heure de désactivation."
+usual = "Activé pour une action qui doit finir à une heure précise."
+wrong = "Désactivé par erreur : l'action n'est pas annulée à la fin de la plage."
+
+[window_1_end_hour]
+what = "L'heure de fin de la première plage, de 0 à 23."
+practice = "À cette heure, la centrale exécute l'action de désactivation. Par exemple, elle désarme les secteurs."
+usual = "L'heure où l'action doit finir, par exemple 7 pour le désarmement du matin."
+wrong = "L'action de fin se déclenche à la mauvaise heure."
+
+[window_1_end_minute]
+what = "Les minutes de l'heure de fin de la première plage, de 0 à 59."
+practice = "Avec l'heure, elles donnent le moment où l'action de désactivation se déclenche."
+usual = "00, ou les minutes nécessaires."
+wrong = "L'action de fin se déclenche quelques minutes trop tôt ou trop tard."
+
+[window_1_activity]
+what = "L'action que la première plage exécute."
+practice = "Rien : ne fait rien. Arme les secteurs : arme les secteurs au début et les désarme à la fin. Commande une sortie : allume et éteint une commande. Autorise les codes, Autorise les clés et Autorise les télécommandes : les autorise au début et les interdit à la fin. Exécute un scénario : exécute un scénario au début."
+usual = "Arme les secteurs pour la mise en service automatique. Commande une sortie pour les lumières ou l'arrosage."
+wrong = "La plage fait une autre action que celle voulue. Les paramètres de la bonne action n'ont pas d'effet."
+
+[window_1_areas]
+what = "Les secteurs à armer et désarmer dans la première plage."
+practice = "Cela compte avec l'action Arme les secteurs. Les secteurs s'arment à l'heure de début et se désarment à l'heure de fin."
+usual = "Les secteurs qui s'arment la nuit, par exemple le périmètre."
+wrong = "Le programme arme d'autres secteurs que ceux voulus."
+
+[window_1_forced]
+what = "Permet à la première plage d'armer aussi avec des zones ouvertes."
+practice = "Cela compte avec l'action Arme les secteurs. Avec une zone ouverte, la mise en service réussit quand même."
+usual = "Désactivé, si l'installation doit avertir d'une zone ouverte. Activé si la mise en service ne doit pas échouer."
+wrong = "Désactivé : avec une fenêtre ouverte, la mise en service automatique n'a pas lieu. Activé : l'installation s'arme avec une zone ouverte."
+
+[window_1_notice_beep]
+what = "Active le bip d'avertissement avant la prolongation dans la première plage."
+practice = "Cela compte avec l'action Arme les secteurs. Les claviers émettent un bip toutes les trois secondes pendant le temps d'avertissement."
+usual = "Activé si l'utilisateur peut prolonger la mise en service."
+wrong = "Désactivé : l'utilisateur voit seulement la LED ARM qui clignote et n'entend pas l'avertissement."
+
+[window_1_send_sms]
+what = "Envoie un SMS quand la première plage arme ou désarme."
+practice = "Cela compte avec l'action Arme les secteurs. La centrale envoie un message à la mise en service et un au désarmement."
+usual = "Activé si quelqu'un veut savoir que l'installation s'est armée seule."
+wrong = "Désactivé : personne ne reçoit l'avis. Activé sans numéros programmés : personne ne reçoit le message."
+
+[window_1_notice_minutes]
+what = "Les minutes d'avertissement avant la mise en service automatique de la première plage, de 0 à 30."
+practice = "Cela compte avec l'action Arme les secteurs. Pendant ce temps, le clavier avertit que l'utilisateur peut prolonger la mise en service. Avec 0, la prolongation est désactivée. L'avertissement utilise la LED ARM qui clignote."
+usual = "Quelques minutes, si l'utilisateur peut prolonger. 0 dans les autres cas."
+wrong = "Avec 0, l'utilisateur ne peut pas prolonger la mise en service. Une valeur trop courte laisse peu de temps pour décider."
+
+[window_1_overtime_hours]
+what = "Les heures de prolongation accordées dans la première plage, de 1 à 3."
+practice = "Cela compte avec l'action Arme les secteurs. C'est le maximum d'heures dont l'utilisateur peut repousser la mise en service automatique."
+usual = "1 ou 2 heures."
+wrong = "Une valeur trop basse ne suffit pas pour qui travaille plus longtemps. Une valeur haute laisse la maison non armée plus longtemps."
+
+[window_1_command]
+what = "La commande que la première plage allume et éteint."
+practice = "Cela compte avec l'action Commande une sortie. De 1 à 76 : les sorties. De 77 à 140 : les actionneurs radio et bus, avec deux numéros par actionneur."
+usual = "Le numéro de la sortie qui commande la lumière ou l'arrosage."
+wrong = "La plage commande un autre appareil."
+
+[window_1_scenario]
+what = "Le scénario que la première plage exécute, de 1 à 10."
+practice = "Cela compte avec l'action Exécute un scénario. Le scénario démarre à l'heure de début."
+usual = "Le numéro du scénario nécessaire."
+wrong = "Le mauvais scénario démarre."
+
+[window_1_codes]
+what = "Les codes utilisateur que la première plage autorise, de 1 à 48."
+practice = "Cela compte avec l'action Autorise les codes. Cela s'applique seulement aux codes avec l'option temporaire. Ils s'autorisent à l'heure de début et s'interdisent à l'heure de fin."
+usual = "Les codes de ceux qui peuvent entrer seulement à certaines heures, par exemple le ménage."
+wrong = "Un code non temporaire ignore la plage. Un code choisi par erreur fonctionne aux mauvaises heures."
+
+[window_1_keys]
+what = "Les clés que la première plage autorise, de 1 à 48."
+practice = "Cela compte avec l'action Autorise les clés. Cela s'applique seulement aux clés de proximité avec l'option temporaire. Elles s'autorisent à l'heure de début et s'interdisent à l'heure de fin."
+usual = "Les clés de ceux qui peuvent entrer seulement à certaines heures."
+wrong = "Une clé non temporaire ignore la plage. Une clé choisie par erreur fonctionne aux mauvaises heures."
+
+[window_1_remotes]
+what = "Les télécommandes que la première plage autorise, de 1 à 32."
+practice = "Cela compte avec l'action Autorise les télécommandes. Cela s'applique seulement aux télécommandes avec l'option temporaire. Elles s'autorisent à l'heure de début et s'interdisent à l'heure de fin."
+usual = "Les télécommandes de ceux qui peuvent utiliser l'installation seulement à certaines heures."
+wrong = "Une télécommande non temporaire ignore la plage. Une télécommande choisie par erreur fonctionne aux mauvaises heures."
+
+[window_1_start_zone]
+what = "La zone qui doit être au repos pour que la première plage commence, de 0 à 199."
+practice = "La plage commence seulement si cette zone est au repos. Avec 0, il n'y a aucune condition."
+usual = "0. Une zone sert par exemple à ne pas armer si une porte est ouverte."
+wrong = "La plage ne commence pas si la zone reste ouverte. Avec la mauvaise zone, la condition regarde un autre capteur."
+
+[window_1_end_zone]
+what = "La zone qui doit être au repos pour que la première plage finisse, de 0 à 199."
+practice = "La plage finit seulement si cette zone est au repos. Avec 0, il n'y a aucune condition."
+usual = "0."
+wrong = "La plage ne finit pas si la zone reste ouverte. Avec la mauvaise zone, la condition regarde un autre capteur."
+
+[window_2_start_enabled]
+what = "Indique si la deuxième plage a une heure de début."
+practice = "Avec l'heure de début désactivée, la plage n'a pas d'heure d'activation."
+usual = "Activé pour une plage qui doit commencer à une heure précise."
+wrong = "Désactivé par erreur : la plage ne fait pas l'action au début."
+
+[window_2_start_hour]
+what = "L'heure de début de la deuxième plage, de 0 à 23."
+practice = "À cette heure, la centrale exécute l'action d'activation. Elle agit seulement à cette heure et n'agit pas si l'heure est déjà passée."
+usual = "L'heure où l'action doit commencer, par exemple 23 pour la mise en service de nuit."
+wrong = "L'action se déclenche à la mauvaise heure. Pour les essais, déplacez l'horloge ou l'heure de début."
+
+[window_2_start_minute]
+what = "Les minutes de l'heure de début de la deuxième plage, de 0 à 59."
+practice = "Avec l'heure, elles donnent le moment où l'action d'activation se déclenche."
+usual = "00, ou les minutes nécessaires."
+wrong = "L'action se déclenche quelques minutes trop tôt ou trop tard."
+
+[window_2_end_enabled]
+what = "Indique si la deuxième plage a une heure de fin."
+practice = "Avec l'heure de fin désactivée, la plage n'a pas d'heure de désactivation."
+usual = "Activé pour une action qui doit finir à une heure précise."
+wrong = "Désactivé par erreur : l'action n'est pas annulée à la fin de la plage."
+
+[window_2_end_hour]
+what = "L'heure de fin de la deuxième plage, de 0 à 23."
+practice = "À cette heure, la centrale exécute l'action de désactivation. Par exemple, elle désarme les secteurs."
+usual = "L'heure où l'action doit finir, par exemple 7 pour le désarmement du matin."
+wrong = "L'action de fin se déclenche à la mauvaise heure."
+
+[window_2_end_minute]
+what = "Les minutes de l'heure de fin de la deuxième plage, de 0 à 59."
+practice = "Avec l'heure, elles donnent le moment où l'action de désactivation se déclenche."
+usual = "00, ou les minutes nécessaires."
+wrong = "L'action de fin se déclenche quelques minutes trop tôt ou trop tard."
+
+[window_2_activity]
+what = "L'action que la deuxième plage exécute."
+practice = "Rien : ne fait rien. Arme les secteurs : arme les secteurs au début et les désarme à la fin. Commande une sortie : allume et éteint une commande. Autorise les codes, Autorise les clés et Autorise les télécommandes : les autorise au début et les interdit à la fin. Exécute un scénario : exécute un scénario au début."
+usual = "Arme les secteurs pour la mise en service automatique. Commande une sortie pour les lumières ou l'arrosage."
+wrong = "La plage fait une autre action que celle voulue. Les paramètres de la bonne action n'ont pas d'effet."
+
+[window_2_areas]
+what = "Les secteurs à armer et désarmer dans la deuxième plage."
+practice = "Cela compte avec l'action Arme les secteurs. Les secteurs s'arment à l'heure de début et se désarment à l'heure de fin."
+usual = "Les secteurs qui s'arment la nuit, par exemple le périmètre."
+wrong = "Le programme arme d'autres secteurs que ceux voulus."
+
+[window_2_forced]
+what = "Permet à la deuxième plage d'armer aussi avec des zones ouvertes."
+practice = "Cela compte avec l'action Arme les secteurs. Avec une zone ouverte, la mise en service réussit quand même."
+usual = "Désactivé, si l'installation doit avertir d'une zone ouverte. Activé si la mise en service ne doit pas échouer."
+wrong = "Désactivé : avec une fenêtre ouverte, la mise en service automatique n'a pas lieu. Activé : l'installation s'arme avec une zone ouverte."
+
+[window_2_notice_beep]
+what = "Active le bip d'avertissement avant la prolongation dans la deuxième plage."
+practice = "Cela compte avec l'action Arme les secteurs. Les claviers émettent un bip toutes les trois secondes pendant le temps d'avertissement."
+usual = "Activé si l'utilisateur peut prolonger la mise en service."
+wrong = "Désactivé : l'utilisateur voit seulement la LED ARM qui clignote et n'entend pas l'avertissement."
+
+[window_2_send_sms]
+what = "Envoie un SMS quand la deuxième plage arme ou désarme."
+practice = "Cela compte avec l'action Arme les secteurs. La centrale envoie un message à la mise en service et un au désarmement."
+usual = "Activé si quelqu'un veut savoir que l'installation s'est armée seule."
+wrong = "Désactivé : personne ne reçoit l'avis. Activé sans numéros programmés : personne ne reçoit le message."
+
+[window_2_notice_minutes]
+what = "Les minutes d'avertissement avant la mise en service automatique de la deuxième plage, de 0 à 30."
+practice = "Cela compte avec l'action Arme les secteurs. Pendant ce temps, le clavier avertit que l'utilisateur peut prolonger la mise en service. Avec 0, la prolongation est désactivée. L'avertissement utilise la LED ARM qui clignote."
+usual = "Quelques minutes, si l'utilisateur peut prolonger. 0 dans les autres cas."
+wrong = "Avec 0, l'utilisateur ne peut pas prolonger la mise en service. Une valeur trop courte laisse peu de temps pour décider."
+
+[window_2_overtime_hours]
+what = "Les heures de prolongation accordées dans la deuxième plage, de 1 à 3."
+practice = "Cela compte avec l'action Arme les secteurs. C'est le maximum d'heures dont l'utilisateur peut repousser la mise en service automatique."
+usual = "1 ou 2 heures."
+wrong = "Une valeur trop basse ne suffit pas pour qui travaille plus longtemps. Une valeur haute laisse la maison non armée plus longtemps."
+
+[window_2_command]
+what = "La commande que la deuxième plage allume et éteint."
+practice = "Cela compte avec l'action Commande une sortie. De 1 à 76 : les sorties. De 77 à 140 : les actionneurs radio et bus, avec deux numéros par actionneur."
+usual = "Le numéro de la sortie qui commande la lumière ou l'arrosage."
+wrong = "La plage commande un autre appareil."
+
+[window_2_scenario]
+what = "Le scénario que la deuxième plage exécute, de 1 à 10."
+practice = "Cela compte avec l'action Exécute un scénario. Le scénario démarre à l'heure de début."
+usual = "Le numéro du scénario nécessaire."
+wrong = "Le mauvais scénario démarre."
+
+[window_2_codes]
+what = "Les codes utilisateur que la deuxième plage autorise, de 1 à 48."
+practice = "Cela compte avec l'action Autorise les codes. Cela s'applique seulement aux codes avec l'option temporaire. Ils s'autorisent à l'heure de début et s'interdisent à l'heure de fin."
+usual = "Les codes de ceux qui peuvent entrer seulement à certaines heures, par exemple le ménage."
+wrong = "Un code non temporaire ignore la plage. Un code choisi par erreur fonctionne aux mauvaises heures."
+
+[window_2_keys]
+what = "Les clés que la deuxième plage autorise, de 1 à 48."
+practice = "Cela compte avec l'action Autorise les clés. Cela s'applique seulement aux clés de proximité avec l'option temporaire. Elles s'autorisent à l'heure de début et s'interdisent à l'heure de fin."
+usual = "Les clés de ceux qui peuvent entrer seulement à certaines heures."
+wrong = "Une clé non temporaire ignore la plage. Une clé choisie par erreur fonctionne aux mauvaises heures."
+
+[window_2_remotes]
+what = "Les télécommandes que la deuxième plage autorise, de 1 à 32."
+practice = "Cela compte avec l'action Autorise les télécommandes. Cela s'applique seulement aux télécommandes avec l'option temporaire. Elles s'autorisent à l'heure de début et s'interdisent à l'heure de fin."
+usual = "Les télécommandes de ceux qui peuvent utiliser l'installation seulement à certaines heures."
+wrong = "Une télécommande non temporaire ignore la plage. Une télécommande choisie par erreur fonctionne aux mauvaises heures."
+
+[window_2_start_zone]
+what = "La zone qui doit être au repos pour que la deuxième plage commence, de 0 à 199."
+practice = "La plage commence seulement si cette zone est au repos. Avec 0, il n'y a aucune condition."
+usual = "0. Une zone sert par exemple à ne pas armer si une porte est ouverte."
+wrong = "La plage ne commence pas si la zone reste ouverte. Avec la mauvaise zone, la condition regarde un autre capteur."
+
+[window_2_end_zone]
+what = "La zone qui doit être au repos pour que la deuxième plage finisse, de 0 à 199."
+practice = "La plage finit seulement si cette zone est au repos. Avec 0, il n'y a aucune condition."
+usual = "0."
+wrong = "La plage ne finit pas si la zone reste ouverte. Avec la mauvaise zone, la condition regarde un autre capteur."

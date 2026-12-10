@@ -1,0 +1,23 @@
+[installed]
+what = "Indique que le module d'extension de sorties est programmé dans la centrale."
+practice = "La centrale gère seulement les modules reconnus par la recherche de modules. Un module absent de la liste ne fonctionne pas bien."
+usual = "Activé pour chaque module raccordé. Désactivé pour les adresses libres."
+wrong = "Désactivé pour un module raccordé : la centrale ne le gère pas. Activé pour une adresse libre : la centrale cherche un module absent."
+
+[tamper_report]
+what = "Indique si la centrale signale l'ouverture du contact d'autoprotection du module d'extension."
+practice = "Activé : l'ouverture déclenche un signalement d'alarme, avec sirène ou appels. Désactivé : l'événement va seulement dans l'historique des événements."
+usual = "Activé."
+wrong = "Désactivé : personne n'est averti si quelqu'un ouvre le module."
+
+[bus_fault_report]
+what = "Indique si la centrale signale que le module d'extension de sorties ne répond pas sur le bus."
+practice = "Activé : un fil coupé ou un défaut du bus déclenche un signalement d'alarme, avec sirène ou appels. Désactivé : l'événement va seulement dans l'historique des événements."
+usual = "Activé."
+wrong = "Désactivé : personne n'est averti si le module se déconnecte."
+
+[areas]
+what = "Les secteurs auxquels appartient le module d'extension."
+practice = "Les sorties du module d'extension se programment à part, dans le tableau des sorties. Ce champ ne change pas leurs règles."
+usual = "Les secteurs où le module est installé."
+wrong = "Un secteur manquant : le module ne réagit pas aux événements de ce secteur. Un secteur en trop : il réagit à des événements qui ne le concernent pas."

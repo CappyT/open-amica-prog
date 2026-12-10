@@ -1,0 +1,41 @@
+[installed]
+what = "Indica que el receptor de radio está programado en la central."
+practice = "La central gestiona solo los módulos que ha reconocido con la búsqueda de módulos. Un módulo que no está en la lista no funciona bien."
+usual = "Activado para cada módulo conectado. Desactivado para las direcciones libres."
+wrong = "Desactivado para un módulo conectado: la central no lo gestiona. Activado para una dirección libre: la central busca un módulo que no existe."
+
+[tamper_report]
+what = "Indica si la central avisa cuando se abre el contacto antisabotaje del receptor."
+practice = "Activado: la apertura genera un aviso de alarma, con sirena o llamadas. Desactivado: el evento solo queda en el archivo de eventos."
+usual = "Activado."
+wrong = "Desactivado: nadie recibe aviso si alguien abre el receptor."
+
+[bus_fault_report]
+what = "Indica si la central avisa cuando el receptor de radio no responde en el bus."
+practice = "Activado: un corte de cables o una avería en el bus genera un aviso de alarma, con sirena o llamadas. Desactivado: el evento solo queda en el archivo de eventos."
+usual = "Activado."
+wrong = "Desactivado: nadie recibe aviso si el módulo se desconecta."
+
+[blinding]
+what = "Indica qué hace la central si una fuerte interferencia de radio deja ciego al receptor."
+practice = "Genera una alarma: la central avisa con sirena o llamadas. Solo en el archivo de eventos: la central solo escribe el evento en el archivo."
+usual = "Genera una alarma, donde una interferencia de radio puede ocultar una intrusión."
+wrong = "Solo en el archivo de eventos donde hace falta seguridad: un inhibidor de radio no genera alarma."
+
+[channel]
+what = "La frecuencia de radio que usa el receptor: automática o una de las tres frecuencias fijas."
+practice = "Elige por sí solo el canal libre: busca solo la frecuencia libre. Con una frecuencia fija, la verificación de canal muestra el ruido de radio de 1 a 8."
+usual = "Elige por sí solo el canal libre. Una frecuencia fija separa los sensores de los actuadores en dos receptores."
+wrong = "Una frecuencia fija con mucho ruido: los sensores pierden mensajes."
+
+[node]
+what = "El número de nodo del receptor, de 0 a 15."
+practice = "El programador de PC lo obtiene del modelo del receptor. El manual no lo describe."
+usual = "El valor que el receptor ya tiene."
+wrong = "Un nodo distinto del modelo: el receptor puede no comunicarse con la red de radio."
+
+[areas]
+what = "Las áreas a las que pertenece el receptor."
+practice = "Las áreas de los sensores de radio se programan en las zonas. Este campo no las cambia."
+usual = "Las áreas en las que está instalado el módulo."
+wrong = "Falta un área: el módulo no reacciona a los eventos de esa área. Sobra un área: reacciona a eventos que no le corresponden."

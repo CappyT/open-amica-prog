@@ -1,0 +1,5 @@
+[code]
+what = "Un número de 16 bits que identifica un evento en la transmisión digital."
+practice = "El programador de PC lee estos doce números de la imagen y los reescribe iguales. Sus valores incorporados solo sirven para una programación nueva."
+usual = "El valor que la central ya tiene."
+wrong = "Un valor distinto: la central receptora puede entender mal el evento."

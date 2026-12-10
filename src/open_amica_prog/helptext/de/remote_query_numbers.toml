@@ -1,0 +1,5 @@
+[number]
+what = "Eine Nummer, die die Zentrale auffordern kann, sofort den Lebenszeichen-Test an die Leitstelle zu senden. Sie rufen die SIM-Nummer der Zentrale an. Es gibt 3 Speicher."
+practice = "Die Zentrale erkennt die Nummer, weist den Anruf kostenlos ab und sendet den Bericht. Sie brauchen das GSM-Modul."
+usual = "Die Nummer des Errichters oder der Leitstelle, um die Leitung zu prüfen, ohne auf den Test zu warten."
+wrong = "Eine fremde Nummer: Jeder, der sie verwendet, kann den Test starten, auch wenn das keinen Schaden anrichtet."

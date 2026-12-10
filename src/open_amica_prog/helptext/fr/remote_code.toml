@@ -1,0 +1,5 @@
+[code]
+what = "Le code qui active la télégestion et la programmation à distance avec un PC et le logiciel dédié."
+practice = "Si on ne connaît pas le code en cours, l'utilisateur doit d'abord activer l'accès à distance depuis le menu utilisateur de la centrale."
+usual = "Celui choisi par l'installateur. La valeur d'usine est 111111, ou 1111 avec des codes à 4 chiffres."
+wrong = "Un code faux : la centrale refuse la connexion depuis le PC. S'il reste celui d'usine, la protection est faible."

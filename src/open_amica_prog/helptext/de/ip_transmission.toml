@@ -1,0 +1,77 @@
+[center_1_address]
+what = "Die IP-Adresse des ersten IP-Empfängers der Leitstelle, an den die Zentrale die Berichte sendet."
+practice = "Es gilt mit dem Datenformat Combivox IP oder SIA IP. Bei zwei Leitstellen können das erste und das zweite zwei verschiedene Leitstellen sein."
+usual = "Die Adresse, die die Leitstelle nennt. Leer ohne IP-Übertragung."
+wrong = "Eine falsche Adresse: Die IP-Berichte kommen nicht bei der Leitstelle an."
+
+[center_1_port]
+what = "Der Port des ersten IP-Empfängers der Leitstelle."
+practice = "Das Feld geht von 1 bis 65535. Der Port muss mit dem am Empfänger geöffneten übereinstimmen."
+usual = "Der Port, den die Leitstelle nennt."
+wrong = "Ein falscher Port: Die Verbindung öffnet sich nicht, und die IP-Berichte gehen verloren."
+
+[center_2_address]
+what = "Die IP-Adresse des zweiten IP-Empfängers, für eine zweite Leitstelle."
+practice = "Es gilt mit dem Datenformat Combivox IP oder SIA IP."
+usual = "Leer, wenn es nur eine Leitstelle gibt."
+wrong = "Eine falsche Adresse: Die Berichte für die zweite Leitstelle kommen nicht an."
+
+[center_2_port]
+what = "Der Port des zweiten IP-Empfängers."
+practice = "Das Feld geht von 1 bis 65535. Der Port muss mit dem am Empfänger geöffneten übereinstimmen."
+usual = "Der Port, den die zweite Leitstelle nennt. Leer, wenn es keinen gibt."
+wrong = "Ein falscher Port: Die Verbindung öffnet sich nicht, und die Berichte für die zweite Leitstelle gehen verloren."
+
+[gprs_apn]
+what = "Der Name des Datenzugangspunkts (APN), den die SIM für die GPRS- oder LTE-Verbindung verwendet."
+practice = "Ist das Feld leer, verwendet die Zentrale den Standard-APN des Anbieters. Ist es nicht leer, verwendet sie immer diesen Wert. Bei einer Combivox-SIM muss das Feld leer bleiben."
+usual = "Leer bei den bekannten Anbietern. Sie tragen den APN des Vertrags nur ein, wenn es nötig ist."
+wrong = "Ein falscher APN: Die Datenverbindung startet nicht oder kostet anders als vorgesehen."
+
+[cloud_address]
+what = "Die Adresse des Combivox-Cloud-Servers, mit dem sich die Zentrale verbindet."
+practice = "Der Wert ist combivox.cloud. Sie ändern ihn nur, wenn der Hersteller es mitteilt, nachdem sich die Zentrale nicht mehr verbinden kann."
+usual = "combivox.cloud."
+wrong = "Eine andere Adresse: Die Zentrale erreicht die Cloud nicht, und die App und die Fernprogrammiersoftware sehen sie nicht."
+
+[cloud_port]
+what = "Der Port des Combivox-Cloud-Servers."
+practice = "Der Wert ist 2970. Sie ändern ihn nur, wenn der Hersteller es mitteilt."
+usual = "2970."
+wrong = "Ein anderer Port: Die Zentrale verbindet sich nicht mit der Cloud."
+
+[cloud_connection]
+what = "Der Weg, auf dem sich die Zentrale mit der Cloud verbindet: keiner, Webmodul im LAN, GPRS oder LTE, oder Webmodul plus GPRS."
+practice = "Die Werte sind 0 keiner, 1 Webmodul, 2 GPRS oder LTE, 3 Webmodul und GPRS. Sie stellen ihn ein, bevor Sie die Zentrale verbinden. Nach einer Änderung müssen Sie die Zentrale von der Cloud trennen und neu verbinden."
+usual = "1 mit Amicaweb Plus am Router. 2 mit nur dem GSM-Modul. 0 ohne Cloud."
+wrong = "Ein Weg, den es in der Anlage nicht gibt: Die Zentrale verbindet sich nicht, und die App Simplya Cloud sieht sie nicht."
+
+[cloud_user_password]
+what = "Das Passwort, das die Zentrale an die Cloud sendet, um den Hauptbenutzer zu erkennen. Höchstens 16 Zeichen."
+practice = "Der Benutzer schreibt es bei der Registrierung auf combivoxcloud.com als Master-Benutzer. Mit demselben Passwort erkennt die Cloud auch die anderen Benutzer der App."
+usual = "Ein Passwort, das der Errichter wählt und dem Benutzer übergibt. Sie tragen den Wert nicht hier ein."
+wrong = "Ein anderes Passwort als das bei der Registrierung eingegebene: Die Registrierung des Benutzers scheitert."
+
+[cloud_technician_password]
+what = "Das Passwort, das die Zentrale an die Cloud sendet, um den Errichter zu erkennen. Höchstens 16 Zeichen."
+practice = "Der Errichter schreibt es, wenn er die Zentrale für die Wartung über die Cloud hinzufügt. Bei jedem Zugriff prüft die Cloud, ob es mit dem jetzt in der Zentrale programmierten übereinstimmt."
+usual = "Ein Passwort, das der Errichter wählt. Sie tragen den Wert nicht hier ein."
+wrong = "Ändern Sie es nach der Registrierung, wird der Cloud-Zugriff des Errichters abgelehnt."
+
+[cloud_voice_delay]
+what = "Die Sekunden, die die Zentrale bei einem Alarm wartet, bevor sie die Sprachanrufe und SMS beginnt, wenn die Cloud verbunden ist."
+practice = "In der Zwischenzeit sendet die Cloud die Push-Benachrichtigung an die App. Die Anrufe dienen als Reserve, wenn die Benachrichtigung nicht ankommt. Mit dem 2G-Modul trennt sich die Zentrale während der Anrufrunde von der Cloud."
+usual = "15 Sekunden (Werkswert). Der Wert 0 fügt keine Wartezeit hinzu. Das Feld geht von 0 bis 255."
+wrong = "Zu hoch: Wer die App nicht hat, erhält den Anruf verspätet."
+
+[cloud_disconnect_on_lte_voice]
+what = "Trennt die Cloud, während der Sprachanruf das LTE-Netz verwendet, und verbindet sie nach dem Anruf wieder."
+practice = "Das Handbuch beschreibt die Trennung für das 2G-Modul. Für LTE sagt der Text nichts. Während des Anrufs erreicht die App die Zentrale nicht."
+usual = "Das Handbuch nennt keinen Wert. Das Programm des Herstellers startet mit ausgeschaltetem Kontrollkästchen."
+wrong = "Ohne Notwendigkeit ein: Die App verliert die Zentrale bei jeder Anrufrunde."
+
+[cloud_disconnect_timeout]
+what = "Nach wie vielen Minuten ohne Cloud-Verbindung die Zentrale die Trennung meldet."
+practice = "Das Feld geht von 1 bis 30 Minuten. Das Handbuch beschreibt den Parameter nicht."
+usual = "Der Werkswert. Das Handbuch nennt ihn nicht."
+wrong = "Zu niedrig: Jede kurze Netzunterbrechung löst eine Warnung aus. Zu hoch: Eine echte Trennung bleibt verborgen."

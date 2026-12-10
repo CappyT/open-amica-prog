@@ -1,0 +1,23 @@
+[installed]
+what = "Gibt an, dass das Ausgangserweiterungsmodul in der Zentrale programmiert ist."
+practice = "Die Zentrale verwaltet nur Module, die sie bei der Modulsuche erkannt hat. Ein Modul außerhalb der Liste arbeitet nicht richtig."
+usual = "Ein für jedes angeschlossene Modul. Aus für freie Adressen."
+wrong = "Aus bei einem angeschlossenen Modul: Die Zentrale verwaltet es nicht. Ein bei einer freien Adresse: Die Zentrale sucht ein Modul, das nicht da ist."
+
+[tamper_report]
+what = "Gibt an, ob die Zentrale das Öffnen des Sabotagekontakts des Erweiterungsmoduls meldet."
+practice = "Ein: Das Öffnen löst eine Alarmmeldung aus, mit Sirene oder Anrufen. Aus: Das Ereignis geht nur ins Ereignisarchiv."
+usual = "Ein."
+wrong = "Aus: Niemand wird gewarnt, wenn jemand das Modul öffnet."
+
+[bus_fault_report]
+what = "Gibt an, ob die Zentrale meldet, dass das Ausgangserweiterungsmodul am Bus nicht antwortet."
+practice = "Ein: Ein Kabelbruch oder eine Störung am Bus löst eine Alarmmeldung aus, mit Sirene oder Anrufen. Aus: Das Ereignis geht nur ins Ereignisarchiv."
+usual = "Ein."
+wrong = "Aus: Niemand wird gewarnt, wenn das Modul sich trennt."
+
+[areas]
+what = "Die Bereiche, zu denen das Erweiterungsmodul gehört."
+practice = "Die Ausgänge des Erweiterungsmoduls werden getrennt in der Ausgangstabelle programmiert. Dieses Feld ändert ihre Regeln nicht."
+usual = "Die Bereiche, in denen das Modul installiert ist."
+wrong = "Ein fehlender Bereich: Das Modul reagiert nicht auf Ereignisse dieses Bereichs. Ein zusätzlicher Bereich: Es reagiert auf Ereignisse, die es nicht betreffen."

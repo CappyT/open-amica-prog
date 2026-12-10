@@ -1,0 +1,101 @@
+[installed]
+what = "Indique que le lecteur de clés est programmé dans la centrale."
+practice = "La centrale gère seulement les modules qu'elle a reconnus avec la recherche de modules. Les lecteurs de proximité dans les claviers sont aussi des lecteurs de clés."
+usual = "Activé pour chaque lecteur de clés raccordé. Désactivé pour les adresses libres."
+wrong = "Désactivé pour un lecteur de clés raccordé : la centrale ne le gère pas et les clés ne fonctionnent pas. Activé pour une adresse libre : la centrale cherche un module qui n'existe pas."
+
+[tamper_report]
+what = "Indique si la centrale signale l'ouverture du contact d'autoprotection du lecteur de clés."
+practice = "Activé : l'ouverture génère un signalement d'alarme, avec sirène ou appels. Désactivé : l'événement va seulement dans l'historique des événements. Cela compte si le module a le contact."
+usual = "Activé."
+wrong = "Désactivé : personne n'est averti si quelqu'un ouvre le lecteur de clés."
+
+[bus_fault_report]
+what = "Indique si la centrale signale que le lecteur de clés ne répond pas sur le bus."
+practice = "Activé : une coupure de fils ou un défaut du bus génère un signalement d'alarme, avec sirène ou appels. Désactivé : l'événement va seulement dans l'historique des événements."
+usual = "Activé."
+wrong = "Désactivé : personne n'est averti si le lecteur de clés se déconnecte."
+
+[areas]
+what = "Les secteurs que le lecteur de clés gère."
+practice = "Le lecteur de clés arme et désarme seulement ces secteurs avec les clés de proximité."
+usual = "Les secteurs que l'utilisateur doit pouvoir commander depuis la porte où se trouve le lecteur de clés."
+wrong = "Une clé ne peut pas commander un secteur non choisi. Avec trop de secteurs, la clé commande des parties qu'elle ne devrait pas."
+
+[audio]
+what = "Active les messages vocaux de guidage du lecteur de clés."
+practice = "Pendant la mise en service, le désarmement et les commandes, un module audio associé dit ce qui se passe."
+usual = "Activé si un module audio est associé au lecteur de clés. Désactivé dans les autres cas."
+wrong = "Désactivé : le lecteur de clés reste muet. Activé sans module audio : aucun effet."
+
+[led_green_function]
+what = "Ce que signale la LED verte du lecteur de clés."
+practice = "Non utilisé : la LED reste éteinte. État d'un secteur : allumée si le secteur est armé, clignote en alarme. État d'une sortie : suit l'état d'une sortie. Anomalie : clignote s'il y a une anomalie. Alarme : clignote en alarme."
+usual = "État d'un secteur pour la LED principale. État d'une sortie pour une LED qui signale une lumière ou un portail."
+wrong = "La LED montre un état qui n'intéresse pas, ou reste éteinte. Les clés ne commandent pas les secteurs ou la sortie que l'utilisateur attend."
+
+[led_green_areas]
+what = "Les secteurs liés à la LED verte."
+practice = "Cela compte avec la fonction État d'un secteur. La LED est allumée seulement si tous les secteurs sont armés. La clé arme ou désarme tous les secteurs ensemble, sans mise en service partielle."
+usual = "Les secteurs que la clé doit commander ensemble, par exemple toute la maison."
+wrong = "Avec des secteurs différents de ceux de la clé, la clé ne peut ni armer ni désarmer."
+
+[led_green_output]
+what = "La sortie liée à la LED verte, de 1 à 76."
+practice = "Cela compte avec la fonction État d'une sortie. La LED est allumée si la sortie est active. Une clé de proximité peut activer ou désactiver une sortie commandée par clavier, téléphone ou scénario. La sortie peut aussi ne pas exister physiquement."
+usual = "La sortie qui commande la lumière ou le portail, ou une sortie virtuelle qui suit un événement."
+wrong = "La LED suit une autre sortie. La clé commande le mauvais dispositif."
+
+[led_red_function]
+what = "Ce que signale la LED rouge du lecteur de clés."
+practice = "Non utilisé : la LED reste éteinte. État d'un secteur : allumée si le secteur est armé, clignote en alarme. État d'une sortie : suit l'état d'une sortie. Anomalie : clignote s'il y a une anomalie. Alarme : clignote en alarme."
+usual = "État d'un secteur pour la LED principale. État d'une sortie pour une LED qui signale une lumière ou un portail."
+wrong = "La LED montre un état qui n'intéresse pas, ou reste éteinte. Les clés ne commandent pas les secteurs ou la sortie que l'utilisateur attend."
+
+[led_red_areas]
+what = "Les secteurs liés à la LED rouge."
+practice = "Cela compte avec la fonction État d'un secteur. La LED est allumée seulement si tous les secteurs sont armés. La clé arme ou désarme tous les secteurs ensemble, sans mise en service partielle."
+usual = "Les secteurs que la clé doit commander ensemble, par exemple toute la maison."
+wrong = "Avec des secteurs différents de ceux de la clé, la clé ne peut ni armer ni désarmer."
+
+[led_red_output]
+what = "La sortie liée à la LED rouge, de 1 à 76."
+practice = "Cela compte avec la fonction État d'une sortie. La LED est allumée si la sortie est active. Une clé de proximité peut activer ou désactiver une sortie commandée par clavier, téléphone ou scénario. La sortie peut aussi ne pas exister physiquement."
+usual = "La sortie qui commande la lumière ou le portail, ou une sortie virtuelle qui suit un événement."
+wrong = "La LED suit une autre sortie. La clé commande le mauvais dispositif."
+
+[led_yellow_function]
+what = "Ce que signale la LED jaune du lecteur de clés."
+practice = "Non utilisé : la LED reste éteinte. État d'un secteur : allumée si le secteur est armé, clignote en alarme. État d'une sortie : suit l'état d'une sortie. Anomalie : clignote s'il y a une anomalie. Alarme : clignote en alarme."
+usual = "État d'un secteur pour la LED principale. État d'une sortie pour une LED qui signale une lumière ou un portail."
+wrong = "La LED montre un état qui n'intéresse pas, ou reste éteinte. Les clés ne commandent pas les secteurs ou la sortie que l'utilisateur attend."
+
+[led_yellow_areas]
+what = "Les secteurs liés à la LED jaune."
+practice = "Cela compte avec la fonction État d'un secteur. La LED est allumée seulement si tous les secteurs sont armés. La clé arme ou désarme tous les secteurs ensemble, sans mise en service partielle."
+usual = "Les secteurs que la clé doit commander ensemble, par exemple toute la maison."
+wrong = "Avec des secteurs différents de ceux de la clé, la clé ne peut ni armer ni désarmer."
+
+[led_yellow_output]
+what = "La sortie liée à la LED jaune, de 1 à 76."
+practice = "Cela compte avec la fonction État d'une sortie. La LED est allumée si la sortie est active. Une clé de proximité peut activer ou désactiver une sortie commandée par clavier, téléphone ou scénario. La sortie peut aussi ne pas exister physiquement."
+usual = "La sortie qui commande la lumière ou le portail, ou une sortie virtuelle qui suit un événement."
+wrong = "La LED suit une autre sortie. La clé commande le mauvais dispositif."
+
+[led_orange_function]
+what = "Ce que signale la LED orange du lecteur de clés."
+practice = "Non utilisé : la LED reste éteinte. État d'un secteur : allumée si le secteur est armé, clignote en alarme. État d'une sortie : suit l'état d'une sortie. Anomalie : clignote s'il y a une anomalie. Alarme : clignote en alarme."
+usual = "État d'un secteur pour la LED principale. État d'une sortie pour une LED qui signale une lumière ou un portail."
+wrong = "La LED montre un état qui n'intéresse pas, ou reste éteinte. Les clés ne commandent pas les secteurs ou la sortie que l'utilisateur attend."
+
+[led_orange_areas]
+what = "Les secteurs liés à la LED orange."
+practice = "Cela compte avec la fonction État d'un secteur. La LED est allumée seulement si tous les secteurs sont armés. La clé arme ou désarme tous les secteurs ensemble, sans mise en service partielle."
+usual = "Les secteurs que la clé doit commander ensemble, par exemple toute la maison."
+wrong = "Avec des secteurs différents de ceux de la clé, la clé ne peut ni armer ni désarmer."
+
+[led_orange_output]
+what = "La sortie liée à la LED orange, de 1 à 76."
+practice = "Cela compte avec la fonction État d'une sortie. La LED est allumée si la sortie est active. Une clé de proximité peut activer ou désactiver une sortie commandée par clavier, téléphone ou scénario. La sortie peut aussi ne pas exister physiquement."
+usual = "La sortie qui commande la lumière ou le portail, ou une sortie virtuelle qui suit un événement."
+wrong = "La LED suit une autre sortie. La clé commande le mauvais dispositif."

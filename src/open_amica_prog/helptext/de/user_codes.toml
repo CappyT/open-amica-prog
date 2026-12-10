@@ -1,0 +1,89 @@
+[code]
+what = "Der Code eines Benutzers. Es gibt 48 Benutzercodes, um die Zentrale am lokalen Bedienteil oder aus der Ferne zu bedienen."
+practice = "Der Code hat 4 oder 6 Stellen, je nach der für die ganze Zentrale gewählten Länge. Derselbe Code mit um eins erhöhter letzter Stelle ist der Bedrohungscode: Eine Unscharfschaltung damit sendet den Bedrohungsalarm. Die Ziffer 9 wird zu 0."
+usual = "Ein anderer Code für jede Person. Ein nicht programmierter Code bleibt leer."
+wrong = "Ein banaler oder geteilter Code: Man weiß nicht, wer gehandelt hat. Zwei Codes, die sich in der letzten Stelle um eins unterscheiden, lösen versehentlich den Bedrohungsalarm aus."
+
+[description]
+what = "Der Name des Benutzers, höchstens 16 Zeichen."
+practice = "Der Name erscheint im Ereignisarchiv und am Bedienteil, um zu wissen, wer scharf oder unscharf geschaltet hat."
+usual = "Der Name oder die Rolle der Person."
+wrong = "Leer oder allgemein: Im Ereignisarchiv ist nicht erkennbar, wer gehandelt hat."
+
+[authority]
+what = "Was der Code darf: Schaltet scharf und unscharf, Darf nur scharf schalten, Zugang als Errichter oder Nur Befehle, Szenarien und Aktoren."
+practice = "Schaltet scharf und unscharf: schaltet in seinen Bereichen scharf und unscharf, schließt Zonen aus und führt Befehle aus. Darf nur scharf schalten: tut dasselbe ohne Unscharfschaltung. Zugang als Errichter: übt die Funktionen des Masters aus der Ferne aus und schaltet nie scharf. Nur Befehle, Szenarien und Aktoren: führt nur die Befehle aus."
+usual = "Schaltet scharf und unscharf für einen normalen Benutzer. Darf nur scharf schalten für Personen, die nur abschließen sollen, zum Beispiel eine Reinigungskraft, die zuletzt geht."
+wrong = "Eine zu hohe Stufe gibt mehr Macht als nötig. Eine zu niedrige Stufe hindert den Benutzer am Unscharfschalten."
+
+[areas]
+what = "Die Bereiche von 1 bis 8, auf die der Code wirken kann. Es gilt für die Stufen Schaltet scharf und unscharf, Darf nur scharf schalten und Zugang als Errichter."
+practice = "Das sind die Bereiche, in denen der Code Zonen ausschließt und, wenn die Stufe es erlaubt, scharf und unscharf schaltet."
+usual = "Nur die Bereiche, die die Person nutzt."
+wrong = "Ein fehlender Bereich: Der Code kann ihn nicht steuern. Ein Bereich zu viel: Die Person steuert Zonen, die sie nichts angehen."
+
+[quick_arm]
+what = "Mit diesem Code schaltet die Zentrale sofort alle zugeordneten Bereiche scharf oder unscharf."
+practice = "Ohne diese Option wählt der Benutzer die Bereiche einzeln. Es gilt für die Stufen Schaltet scharf und unscharf und Darf nur scharf schalten."
+usual = "Ein für Personen mit nur einem Bereich oder die immer alle verwenden."
+wrong = "Ein für Personen, die auswählen wollen: Jede Eingabe ändert alle Bereiche."
+
+[exclusion]
+what = "Der Code kann Zonen in seinen Bereichen ausschließen."
+practice = "Ein Ausschluss hält eine Zone aus. Es gilt für die Stufen Schaltet scharf und unscharf, Darf nur scharf schalten und Zugang als Errichter."
+usual = "Ein für den Hauptbenutzer. Aus für Personen, die nicht wissen, was sie ausschließen."
+wrong = "Zu viele Codes mit Ausschluss: Eine Zone kann aus bleiben, ohne dass der Eigentümer es weiß."
+
+[forced_arm]
+what = "Der Code kann die Anlage auch bei offenen Zonen scharf schalten."
+practice = "Es gilt für die Stufen Schaltet scharf und unscharf und Darf nur scharf schalten."
+usual = "Aus. Sie aktivieren es für Personen, die abschließen müssen, auch wenn ein Fenster offen bleibt."
+wrong = "Ohne Sinn aktiviert: Die Anlage gilt als scharf mit einer offenen Zone, ohne dass es jemand bemerkt."
+
+[double_disarm]
+what = "Der Code kann stillen Bedrohungsalarm geben. Gibt der Benutzer nach der Unscharfschaltung nicht erneut denselben Code ein, startet der Bedrohungsalarm."
+practice = "Die zweite Eingabe muss innerhalb der Meldeverzögerung der Bedrohung erfolgen, werkseitig 20 Sekunden. Wer bedroht wird, gibt sie nicht ein. Es gilt für die Stufe Schaltet scharf und unscharf."
+usual = "Ein für Personen, die beim Betreten bedroht werden können."
+wrong = "Der Benutzer vergisst die zweite Eingabe und löst einen falschen Bedrohungsalarm aus."
+
+[sms_on_arm_disarm]
+what = "Jede Scharf- oder Unscharfschaltung mit diesem Code sendet eine SMS an die freigegebenen Nummern."
+practice = "Die SMS nennt, welcher Code gehandelt hat. Sie brauchen das GSM-Modul. Die Nummern müssen das Ereignis Scharf- und Unscharfschaltung in den speziellen SMS aktiviert haben."
+usual = "Ein für die Codes der Kinder, des Personals oder von Personen, die Sie überwachen wollen."
+wrong = "Ein für alle: Die SMS kommt bei jedem Öffnen und verbraucht Guthaben."
+
+[extraordinary_request]
+what = "Der Code kann Überstunden anfordern, also die programmierte Scharfschaltung verlängern."
+practice = "Die Anforderung erfolgt während der Warnung eines Zeitprogramms zur Scharfschaltung. Die Zentrale verschiebt die Scharfschaltung um einige Stunden. Es gilt für die Stufen Schaltet scharf und unscharf und Darf nur scharf schalten."
+usual = "Ein für Personen, die über die Arbeitszeit hinaus im Büro bleiben können."
+wrong = "Ein für alle: Jeder kann die automatische Scharfschaltung verschieben."
+
+[temporary]
+what = "Macht den Code temporär: Die Zentrale ignoriert ihn, außer in den Zeitfenstern, in denen ein Zeitprogramm ihn freigibt."
+practice = "Es gilt für alle Stufen. Es dient für die Codes von Gästen oder Firmen, die nur zu bestimmten Zeiten funktionieren sollen."
+usual = "Aus. Sie schalten es für einen Code mit begrenzten Zeiten ein."
+wrong = "Ein ohne ein freigebendes Zeitprogramm: Der Code funktioniert nie."
+
+[patrol]
+what = "Nachdem dieser Code einen Bereich unscharf geschaltet hat, schaltet ihn die Zentrale nach einer Verzögerung von selbst wieder scharf."
+practice = "Die Verzögerung ist die Rundgangdauer, die in den weiteren Zeiteinstellungen steht. Der Werkswert ist 10 Minuten. Es gilt für die Stufe Schaltet scharf und unscharf."
+usual = "Aus. Sie schalten es für Wachleute ein, die einen Kontrollgang machen."
+wrong = "Ein für einen normalen Benutzer: Die Anlage schaltet sich wieder scharf, während die Person noch drin ist."
+
+[commands]
+what = "Die als Befehl programmierten Ausgänge, die der Code ein- und ausschalten kann."
+practice = "Es gilt am Bedienteil und aus der Ferne: Sprachanruf, SMS, Webmodul oder App. Sie blättern die Ausgänge in Gruppen zu 8."
+usual = "Nur die Befehle, die die Person nutzt, zum Beispiel Licht oder Tor."
+wrong = "Ein fehlender Befehl: Die Person kann ihn nicht nutzen. Ein Befehl zu viel: Sie kann einen Ausgang schalten, den sie nicht braucht."
+
+[rf_commands]
+what = "Die Funk- oder Bus-Aktoren von 1 bis 32, die der Code ein- und ausschalten kann."
+practice = "Es gilt am Bedienteil und aus der Ferne. Jeder Relais-Aktor hat zwei Ausgänge."
+usual = "Nur die Aktoren, die die Person nutzt."
+wrong = "Ein fehlender Aktor: Die Person kann ihn nicht steuern. Ein Aktor zu viel: Sie kann eine fremde Last schalten."
+
+[scenarios]
+what = "Die Szenarien von 1 bis 10, die der Code starten kann."
+practice = "Sie starten am SIMPLYA-Bedienteil, am Webmodul oder in der App auf dem Smartphone."
+usual = "Nur die Szenarien, die die Person nutzt."
+wrong = "Ein fehlendes Szenario: Die Person kann es nicht starten. Ein Szenario zu viel: Sie kann fremde Aktionen starten."

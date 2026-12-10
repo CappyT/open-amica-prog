@@ -1,0 +1,70 @@
+[type]
+what = "Qué hace esta acción. Un escenario ejecuta hasta 16 acciones, una tras otra."
+practice = "Arma áreas y Desarma áreas: actúan sobre las áreas. Enciende una salida y Apaga una salida: encienden y apagan una salida. Anula una zona y Vuelve a admitir una zona: anulan y readmiten una zona. Activa el aviso de apertura de una zona y Desactiva el aviso de apertura de una zona: encienden y apagan ese aviso. Espera antes de la acción siguiente: hace una pausa. Inicia otro escenario: inicia otro escenario. Enciende una salida durante un tiempo: enciende una salida durante un tiempo."
+usual = "Un solo escenario a la vez: si arranca otro mientras uno está en curso, la central lo ignora."
+wrong = "Un tipo erróneo hace una acción distinta de la deseada, por ejemplo apaga una luz en lugar de encenderla."
+
+[forced]
+what = "Para la acción Arma áreas: arma aunque haya zonas abiertas."
+practice = "Las zonas abiertas quedan anuladas hasta que vuelven a reposo."
+usual = "No."
+wrong = "Con Sí, el escenario arma con una ventana abierta, que queda sin vigilancia."
+
+[stay]
+what = "Para la acción Arma áreas: arma en modo parcial, para quien se queda en casa."
+practice = "El manual de usuario describe el armado parcial, llamado Resta. La sirena puede comportarse de forma distinta, según las opciones de sirena."
+usual = "Sí para un escenario Noche. No para un escenario Salgo de casa."
+wrong = "Con No, el escenario Noche arma como si la casa estuviera vacía. Con Sí, el escenario Salgo de casa arma en modo parcial."
+
+[areas]
+what = "Las áreas, de 1 a 8, que arma o desarma la acción."
+practice = "La acción actúa solo sobre las áreas elegidas."
+usual = "Todas las áreas para un escenario Salgo de casa. Solo las áreas exteriores para un escenario Noche."
+wrong = "Con un área de menos, esa área queda como estaba. Con un área de más, se arma o desarma sin querer."
+
+[zone]
+what = "La zona, de 1 a 199, sobre la que actúa la acción de anulación o de aviso de apertura."
+practice = "Anula una zona la anula de forma permanente. Vuelve a admitir una zona la readmite. Activa el aviso de apertura de una zona y Desactiva el aviso de apertura de una zona encienden y apagan el aviso de la zona."
+usual = "Una zona de paso para el aviso de apertura. Una zona averiada o por anular para la anulación."
+wrong = "Con una zona equivocada, anula o readmite el sensor equivocado. Una zona anulada queda sin vigilancia hasta que se readmite."
+
+[delay]
+what = "Para la acción Espera antes de la acción siguiente: la espera, de 1 a 240 segundos, antes de la acción siguiente."
+practice = "El escenario se detiene durante este tiempo y luego ejecuta la acción siguiente."
+usual = "El tiempo que hace falta, por ejemplo el tiempo de salida tras apagar las luces."
+wrong = "Demasiado corto: la acción siguiente arranca enseguida. Demasiado largo: el escenario queda ocupado e ignora otros."
+
+[scenario]
+what = "Para la acción Inicia otro escenario: el escenario que iniciar, de 1 a 10."
+practice = "Esta acción inicia otro escenario."
+wrong = "Con el escenario equivocado, arranca otra secuencia."
+
+[output]
+what = "Para las acciones que mandan una salida: la salida que mandar. De 1 a 76 son las salidas cableadas, de la central y de los módulos de expansión."
+practice = "Con 0, la acción va a un actuador de radio: elija el actuador y su tecla en los campos siguientes."
+usual = "Una salida programada como mando a distancia."
+wrong = "Con una salida equivocada, enciende o apaga otra carga, por ejemplo la luz equivocada."
+
+[radio_activator]
+what = "Para una acción de radio: el actuador, de 1 a 32."
+practice = "Es el número del actuador de radio programado en los módulos de radio."
+usual = "El actuador que manda la carga deseada."
+wrong = "Con un actuador equivocado, manda otra carga."
+
+[radio_button]
+what = "Para una acción de radio: la salida del actuador, 1 o 2."
+practice = "Un actuador de dos salidas tiene la tecla 1 y la tecla 2. Un actuador de una salida usa la tecla 1."
+usual = "La tecla conectada a la carga deseada."
+wrong = "Con la tecla equivocada, manda la otra salida del mismo actuador."
+
+[dimmer]
+what = "Para un actuador de radio de una salida regulable: el nivel de luz, de 1 a 7."
+practice = "El nivel 1 es el más bajo y el 7 el más alto."
+usual = "7 para la luz plena. Un valor bajo para una luz ambiental."
+wrong = "El nivel equivocado da demasiada luz o demasiado poca."
+
+[duration]
+what = "Para la acción Enciende una salida durante un tiempo: cuánto tiempo queda encendida la salida, de 1 a 240 segundos."
+practice = "Pasado el tiempo, la salida se apaga sola."
+usual = "El tiempo que hace falta, por ejemplo 60 segundos para una luz de cortesía."
+wrong = "Demasiado corto: la carga se apaga enseguida. Demasiado largo: la carga queda encendida más de lo necesario."

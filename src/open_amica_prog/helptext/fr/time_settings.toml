@@ -1,0 +1,11 @@
+[summer_time]
+what = "Le passage automatique à l'heure d'été."
+practice = "La centrale avance l'horloge le dernier dimanche de mars à 02:00. Le programmateur horaire en a besoin pour bien fonctionner."
+usual = "Activé."
+wrong = "Désactivé : après le changement d'heure, les programmes horaires se déclenchent une heure en retard, jusqu'à la correction de l'horloge."
+
+[winter_time]
+what = "Le passage automatique à l'heure d'hiver."
+practice = "La centrale recule l'horloge le dernier dimanche d'octobre à 03:00. Le programmateur horaire en a besoin pour bien fonctionner."
+usual = "Activé."
+wrong = "Désactivé : après le changement d'heure, les programmes horaires se déclenchent une heure en avance, jusqu'à la correction de l'horloge."

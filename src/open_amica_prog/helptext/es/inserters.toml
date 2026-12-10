@@ -1,0 +1,101 @@
+[installed]
+what = "Indica que el lector de llaves está programado en la central."
+practice = "La central gestiona solo los módulos que ha reconocido con la búsqueda de módulos. Los lectores de proximidad de los teclados también son lectores de llaves."
+usual = "Activado para cada lector de llaves conectado. Desactivado para las direcciones libres."
+wrong = "Desactivado para un lector de llaves conectado: la central no lo gestiona y las llaves no funcionan. Activado para una dirección libre: la central busca un módulo que no existe."
+
+[tamper_report]
+what = "Indica si la central señala la apertura del contacto antisabotaje del lector de llaves."
+practice = "Activado: la apertura genera una señal de alarma, con sirena o llamadas. Desactivado: el evento va solo al archivo de eventos. Cuenta si el módulo tiene el contacto."
+usual = "Activado."
+wrong = "Desactivado: nadie recibe aviso si alguien abre el lector de llaves."
+
+[bus_fault_report]
+what = "Indica si la central señala que el lector de llaves no responde en el bus."
+practice = "Activado: un corte de cables o una avería en el bus genera una señal de alarma, con sirena o llamadas. Desactivado: el evento va solo al archivo de eventos."
+usual = "Activado."
+wrong = "Desactivado: nadie recibe aviso si el lector de llaves se desconecta."
+
+[areas]
+what = "Las áreas que gestiona el lector de llaves."
+practice = "El lector de llaves arma y desarma solo estas áreas con las llaves de proximidad."
+usual = "Las áreas que el usuario debe poder controlar desde la puerta donde está el lector de llaves."
+wrong = "Una llave no puede controlar un área no elegida. Con demasiadas áreas la llave controla partes que no debería."
+
+[audio]
+what = "Activa los mensajes de voz de guía del lector de llaves."
+practice = "Durante el armado, el desarmado y las órdenes, un módulo de audio asociado dice lo que ocurre."
+usual = "Activado si el lector de llaves tiene asociado un módulo de audio. Desactivado en los demás casos."
+wrong = "Desactivado: el lector de llaves queda mudo. Activado sin módulo de audio: sin efecto."
+
+[led_green_function]
+what = "Qué señala el LED verde del lector de llaves."
+practice = "No usado: el LED queda apagado. Estado de un área: encendido si el área está armada, parpadea en alarma. Estado de una salida: sigue el estado de la salida. Anomalía: parpadea si hay una anomalía. Alarma: parpadea en alarma."
+usual = "Estado de un área para el LED principal. Estado de una salida para un LED que señala una luz o una cancela."
+wrong = "El LED muestra un estado que no interesa, o queda apagado. Las llaves no controlan las áreas o la salida que el usuario espera."
+
+[led_green_areas]
+what = "Las áreas ligadas al LED verde."
+practice = "Cuenta con la función Estado de un área. El LED está encendido solo si todas las áreas están armadas. La llave arma o desarma todas las áreas a la vez, sin armado parcial."
+usual = "Las áreas que la llave debe controlar a la vez, por ejemplo toda la casa."
+wrong = "Con áreas distintas de las de la llave, la llave no puede armar ni desarmar."
+
+[led_green_output]
+what = "La salida ligada al LED verde, de 1 a 76."
+practice = "Cuenta con la función Estado de una salida. El LED está encendido si la salida está activa. Una llave de proximidad puede activar o desactivar una salida mandada. La salida puede incluso no existir físicamente."
+usual = "La salida que controla la luz o la cancela, o una salida virtual que sigue un evento."
+wrong = "El LED sigue otra salida. La llave controla el dispositivo equivocado."
+
+[led_red_function]
+what = "Qué señala el LED rojo del lector de llaves."
+practice = "No usado: el LED queda apagado. Estado de un área: encendido si el área está armada, parpadea en alarma. Estado de una salida: sigue el estado de la salida. Anomalía: parpadea si hay una anomalía. Alarma: parpadea en alarma."
+usual = "Estado de un área para el LED principal. Estado de una salida para un LED que señala una luz o una cancela."
+wrong = "El LED muestra un estado que no interesa, o queda apagado. Las llaves no controlan las áreas o la salida que el usuario espera."
+
+[led_red_areas]
+what = "Las áreas ligadas al LED rojo."
+practice = "Cuenta con la función Estado de un área. El LED está encendido solo si todas las áreas están armadas. La llave arma o desarma todas las áreas a la vez, sin armado parcial."
+usual = "Las áreas que la llave debe controlar a la vez, por ejemplo toda la casa."
+wrong = "Con áreas distintas de las de la llave, la llave no puede armar ni desarmar."
+
+[led_red_output]
+what = "La salida ligada al LED rojo, de 1 a 76."
+practice = "Cuenta con la función Estado de una salida. El LED está encendido si la salida está activa. Una llave de proximidad puede activar o desactivar una salida mandada. La salida puede incluso no existir físicamente."
+usual = "La salida que controla la luz o la cancela, o una salida virtual que sigue un evento."
+wrong = "El LED sigue otra salida. La llave controla el dispositivo equivocado."
+
+[led_yellow_function]
+what = "Qué señala el LED amarillo del lector de llaves."
+practice = "No usado: el LED queda apagado. Estado de un área: encendido si el área está armada, parpadea en alarma. Estado de una salida: sigue el estado de la salida. Anomalía: parpadea si hay una anomalía. Alarma: parpadea en alarma."
+usual = "Estado de un área para el LED principal. Estado de una salida para un LED que señala una luz o una cancela."
+wrong = "El LED muestra un estado que no interesa, o queda apagado. Las llaves no controlan las áreas o la salida que el usuario espera."
+
+[led_yellow_areas]
+what = "Las áreas ligadas al LED amarillo."
+practice = "Cuenta con la función Estado de un área. El LED está encendido solo si todas las áreas están armadas. La llave arma o desarma todas las áreas a la vez, sin armado parcial."
+usual = "Las áreas que la llave debe controlar a la vez, por ejemplo toda la casa."
+wrong = "Con áreas distintas de las de la llave, la llave no puede armar ni desarmar."
+
+[led_yellow_output]
+what = "La salida ligada al LED amarillo, de 1 a 76."
+practice = "Cuenta con la función Estado de una salida. El LED está encendido si la salida está activa. Una llave de proximidad puede activar o desactivar una salida mandada. La salida puede incluso no existir físicamente."
+usual = "La salida que controla la luz o la cancela, o una salida virtual que sigue un evento."
+wrong = "El LED sigue otra salida. La llave controla el dispositivo equivocado."
+
+[led_orange_function]
+what = "Qué señala el LED naranja del lector de llaves."
+practice = "No usado: el LED queda apagado. Estado de un área: encendido si el área está armada, parpadea en alarma. Estado de una salida: sigue el estado de la salida. Anomalía: parpadea si hay una anomalía. Alarma: parpadea en alarma."
+usual = "Estado de un área para el LED principal. Estado de una salida para un LED que señala una luz o una cancela."
+wrong = "El LED muestra un estado que no interesa, o queda apagado. Las llaves no controlan las áreas o la salida que el usuario espera."
+
+[led_orange_areas]
+what = "Las áreas ligadas al LED naranja."
+practice = "Cuenta con la función Estado de un área. El LED está encendido solo si todas las áreas están armadas. La llave arma o desarma todas las áreas a la vez, sin armado parcial."
+usual = "Las áreas que la llave debe controlar a la vez, por ejemplo toda la casa."
+wrong = "Con áreas distintas de las de la llave, la llave no puede armar ni desarmar."
+
+[led_orange_output]
+what = "La salida ligada al LED naranja, de 1 a 76."
+practice = "Cuenta con la función Estado de una salida. El LED está encendido si la salida está activa. Una llave de proximidad puede activar o desactivar una salida mandada. La salida puede incluso no existir físicamente."
+usual = "La salida que controla la luz o la cancela, o una salida virtual que sigue un evento."
+wrong = "El LED sigue otra salida. La llave controla el dispositivo equivocado."

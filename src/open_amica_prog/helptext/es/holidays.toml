@@ -1,0 +1,41 @@
+[description]
+what = "El nombre del periodo de festivos. Como máximo 16 caracteres."
+practice = "El nombre ayuda a reconocer el periodo cuando se asocia a un programa."
+usual = "El festivo, por ejemplo Navidad o Pascua."
+wrong = "El funcionamiento no cambia. Cuesta saber qué periodo es cuál."
+
+[start_enabled]
+what = "Indica si el periodo tiene una fecha de inicio."
+practice = "Con la fecha de inicio desactivada, el periodo no está definido."
+usual = "Activado para cada festivo en uso. Desactivado para un periodo libre."
+wrong = "Desactivado por error: el periodo no tiene efecto y los programas se ejecutan también en los días festivos."
+
+[start_day]
+what = "El día del mes en que empieza el periodo, de 1 a 31."
+practice = "El periodo vale cada año desde el día y el mes de inicio."
+usual = "El primer día de fiesta."
+wrong = "Los programas se paran un día demasiado pronto o demasiado tarde."
+
+[start_month]
+what = "El mes en que empieza el periodo, de 1 a 12."
+practice = "El periodo vale cada año desde el día y el mes de inicio."
+usual = "El mes del primer día de fiesta."
+wrong = "Los programas se paran en el mes equivocado."
+
+[end_enabled]
+what = "Indica si el periodo tiene una fecha de fin."
+practice = "Con la fecha de fin desactivada, el periodo dura hasta el 31 de diciembre del mismo año."
+usual = "Activado para un periodo que termina antes de fin de año. Desactivado para un periodo que dura hasta diciembre."
+wrong = "Desactivado por error: los programas quedan parados hasta el 31 de diciembre."
+
+[end_day]
+what = "El día del mes en que termina el periodo, de 1 a 31."
+practice = "El periodo vale hasta este día incluido. Si la fecha de fin es anterior a la de inicio, el periodo termina al año siguiente."
+usual = "El último día de fiesta."
+wrong = "Los programas se reanudan un día demasiado pronto o demasiado tarde."
+
+[end_month]
+what = "El mes en que termina el periodo, de 1 a 12."
+practice = "Si el mes de fin es anterior al mes de inicio, el periodo cruza el fin de año y termina al año siguiente."
+usual = "El mes del último día de fiesta."
+wrong = "Los programas se reanudan en el mes equivocado. Un mes de fin demasiado temprano alarga el periodo más allá del año."

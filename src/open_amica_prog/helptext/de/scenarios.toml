@@ -1,0 +1,29 @@
+[name]
+what = "Der Text, der das Szenario kennzeichnet. Höchstens 16 Zeichen."
+practice = "Er erscheint auf dem Simplya-Bedienteil, in Amicaweb und in der App."
+usual = "Was das Szenario tut, zum Beispiel Ich gehe oder Nacht."
+wrong = "Das Szenario funktioniert trotzdem. Es wird schwer, das richtige zu wählen."
+
+[enabled]
+what = "Gibt an, dass das Szenario in Gebrauch ist."
+practice = "Nur aktive Szenarien können Codes, Bedienteilen, Schlüsseln, Handsendern und Zeitprogrammen zugewiesen werden."
+usual = "Ja für die Szenarien, die Sie nutzen. Nein für leere."
+wrong = "Bei Nein kann das Szenario nicht zugewiesen werden. Bei Ja für ein leeres Szenario bleibt ein nutzloser Eintrag."
+
+[require_code]
+what = "Die Zentrale fragt nach einem gültigen Benutzercode, bevor sie das Szenario ausführt."
+practice = "Gilt nur, wenn das Szenario am Bedienteil, in Amicaweb, Smartweb oder der App startet. Per Schlüssel, Handsender, Zeitprogramm oder Zone fragt sie nicht nach dem Code."
+usual = "Ja für Szenarien, die unscharf schalten oder etwas öffnen. Nein für Lichter."
+wrong = "Bei Nein kann jeder mit Zugang zum Bedienteil oder zur App das Szenario starten."
+
+[type]
+what = "Die Art des Szenarios: Schaltet Bereiche scharf oder unscharf, oder Steuert Ausgänge und Funktionen."
+practice = "Schaltet Bereiche scharf oder unscharf: Unter den Aktionen ist mindestens eine Scharf- oder Unscharfschaltung. Steuert Ausgänge und Funktionen: allgemeines Szenario. Die Art dient nur dazu, die Szenarien am Bedienteil, in Amicaweb und in der App zu gruppieren."
+usual = "Schaltet Bereiche scharf oder unscharf für ein Szenario mit Scharf- oder Unscharfschaltung. Steuert Ausgänge und Funktionen für Lichter und andere Befehle."
+wrong = "Die Funktion ändert sich nicht. Das Szenario erscheint in der falschen Gruppe."
+
+[icon]
+what = "Die Symbolnummer, von 0 bis 30, die das Szenario darstellt."
+practice = "Das Symbol erscheint auf dem Simplya-Bedienteil, in Amicaweb, in Smartweb und in der App."
+usual = "Das Symbol, das am besten zu dem passt, was das Szenario tut."
+wrong = "Die Funktion ändert sich nicht. Das Symbol passt eventuell nicht zum Szenario."

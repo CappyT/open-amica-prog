@@ -1,0 +1,70 @@
+[type]
+what = "Ce que fait cette action. Un scénario exécute jusqu'à 16 actions, l'une après l'autre."
+practice = "Arme des secteurs et Désarme des secteurs : agissent sur les secteurs. Allume une sortie et Éteint une sortie : allument et éteignent une sortie. Exclut une zone et Réintègre une zone : excluent et réintègrent une zone. Active le carillon d'une zone et Désactive le carillon d'une zone : agissent sur le carillon. Attend avant l'action suivante : attend avant l'action suivante. Lance un autre scénario : lance un autre scénario. Allume une sortie pour une durée : allume une sortie pour une durée."
+usual = "Un seul scénario à la fois : si un autre part pendant qu'un scénario est en cours, la centrale l'ignore."
+wrong = "Un mauvais type fait une autre action que celle voulue, par exemple éteint une lumière au lieu de l'allumer."
+
+[forced]
+what = "Pour l'action Arme des secteurs : arme même s'il y a des zones ouvertes."
+practice = "Les zones ouvertes restent exclues jusqu'à leur retour au repos."
+usual = "Non."
+wrong = "Avec Oui, le scénario arme avec une fenêtre ouverte, qui reste sans surveillance."
+
+[stay]
+what = "Pour l'action Arme des secteurs : arme en mise en service partielle, pour ceux qui restent à la maison."
+practice = "Le manuel utilisateur décrit la mise en service partielle. La sirène peut se comporter autrement, selon les options de sirène."
+usual = "Oui pour un scénario Nuit. Non pour un scénario Départ."
+wrong = "Avec Non, le scénario Nuit arme comme si la maison était vide. Avec Oui, le scénario Départ arme en mise en service partielle."
+
+[areas]
+what = "Les secteurs, de 1 à 8, que l'action arme ou désarme."
+practice = "L'action agit seulement sur les secteurs choisis."
+usual = "Tous les secteurs pour un scénario Départ. Seulement les secteurs extérieurs pour un scénario Nuit."
+wrong = "Avec un secteur en moins, ce secteur reste comme avant. Avec un secteur en plus, vous l'armez ou le désarmez sans le vouloir."
+
+[zone]
+what = "La zone, de 1 à 199, sur laquelle agit l'action d'exclusion ou de carillon."
+practice = "Exclut une zone exclut la zone de façon permanente. Réintègre une zone la réintègre. Active le carillon d'une zone et Désactive le carillon d'une zone allument et éteignent le carillon de la zone."
+usual = "Une zone de passage pour le carillon. Une zone en défaut ou à exclure pour l'exclusion."
+wrong = "Avec une mauvaise zone, vous excluez ou réintégrez le mauvais capteur. Une zone exclue reste sans surveillance jusqu'à sa réintégration."
+
+[delay]
+what = "Pour l'action Attend avant l'action suivante : l'attente, de 1 à 240 secondes, avant l'action suivante."
+practice = "Le scénario s'arrête pendant ce temps, puis exécute l'action suivante."
+usual = "Le temps nécessaire, par exemple le temps de sortie après avoir éteint les lumières."
+wrong = "Trop court : l'action suivante part tout de suite. Trop long : le scénario reste occupé et ignore les autres."
+
+[scenario]
+what = "Pour l'action Lance un autre scénario : le scénario à lancer, de 1 à 10."
+practice = "Cette action lance un autre scénario."
+wrong = "Avec un mauvais scénario, une autre séquence démarre."
+
+[output]
+what = "Pour les actions Allume une sortie, Éteint une sortie et Allume une sortie pour une durée : la sortie à commander. De 1 à 76, ce sont les sorties filaires, de la centrale et des modules d'extension."
+practice = "Avec 0, la commande va à un actionneur radio : choisissez l'actionneur et sa touche dans les champs suivants."
+usual = "Une sortie programmée comme télécommande."
+wrong = "Avec une mauvaise sortie, vous allumez ou éteignez une autre charge, par exemple la mauvaise lumière."
+
+[radio_activator]
+what = "Pour une commande radio : l'actionneur, de 1 à 32."
+practice = "C'est le numéro de l'actionneur radio programmé dans les modules radio."
+usual = "L'actionneur qui commande la charge voulue."
+wrong = "Avec un mauvais actionneur, vous commandez une autre charge."
+
+[radio_button]
+what = "Pour une commande radio : la sortie de l'actionneur, 1 ou 2."
+practice = "Un actionneur à deux sorties a la touche 1 et la touche 2. Un actionneur à une sortie utilise la touche 1."
+usual = "La touche reliée à la charge voulue."
+wrong = "Avec une mauvaise touche, vous commandez l'autre sortie du même actionneur."
+
+[dimmer]
+what = "Pour un actionneur radio à une sortie variable : le niveau de lumière, de 1 à 7."
+practice = "Le niveau 1 est le plus bas, le 7 le plus haut."
+usual = "7 pour la pleine lumière. Une valeur basse pour une lumière d'ambiance."
+wrong = "Un mauvais niveau donne trop ou trop peu de lumière."
+
+[duration]
+what = "Pour l'action Allume une sortie pour une durée : durée d'activation de la sortie, de 1 à 240 secondes."
+practice = "Une fois le temps écoulé, la sortie s'éteint seule."
+usual = "Le temps nécessaire, par exemple 60 secondes pour une lumière de courtoisie."
+wrong = "Trop court : la charge s'éteint tout de suite. Trop long : la charge reste allumée plus que nécessaire."

@@ -1,0 +1,257 @@
+[serial_code]
+what = "El código de ocho cifras del actuador o del termostato."
+practice = "La central obtiene el modelo de las primeras cifras. Un código vacío libera la posición. Radio y bus comparten las 32 posiciones."
+usual = "El código impreso en el módulo o en la caja."
+wrong = "Un código erróneo: el módulo no se reconoce. Un código duplicado: dos posiciones responden al mismo módulo."
+
+[model]
+what = "El tipo de módulo, obtenido del código. No se puede cambiar."
+practice = "El programador de PC obtiene el tipo de las primeras cifras del código. La central no lo guarda. El tipo decide qué campos valen."
+usual = "No hay ningún valor que elegir."
+wrong = "Un código erróneo da el tipo erróneo: las opciones mostradas no son las del dispositivo."
+
+[receiver]
+what = "El receptor de radio, de 1 a 4, que gestiona el actuador. Cero indica un módulo en el bus."
+practice = "Con varios receptores, elija el que alcanza mejor el actuador. Un módulo en el bus no usa el receptor."
+usual = "Cero para los módulos en el bus. El receptor 1 para un actuador de radio, si solo hay uno."
+wrong = "Un receptor que no alcanza el actuador: las órdenes no llegan."
+
+[two_outputs]
+what = "Indica si el actuador tiene dos salidas en lugar de una."
+practice = "Un actuador de dos salidas tiene parámetros separados para cada salida. Un actuador de enchufe tiene una sola salida."
+usual = "Según el modelo del actuador."
+wrong = "El tipo erróneo: la central usa una salida que no existe o ignora una."
+
+[ping_interval]
+what = "Cada cuántos segundos envía un ping el módulo, de 1 a 100."
+practice = "La central cuenta los pings perdidos. El programador de PC da 25 segundos como valor inicial."
+usual = "25 segundos."
+wrong = "Un valor inadecuado: la avería se nota tarde o la batería se agota pronto."
+
+[repeater_number]
+what = "El repetidor de radio, de 1 a 5, que usa el módulo. Cero indica ningún repetidor."
+practice = "El número es la posición en la tabla de repetidores. Hace falta si el módulo está lejos del receptor."
+usual = "Cero."
+wrong = "Un número sin repetidor programado: el módulo no llega a la central."
+
+[function]
+what = "Qué manda el módulo: Manda persianas, Manda luces o Ninguna función elegida."
+practice = "Solo vale para los módulos con regulador, carril DIN y control de cargas. Los demás módulos obtienen el valor del modelo. El manual no lo describe."
+usual = "Según la carga conectada."
+wrong = "Manda luces para una persiana: las dos salidas no se bloquean entre sí y el motor puede romperse."
+
+[temperature_offset]
+what = "La corrección de la temperatura medida por el termostato, de -7 a 7."
+practice = "El valor se suma a la medida. Sirve si la sonda lee siempre más alto o más bajo que la temperatura real."
+usual = "Cero."
+wrong = "Una corrección errónea: el termostato enciende y apaga el clima en el momento equivocado."
+
+[shutter_module]
+what = "Indica si el módulo manda una persiana con las dos salidas."
+practice = "Las dos salidas pasan a ser subida y bajada, por impulso, con la misma duración. El nombre de la persiana acaba en _U y _D."
+usual = "Activado para un módulo conectado a un motor."
+wrong = "Activado para dos luces: las salidas se comportan como una persiana."
+
+[dc]
+what = "Indica si las salidas del módulo con regulador trabajan en corriente continua en lugar de alterna."
+practice = "Vale para las dos salidas. El tipo de corriente debe ser el de la carga."
+usual = "Alterna, para cargas de red a 220 V."
+wrong = "El tipo erróneo para la carga: la carga puede romperse."
+
+[low_power]
+what = "Indica si el motor de la persiana trabaja a baja potencia."
+practice = "Vale para los módulos con la función Manda persianas. El nombre es el del programador de PC. El manual no lo describe."
+usual = "Según el motor conectado."
+wrong = "Activado con un motor potente: la persiana puede no moverse."
+
+[aux_keys]
+what = "Qué hacen las dos teclas auxiliares del módulo de persiana."
+practice = "Abre y cierra todo: manda todas las persianas. Para la persiana: detiene la persiana en movimiento."
+usual = "Según el cliente."
+wrong = "La función errónea: la tecla hace una acción que el usuario no espera."
+
+[aux_zone_1]
+what = "Indica si la primera entrada auxiliar del módulo pasa a ser una zona de la central."
+practice = "Para los módulos de caja 503. El manual no lo describe."
+usual = "Según la conexión de la entrada."
+wrong = "Activado sin contacto conectado: la zona queda abierta o da falsas alarmas."
+
+[pulse_zone_2]
+what = "Indica si la segunda entrada del módulo de persiana es una zona de impulso."
+practice = "Para los módulos de persiana de caja 503. El manual no lo describe."
+usual = "Según la conexión de la entrada."
+wrong = "Activado sin contacto conectado: la zona da falsas alarmas."
+
+[aux_zone_2]
+what = "Indica si la segunda entrada auxiliar del módulo de luces pasa a ser una zona de la central."
+practice = "Para los módulos de luces de caja 503. El manual no lo describe."
+usual = "Según la conexión de la entrada."
+wrong = "Activado sin contacto conectado: la zona queda abierta o da falsas alarmas."
+
+[out1_command_type]
+what = "El tipo de orden de la salida 1, de 0 a 10."
+practice = "El tipo agrupa las órdenes y elige el icono en el teclado y en la aplicación. Vale si la salida no está bajo control de cargas."
+usual = "El tipo que describe la carga, por ejemplo Luz."
+wrong = "La orden funciona igualmente. Aparece en el grupo equivocado y con el icono equivocado."
+
+[out1_load_type]
+what = "El tipo de carga de la salida 1, si la salida está bajo control de cargas."
+practice = "Describe el aparato que controla el módulo, por ejemplo horno o lavadora."
+usual = "El tipo del aparato real."
+wrong = "La carga queda mal descrita en los programas y en las aplicaciones."
+
+[out1_load_control]
+what = "Indica si la salida 1 está bajo control de cargas. Se lee, no se cambia."
+practice = "El programador de PC pone a cero este bit en cada escritura, así que nunca queda activado. El control de cargas depende del modelo del módulo."
+usual = "No hay ningún valor que elegir."
+wrong = "Un bit activado en una imagen de otro origen: el programador de PC lo borra en la primera escritura."
+
+[out1_pulse]
+what = "Indica si la salida 1 es por impulso en lugar de fija."
+practice = "Fija: la salida queda como se ha mandado. Por impulso: se activa durante la duración y vuelve a reposo. Vale para actuadores de dos salidas."
+usual = "Fija para las luces. Por impulso para una cancela o un timbre."
+wrong = "Por impulso para una luz: se apaga sola pasado el tiempo."
+
+[out1_clip]
+what = "Indica si la salida 1 se manda con una llamada gratuita."
+practice = "Es la función clip, la activación sin coste. Hacen falta los números de teléfono programados para esta orden."
+usual = "Desactivado."
+wrong = "Activado sin números de teléfono programados: ninguna llamada activa la salida."
+
+[out1_climate]
+what = "Hace que la salida 1 solo la use el termostato del teclado Simplya."
+practice = "El sistema de clima usa la salida para calefacción o climatización según la temperatura. Con esta opción, el usuario no la manda a mano."
+usual = "Desactivado, salvo para las salidas de caldera o aire acondicionado."
+wrong = "Activado por error: el usuario ya no manda la salida a mano."
+
+[out1_event_mode]
+what = "El modo en que la central combina los eventos de la salida 1."
+practice = "Basta uno de los eventos: un evento activa la salida. Hacen falta todos los eventos: la salida se activa solo con todos los eventos a la vez. Solo cuenta si la salida tiene más de un evento."
+usual = "Basta uno de los eventos."
+wrong = "Con Hacen falta todos los eventos, un evento que no se produce a la vez que los demás mantiene apagada la salida."
+
+[out1_duration]
+what = "Los segundos, de 1 a 240, que queda activa la salida 1 por impulso."
+practice = "Pasado este tiempo, la salida vuelve a reposo. Solo cuenta si el actuador tiene dos salidas y la salida es por impulso."
+usual = "El tiempo que necesita el dispositivo."
+wrong = "Demasiado corto: el dispositivo no tiene tiempo de reaccionar. Demasiado largo: la salida queda activa más de lo necesario."
+
+[out1_dimmable]
+what = "Indica si la luz de la salida 1 se regula en varios niveles."
+practice = "Con una carga regulable, la salida tiene siete niveles de potencia. Vale para los módulos con regulador y carril DIN, no con la función Manda persianas."
+usual = "Desactivado, salvo cargas regulables."
+wrong = "Activado con una carga no regulable: la luz puede parpadear o romperse."
+
+[out1_remote_load_activation]
+what = "Indica si se puede volver a conectar a distancia la carga de la salida 1 tras una desconexión."
+practice = "Vale para los módulos de control de cargas. El nombre es el del programador de PC. El manual no lo describe."
+usual = "Según el proyecto."
+wrong = "Desactivado: tras una desconexión, la carga solo vuelve a mano desde el lugar."
+
+[out1_timed_by_zone]
+what = "Enciende la salida 1 durante el tiempo de duración cuando se dispara una zona."
+practice = "El campo Áreas indica de dónde llega la activación. Sirve para las luces automáticas."
+usual = "Desactivado."
+wrong = "La salida se enciende por un motivo no deseado, o no se enciende cuando se dispara la zona."
+
+[out1_voltage]
+what = "La tensión de funcionamiento de la salida 1, de 1 a 250 voltios."
+practice = "La central la usa para calcular la potencia de las cargas controladas. El manual no describe el campo."
+usual = "La tensión de red, normalmente 230 voltios."
+wrong = "Un valor erróneo: el cálculo de la potencia es erróneo."
+
+[out1_areas]
+what = "Las áreas de la salida 1."
+practice = "El programador de PC ofrece este campo para cada salida. El manual no lo describe."
+usual = "Las áreas en las que está instalado el módulo."
+wrong = "Falta un área: el módulo no reacciona a los eventos de esa área. Sobra un área: reacciona a eventos que no le corresponden."
+
+[out1_description]
+what = "El nombre de la salida 1, de hasta 16 caracteres."
+practice = "El nombre aparece donde el usuario elige una orden, por ejemplo en el teclado o en la aplicación."
+usual = "Lo que manda la salida, por ejemplo Luz salón."
+wrong = "El funcionamiento no cambia. Al usuario le cuesta reconocer la orden correcta."
+
+[out2_command_type]
+what = "El tipo de orden de la salida 2, de 0 a 10."
+practice = "El tipo agrupa las órdenes y elige el icono en el teclado y en la aplicación. Vale si la salida no está bajo control de cargas."
+usual = "El tipo que describe la carga, por ejemplo Luz."
+wrong = "La orden funciona igualmente. Aparece en el grupo equivocado y con el icono equivocado."
+
+[out2_load_type]
+what = "El tipo de carga de la salida 2, si la salida está bajo control de cargas."
+practice = "Describe el aparato que controla el módulo, por ejemplo horno o lavadora."
+usual = "El tipo del aparato real."
+wrong = "La carga queda mal descrita en los programas y en las aplicaciones."
+
+[out2_load_control]
+what = "Indica si la salida 2 está bajo control de cargas. Se lee, no se cambia."
+practice = "El programador de PC pone a cero este bit en cada escritura, así que nunca queda activado. El control de cargas depende del modelo del módulo."
+usual = "No hay ningún valor que elegir."
+wrong = "Un bit activado en una imagen de otro origen: el programador de PC lo borra en la primera escritura."
+
+[out2_pulse]
+what = "Indica si la salida 2 es por impulso en lugar de fija."
+practice = "Fija: la salida queda como se ha mandado. Por impulso: se activa durante la duración y vuelve a reposo. Vale para actuadores de dos salidas."
+usual = "Fija para las luces. Por impulso para una cancela o un timbre."
+wrong = "Por impulso para una luz: se apaga sola pasado el tiempo."
+
+[out2_clip]
+what = "Indica si la salida 2 se manda con una llamada gratuita."
+practice = "Es la función clip, la activación sin coste. Hacen falta los números de teléfono programados para esta orden."
+usual = "Desactivado."
+wrong = "Activado sin números de teléfono programados: ninguna llamada activa la salida."
+
+[out2_climate]
+what = "Hace que la salida 2 solo la use el termostato del teclado Simplya."
+practice = "El sistema de clima usa la salida para calefacción o climatización según la temperatura. Con esta opción, el usuario no la manda a mano."
+usual = "Desactivado, salvo para las salidas de caldera o aire acondicionado."
+wrong = "Activado por error: el usuario ya no manda la salida a mano."
+
+[out2_event_mode]
+what = "El modo en que la central combina los eventos de la salida 2."
+practice = "Basta uno de los eventos: un evento activa la salida. Hacen falta todos los eventos: la salida se activa solo con todos los eventos a la vez. Solo cuenta si la salida tiene más de un evento."
+usual = "Basta uno de los eventos."
+wrong = "Con Hacen falta todos los eventos, un evento que no se produce a la vez que los demás mantiene apagada la salida."
+
+[out2_duration]
+what = "Los segundos, de 1 a 240, que queda activa la salida 2 por impulso."
+practice = "Pasado este tiempo, la salida vuelve a reposo. Solo cuenta si el actuador tiene dos salidas y la salida es por impulso."
+usual = "El tiempo que necesita el dispositivo."
+wrong = "Demasiado corto: el dispositivo no tiene tiempo de reaccionar. Demasiado largo: la salida queda activa más de lo necesario."
+
+[out2_dimmable]
+what = "Indica si la luz de la salida 2 se regula en varios niveles."
+practice = "Con una carga regulable, la salida tiene siete niveles de potencia. Vale para los módulos con regulador y carril DIN, no con la función Manda persianas."
+usual = "Desactivado, salvo cargas regulables."
+wrong = "Activado con una carga no regulable: la luz puede parpadear o romperse."
+
+[out2_remote_load_activation]
+what = "Indica si se puede volver a conectar a distancia la carga de la salida 2 tras una desconexión."
+practice = "Vale para los módulos de control de cargas. El nombre es el del programador de PC. El manual no lo describe."
+usual = "Según el proyecto."
+wrong = "Desactivado: tras una desconexión, la carga solo vuelve a mano desde el lugar."
+
+[out2_timed_by_zone]
+what = "Enciende la salida 2 durante el tiempo de duración cuando se dispara una zona."
+practice = "El campo Áreas indica de dónde llega la activación. Sirve para las luces automáticas."
+usual = "Desactivado."
+wrong = "La salida se enciende por un motivo no deseado, o no se enciende cuando se dispara la zona."
+
+[out2_voltage]
+what = "La tensión de funcionamiento de la salida 2, de 1 a 250 voltios."
+practice = "La central la usa para calcular la potencia de las cargas controladas. El manual no describe el campo."
+usual = "La tensión de red, normalmente 230 voltios."
+wrong = "Un valor erróneo: el cálculo de la potencia es erróneo."
+
+[out2_areas]
+what = "Las áreas de la salida 2."
+practice = "El programador de PC ofrece este campo para cada salida. El manual no lo describe."
+usual = "Las áreas en las que está instalado el módulo."
+wrong = "Falta un área: el módulo no reacciona a los eventos de esa área. Sobra un área: reacciona a eventos que no le corresponden."
+
+[out2_description]
+what = "El nombre de la salida 2, de hasta 16 caracteres."
+practice = "El nombre aparece donde el usuario elige una orden, por ejemplo en el teclado o en la aplicación."
+usual = "Lo que manda la salida, por ejemplo Luz salón."
+wrong = "El funcionamiento no cambia. Al usuario le cuesta reconocer la orden correcta."

@@ -1,0 +1,35 @@
+[installed]
+what = "Legt fest, dass das Netzteil in der Zentrale programmiert ist."
+practice = "Die Zentrale verwaltet nur die Module, die sie mit der Modulsuche erkannt hat. Ein Modul außerhalb der Liste funktioniert nicht richtig."
+usual = "Ein für jedes angeschlossene Modul. Aus für freie Adressen."
+wrong = "Aus bei einem angeschlossenen Modul: Die Zentrale verwaltet es nicht. Ein bei einer freien Adresse: Die Zentrale sucht ein Modul, das es nicht gibt."
+
+[tamper_report]
+what = "Legt fest, ob die Zentrale das Öffnen des Sabotagekontakts des Netzteils meldet."
+practice = "Ein: Das Öffnen erzeugt eine Alarmmeldung, mit Sirene oder Anrufen. Aus: Das Ereignis geht nur ins Ereignisarchiv."
+usual = "Ein."
+wrong = "Aus: Niemand wird benachrichtigt, wenn jemand das Modul öffnet."
+
+[bus_fault_report]
+what = "Legt fest, ob die Zentrale meldet, dass das Netzteil am Bus nicht antwortet."
+practice = "Ein: Ein Leitungsbruch oder eine Störung am Bus erzeugt eine Alarmmeldung, mit Sirene oder Anrufen. Aus: Das Ereignis geht nur ins Ereignisarchiv."
+usual = "Ein."
+wrong = "Aus: Niemand wird benachrichtigt, wenn sich das Modul trennt."
+
+[arm_signal]
+what = "Legt fest, ob die Sirene am Relais des Netzteils die Scharf- und Unscharfschaltung meldet."
+practice = "Die Meldung gilt für die Scharfschaltung per Handsender oder über den Schlüsseleingang. Ein Impuls zum Scharfschalten, zwei zum Unscharfschalten."
+usual = "Ein, wenn die angeschlossene Sirene bestätigen soll."
+wrong = "Ein bei einer Sirene, die nachts nicht ertönen soll: Sie ertönt bei jeder Bedienung."
+
+[alarm_when_stay_armed]
+what = "Legt fest, ob die Sirene am Relais auch bei einem Alarm während der Teilscharfschaltung ertönt."
+practice = "Aus: Bei der Teilscharfschaltung bleibt die am Netzteil angeschlossene Sirene stumm."
+usual = "Es hängt vom Projekt ab."
+wrong = "Versehentlich aus: Ein Alarm bei der Teilscharfschaltung lässt die Sirene nicht ertönen."
+
+[areas]
+what = "Die Bereiche, die die am Relais angeschlossene Sirene ertönen lassen."
+practice = "Die Sirene ertönt bei einem Alarm in diesen Bereichen. Sie meldet auch die Scharf- und Unscharfschaltung dieser Bereiche."
+usual = "Die Bereiche, in denen das Modul installiert ist."
+wrong = "Ein fehlender Bereich: Das Modul reagiert nicht auf die Ereignisse dieses Bereichs. Ein Bereich zu viel: Es reagiert auf Ereignisse, die es nichts angehen."

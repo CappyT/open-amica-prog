@@ -1,0 +1,407 @@
+[code]
+what = "Le code de 16 chiffres hexadécimaux de la clé de proximité."
+practice = "Le code est un secret : qui le connaît peut copier la clé. Le clavier peut le faire apprendre depuis un lecteur de clés."
+usual = "Vide pour une position libre."
+wrong = "Un code erroné : la clé n'est pas reconnue. Un code en double : deux positions répondent à la même clé."
+
+[description]
+what = "Le nom de la clé, jusqu'à 16 caractères."
+practice = "Le nom s'affiche dans l'historique des événements et sur le clavier. Il sert à savoir qui a armé ou désarmé."
+usual = "Le nom de la personne qui utilise la clé."
+wrong = "Un même nom pour plusieurs clés : dans l'historique, on ne sait pas quelle clé a agi."
+
+[sms_on_arm_disarm]
+what = "Indique si la centrale envoie un SMS à chaque mise en service et désarmement fait avec cette clé."
+practice = "Il faut le module GSM et les numéros de téléphone programmés. Le SMS nomme la clé qui a fait l'opération."
+usual = "Activé seulement pour les clés qui demandent un contrôle, comme celle d'une aide ménagère."
+wrong = "Activé pour toutes les clés : beaucoup de SMS inutiles. Activé sans module GSM : aucun message ne part."
+
+[temporary]
+what = "Rend la clé temporaire : la centrale l'ignore, sauf dans les plages horaires d'un programme horaire."
+practice = "Un programme horaire avec l'action Autorise les clés active et désactive la clé. Hors plage, la clé ne sert pas."
+usual = "Désactivé pour les clés toujours valides."
+wrong = "Activé sans programme horaire : la clé ne fonctionne jamais. Désactivé pour une clé temporaire : elle fonctionne toujours."
+
+[inserter_1_type]
+what = "Ce que fait la clé sur le lecteur de clés 1."
+practice = "Non utilisée sur ce lecteur de clés : rien. Arme et désarme : arme et désarme. Arme seulement : arme sans désarmer. Commande une sortie : active une sortie. Lance un scénario : démarre un scénario."
+usual = "Arme et désarme sur le lecteur de la porte principale."
+wrong = "Un type différent de l'usage prévu : la clé fait une autre action. Non utilisée sur ce lecteur de clés : la clé ne fonctionne pas."
+
+[inserter_1_partial]
+what = "Indique si la clé sur le lecteur de clés 1 choisit les secteurs à armer avec la mise en service partielle."
+practice = "Activé : en gardant la clé près du lecteur, les LED de secteur s'allument en séquence. Éloignez la clé au moment de l'état voulu."
+usual = "Désactivé, si la clé arme toujours les mêmes secteurs."
+wrong = "Activé sans LED de secteur sur le lecteur : la séquence n'est pas visible."
+
+[inserter_1_forced_arm]
+what = "Indique si la clé sur le lecteur de clés 1 arme aussi avec des zones ouvertes."
+practice = "Avec des zones ouvertes, la centrale arme quand même, au lieu de refuser la mise en service."
+usual = "Désactivé."
+wrong = "Activé sans raison : l'installation s'arme avec une fenêtre ouverte et l'utilisateur ne s'en aperçoit pas."
+
+[inserter_1_duress]
+what = "Indique si le désarmement avec la clé sur le lecteur de clés 1 envoie une alarme de contrainte."
+practice = "Pour l'annuler, approchez de nouveau la clé dans la temporisation de contrainte, en général 20 secondes. Un code utilisateur convient aussi."
+usual = "Désactivé, sauf demande du client."
+wrong = "Activé pour un utilisateur qui ne connaît pas la règle : chaque désarmement envoie une fausse alarme."
+
+[inserter_1_patrol]
+what = "Indique si la centrale réarme seule les secteurs après un désarmement avec la clé sur le lecteur de clés 1."
+practice = "Le temps d'attente est le paramètre Durée de la ronde, de 1 à 240 minutes. Utilisez-le seulement si le réarmement automatique est nécessaire."
+usual = "Désactivé."
+wrong = "Activé pour un utilisateur normal : l'installation se réarme pendant que les personnes sont à la maison."
+
+[inserter_1_areas]
+what = "Les secteurs que la clé arme et désarme sur le lecteur de clés 1."
+practice = "Les secteurs doivent être communs à ceux des LED du lecteur. Sinon, la clé n'agit pas."
+usual = "Les secteurs où le module est installé."
+wrong = "Un secteur manquant : le module ne réagit pas aux événements de ce secteur. Un secteur en trop : il réagit à des événements qui ne le concernent pas."
+
+[inserter_1_command]
+what = "Le numéro de la sortie, de 1 à 76, que la clé commande sur le lecteur de clés 1."
+practice = "Une LED du lecteur doit être associée à cette sortie. Chaque passage de la clé allume ou éteint la sortie."
+usual = "La sortie d'une télécommande, comme le portail."
+wrong = "Un mauvais numéro de sortie : la clé commande une autre charge."
+
+[inserter_1_scenario]
+what = "Le numéro du scénario, de 1 à 10, que la clé lance sur le lecteur de clés 1."
+practice = "Le scénario est une séquence d'actions programmée dans la centrale. La clé lance le scénario portant ce numéro."
+usual = "Le scénario dont le client a besoin."
+wrong = "Un scénario vide : la clé ne fait rien. Un mauvais scénario : la clé fait autre chose."
+
+[inserter_2_type]
+what = "Ce que fait la clé sur le lecteur de clés 2."
+practice = "Non utilisée sur ce lecteur de clés : rien. Arme et désarme : arme et désarme. Arme seulement : arme sans désarmer. Commande une sortie : active une sortie. Lance un scénario : démarre un scénario."
+usual = "Arme et désarme sur le lecteur de la porte principale."
+wrong = "Un type différent de l'usage prévu : la clé fait une autre action. Non utilisée sur ce lecteur de clés : la clé ne fonctionne pas."
+
+[inserter_2_partial]
+what = "Indique si la clé sur le lecteur de clés 2 choisit les secteurs à armer avec la mise en service partielle."
+practice = "Activé : en gardant la clé près du lecteur, les LED de secteur s'allument en séquence. Éloignez la clé au moment de l'état voulu."
+usual = "Désactivé, si la clé arme toujours les mêmes secteurs."
+wrong = "Activé sans LED de secteur sur le lecteur : la séquence n'est pas visible."
+
+[inserter_2_forced_arm]
+what = "Indique si la clé sur le lecteur de clés 2 arme aussi avec des zones ouvertes."
+practice = "Avec des zones ouvertes, la centrale arme quand même, au lieu de refuser la mise en service."
+usual = "Désactivé."
+wrong = "Activé sans raison : l'installation s'arme avec une fenêtre ouverte et l'utilisateur ne s'en aperçoit pas."
+
+[inserter_2_duress]
+what = "Indique si le désarmement avec la clé sur le lecteur de clés 2 envoie une alarme de contrainte."
+practice = "Pour l'annuler, approchez de nouveau la clé dans la temporisation de contrainte, en général 20 secondes. Un code utilisateur convient aussi."
+usual = "Désactivé, sauf demande du client."
+wrong = "Activé pour un utilisateur qui ne connaît pas la règle : chaque désarmement envoie une fausse alarme."
+
+[inserter_2_patrol]
+what = "Indique si la centrale réarme seule les secteurs après un désarmement avec la clé sur le lecteur de clés 2."
+practice = "Le temps d'attente est le paramètre Durée de la ronde, de 1 à 240 minutes. Utilisez-le seulement si le réarmement automatique est nécessaire."
+usual = "Désactivé."
+wrong = "Activé pour un utilisateur normal : l'installation se réarme pendant que les personnes sont à la maison."
+
+[inserter_2_areas]
+what = "Les secteurs que la clé arme et désarme sur le lecteur de clés 2."
+practice = "Les secteurs doivent être communs à ceux des LED du lecteur. Sinon, la clé n'agit pas."
+usual = "Les secteurs où le module est installé."
+wrong = "Un secteur manquant : le module ne réagit pas aux événements de ce secteur. Un secteur en trop : il réagit à des événements qui ne le concernent pas."
+
+[inserter_2_command]
+what = "Le numéro de la sortie, de 1 à 76, que la clé commande sur le lecteur de clés 2."
+practice = "Une LED du lecteur doit être associée à cette sortie. Chaque passage de la clé allume ou éteint la sortie."
+usual = "La sortie d'une télécommande, comme le portail."
+wrong = "Un mauvais numéro de sortie : la clé commande une autre charge."
+
+[inserter_2_scenario]
+what = "Le numéro du scénario, de 1 à 10, que la clé lance sur le lecteur de clés 2."
+practice = "Le scénario est une séquence d'actions programmée dans la centrale. La clé lance le scénario portant ce numéro."
+usual = "Le scénario dont le client a besoin."
+wrong = "Un scénario vide : la clé ne fait rien. Un mauvais scénario : la clé fait autre chose."
+
+[inserter_3_type]
+what = "Ce que fait la clé sur le lecteur de clés 3."
+practice = "Non utilisée sur ce lecteur de clés : rien. Arme et désarme : arme et désarme. Arme seulement : arme sans désarmer. Commande une sortie : active une sortie. Lance un scénario : démarre un scénario."
+usual = "Arme et désarme sur le lecteur de la porte principale."
+wrong = "Un type différent de l'usage prévu : la clé fait une autre action. Non utilisée sur ce lecteur de clés : la clé ne fonctionne pas."
+
+[inserter_3_partial]
+what = "Indique si la clé sur le lecteur de clés 3 choisit les secteurs à armer avec la mise en service partielle."
+practice = "Activé : en gardant la clé près du lecteur, les LED de secteur s'allument en séquence. Éloignez la clé au moment de l'état voulu."
+usual = "Désactivé, si la clé arme toujours les mêmes secteurs."
+wrong = "Activé sans LED de secteur sur le lecteur : la séquence n'est pas visible."
+
+[inserter_3_forced_arm]
+what = "Indique si la clé sur le lecteur de clés 3 arme aussi avec des zones ouvertes."
+practice = "Avec des zones ouvertes, la centrale arme quand même, au lieu de refuser la mise en service."
+usual = "Désactivé."
+wrong = "Activé sans raison : l'installation s'arme avec une fenêtre ouverte et l'utilisateur ne s'en aperçoit pas."
+
+[inserter_3_duress]
+what = "Indique si le désarmement avec la clé sur le lecteur de clés 3 envoie une alarme de contrainte."
+practice = "Pour l'annuler, approchez de nouveau la clé dans la temporisation de contrainte, en général 20 secondes. Un code utilisateur convient aussi."
+usual = "Désactivé, sauf demande du client."
+wrong = "Activé pour un utilisateur qui ne connaît pas la règle : chaque désarmement envoie une fausse alarme."
+
+[inserter_3_patrol]
+what = "Indique si la centrale réarme seule les secteurs après un désarmement avec la clé sur le lecteur de clés 3."
+practice = "Le temps d'attente est le paramètre Durée de la ronde, de 1 à 240 minutes. Utilisez-le seulement si le réarmement automatique est nécessaire."
+usual = "Désactivé."
+wrong = "Activé pour un utilisateur normal : l'installation se réarme pendant que les personnes sont à la maison."
+
+[inserter_3_areas]
+what = "Les secteurs que la clé arme et désarme sur le lecteur de clés 3."
+practice = "Les secteurs doivent être communs à ceux des LED du lecteur. Sinon, la clé n'agit pas."
+usual = "Les secteurs où le module est installé."
+wrong = "Un secteur manquant : le module ne réagit pas aux événements de ce secteur. Un secteur en trop : il réagit à des événements qui ne le concernent pas."
+
+[inserter_3_command]
+what = "Le numéro de la sortie, de 1 à 76, que la clé commande sur le lecteur de clés 3."
+practice = "Une LED du lecteur doit être associée à cette sortie. Chaque passage de la clé allume ou éteint la sortie."
+usual = "La sortie d'une télécommande, comme le portail."
+wrong = "Un mauvais numéro de sortie : la clé commande une autre charge."
+
+[inserter_3_scenario]
+what = "Le numéro du scénario, de 1 à 10, que la clé lance sur le lecteur de clés 3."
+practice = "Le scénario est une séquence d'actions programmée dans la centrale. La clé lance le scénario portant ce numéro."
+usual = "Le scénario dont le client a besoin."
+wrong = "Un scénario vide : la clé ne fait rien. Un mauvais scénario : la clé fait autre chose."
+
+[inserter_4_type]
+what = "Ce que fait la clé sur le lecteur de clés 4."
+practice = "Non utilisée sur ce lecteur de clés : rien. Arme et désarme : arme et désarme. Arme seulement : arme sans désarmer. Commande une sortie : active une sortie. Lance un scénario : démarre un scénario."
+usual = "Arme et désarme sur le lecteur de la porte principale."
+wrong = "Un type différent de l'usage prévu : la clé fait une autre action. Non utilisée sur ce lecteur de clés : la clé ne fonctionne pas."
+
+[inserter_4_partial]
+what = "Indique si la clé sur le lecteur de clés 4 choisit les secteurs à armer avec la mise en service partielle."
+practice = "Activé : en gardant la clé près du lecteur, les LED de secteur s'allument en séquence. Éloignez la clé au moment de l'état voulu."
+usual = "Désactivé, si la clé arme toujours les mêmes secteurs."
+wrong = "Activé sans LED de secteur sur le lecteur : la séquence n'est pas visible."
+
+[inserter_4_forced_arm]
+what = "Indique si la clé sur le lecteur de clés 4 arme aussi avec des zones ouvertes."
+practice = "Avec des zones ouvertes, la centrale arme quand même, au lieu de refuser la mise en service."
+usual = "Désactivé."
+wrong = "Activé sans raison : l'installation s'arme avec une fenêtre ouverte et l'utilisateur ne s'en aperçoit pas."
+
+[inserter_4_duress]
+what = "Indique si le désarmement avec la clé sur le lecteur de clés 4 envoie une alarme de contrainte."
+practice = "Pour l'annuler, approchez de nouveau la clé dans la temporisation de contrainte, en général 20 secondes. Un code utilisateur convient aussi."
+usual = "Désactivé, sauf demande du client."
+wrong = "Activé pour un utilisateur qui ne connaît pas la règle : chaque désarmement envoie une fausse alarme."
+
+[inserter_4_patrol]
+what = "Indique si la centrale réarme seule les secteurs après un désarmement avec la clé sur le lecteur de clés 4."
+practice = "Le temps d'attente est le paramètre Durée de la ronde, de 1 à 240 minutes. Utilisez-le seulement si le réarmement automatique est nécessaire."
+usual = "Désactivé."
+wrong = "Activé pour un utilisateur normal : l'installation se réarme pendant que les personnes sont à la maison."
+
+[inserter_4_areas]
+what = "Les secteurs que la clé arme et désarme sur le lecteur de clés 4."
+practice = "Les secteurs doivent être communs à ceux des LED du lecteur. Sinon, la clé n'agit pas."
+usual = "Les secteurs où le module est installé."
+wrong = "Un secteur manquant : le module ne réagit pas aux événements de ce secteur. Un secteur en trop : il réagit à des événements qui ne le concernent pas."
+
+[inserter_4_command]
+what = "Le numéro de la sortie, de 1 à 76, que la clé commande sur le lecteur de clés 4."
+practice = "Une LED du lecteur doit être associée à cette sortie. Chaque passage de la clé allume ou éteint la sortie."
+usual = "La sortie d'une télécommande, comme le portail."
+wrong = "Un mauvais numéro de sortie : la clé commande une autre charge."
+
+[inserter_4_scenario]
+what = "Le numéro du scénario, de 1 à 10, que la clé lance sur le lecteur de clés 4."
+practice = "Le scénario est une séquence d'actions programmée dans la centrale. La clé lance le scénario portant ce numéro."
+usual = "Le scénario dont le client a besoin."
+wrong = "Un scénario vide : la clé ne fait rien. Un mauvais scénario : la clé fait autre chose."
+
+[inserter_5_type]
+what = "Ce que fait la clé sur le lecteur de clés 5."
+practice = "Non utilisée sur ce lecteur de clés : rien. Arme et désarme : arme et désarme. Arme seulement : arme sans désarmer. Commande une sortie : active une sortie. Lance un scénario : démarre un scénario."
+usual = "Arme et désarme sur le lecteur de la porte principale."
+wrong = "Un type différent de l'usage prévu : la clé fait une autre action. Non utilisée sur ce lecteur de clés : la clé ne fonctionne pas."
+
+[inserter_5_partial]
+what = "Indique si la clé sur le lecteur de clés 5 choisit les secteurs à armer avec la mise en service partielle."
+practice = "Activé : en gardant la clé près du lecteur, les LED de secteur s'allument en séquence. Éloignez la clé au moment de l'état voulu."
+usual = "Désactivé, si la clé arme toujours les mêmes secteurs."
+wrong = "Activé sans LED de secteur sur le lecteur : la séquence n'est pas visible."
+
+[inserter_5_forced_arm]
+what = "Indique si la clé sur le lecteur de clés 5 arme aussi avec des zones ouvertes."
+practice = "Avec des zones ouvertes, la centrale arme quand même, au lieu de refuser la mise en service."
+usual = "Désactivé."
+wrong = "Activé sans raison : l'installation s'arme avec une fenêtre ouverte et l'utilisateur ne s'en aperçoit pas."
+
+[inserter_5_duress]
+what = "Indique si le désarmement avec la clé sur le lecteur de clés 5 envoie une alarme de contrainte."
+practice = "Pour l'annuler, approchez de nouveau la clé dans la temporisation de contrainte, en général 20 secondes. Un code utilisateur convient aussi."
+usual = "Désactivé, sauf demande du client."
+wrong = "Activé pour un utilisateur qui ne connaît pas la règle : chaque désarmement envoie une fausse alarme."
+
+[inserter_5_patrol]
+what = "Indique si la centrale réarme seule les secteurs après un désarmement avec la clé sur le lecteur de clés 5."
+practice = "Le temps d'attente est le paramètre Durée de la ronde, de 1 à 240 minutes. Utilisez-le seulement si le réarmement automatique est nécessaire."
+usual = "Désactivé."
+wrong = "Activé pour un utilisateur normal : l'installation se réarme pendant que les personnes sont à la maison."
+
+[inserter_5_areas]
+what = "Les secteurs que la clé arme et désarme sur le lecteur de clés 5."
+practice = "Les secteurs doivent être communs à ceux des LED du lecteur. Sinon, la clé n'agit pas."
+usual = "Les secteurs où le module est installé."
+wrong = "Un secteur manquant : le module ne réagit pas aux événements de ce secteur. Un secteur en trop : il réagit à des événements qui ne le concernent pas."
+
+[inserter_5_command]
+what = "Le numéro de la sortie, de 1 à 76, que la clé commande sur le lecteur de clés 5."
+practice = "Une LED du lecteur doit être associée à cette sortie. Chaque passage de la clé allume ou éteint la sortie."
+usual = "La sortie d'une télécommande, comme le portail."
+wrong = "Un mauvais numéro de sortie : la clé commande une autre charge."
+
+[inserter_5_scenario]
+what = "Le numéro du scénario, de 1 à 10, que la clé lance sur le lecteur de clés 5."
+practice = "Le scénario est une séquence d'actions programmée dans la centrale. La clé lance le scénario portant ce numéro."
+usual = "Le scénario dont le client a besoin."
+wrong = "Un scénario vide : la clé ne fait rien. Un mauvais scénario : la clé fait autre chose."
+
+[inserter_6_type]
+what = "Ce que fait la clé sur le lecteur de clés 6."
+practice = "Non utilisée sur ce lecteur de clés : rien. Arme et désarme : arme et désarme. Arme seulement : arme sans désarmer. Commande une sortie : active une sortie. Lance un scénario : démarre un scénario."
+usual = "Arme et désarme sur le lecteur de la porte principale."
+wrong = "Un type différent de l'usage prévu : la clé fait une autre action. Non utilisée sur ce lecteur de clés : la clé ne fonctionne pas."
+
+[inserter_6_partial]
+what = "Indique si la clé sur le lecteur de clés 6 choisit les secteurs à armer avec la mise en service partielle."
+practice = "Activé : en gardant la clé près du lecteur, les LED de secteur s'allument en séquence. Éloignez la clé au moment de l'état voulu."
+usual = "Désactivé, si la clé arme toujours les mêmes secteurs."
+wrong = "Activé sans LED de secteur sur le lecteur : la séquence n'est pas visible."
+
+[inserter_6_forced_arm]
+what = "Indique si la clé sur le lecteur de clés 6 arme aussi avec des zones ouvertes."
+practice = "Avec des zones ouvertes, la centrale arme quand même, au lieu de refuser la mise en service."
+usual = "Désactivé."
+wrong = "Activé sans raison : l'installation s'arme avec une fenêtre ouverte et l'utilisateur ne s'en aperçoit pas."
+
+[inserter_6_duress]
+what = "Indique si le désarmement avec la clé sur le lecteur de clés 6 envoie une alarme de contrainte."
+practice = "Pour l'annuler, approchez de nouveau la clé dans la temporisation de contrainte, en général 20 secondes. Un code utilisateur convient aussi."
+usual = "Désactivé, sauf demande du client."
+wrong = "Activé pour un utilisateur qui ne connaît pas la règle : chaque désarmement envoie une fausse alarme."
+
+[inserter_6_patrol]
+what = "Indique si la centrale réarme seule les secteurs après un désarmement avec la clé sur le lecteur de clés 6."
+practice = "Le temps d'attente est le paramètre Durée de la ronde, de 1 à 240 minutes. Utilisez-le seulement si le réarmement automatique est nécessaire."
+usual = "Désactivé."
+wrong = "Activé pour un utilisateur normal : l'installation se réarme pendant que les personnes sont à la maison."
+
+[inserter_6_areas]
+what = "Les secteurs que la clé arme et désarme sur le lecteur de clés 6."
+practice = "Les secteurs doivent être communs à ceux des LED du lecteur. Sinon, la clé n'agit pas."
+usual = "Les secteurs où le module est installé."
+wrong = "Un secteur manquant : le module ne réagit pas aux événements de ce secteur. Un secteur en trop : il réagit à des événements qui ne le concernent pas."
+
+[inserter_6_command]
+what = "Le numéro de la sortie, de 1 à 76, que la clé commande sur le lecteur de clés 6."
+practice = "Une LED du lecteur doit être associée à cette sortie. Chaque passage de la clé allume ou éteint la sortie."
+usual = "La sortie d'une télécommande, comme le portail."
+wrong = "Un mauvais numéro de sortie : la clé commande une autre charge."
+
+[inserter_6_scenario]
+what = "Le numéro du scénario, de 1 à 10, que la clé lance sur le lecteur de clés 6."
+practice = "Le scénario est une séquence d'actions programmée dans la centrale. La clé lance le scénario portant ce numéro."
+usual = "Le scénario dont le client a besoin."
+wrong = "Un scénario vide : la clé ne fait rien. Un mauvais scénario : la clé fait autre chose."
+
+[inserter_7_type]
+what = "Ce que fait la clé sur le lecteur de clés 7."
+practice = "Non utilisée sur ce lecteur de clés : rien. Arme et désarme : arme et désarme. Arme seulement : arme sans désarmer. Commande une sortie : active une sortie. Lance un scénario : démarre un scénario."
+usual = "Arme et désarme sur le lecteur de la porte principale."
+wrong = "Un type différent de l'usage prévu : la clé fait une autre action. Non utilisée sur ce lecteur de clés : la clé ne fonctionne pas."
+
+[inserter_7_partial]
+what = "Indique si la clé sur le lecteur de clés 7 choisit les secteurs à armer avec la mise en service partielle."
+practice = "Activé : en gardant la clé près du lecteur, les LED de secteur s'allument en séquence. Éloignez la clé au moment de l'état voulu."
+usual = "Désactivé, si la clé arme toujours les mêmes secteurs."
+wrong = "Activé sans LED de secteur sur le lecteur : la séquence n'est pas visible."
+
+[inserter_7_forced_arm]
+what = "Indique si la clé sur le lecteur de clés 7 arme aussi avec des zones ouvertes."
+practice = "Avec des zones ouvertes, la centrale arme quand même, au lieu de refuser la mise en service."
+usual = "Désactivé."
+wrong = "Activé sans raison : l'installation s'arme avec une fenêtre ouverte et l'utilisateur ne s'en aperçoit pas."
+
+[inserter_7_duress]
+what = "Indique si le désarmement avec la clé sur le lecteur de clés 7 envoie une alarme de contrainte."
+practice = "Pour l'annuler, approchez de nouveau la clé dans la temporisation de contrainte, en général 20 secondes. Un code utilisateur convient aussi."
+usual = "Désactivé, sauf demande du client."
+wrong = "Activé pour un utilisateur qui ne connaît pas la règle : chaque désarmement envoie une fausse alarme."
+
+[inserter_7_patrol]
+what = "Indique si la centrale réarme seule les secteurs après un désarmement avec la clé sur le lecteur de clés 7."
+practice = "Le temps d'attente est le paramètre Durée de la ronde, de 1 à 240 minutes. Utilisez-le seulement si le réarmement automatique est nécessaire."
+usual = "Désactivé."
+wrong = "Activé pour un utilisateur normal : l'installation se réarme pendant que les personnes sont à la maison."
+
+[inserter_7_areas]
+what = "Les secteurs que la clé arme et désarme sur le lecteur de clés 7."
+practice = "Les secteurs doivent être communs à ceux des LED du lecteur. Sinon, la clé n'agit pas."
+usual = "Les secteurs où le module est installé."
+wrong = "Un secteur manquant : le module ne réagit pas aux événements de ce secteur. Un secteur en trop : il réagit à des événements qui ne le concernent pas."
+
+[inserter_7_command]
+what = "Le numéro de la sortie, de 1 à 76, que la clé commande sur le lecteur de clés 7."
+practice = "Une LED du lecteur doit être associée à cette sortie. Chaque passage de la clé allume ou éteint la sortie."
+usual = "La sortie d'une télécommande, comme le portail."
+wrong = "Un mauvais numéro de sortie : la clé commande une autre charge."
+
+[inserter_7_scenario]
+what = "Le numéro du scénario, de 1 à 10, que la clé lance sur le lecteur de clés 7."
+practice = "Le scénario est une séquence d'actions programmée dans la centrale. La clé lance le scénario portant ce numéro."
+usual = "Le scénario dont le client a besoin."
+wrong = "Un scénario vide : la clé ne fait rien. Un mauvais scénario : la clé fait autre chose."
+
+[inserter_8_type]
+what = "Ce que fait la clé sur le lecteur de clés 8."
+practice = "Non utilisée sur ce lecteur de clés : rien. Arme et désarme : arme et désarme. Arme seulement : arme sans désarmer. Commande une sortie : active une sortie. Lance un scénario : démarre un scénario."
+usual = "Arme et désarme sur le lecteur de la porte principale."
+wrong = "Un type différent de l'usage prévu : la clé fait une autre action. Non utilisée sur ce lecteur de clés : la clé ne fonctionne pas."
+
+[inserter_8_partial]
+what = "Indique si la clé sur le lecteur de clés 8 choisit les secteurs à armer avec la mise en service partielle."
+practice = "Activé : en gardant la clé près du lecteur, les LED de secteur s'allument en séquence. Éloignez la clé au moment de l'état voulu."
+usual = "Désactivé, si la clé arme toujours les mêmes secteurs."
+wrong = "Activé sans LED de secteur sur le lecteur : la séquence n'est pas visible."
+
+[inserter_8_forced_arm]
+what = "Indique si la clé sur le lecteur de clés 8 arme aussi avec des zones ouvertes."
+practice = "Avec des zones ouvertes, la centrale arme quand même, au lieu de refuser la mise en service."
+usual = "Désactivé."
+wrong = "Activé sans raison : l'installation s'arme avec une fenêtre ouverte et l'utilisateur ne s'en aperçoit pas."
+
+[inserter_8_duress]
+what = "Indique si le désarmement avec la clé sur le lecteur de clés 8 envoie une alarme de contrainte."
+practice = "Pour l'annuler, approchez de nouveau la clé dans la temporisation de contrainte, en général 20 secondes. Un code utilisateur convient aussi."
+usual = "Désactivé, sauf demande du client."
+wrong = "Activé pour un utilisateur qui ne connaît pas la règle : chaque désarmement envoie une fausse alarme."
+
+[inserter_8_patrol]
+what = "Indique si la centrale réarme seule les secteurs après un désarmement avec la clé sur le lecteur de clés 8."
+practice = "Le temps d'attente est le paramètre Durée de la ronde, de 1 à 240 minutes. Utilisez-le seulement si le réarmement automatique est nécessaire."
+usual = "Désactivé."
+wrong = "Activé pour un utilisateur normal : l'installation se réarme pendant que les personnes sont à la maison."
+
+[inserter_8_areas]
+what = "Les secteurs que la clé arme et désarme sur le lecteur de clés 8."
+practice = "Les secteurs doivent être communs à ceux des LED du lecteur. Sinon, la clé n'agit pas."
+usual = "Les secteurs où le module est installé."
+wrong = "Un secteur manquant : le module ne réagit pas aux événements de ce secteur. Un secteur en trop : il réagit à des événements qui ne le concernent pas."
+
+[inserter_8_command]
+what = "Le numéro de la sortie, de 1 à 76, que la clé commande sur le lecteur de clés 8."
+practice = "Une LED du lecteur doit être associée à cette sortie. Chaque passage de la clé allume ou éteint la sortie."
+usual = "La sortie d'une télécommande, comme le portail."
+wrong = "Un mauvais numéro de sortie : la clé commande une autre charge."
+
+[inserter_8_scenario]
+what = "Le numéro du scénario, de 1 à 10, que la clé lance sur le lecteur de clés 8."
+practice = "Le scénario est une séquence d'actions programmée dans la centrale. La clé lance le scénario portant ce numéro."
+usual = "Le scénario dont le client a besoin."
+wrong = "Un scénario vide : la clé ne fait rien. Un mauvais scénario : la clé fait autre chose."

@@ -1,0 +1,205 @@
+[name]
+what = "Le texte que la centrale affiche pour cette zone. 16 caractères au maximum."
+practice = "Il apparaît sur les claviers et dans l'historique des événements."
+usual = "L'emplacement du capteur, par exemple Fenêtre cuisine."
+wrong = "Le fonctionnement ne change pas. Il devient difficile de savoir quel capteur a déclenché l'alarme."
+
+[zone_type]
+what = "Le comportement de la zone quand le capteur se déclenche."
+practice = "Alarme immédiate : l'alarme part tout de suite, centrale armée. Alarme après la temporisation : la temporisation d'entrée démarre, et l'alarme se déclenche si vous ne saisissez pas le code à temps. Suit la zone temporisée : alarme immédiate, mais elle se comporte comme une zone temporisée si une zone temporisée du même groupe s'est déclenchée avant. Les types Toujours active, comme autoprotection, comme agression ou alarme immédiate, donnent l'alarme même centrale désarmée. Toujours active, comme incendie : comme les autres, mais la centrale ne la surveille pas pendant environ une minute après la mise sous tension. Les types avec préalarme lancent un temps de préalarme avant l'alarme. Clé qui suit l'état et Clé à impulsion : arment et désarment la centrale. Exécute une commande et Lance un scénario : exécutent une commande ou un scénario."
+usual = "Alarme après la temporisation pour la porte par laquelle vous entrez. Alarme immédiate pour les fenêtres et les capteurs intérieurs."
+wrong = "Une porte d'entrée en Alarme immédiate déclenche l'alarme dès que vous entrez. Une fenêtre en Alarme après la temporisation laisse à l'intrus le temps de la temporisation."
+
+[delay_set]
+what = "Le groupe de temporisations, de 1 à 4, que la zone utilise. Il s'applique aux types Alarme après la temporisation et Suit la zone temporisée. Il s'applique aussi à Toujours active, avec temporisation ; Toujours active, avec préalarme ; Alarme immédiate, avec préalarme."
+practice = "Le groupe fixe la temporisation d'entrée, ou de préalarme, et la temporisation de sortie. Les valeurs sont dans le tableau Temporisations des zones temporisées. Une zone Suit la zone temporisée et la zone temporisée qui la précède utilisent le même groupe."
+usual = "Le groupe 1, si une seule temporisation suffit. Un second groupe sert pour une porte dont le chemin jusqu'au clavier est plus long."
+wrong = "Avec une temporisation trop courte, vous n'avez pas le temps de saisir le code. Avec une temporisation trop longue, l'intrus a plus de temps."
+
+[scenario]
+what = "Le scénario, de 1 à 10, que la zone lance quand elle se déclenche."
+practice = "La zone de type Scénario ne déclenche pas d'alarme. Elle exécute les actions du scénario choisi."
+wrong = "Le mauvais scénario démarre. Vérifiez les actions du scénario avant d'écrire sur la centrale."
+
+[areas]
+what = "Les secteurs, de 1 à 8, dont la zone fait partie. Pour les zones de type clé, ce sont les secteurs que la clé arme et désarme."
+practice = "La zone peut déclencher l'alarme quand au moins un de ses secteurs est armé."
+usual = "Un ou deux secteurs. Le logiciel de programmation du fabricant place une nouvelle zone dans le secteur 1 ou 2."
+wrong = "Avec un secteur en plus, la zone peut déclencher l'alarme pendant que vous êtes chez vous. Sans secteur, la zone n'est jamais armée."
+
+[siren]
+what = "Décide si une alarme de cette zone fait sonner la sirène."
+practice = "La sirène sonne pendant la durée de sirène, identique pour toutes les zones. Elle sonne seulement si le secteur de l'alarme fait partie des secteurs de la sirène. Sur les zones clé, la sirène confirme la mise en service par une impulsion et le désarmement par deux."
+usual = "Oui. C'est la valeur d'une nouvelle zone."
+wrong = "Avec Non, l'alarme ne s'entend pas dans la maison."
+
+[bypassable]
+what = "Permet d'exclure cette zone depuis le clavier."
+practice = "Une zone exclue ne déclenche pas d'alarme. Cela sert à armer l'alarme avec un capteur défectueux."
+usual = "Oui. C'est la valeur d'une nouvelle zone."
+wrong = "Avec Oui, une personne qui a un code autorisé peut retirer cette zone de la surveillance."
+
+[line_termination]
+what = "La façon dont le capteur est raccordé à la borne : avec ou sans résistances."
+practice = "Contact normalement fermé : sans résistance, l'ouverture déclenche l'alarme. Contact normalement ouvert : sans résistance, le court-circuit déclenche l'alarme. Une résistance : équilibrage simple. Deux résistances : double équilibrage, distingue l'alarme et l'autoprotection. Les types Triple équilibrage : trois résistances, distinguent aussi le masquage ou le défaut. Triple équilibrage, avec zone double : deux capteurs sur la même borne, le second est la zone double."
+usual = "La valeur choisie par l'installateur. Elle dépend des fils et du capteur."
+wrong = "Si elle ne correspond pas au câblage, la centrale lit mal le capteur. Ne la changez pas sans contrôler les fils."
+
+[radio_tamper]
+what = "Pour un capteur radio, les signalements que la centrale écoute : seulement l'alarme, ou aussi l'autoprotection."
+practice = "Sans contact d'autoprotection : la centrale ignore le contact d'autoprotection du capteur. Avec contact d'autoprotection : la centrale gère aussi l'autoprotection. Non utilisée : le capteur n'est pas en service."
+wrong = "Avec Sans contact d'autoprotection, l'ouverture du capteur ne déclenche pas d'alarme d'autoprotection. Avec Non utilisée, la centrale ignore le capteur."
+
+[input_source]
+what = "L'endroit où l'entrée de la zone est raccordée. On ne le change pas : il dépend du numéro de la zone."
+practice = "Zones 1-8 : bornes de la centrale. Zones 9-120 : modules d'extension d'entrées, 8 zones par module. Zones 121-128 : zones doubles des bornes 1-8. Zones 129-192 : capteurs radio. Zones 193-199 : entrées des claviers 1-7. Un capteur sur bus occupe les zones 89-120 et, s'il a l'entrée auxiliaire, les zones 33-64."
+usual = "Il suit le numéro de la zone."
+
+[software_zone]
+what = "Le numéro, de 1 à 64, avec lequel la centrale gère cette zone. La centrale gère 64 zones au maximum."
+practice = "Avec 0, la centrale ne gère pas la zone : elle est non utilisée. Le logiciel de programmation du fabricant n'accepte pas deux zones avec le même numéro."
+usual = "Identique au numéro de la zone, pour les 64 premières zones. C'est la valeur d'une nouvelle zone."
+wrong = "Avec 0, le capteur n'est plus surveillé."
+
+[count_pulses]
+what = "Active le comptage d'impulsions. Il sert pour le cordon des volets roulants."
+practice = "L'alarme se déclenche après le nombre d'impulsions choisi, pendant la durée de comptage d'impulsions. Une ouverture de plus de 30 secondes déclenche quand même l'alarme, comme anomalie."
+usual = "Non."
+wrong = "Avec Oui sur un capteur normal, il faut plusieurs déclenchements rapprochés pour obtenir l'alarme."
+
+[pulse_count]
+what = "Le nombre d'impulsions brèves, de 1 à 30, qui activent la zone."
+practice = "Les impulsions doivent arriver pendant la durée de comptage d'impulsions."
+usual = "1. C'est la valeur d'une nouvelle zone."
+wrong = "Avec un nombre élevé, une intrusion avec moins de déclenchements que ce nombre ne déclenche pas d'alarme."
+
+[inertial]
+what = "Pour un capteur de choc ou inertiel raccordé directement à la zone. Active le niveau de sensibilité."
+practice = "Une ouverture de plus de 30 secondes déclenche quand même l'alarme, comme anomalie."
+usual = "Non."
+wrong = "Avec un niveau inadapté, le capteur donne de fausses alarmes ou ne détecte pas les chocs."
+
+[inertial_level]
+what = "La sensibilité de la zone inertielle, de 1 à 10. Le niveau 1 est la sensibilité maximale, le 10 la minimale."
+practice = "Un niveau bas détecte aussi les chocs légers. Un niveau élevé demande un choc fort."
+usual = "5. C'est la valeur d'une nouvelle zone. Réglez-la par un essai sur place."
+wrong = "Trop sensible : fausses alarmes. Pas assez sensible : le capteur ne détecte pas le choc."
+
+[open_duration]
+what = "Le temps minimal pendant lequel le capteur doit rester déclenché pour que la zone le voie. Il se compte en unités de 100 millisecondes, de 1 à 30."
+practice = "La valeur 5 vaut 500 millisecondes. La valeur 20 vaut 2 secondes."
+usual = "5, soit 500 millisecondes. C'est la valeur d'une nouvelle zone."
+wrong = "Trop court : les parasites donnent de fausses alarmes. Trop long : un déclenchement rapide n'est pas vu."
+
+[eol_type]
+what = "Les résistances d'équilibrage du capteur : Résistances standard, Résistances centrale 2012 ou Résistance personnalisée."
+practice = "Résistances standard : 4k7, 4k7 et 10k, fournies avec la centrale. Résistances centrale 2012 : 1k, 820 et 1k2, pour les installations des centrales Combivox série 2012 et pour les capteurs Timoteo avec résistances internes. Résistance personnalisée : une seule résistance, seulement pour l'équilibrage simple ou double. Elle se change uniquement depuis un PC."
+usual = "Résistances standard."
+wrong = "Si les résistances ne correspondent pas au capteur, la centrale lit mal la zone."
+
+[eol_custom]
+what = "La valeur de la résistance d'équilibrage en série. Le manuel indique de 3k3 à 56k."
+practice = "La centrale ne demande pas l'autre résistance, celle en parallèle du contact. Cela fonctionne si celle-ci vaut au moins la moitié de la résistance en série. Si vous ne connaissez pas la valeur, la centrale l'apprend avec l'auto-apprentissage depuis le clavier."
+usual = "La valeur montée sur le capteur."
+wrong = "Avec une valeur différente de celle montée, la centrale lit mal la zone."
+
+[common_areas]
+what = "Change la règle des secteurs : la zone est active seulement si tous ses secteurs sont armés."
+practice = "Sans cette option, un seul secteur armé suffit. Elle ne s'applique pas aux zones clé."
+usual = "Non. C'est la valeur d'une nouvelle zone."
+wrong = "Avec Oui, la zone reste inactive tant qu'il manque un seul secteur."
+
+[auto_exclusion]
+what = "Après ce nombre d'alarmes pendant la même mise en service, la centrale exclut la zone d'elle-même. De 0 à 15."
+practice = "Les alarmes suivantes vont seulement dans l'historique des événements. La zone redevient active à la prochaine mise en service. Avec 0, la fonction est désactivée."
+usual = "3. C'est la valeur d'une nouvelle zone."
+wrong = "Avec 1, la zone s'exclut après la première alarme. Avec 0, un capteur défectueux fait sonner la sirène à chaque déclenchement."
+
+[forced_arming]
+what = "Permet d'armer l'alarme même si cette zone est ouverte."
+practice = "La zone reste exclue tant qu'elle n'est pas revenue au repos. Sur une zone clé, cela s'applique aux secteurs associés."
+usual = "Non. C'est la valeur d'une nouvelle zone. Cela dépend de l'installation."
+wrong = "Avec Oui, vous pouvez armer avec une fenêtre ouverte : cette fenêtre n'est pas surveillée tant qu'elle reste ouverte."
+
+[permanent_forced_arming]
+what = "Comme la mise en service forcée, mais la zone reste exclue pendant toute la durée de la mise en service."
+practice = "La zone ne redevient pas active quand elle se referme. Elle redevient active au désarmement."
+usual = "Non. C'est la valeur d'une nouvelle zone."
+wrong = "Avec Oui, une zone ouverte à la mise en service reste sans surveillance jusqu'au désarmement, même si vous la refermez."
+
+[beep]
+what = "Fait sonner le buzzer d'un ou plusieurs claviers quand cette zone déclenche l'alarme. Le manuel l'appelle Buzzer."
+practice = "Le buzzer sonne pendant la durée de sirène, seulement sur les claviers avec l'option Bip sur alarme."
+usual = "Non. C'est la valeur d'une nouvelle zone."
+wrong = "Avec Non, les claviers restent silencieux. L'alarme ne change pas."
+
+[timed_output_disarmed]
+what = "Quand la zone se déclenche installation désarmée, la centrale active les sorties temporisées liées aux zones."
+practice = "Les sorties s'activent pendant leur durée, puis s'éteignent."
+usual = "Non."
+wrong = "Avec Oui, un déclenchement de la zone allume une sortie, par exemple une lumière, même installation désarmée."
+
+[timed_output_armed]
+what = "Quand la zone se déclenche installation armée, la centrale active les sorties temporisées liées aux zones."
+practice = "Les sorties s'activent pendant leur durée, puis s'éteignent."
+usual = "Non."
+wrong = "Avec Oui, un déclenchement de la zone allume une sortie, par exemple une lumière, installation armée."
+
+[voice_event]
+what = "Le message vocal, de 1 à 8, que la centrale envoie par téléphone quand cette zone déclenche l'alarme."
+practice = "Avec 0, la centrale n'appelle pas pour cette zone. Le numéro appelé doit avoir cet événement associé."
+usual = "1. C'est la valeur d'une nouvelle zone."
+wrong = "Avec 0, personne ne reçoit l'appel d'alarme de cette zone."
+
+[sms_event]
+what = "Le message SMS, de 1 à 8, que la centrale envoie quand cette zone déclenche l'alarme."
+practice = "Avec 0, la centrale n'envoie pas de SMS pour cette zone. Le numéro doit avoir cet événement associé."
+usual = "1. C'est la valeur d'une nouvelle zone."
+wrong = "Avec 0, personne ne reçoit le SMS d'alarme de cette zone."
+
+[sms_on_arm]
+what = "Envoie un SMS quand la clé arme ou désarme la centrale."
+practice = "Cela s'applique seulement aux zones de type clé. Il faut des numéros autorisés à recevoir le SMS de mise en service et de désarmement."
+usual = "Non. C'est la valeur d'une nouvelle zone."
+wrong = "Avec Non, aucun SMS ne part quand cette clé arme ou désarme."
+
+[archive_restore]
+what = "Écrit dans l'historique des événements quand la zone, installation armée, revient au repos."
+practice = "Cela sert à savoir combien de temps le déclenchement a duré."
+wrong = "L'alarme ne change pas. Seul ce que vous trouvez dans l'historique change."
+
+[archive_prealarm]
+what = "Écrit dans l'historique des événements quand une zone temporisée ou avec préalarme se déclenche installation armée."
+practice = "Il enregistre le déclenchement même si vous saisissez ensuite le code et que l'alarme ne part pas."
+wrong = "L'alarme ne change pas. Seul ce que vous trouvez dans l'historique change."
+
+[archive_prealarm_restore]
+what = "Écrit dans l'historique des événements quand une zone temporisée ou avec préalarme, installation armée, revient au repos."
+practice = "Il complète l'enregistrement de la préalarme."
+wrong = "L'alarme ne change pas. Seul ce que vous trouvez dans l'historique change."
+
+[test]
+what = "Mode d'essai : l'alarme et l'autoprotection de cette zone vont seulement dans l'historique des événements."
+usual = "Non."
+wrong = "Avec Oui, la zone ne déclenche plus d'alarme. Utilisez-le seulement pour essayer un capteur, puis remettez Non."
+
+[test_tamper]
+what = "Mode d'essai pour l'autoprotection seule : elle va seulement dans l'historique des événements. L'alarme de la zone fonctionne normalement."
+usual = "Non."
+wrong = "Avec Oui, l'autoprotection de cette zone ne déclenche rien. Utilisez-le seulement pour essayer un capteur, puis remettez Non."
+
+[test_blinding]
+what = "Mode d'essai pour le masquage, ou pour le défaut avec Triple équilibrage avec défaut : il va seulement dans l'historique des événements. L'alarme fonctionne normalement."
+usual = "Non."
+wrong = "Avec Oui, un vrai masquage ne déclenche pas d'alarme. Utilisez-le seulement pour essayer un capteur, puis remettez Non."
+
+[blinding]
+what = "Active la fonction anti-masquage des capteurs Combivox qui la prévoient."
+usual = "Cela dépend du capteur."
+wrong = "Avec Non, la centrale ne gère pas le masquage du capteur."
+
+[chime_audio]
+what = "Si la zone sert de carillon, son ouverture est annoncée par un message vocal sur les claviers."
+practice = "Le message dit le numéro ou la description de la zone. Il se répète selon les répétitions du carillon vocal. Sans cette option, le carillon est un bip intermittent."
+usual = "Non. C'est la valeur d'une nouvelle zone."
+wrong = "Avec Non, on entend seulement un bip, sans le nom de la zone."

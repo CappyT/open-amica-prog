@@ -1,0 +1,71 @@
+[event_1]
+what = "Le premier événement qui active cette sortie de l'actionneur."
+practice = "Les événements sont ceux des sorties filaires, sauf Commandée par clavier, téléphone ou scénario. Chaque sortie a trois événements. La combinaison des événements indique si Un seul des événements suffit ou si Tous les événements sont nécessaires."
+usual = "Non utilisée. Presque toutes les sorties ont un seul événement."
+wrong = "Un événement en plus change le moment où la sortie s'active. La sortie peut s'allumer pour une raison non voulue."
+
+[areas_1]
+what = "Les secteurs du premier événement."
+practice = "Ils comptent seulement pour un événement de secteur. Par exemple : S'active à la mise en service d'un secteur ou S'active avec une alarme dans le secteur."
+usual = "Les secteurs où se trouve l'appareil."
+wrong = "La sortie ne réagit pas aux événements des secteurs non choisis."
+
+[zone_1]
+what = "La zone du premier événement, de 0 à 199."
+practice = "Elle compte seulement si l'événement est Suit une zone ou S'active avec l'alarme d'une zone."
+usual = "La zone que la sortie doit suivre."
+wrong = "La sortie suit un autre capteur."
+
+[follow_output_1]
+what = "La sortie copiée par le premier événement, de 1 à 76."
+practice = "Elle compte seulement si l'événement est Suit une autre sortie. La sortie copie l'état de l'autre."
+usual = "Presque toujours vide."
+wrong = "La sortie copie une autre sortie et s'active pour des raisons non choisies."
+
+[event_2]
+what = "Le deuxième événement qui active cette sortie de l'actionneur."
+practice = "Les événements sont ceux des sorties filaires, sauf Commandée par clavier, téléphone ou scénario. Chaque sortie a trois événements. La combinaison des événements indique si Un seul des événements suffit ou si Tous les événements sont nécessaires."
+usual = "Non utilisée. Presque toutes les sorties ont un seul événement."
+wrong = "Un événement en plus change le moment où la sortie s'active. La sortie peut s'allumer pour une raison non voulue."
+
+[areas_2]
+what = "Les secteurs du deuxième événement."
+practice = "Ils comptent seulement pour un événement de secteur. Par exemple : S'active à la mise en service d'un secteur ou S'active avec une alarme dans le secteur."
+usual = "Les secteurs où se trouve l'appareil."
+wrong = "La sortie ne réagit pas aux événements des secteurs non choisis."
+
+[zone_2]
+what = "La zone du deuxième événement, de 0 à 199."
+practice = "Elle compte seulement si l'événement est Suit une zone ou S'active avec l'alarme d'une zone."
+usual = "La zone que la sortie doit suivre."
+wrong = "La sortie suit un autre capteur."
+
+[follow_output_2]
+what = "La sortie copiée par le deuxième événement, de 1 à 76."
+practice = "Elle compte seulement si l'événement est Suit une autre sortie. La sortie copie l'état de l'autre."
+usual = "Presque toujours vide."
+wrong = "La sortie copie une autre sortie et s'active pour des raisons non choisies."
+
+[event_3]
+what = "Le troisième événement qui active cette sortie de l'actionneur."
+practice = "Les événements sont ceux des sorties filaires, sauf Commandée par clavier, téléphone ou scénario. Chaque sortie a trois événements. La combinaison des événements indique si Un seul des événements suffit ou si Tous les événements sont nécessaires."
+usual = "Non utilisée. Presque toutes les sorties ont un seul événement."
+wrong = "Un événement en plus change le moment où la sortie s'active. La sortie peut s'allumer pour une raison non voulue."
+
+[areas_3]
+what = "Les secteurs du troisième événement."
+practice = "Ils comptent seulement pour un événement de secteur. Par exemple : S'active à la mise en service d'un secteur ou S'active avec une alarme dans le secteur."
+usual = "Les secteurs où se trouve l'appareil."
+wrong = "La sortie ne réagit pas aux événements des secteurs non choisis."
+
+[zone_3]
+what = "La zone du troisième événement, de 0 à 199."
+practice = "Elle compte seulement si l'événement est Suit une zone ou S'active avec l'alarme d'une zone."
+usual = "La zone que la sortie doit suivre."
+wrong = "La sortie suit un autre capteur."
+
+[follow_output_3]
+what = "La sortie copiée par le troisième événement, de 1 à 76."
+practice = "Elle compte seulement si l'événement est Suit une autre sortie. La sortie copie l'état de l'autre."
+usual = "Presque toujours vide."
+wrong = "La sortie copie une autre sortie et s'active pour des raisons non choisies."

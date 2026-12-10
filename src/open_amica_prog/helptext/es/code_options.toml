@@ -1,0 +1,5 @@
+[digits]
+what = "Cuántas cifras tienen todos los códigos de la central: 4 o 6."
+practice = "Vale para el código de instalador, maestro, de acceso remoto, de prueba de la instalación y los códigos de usuario. Los códigos de 4 cifras son más cómodos pero menos seguros."
+usual = "6 cifras. Los valores de fábrica son 000000, 123456, 111111 y 123123, o 0000, 1234, 1111 y 1231 con 4 cifras."
+wrong = "Con 4 cifras son posibles muchas menos combinaciones, así que un código se adivina antes. Un código con la longitud equivocada no se acepta."

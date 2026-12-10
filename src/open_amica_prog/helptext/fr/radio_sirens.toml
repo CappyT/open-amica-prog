@@ -1,0 +1,95 @@
+[serial_code]
+what = "Le code à huit chiffres de la sirène radio."
+practice = "La centrale déduit le modèle des premiers chiffres. Un code vide libère la position. La centrale gère au maximum deux sirènes radio."
+usual = "Le code imprimé sur la sirène ou sur la boîte."
+wrong = "Un code erroné : la sirène n'est pas reconnue."
+
+[model]
+what = "Le type de sirène, déduit du code. Il ne peut pas être changé."
+practice = "Le logiciel de programmation PC déduit le type des premiers chiffres du code. La centrale ne l'enregistre pas. Le type décide quels champs s'appliquent."
+usual = "Aucune valeur à choisir."
+wrong = "Un code erroné donne le mauvais type : les options affichées ne sont pas celles de l'appareil."
+
+[receiver]
+what = "Le récepteur radio, de 1 à 4, qui gère la sirène."
+practice = "Le récepteur doit être d'un type compatible avec les sirènes radio. Le niveau de signal affiché sur le clavier aide à choisir."
+usual = "Le récepteur 1, s'il n'y en a qu'un et s'il est compatible."
+wrong = "Un récepteur non compatible ou éloigné : la sirène ne sonne pas ou n'est pas supervisée."
+
+[tone]
+what = "Choisit l'un des huit sons de la sirène en cas d'alarme."
+practice = "Le son s'applique à toutes les alarmes. Le manuel offre le choix dans le menu de la sirène."
+usual = "Le son que l'installateur préfère."
+wrong = "Un son trop proche de celui d'installations voisines : on ne sait pas d'où vient l'alarme."
+
+[tamper_report]
+what = "Indique si la centrale signale l'autoprotection de la sirène, c'est-à-dire l'ouverture ou l'arrachement."
+practice = "Activé : l'autoprotection déclenche une alarme avec sirène ou appels. Désactivé : l'événement va seulement dans l'historique des événements."
+usual = "Activé."
+wrong = "Désactivé : personne n'est averti si quelqu'un ouvre ou arrache la sirène."
+
+[alarm_when_stay_armed]
+what = "Indique si la sirène sonne aussi pour une alarme pendant la mise en service partielle."
+practice = "Désactivé : avec la mise en service partielle, la sirène radio reste muette."
+usual = "Selon le projet."
+wrong = "Désactivé par erreur : une alarme en mise en service partielle ne fait pas sonner la sirène."
+
+[armed_state_signal]
+what = "Choisit comment la sirène montre que l'installation est armée."
+practice = "Aucune signalisation : rien n'est affiché. Voyant jaune au centre de la sirène : allume le voyant jaune. LED latérales et Toutes les LED : allument plusieurs LED."
+usual = "Aucune signalisation, ou le mode que l'utilisateur veut voir de l'extérieur."
+wrong = "Le mauvais mode pour le type de sirène : la signalisation n'est pas visible."
+
+[supervision]
+what = "Indique si la centrale signale un défaut quand la sirène ne se manifeste pas."
+practice = "Activé : l'absence de supervision déclenche un signalement de défaut. Désactivé : l'événement va seulement dans l'historique des événements."
+usual = "Activé."
+wrong = "Désactivé : une sirène sans pile ou défectueuse passe inaperçue."
+
+[volume]
+what = "Le volume de la sirène radio : bas, moyen ou élevé."
+practice = "Il s'applique aux sirènes radio de type de base. Les sirènes PRO WT utilisent le volume de leur propre tableau."
+usual = "Élevé, pour une sirène extérieure."
+wrong = "Trop bas : l'alarme ne s'entend pas. Trop élevé en intérieur : cela dérange les voisins."
+
+[volume_wt]
+what = "Le volume de la sirène radio PRO WT : bas, moyen ou élevé."
+practice = "Il s'applique aux sirènes PRO WT, c'est-à-dire Mini Sirya Indoor et Sirya e-Sound Outdoor."
+usual = "Élevé, pour une sirène extérieure."
+wrong = "Trop bas : l'alarme ne s'entend pas. Trop élevé en intérieur : cela dérange les voisins."
+
+[supervision_hours]
+what = "Les heures sans signal après lesquelles la centrale signale le défaut, de 2 à 15."
+practice = "Elles s'appliquent aux sirènes radio de type de base. Les sirènes PRO WT utilisent le nombre de pings."
+usual = "8 heures."
+wrong = "Trop peu : signalements de défaut continus et faux. Trop : un défaut reste longtemps caché."
+
+[missed_pings]
+what = "Nombre de pings manqués avant que la centrale signale la perte de connexion, de 3 à 15."
+practice = "Il s'applique aux sirènes PRO WT. La sirène envoie un ping à intervalles réguliers."
+usual = "3 pings."
+wrong = "Peu de pings et un intervalle long : des défauts signalés pour un seul message perdu."
+
+[ping_interval]
+what = "Nombre de secondes entre deux pings de la sirène PRO WT, de 1 à 100."
+practice = "La centrale compte les pings manqués. Le logiciel de programmation PC donne 25 secondes comme valeur initiale."
+usual = "25 secondes."
+wrong = "Une valeur inadaptée : le défaut est remarqué tard ou la pile se décharge vite."
+
+[repeater]
+what = "Indique si la sirène passe par un répéteur radio."
+practice = "Il s'applique aux sirènes PRO WT. Avec le répéteur activé, le champ Numéro du répéteur indique lequel. Utile si la sirène est loin du récepteur."
+usual = "Désactivé."
+wrong = "Activé sans répéteur : la sirène parle à un répéteur qui n'existe pas."
+
+[repeater_number]
+what = "Le répéteur radio, de 1 à 5, que la sirène utilise. Zéro indique aucun répéteur."
+practice = "Le numéro est la position dans le tableau des répéteurs. Il s'applique aux sirènes PRO WT."
+usual = "Zéro."
+wrong = "Un numéro sans répéteur programmé : la sirène n'atteint pas la centrale."
+
+[areas]
+what = "Les secteurs qui font sonner la sirène."
+practice = "La sirène sonne pour une alarme dans l'un de ces secteurs."
+usual = "Les secteurs où le module est installé."
+wrong = "Un secteur manquant : le module ne réagit pas aux événements de ce secteur. Un secteur en trop : il réagit à des événements qui ne le concernent pas."

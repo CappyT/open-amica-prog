@@ -1,0 +1,407 @@
+[code]
+what = "Der Code mit 16 Hexadezimalziffern des Näherungsschlüssels."
+practice = "Der Code ist ein Geheimnis: Wer ihn kennt, kann den Schlüssel kopieren. Das Bedienteil kann ihn von einem Schlüsselleser einlernen."
+usual = "Leer für einen freien Platz."
+wrong = "Ein falscher Code: Der Schlüssel wird nicht erkannt. Ein doppelter Code: Zwei Plätze antworten auf denselben Schlüssel."
+
+[description]
+what = "Der Name des Schlüssels, bis zu 16 Zeichen."
+practice = "Der Name erscheint im Ereignisarchiv und am Bedienteil. Er zeigt, wer scharf oder unscharf geschaltet hat."
+usual = "Der Name der Person, die den Schlüssel nutzt."
+wrong = "Derselbe Name für mehrere Schlüssel: Im Archiv ist nicht erkennbar, welcher Schlüssel gehandelt hat."
+
+[sms_on_arm_disarm]
+what = "Gibt an, ob die Zentrale bei jeder Scharf- und Unscharfschaltung mit diesem Schlüssel eine SMS sendet."
+practice = "Es braucht das GSM-Modul und die programmierten Telefonnummern. Die SMS nennt den Schlüssel, der den Vorgang ausgeführt hat."
+usual = "Ein nur für Schlüssel, die eine Kontrolle brauchen, wie der einer Reinigungskraft."
+wrong = "Ein für alle Schlüssel: viele unnötige SMS. Ein ohne GSM-Modul: Es wird keine Nachricht gesendet."
+
+[temporary]
+what = "Macht den Schlüssel temporär: Die Zentrale ignoriert ihn, außer in den Zeitfenstern eines Zeitprogramms."
+practice = "Ein Zeitprogramm mit der Aktion Gibt die Schlüssel frei schaltet den Schlüssel ein und aus. Außerhalb des Zeitfensters ist der Schlüssel nutzlos."
+usual = "Aus für Schlüssel, die immer gültig sind."
+wrong = "Ein ohne Zeitprogramm: Der Schlüssel funktioniert nie. Aus für einen temporären Schlüssel: Er funktioniert immer."
+
+[inserter_1_type]
+what = "Was der Schlüssel am Schlüsselleser 1 bewirkt."
+practice = "Die Werte sind: An diesem Schlüsselleser nicht benutzt, Schaltet scharf und unscharf, Schaltet nur scharf, Steuert einen Ausgang und Startet ein Szenario."
+usual = "Schaltet scharf und unscharf am Schlüsselleser der Haupttür."
+wrong = "Eine Art, die nicht der vorgesehenen Nutzung entspricht: Der Schlüssel führt eine andere Aktion aus. An diesem Schlüsselleser nicht benutzt: Der Schlüssel funktioniert an diesem Schlüsselleser nicht."
+
+[inserter_1_partial]
+what = "Gibt an, ob der Schlüssel am Schlüsselleser 1 beim Annähern die scharf zu schaltenden Bereiche wählt."
+practice = "Ein: Hält man den Schlüssel nah, leuchten die Bereichs-LEDs nacheinander auf. Man entfernt den Schlüssel im Moment des gewünschten Zustands."
+usual = "Aus, wenn der Schlüssel immer dieselben Bereiche scharf schaltet."
+wrong = "Ein ohne Bereichs-LEDs am Schlüsselleser: Die Abfolge ist nicht sichtbar."
+
+[inserter_1_forced_arm]
+what = "Gibt an, ob der Schlüssel am Schlüsselleser 1 auch bei offenen Zonen scharf schaltet."
+practice = "Bei offenen Zonen schaltet die Zentrale trotzdem scharf, statt die Scharfschaltung abzulehnen."
+usual = "Aus."
+wrong = "Ohne Grund ein: Die Anlage schaltet mit einem offenen Fenster scharf, und der Benutzer merkt es nicht."
+
+[inserter_1_duress]
+what = "Gibt an, ob das Unscharfschalten mit dem Schlüssel am Schlüsselleser 1 einen Bedrohungsalarm sendet."
+practice = "Zum Abbrechen halten Sie den Schlüssel innerhalb der Bedrohungsverzögerung erneut an den Schlüsselleser, meist 20 Sekunden. Ein Benutzercode funktioniert auch."
+usual = "Aus, außer der Kunde wünscht es."
+wrong = "Ein für einen Benutzer, der die Regel nicht kennt: Jedes Unscharfschalten sendet einen falschen Alarm."
+
+[inserter_1_patrol]
+what = "Gibt an, ob die Zentrale die Bereiche nach dem Unscharfschalten mit dem Schlüssel am Schlüsselleser 1 selbst wieder scharf schaltet."
+practice = "Die Wartezeit ist der Parameter Dauer des Rundgangs, von 1 bis 240 Minuten. Nutzen Sie ihn nur, wenn die automatische Wiederscharfschaltung nötig ist."
+usual = "Aus."
+wrong = "Ein für einen normalen Benutzer: Die Anlage schaltet sich wieder scharf, während Personen im Haus sind."
+
+[inserter_1_areas]
+what = "Die Bereiche, die der Schlüssel am Schlüsselleser 1 scharf und unscharf schaltet."
+practice = "Die Bereiche müssen mit denen der LEDs des Schlüssellesers übereinstimmen. Sonst arbeitet der Schlüssel nicht."
+usual = "Die Bereiche, in denen das Modul installiert ist."
+wrong = "Ein fehlender Bereich: Das Modul reagiert nicht auf Ereignisse dieses Bereichs. Ein zusätzlicher Bereich: Es reagiert auf Ereignisse, die es nicht betreffen."
+
+[inserter_1_command]
+what = "Die Nummer des Ausgangs, von 1 bis 76, den der Schlüssel am Schlüsselleser 1 steuert."
+practice = "Eine LED des Schlüssellesers muss diesem Ausgang zugeordnet sein. Jedes Vorbeiführen des Schlüssels schaltet den Ausgang ein oder aus."
+usual = "Der Ausgang eines Befehls, wie das Tor."
+wrong = "Eine falsche Ausgangsnummer: Der Schlüssel steuert eine andere Last."
+
+[inserter_1_scenario]
+what = "Die Nummer des Szenarios, von 1 bis 10, das der Schlüssel am Schlüsselleser 1 startet."
+practice = "Das Szenario ist eine in der Zentrale programmierte Abfolge von Aktionen. Der Schlüssel startet das Szenario mit dieser Nummer."
+usual = "Das Szenario, das der Kunde braucht."
+wrong = "Ein leeres Szenario: Der Schlüssel tut nichts. Ein falsches Szenario: Der Schlüssel tut etwas anderes."
+
+[inserter_2_type]
+what = "Was der Schlüssel am Schlüsselleser 2 bewirkt."
+practice = "Die Werte sind: An diesem Schlüsselleser nicht benutzt, Schaltet scharf und unscharf, Schaltet nur scharf, Steuert einen Ausgang und Startet ein Szenario."
+usual = "Schaltet scharf und unscharf am Schlüsselleser der Haupttür."
+wrong = "Eine Art, die nicht der vorgesehenen Nutzung entspricht: Der Schlüssel führt eine andere Aktion aus. An diesem Schlüsselleser nicht benutzt: Der Schlüssel funktioniert an diesem Schlüsselleser nicht."
+
+[inserter_2_partial]
+what = "Gibt an, ob der Schlüssel am Schlüsselleser 2 beim Annähern die scharf zu schaltenden Bereiche wählt."
+practice = "Ein: Hält man den Schlüssel nah, leuchten die Bereichs-LEDs nacheinander auf. Man entfernt den Schlüssel im Moment des gewünschten Zustands."
+usual = "Aus, wenn der Schlüssel immer dieselben Bereiche scharf schaltet."
+wrong = "Ein ohne Bereichs-LEDs am Schlüsselleser: Die Abfolge ist nicht sichtbar."
+
+[inserter_2_forced_arm]
+what = "Gibt an, ob der Schlüssel am Schlüsselleser 2 auch bei offenen Zonen scharf schaltet."
+practice = "Bei offenen Zonen schaltet die Zentrale trotzdem scharf, statt die Scharfschaltung abzulehnen."
+usual = "Aus."
+wrong = "Ohne Grund ein: Die Anlage schaltet mit einem offenen Fenster scharf, und der Benutzer merkt es nicht."
+
+[inserter_2_duress]
+what = "Gibt an, ob das Unscharfschalten mit dem Schlüssel am Schlüsselleser 2 einen Bedrohungsalarm sendet."
+practice = "Zum Abbrechen halten Sie den Schlüssel innerhalb der Bedrohungsverzögerung erneut an den Schlüsselleser, meist 20 Sekunden. Ein Benutzercode funktioniert auch."
+usual = "Aus, außer der Kunde wünscht es."
+wrong = "Ein für einen Benutzer, der die Regel nicht kennt: Jedes Unscharfschalten sendet einen falschen Alarm."
+
+[inserter_2_patrol]
+what = "Gibt an, ob die Zentrale die Bereiche nach dem Unscharfschalten mit dem Schlüssel am Schlüsselleser 2 selbst wieder scharf schaltet."
+practice = "Die Wartezeit ist der Parameter Dauer des Rundgangs, von 1 bis 240 Minuten. Nutzen Sie ihn nur, wenn die automatische Wiederscharfschaltung nötig ist."
+usual = "Aus."
+wrong = "Ein für einen normalen Benutzer: Die Anlage schaltet sich wieder scharf, während Personen im Haus sind."
+
+[inserter_2_areas]
+what = "Die Bereiche, die der Schlüssel am Schlüsselleser 2 scharf und unscharf schaltet."
+practice = "Die Bereiche müssen mit denen der LEDs des Schlüssellesers übereinstimmen. Sonst arbeitet der Schlüssel nicht."
+usual = "Die Bereiche, in denen das Modul installiert ist."
+wrong = "Ein fehlender Bereich: Das Modul reagiert nicht auf Ereignisse dieses Bereichs. Ein zusätzlicher Bereich: Es reagiert auf Ereignisse, die es nicht betreffen."
+
+[inserter_2_command]
+what = "Die Nummer des Ausgangs, von 1 bis 76, den der Schlüssel am Schlüsselleser 2 steuert."
+practice = "Eine LED des Schlüssellesers muss diesem Ausgang zugeordnet sein. Jedes Vorbeiführen des Schlüssels schaltet den Ausgang ein oder aus."
+usual = "Der Ausgang eines Befehls, wie das Tor."
+wrong = "Eine falsche Ausgangsnummer: Der Schlüssel steuert eine andere Last."
+
+[inserter_2_scenario]
+what = "Die Nummer des Szenarios, von 1 bis 10, das der Schlüssel am Schlüsselleser 2 startet."
+practice = "Das Szenario ist eine in der Zentrale programmierte Abfolge von Aktionen. Der Schlüssel startet das Szenario mit dieser Nummer."
+usual = "Das Szenario, das der Kunde braucht."
+wrong = "Ein leeres Szenario: Der Schlüssel tut nichts. Ein falsches Szenario: Der Schlüssel tut etwas anderes."
+
+[inserter_3_type]
+what = "Was der Schlüssel am Schlüsselleser 3 bewirkt."
+practice = "Die Werte sind: An diesem Schlüsselleser nicht benutzt, Schaltet scharf und unscharf, Schaltet nur scharf, Steuert einen Ausgang und Startet ein Szenario."
+usual = "Schaltet scharf und unscharf am Schlüsselleser der Haupttür."
+wrong = "Eine Art, die nicht der vorgesehenen Nutzung entspricht: Der Schlüssel führt eine andere Aktion aus. An diesem Schlüsselleser nicht benutzt: Der Schlüssel funktioniert an diesem Schlüsselleser nicht."
+
+[inserter_3_partial]
+what = "Gibt an, ob der Schlüssel am Schlüsselleser 3 beim Annähern die scharf zu schaltenden Bereiche wählt."
+practice = "Ein: Hält man den Schlüssel nah, leuchten die Bereichs-LEDs nacheinander auf. Man entfernt den Schlüssel im Moment des gewünschten Zustands."
+usual = "Aus, wenn der Schlüssel immer dieselben Bereiche scharf schaltet."
+wrong = "Ein ohne Bereichs-LEDs am Schlüsselleser: Die Abfolge ist nicht sichtbar."
+
+[inserter_3_forced_arm]
+what = "Gibt an, ob der Schlüssel am Schlüsselleser 3 auch bei offenen Zonen scharf schaltet."
+practice = "Bei offenen Zonen schaltet die Zentrale trotzdem scharf, statt die Scharfschaltung abzulehnen."
+usual = "Aus."
+wrong = "Ohne Grund ein: Die Anlage schaltet mit einem offenen Fenster scharf, und der Benutzer merkt es nicht."
+
+[inserter_3_duress]
+what = "Gibt an, ob das Unscharfschalten mit dem Schlüssel am Schlüsselleser 3 einen Bedrohungsalarm sendet."
+practice = "Zum Abbrechen halten Sie den Schlüssel innerhalb der Bedrohungsverzögerung erneut an den Schlüsselleser, meist 20 Sekunden. Ein Benutzercode funktioniert auch."
+usual = "Aus, außer der Kunde wünscht es."
+wrong = "Ein für einen Benutzer, der die Regel nicht kennt: Jedes Unscharfschalten sendet einen falschen Alarm."
+
+[inserter_3_patrol]
+what = "Gibt an, ob die Zentrale die Bereiche nach dem Unscharfschalten mit dem Schlüssel am Schlüsselleser 3 selbst wieder scharf schaltet."
+practice = "Die Wartezeit ist der Parameter Dauer des Rundgangs, von 1 bis 240 Minuten. Nutzen Sie ihn nur, wenn die automatische Wiederscharfschaltung nötig ist."
+usual = "Aus."
+wrong = "Ein für einen normalen Benutzer: Die Anlage schaltet sich wieder scharf, während Personen im Haus sind."
+
+[inserter_3_areas]
+what = "Die Bereiche, die der Schlüssel am Schlüsselleser 3 scharf und unscharf schaltet."
+practice = "Die Bereiche müssen mit denen der LEDs des Schlüssellesers übereinstimmen. Sonst arbeitet der Schlüssel nicht."
+usual = "Die Bereiche, in denen das Modul installiert ist."
+wrong = "Ein fehlender Bereich: Das Modul reagiert nicht auf Ereignisse dieses Bereichs. Ein zusätzlicher Bereich: Es reagiert auf Ereignisse, die es nicht betreffen."
+
+[inserter_3_command]
+what = "Die Nummer des Ausgangs, von 1 bis 76, den der Schlüssel am Schlüsselleser 3 steuert."
+practice = "Eine LED des Schlüssellesers muss diesem Ausgang zugeordnet sein. Jedes Vorbeiführen des Schlüssels schaltet den Ausgang ein oder aus."
+usual = "Der Ausgang eines Befehls, wie das Tor."
+wrong = "Eine falsche Ausgangsnummer: Der Schlüssel steuert eine andere Last."
+
+[inserter_3_scenario]
+what = "Die Nummer des Szenarios, von 1 bis 10, das der Schlüssel am Schlüsselleser 3 startet."
+practice = "Das Szenario ist eine in der Zentrale programmierte Abfolge von Aktionen. Der Schlüssel startet das Szenario mit dieser Nummer."
+usual = "Das Szenario, das der Kunde braucht."
+wrong = "Ein leeres Szenario: Der Schlüssel tut nichts. Ein falsches Szenario: Der Schlüssel tut etwas anderes."
+
+[inserter_4_type]
+what = "Was der Schlüssel am Schlüsselleser 4 bewirkt."
+practice = "Die Werte sind: An diesem Schlüsselleser nicht benutzt, Schaltet scharf und unscharf, Schaltet nur scharf, Steuert einen Ausgang und Startet ein Szenario."
+usual = "Schaltet scharf und unscharf am Schlüsselleser der Haupttür."
+wrong = "Eine Art, die nicht der vorgesehenen Nutzung entspricht: Der Schlüssel führt eine andere Aktion aus. An diesem Schlüsselleser nicht benutzt: Der Schlüssel funktioniert an diesem Schlüsselleser nicht."
+
+[inserter_4_partial]
+what = "Gibt an, ob der Schlüssel am Schlüsselleser 4 beim Annähern die scharf zu schaltenden Bereiche wählt."
+practice = "Ein: Hält man den Schlüssel nah, leuchten die Bereichs-LEDs nacheinander auf. Man entfernt den Schlüssel im Moment des gewünschten Zustands."
+usual = "Aus, wenn der Schlüssel immer dieselben Bereiche scharf schaltet."
+wrong = "Ein ohne Bereichs-LEDs am Schlüsselleser: Die Abfolge ist nicht sichtbar."
+
+[inserter_4_forced_arm]
+what = "Gibt an, ob der Schlüssel am Schlüsselleser 4 auch bei offenen Zonen scharf schaltet."
+practice = "Bei offenen Zonen schaltet die Zentrale trotzdem scharf, statt die Scharfschaltung abzulehnen."
+usual = "Aus."
+wrong = "Ohne Grund ein: Die Anlage schaltet mit einem offenen Fenster scharf, und der Benutzer merkt es nicht."
+
+[inserter_4_duress]
+what = "Gibt an, ob das Unscharfschalten mit dem Schlüssel am Schlüsselleser 4 einen Bedrohungsalarm sendet."
+practice = "Zum Abbrechen halten Sie den Schlüssel innerhalb der Bedrohungsverzögerung erneut an den Schlüsselleser, meist 20 Sekunden. Ein Benutzercode funktioniert auch."
+usual = "Aus, außer der Kunde wünscht es."
+wrong = "Ein für einen Benutzer, der die Regel nicht kennt: Jedes Unscharfschalten sendet einen falschen Alarm."
+
+[inserter_4_patrol]
+what = "Gibt an, ob die Zentrale die Bereiche nach dem Unscharfschalten mit dem Schlüssel am Schlüsselleser 4 selbst wieder scharf schaltet."
+practice = "Die Wartezeit ist der Parameter Dauer des Rundgangs, von 1 bis 240 Minuten. Nutzen Sie ihn nur, wenn die automatische Wiederscharfschaltung nötig ist."
+usual = "Aus."
+wrong = "Ein für einen normalen Benutzer: Die Anlage schaltet sich wieder scharf, während Personen im Haus sind."
+
+[inserter_4_areas]
+what = "Die Bereiche, die der Schlüssel am Schlüsselleser 4 scharf und unscharf schaltet."
+practice = "Die Bereiche müssen mit denen der LEDs des Schlüssellesers übereinstimmen. Sonst arbeitet der Schlüssel nicht."
+usual = "Die Bereiche, in denen das Modul installiert ist."
+wrong = "Ein fehlender Bereich: Das Modul reagiert nicht auf Ereignisse dieses Bereichs. Ein zusätzlicher Bereich: Es reagiert auf Ereignisse, die es nicht betreffen."
+
+[inserter_4_command]
+what = "Die Nummer des Ausgangs, von 1 bis 76, den der Schlüssel am Schlüsselleser 4 steuert."
+practice = "Eine LED des Schlüssellesers muss diesem Ausgang zugeordnet sein. Jedes Vorbeiführen des Schlüssels schaltet den Ausgang ein oder aus."
+usual = "Der Ausgang eines Befehls, wie das Tor."
+wrong = "Eine falsche Ausgangsnummer: Der Schlüssel steuert eine andere Last."
+
+[inserter_4_scenario]
+what = "Die Nummer des Szenarios, von 1 bis 10, das der Schlüssel am Schlüsselleser 4 startet."
+practice = "Das Szenario ist eine in der Zentrale programmierte Abfolge von Aktionen. Der Schlüssel startet das Szenario mit dieser Nummer."
+usual = "Das Szenario, das der Kunde braucht."
+wrong = "Ein leeres Szenario: Der Schlüssel tut nichts. Ein falsches Szenario: Der Schlüssel tut etwas anderes."
+
+[inserter_5_type]
+what = "Was der Schlüssel am Schlüsselleser 5 bewirkt."
+practice = "Die Werte sind: An diesem Schlüsselleser nicht benutzt, Schaltet scharf und unscharf, Schaltet nur scharf, Steuert einen Ausgang und Startet ein Szenario."
+usual = "Schaltet scharf und unscharf am Schlüsselleser der Haupttür."
+wrong = "Eine Art, die nicht der vorgesehenen Nutzung entspricht: Der Schlüssel führt eine andere Aktion aus. An diesem Schlüsselleser nicht benutzt: Der Schlüssel funktioniert an diesem Schlüsselleser nicht."
+
+[inserter_5_partial]
+what = "Gibt an, ob der Schlüssel am Schlüsselleser 5 beim Annähern die scharf zu schaltenden Bereiche wählt."
+practice = "Ein: Hält man den Schlüssel nah, leuchten die Bereichs-LEDs nacheinander auf. Man entfernt den Schlüssel im Moment des gewünschten Zustands."
+usual = "Aus, wenn der Schlüssel immer dieselben Bereiche scharf schaltet."
+wrong = "Ein ohne Bereichs-LEDs am Schlüsselleser: Die Abfolge ist nicht sichtbar."
+
+[inserter_5_forced_arm]
+what = "Gibt an, ob der Schlüssel am Schlüsselleser 5 auch bei offenen Zonen scharf schaltet."
+practice = "Bei offenen Zonen schaltet die Zentrale trotzdem scharf, statt die Scharfschaltung abzulehnen."
+usual = "Aus."
+wrong = "Ohne Grund ein: Die Anlage schaltet mit einem offenen Fenster scharf, und der Benutzer merkt es nicht."
+
+[inserter_5_duress]
+what = "Gibt an, ob das Unscharfschalten mit dem Schlüssel am Schlüsselleser 5 einen Bedrohungsalarm sendet."
+practice = "Zum Abbrechen halten Sie den Schlüssel innerhalb der Bedrohungsverzögerung erneut an den Schlüsselleser, meist 20 Sekunden. Ein Benutzercode funktioniert auch."
+usual = "Aus, außer der Kunde wünscht es."
+wrong = "Ein für einen Benutzer, der die Regel nicht kennt: Jedes Unscharfschalten sendet einen falschen Alarm."
+
+[inserter_5_patrol]
+what = "Gibt an, ob die Zentrale die Bereiche nach dem Unscharfschalten mit dem Schlüssel am Schlüsselleser 5 selbst wieder scharf schaltet."
+practice = "Die Wartezeit ist der Parameter Dauer des Rundgangs, von 1 bis 240 Minuten. Nutzen Sie ihn nur, wenn die automatische Wiederscharfschaltung nötig ist."
+usual = "Aus."
+wrong = "Ein für einen normalen Benutzer: Die Anlage schaltet sich wieder scharf, während Personen im Haus sind."
+
+[inserter_5_areas]
+what = "Die Bereiche, die der Schlüssel am Schlüsselleser 5 scharf und unscharf schaltet."
+practice = "Die Bereiche müssen mit denen der LEDs des Schlüssellesers übereinstimmen. Sonst arbeitet der Schlüssel nicht."
+usual = "Die Bereiche, in denen das Modul installiert ist."
+wrong = "Ein fehlender Bereich: Das Modul reagiert nicht auf Ereignisse dieses Bereichs. Ein zusätzlicher Bereich: Es reagiert auf Ereignisse, die es nicht betreffen."
+
+[inserter_5_command]
+what = "Die Nummer des Ausgangs, von 1 bis 76, den der Schlüssel am Schlüsselleser 5 steuert."
+practice = "Eine LED des Schlüssellesers muss diesem Ausgang zugeordnet sein. Jedes Vorbeiführen des Schlüssels schaltet den Ausgang ein oder aus."
+usual = "Der Ausgang eines Befehls, wie das Tor."
+wrong = "Eine falsche Ausgangsnummer: Der Schlüssel steuert eine andere Last."
+
+[inserter_5_scenario]
+what = "Die Nummer des Szenarios, von 1 bis 10, das der Schlüssel am Schlüsselleser 5 startet."
+practice = "Das Szenario ist eine in der Zentrale programmierte Abfolge von Aktionen. Der Schlüssel startet das Szenario mit dieser Nummer."
+usual = "Das Szenario, das der Kunde braucht."
+wrong = "Ein leeres Szenario: Der Schlüssel tut nichts. Ein falsches Szenario: Der Schlüssel tut etwas anderes."
+
+[inserter_6_type]
+what = "Was der Schlüssel am Schlüsselleser 6 bewirkt."
+practice = "Die Werte sind: An diesem Schlüsselleser nicht benutzt, Schaltet scharf und unscharf, Schaltet nur scharf, Steuert einen Ausgang und Startet ein Szenario."
+usual = "Schaltet scharf und unscharf am Schlüsselleser der Haupttür."
+wrong = "Eine Art, die nicht der vorgesehenen Nutzung entspricht: Der Schlüssel führt eine andere Aktion aus. An diesem Schlüsselleser nicht benutzt: Der Schlüssel funktioniert an diesem Schlüsselleser nicht."
+
+[inserter_6_partial]
+what = "Gibt an, ob der Schlüssel am Schlüsselleser 6 beim Annähern die scharf zu schaltenden Bereiche wählt."
+practice = "Ein: Hält man den Schlüssel nah, leuchten die Bereichs-LEDs nacheinander auf. Man entfernt den Schlüssel im Moment des gewünschten Zustands."
+usual = "Aus, wenn der Schlüssel immer dieselben Bereiche scharf schaltet."
+wrong = "Ein ohne Bereichs-LEDs am Schlüsselleser: Die Abfolge ist nicht sichtbar."
+
+[inserter_6_forced_arm]
+what = "Gibt an, ob der Schlüssel am Schlüsselleser 6 auch bei offenen Zonen scharf schaltet."
+practice = "Bei offenen Zonen schaltet die Zentrale trotzdem scharf, statt die Scharfschaltung abzulehnen."
+usual = "Aus."
+wrong = "Ohne Grund ein: Die Anlage schaltet mit einem offenen Fenster scharf, und der Benutzer merkt es nicht."
+
+[inserter_6_duress]
+what = "Gibt an, ob das Unscharfschalten mit dem Schlüssel am Schlüsselleser 6 einen Bedrohungsalarm sendet."
+practice = "Zum Abbrechen halten Sie den Schlüssel innerhalb der Bedrohungsverzögerung erneut an den Schlüsselleser, meist 20 Sekunden. Ein Benutzercode funktioniert auch."
+usual = "Aus, außer der Kunde wünscht es."
+wrong = "Ein für einen Benutzer, der die Regel nicht kennt: Jedes Unscharfschalten sendet einen falschen Alarm."
+
+[inserter_6_patrol]
+what = "Gibt an, ob die Zentrale die Bereiche nach dem Unscharfschalten mit dem Schlüssel am Schlüsselleser 6 selbst wieder scharf schaltet."
+practice = "Die Wartezeit ist der Parameter Dauer des Rundgangs, von 1 bis 240 Minuten. Nutzen Sie ihn nur, wenn die automatische Wiederscharfschaltung nötig ist."
+usual = "Aus."
+wrong = "Ein für einen normalen Benutzer: Die Anlage schaltet sich wieder scharf, während Personen im Haus sind."
+
+[inserter_6_areas]
+what = "Die Bereiche, die der Schlüssel am Schlüsselleser 6 scharf und unscharf schaltet."
+practice = "Die Bereiche müssen mit denen der LEDs des Schlüssellesers übereinstimmen. Sonst arbeitet der Schlüssel nicht."
+usual = "Die Bereiche, in denen das Modul installiert ist."
+wrong = "Ein fehlender Bereich: Das Modul reagiert nicht auf Ereignisse dieses Bereichs. Ein zusätzlicher Bereich: Es reagiert auf Ereignisse, die es nicht betreffen."
+
+[inserter_6_command]
+what = "Die Nummer des Ausgangs, von 1 bis 76, den der Schlüssel am Schlüsselleser 6 steuert."
+practice = "Eine LED des Schlüssellesers muss diesem Ausgang zugeordnet sein. Jedes Vorbeiführen des Schlüssels schaltet den Ausgang ein oder aus."
+usual = "Der Ausgang eines Befehls, wie das Tor."
+wrong = "Eine falsche Ausgangsnummer: Der Schlüssel steuert eine andere Last."
+
+[inserter_6_scenario]
+what = "Die Nummer des Szenarios, von 1 bis 10, das der Schlüssel am Schlüsselleser 6 startet."
+practice = "Das Szenario ist eine in der Zentrale programmierte Abfolge von Aktionen. Der Schlüssel startet das Szenario mit dieser Nummer."
+usual = "Das Szenario, das der Kunde braucht."
+wrong = "Ein leeres Szenario: Der Schlüssel tut nichts. Ein falsches Szenario: Der Schlüssel tut etwas anderes."
+
+[inserter_7_type]
+what = "Was der Schlüssel am Schlüsselleser 7 bewirkt."
+practice = "Die Werte sind: An diesem Schlüsselleser nicht benutzt, Schaltet scharf und unscharf, Schaltet nur scharf, Steuert einen Ausgang und Startet ein Szenario."
+usual = "Schaltet scharf und unscharf am Schlüsselleser der Haupttür."
+wrong = "Eine Art, die nicht der vorgesehenen Nutzung entspricht: Der Schlüssel führt eine andere Aktion aus. An diesem Schlüsselleser nicht benutzt: Der Schlüssel funktioniert an diesem Schlüsselleser nicht."
+
+[inserter_7_partial]
+what = "Gibt an, ob der Schlüssel am Schlüsselleser 7 beim Annähern die scharf zu schaltenden Bereiche wählt."
+practice = "Ein: Hält man den Schlüssel nah, leuchten die Bereichs-LEDs nacheinander auf. Man entfernt den Schlüssel im Moment des gewünschten Zustands."
+usual = "Aus, wenn der Schlüssel immer dieselben Bereiche scharf schaltet."
+wrong = "Ein ohne Bereichs-LEDs am Schlüsselleser: Die Abfolge ist nicht sichtbar."
+
+[inserter_7_forced_arm]
+what = "Gibt an, ob der Schlüssel am Schlüsselleser 7 auch bei offenen Zonen scharf schaltet."
+practice = "Bei offenen Zonen schaltet die Zentrale trotzdem scharf, statt die Scharfschaltung abzulehnen."
+usual = "Aus."
+wrong = "Ohne Grund ein: Die Anlage schaltet mit einem offenen Fenster scharf, und der Benutzer merkt es nicht."
+
+[inserter_7_duress]
+what = "Gibt an, ob das Unscharfschalten mit dem Schlüssel am Schlüsselleser 7 einen Bedrohungsalarm sendet."
+practice = "Zum Abbrechen halten Sie den Schlüssel innerhalb der Bedrohungsverzögerung erneut an den Schlüsselleser, meist 20 Sekunden. Ein Benutzercode funktioniert auch."
+usual = "Aus, außer der Kunde wünscht es."
+wrong = "Ein für einen Benutzer, der die Regel nicht kennt: Jedes Unscharfschalten sendet einen falschen Alarm."
+
+[inserter_7_patrol]
+what = "Gibt an, ob die Zentrale die Bereiche nach dem Unscharfschalten mit dem Schlüssel am Schlüsselleser 7 selbst wieder scharf schaltet."
+practice = "Die Wartezeit ist der Parameter Dauer des Rundgangs, von 1 bis 240 Minuten. Nutzen Sie ihn nur, wenn die automatische Wiederscharfschaltung nötig ist."
+usual = "Aus."
+wrong = "Ein für einen normalen Benutzer: Die Anlage schaltet sich wieder scharf, während Personen im Haus sind."
+
+[inserter_7_areas]
+what = "Die Bereiche, die der Schlüssel am Schlüsselleser 7 scharf und unscharf schaltet."
+practice = "Die Bereiche müssen mit denen der LEDs des Schlüssellesers übereinstimmen. Sonst arbeitet der Schlüssel nicht."
+usual = "Die Bereiche, in denen das Modul installiert ist."
+wrong = "Ein fehlender Bereich: Das Modul reagiert nicht auf Ereignisse dieses Bereichs. Ein zusätzlicher Bereich: Es reagiert auf Ereignisse, die es nicht betreffen."
+
+[inserter_7_command]
+what = "Die Nummer des Ausgangs, von 1 bis 76, den der Schlüssel am Schlüsselleser 7 steuert."
+practice = "Eine LED des Schlüssellesers muss diesem Ausgang zugeordnet sein. Jedes Vorbeiführen des Schlüssels schaltet den Ausgang ein oder aus."
+usual = "Der Ausgang eines Befehls, wie das Tor."
+wrong = "Eine falsche Ausgangsnummer: Der Schlüssel steuert eine andere Last."
+
+[inserter_7_scenario]
+what = "Die Nummer des Szenarios, von 1 bis 10, das der Schlüssel am Schlüsselleser 7 startet."
+practice = "Das Szenario ist eine in der Zentrale programmierte Abfolge von Aktionen. Der Schlüssel startet das Szenario mit dieser Nummer."
+usual = "Das Szenario, das der Kunde braucht."
+wrong = "Ein leeres Szenario: Der Schlüssel tut nichts. Ein falsches Szenario: Der Schlüssel tut etwas anderes."
+
+[inserter_8_type]
+what = "Was der Schlüssel am Schlüsselleser 8 bewirkt."
+practice = "Die Werte sind: An diesem Schlüsselleser nicht benutzt, Schaltet scharf und unscharf, Schaltet nur scharf, Steuert einen Ausgang und Startet ein Szenario."
+usual = "Schaltet scharf und unscharf am Schlüsselleser der Haupttür."
+wrong = "Eine Art, die nicht der vorgesehenen Nutzung entspricht: Der Schlüssel führt eine andere Aktion aus. An diesem Schlüsselleser nicht benutzt: Der Schlüssel funktioniert an diesem Schlüsselleser nicht."
+
+[inserter_8_partial]
+what = "Gibt an, ob der Schlüssel am Schlüsselleser 8 beim Annähern die scharf zu schaltenden Bereiche wählt."
+practice = "Ein: Hält man den Schlüssel nah, leuchten die Bereichs-LEDs nacheinander auf. Man entfernt den Schlüssel im Moment des gewünschten Zustands."
+usual = "Aus, wenn der Schlüssel immer dieselben Bereiche scharf schaltet."
+wrong = "Ein ohne Bereichs-LEDs am Schlüsselleser: Die Abfolge ist nicht sichtbar."
+
+[inserter_8_forced_arm]
+what = "Gibt an, ob der Schlüssel am Schlüsselleser 8 auch bei offenen Zonen scharf schaltet."
+practice = "Bei offenen Zonen schaltet die Zentrale trotzdem scharf, statt die Scharfschaltung abzulehnen."
+usual = "Aus."
+wrong = "Ohne Grund ein: Die Anlage schaltet mit einem offenen Fenster scharf, und der Benutzer merkt es nicht."
+
+[inserter_8_duress]
+what = "Gibt an, ob das Unscharfschalten mit dem Schlüssel am Schlüsselleser 8 einen Bedrohungsalarm sendet."
+practice = "Zum Abbrechen halten Sie den Schlüssel innerhalb der Bedrohungsverzögerung erneut an den Schlüsselleser, meist 20 Sekunden. Ein Benutzercode funktioniert auch."
+usual = "Aus, außer der Kunde wünscht es."
+wrong = "Ein für einen Benutzer, der die Regel nicht kennt: Jedes Unscharfschalten sendet einen falschen Alarm."
+
+[inserter_8_patrol]
+what = "Gibt an, ob die Zentrale die Bereiche nach dem Unscharfschalten mit dem Schlüssel am Schlüsselleser 8 selbst wieder scharf schaltet."
+practice = "Die Wartezeit ist der Parameter Dauer des Rundgangs, von 1 bis 240 Minuten. Nutzen Sie ihn nur, wenn die automatische Wiederscharfschaltung nötig ist."
+usual = "Aus."
+wrong = "Ein für einen normalen Benutzer: Die Anlage schaltet sich wieder scharf, während Personen im Haus sind."
+
+[inserter_8_areas]
+what = "Die Bereiche, die der Schlüssel am Schlüsselleser 8 scharf und unscharf schaltet."
+practice = "Die Bereiche müssen mit denen der LEDs des Schlüssellesers übereinstimmen. Sonst arbeitet der Schlüssel nicht."
+usual = "Die Bereiche, in denen das Modul installiert ist."
+wrong = "Ein fehlender Bereich: Das Modul reagiert nicht auf Ereignisse dieses Bereichs. Ein zusätzlicher Bereich: Es reagiert auf Ereignisse, die es nicht betreffen."
+
+[inserter_8_command]
+what = "Die Nummer des Ausgangs, von 1 bis 76, den der Schlüssel am Schlüsselleser 8 steuert."
+practice = "Eine LED des Schlüssellesers muss diesem Ausgang zugeordnet sein. Jedes Vorbeiführen des Schlüssels schaltet den Ausgang ein oder aus."
+usual = "Der Ausgang eines Befehls, wie das Tor."
+wrong = "Eine falsche Ausgangsnummer: Der Schlüssel steuert eine andere Last."
+
+[inserter_8_scenario]
+what = "Die Nummer des Szenarios, von 1 bis 10, das der Schlüssel am Schlüsselleser 8 startet."
+practice = "Das Szenario ist eine in der Zentrale programmierte Abfolge von Aktionen. Der Schlüssel startet das Szenario mit dieser Nummer."
+usual = "Das Szenario, das der Kunde braucht."
+wrong = "Ein leeres Szenario: Der Schlüssel tut nichts. Ein falsches Szenario: Der Schlüssel tut etwas anderes."

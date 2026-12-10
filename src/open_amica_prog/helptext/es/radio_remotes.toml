@@ -1,0 +1,215 @@
+[serial_code]
+what = "El código de ocho cifras del mando a distancia."
+practice = "El código es secreto: quien lo conoce puede mandar la central. El teclado puede aprenderlo al pulsar una tecla."
+usual = "Vacío para una posición libre."
+wrong = "Un código erróneo: el mando a distancia no se reconoce. Un código duplicado: dos posiciones responden al mismo mando."
+
+[description]
+what = "El nombre del mando a distancia, de hasta 16 caracteres."
+practice = "El nombre aparece en el archivo de eventos y en los SMS. Sirve para saber quién ha operado."
+usual = "El nombre de la persona que usa el mando a distancia."
+wrong = "Un nombre igual para varios mandos: en el archivo de eventos no se sabe quién ha operado."
+
+[sms_on_arm_disarm]
+what = "Indica si la central envía un SMS en cada armado y desarmado hecho con este mando a distancia."
+practice = "Hacen falta el módulo GSM y los números de teléfono programados. El SMS indica qué mando ha operado."
+usual = "Activado solo para quien exige un control."
+wrong = "Activado para todos: muchos SMS inútiles. Activado sin módulo GSM: no sale ningún mensaje."
+
+[temporary]
+what = "Hace el mando a distancia temporal: la central lo ignora, salvo en las franjas horarias de un programa horario."
+practice = "Un programa horario con la acción Habilita los mandos a distancia lo activa y lo desactiva. Fuera de la franja, el mando no sirve."
+usual = "Desactivado para los mandos siempre válidos."
+wrong = "Activado sin programa horario: el mando a distancia no funciona nunca."
+
+[button_1_function]
+what = "Qué hace la tecla roja."
+practice = "Las funciones sobre las áreas son Arma las áreas, Desarma las áreas, Arma o desarma en cada pulsación y Muestra el estado de las áreas. Las otras funciones son La tecla no hace nada, Activa o desactiva una salida y Activa o desactiva la salida de un actuador. Las últimas son Inicia un escenario y Da la alarma de atraco."
+usual = "Una sola tarea clara por tecla."
+wrong = "Una función distinta del uso previsto: la tecla hace otra acción."
+
+[button_1_siren_signal]
+what = "Indica si las sirenas señalan la operación de la tecla roja."
+practice = "Vale para armado, desarmado y las dos alternadas. Las sirenas de las áreas elegidas hacen su señal de armado."
+usual = "Según el proyecto."
+wrong = "Activado con sirenas que no deben sonar de noche: suenan en cada operación."
+
+[button_1_robbery_siren]
+what = "Indica si el atraco de la tecla roja hace sonar la sirena."
+practice = "Activado: la sirena suena durante la duración de la sirena en la alarma de atraco. Desactivado: el aviso es silencioso."
+usual = "Desactivado, para un atraco silencioso."
+wrong = "Activado: la sirena avisa también al agresor."
+
+[button_1_forced_arm]
+what = "Indica si la tecla roja arma también con zonas abiertas."
+practice = "Vale para armado y para armado o desarmado alternados. El LED parpadea en rojo si hay zonas abiertas."
+usual = "Desactivado."
+wrong = "Activado sin motivo: la instalación se arma con una ventana abierta."
+
+[button_1_areas]
+what = "Las áreas en las que opera la tecla roja."
+practice = "La tecla arma, desarma, consulta o da el atraco en estas áreas."
+usual = "Las áreas en las que está instalado el módulo."
+wrong = "Falta un área: el módulo no reacciona a los eventos de esa área. Sobra un área: reacciona a eventos que no le corresponden."
+
+[button_1_command]
+what = "El número de la salida, de 1 a 76, que manda la tecla roja."
+practice = "Cada pulsación enciende o apaga la salida. El LED del mando a distancia muestra el estado: rojo activada, verde desactivada."
+usual = "La salida de un mando a distancia, como la cancela."
+wrong = "Un número erróneo: la tecla manda otra carga."
+
+[button_1_actuator_output]
+what = "El número de la salida de actuador, de 1 a 64, que manda la tecla roja."
+practice = "La salida es la de un actuador de radio o de bus. Cada pulsación la enciende o la apaga."
+usual = "La salida de una luz o de una persiana."
+wrong = "Un número erróneo: la tecla manda otro actuador."
+
+[button_1_scenario]
+what = "El número del escenario, de 1 a 10, que inicia la tecla roja."
+practice = "El escenario es una secuencia de acciones programada en la central. El LED se pone rojo cuando arranca."
+usual = "El escenario que necesita el cliente."
+wrong = "Un escenario vacío: la tecla no hace nada. Un escenario erróneo: la tecla hace otra cosa."
+
+[button_2_function]
+what = "Qué hace la tecla verde."
+practice = "Las funciones sobre las áreas son Arma las áreas, Desarma las áreas, Arma o desarma en cada pulsación y Muestra el estado de las áreas. Las otras funciones son La tecla no hace nada, Activa o desactiva una salida y Activa o desactiva la salida de un actuador. Las últimas son Inicia un escenario y Da la alarma de atraco."
+usual = "Una sola tarea clara por tecla."
+wrong = "Una función distinta del uso previsto: la tecla hace otra acción."
+
+[button_2_siren_signal]
+what = "Indica si las sirenas señalan la operación de la tecla verde."
+practice = "Vale para armado, desarmado y las dos alternadas. Las sirenas de las áreas elegidas hacen su señal de armado."
+usual = "Según el proyecto."
+wrong = "Activado con sirenas que no deben sonar de noche: suenan en cada operación."
+
+[button_2_robbery_siren]
+what = "Indica si el atraco de la tecla verde hace sonar la sirena."
+practice = "Activado: la sirena suena durante la duración de la sirena en la alarma de atraco. Desactivado: el aviso es silencioso."
+usual = "Desactivado, para un atraco silencioso."
+wrong = "Activado: la sirena avisa también al agresor."
+
+[button_2_forced_arm]
+what = "Indica si la tecla verde arma también con zonas abiertas."
+practice = "Vale para armado y para armado o desarmado alternados. El LED parpadea en rojo si hay zonas abiertas."
+usual = "Desactivado."
+wrong = "Activado sin motivo: la instalación se arma con una ventana abierta."
+
+[button_2_areas]
+what = "Las áreas en las que opera la tecla verde."
+practice = "La tecla arma, desarma, consulta o da el atraco en estas áreas."
+usual = "Las áreas en las que está instalado el módulo."
+wrong = "Falta un área: el módulo no reacciona a los eventos de esa área. Sobra un área: reacciona a eventos que no le corresponden."
+
+[button_2_command]
+what = "El número de la salida, de 1 a 76, que manda la tecla verde."
+practice = "Cada pulsación enciende o apaga la salida. El LED del mando a distancia muestra el estado: rojo activada, verde desactivada."
+usual = "La salida de un mando a distancia, como la cancela."
+wrong = "Un número erróneo: la tecla manda otra carga."
+
+[button_2_actuator_output]
+what = "El número de la salida de actuador, de 1 a 64, que manda la tecla verde."
+practice = "La salida es la de un actuador de radio o de bus. Cada pulsación la enciende o la apaga."
+usual = "La salida de una luz o de una persiana."
+wrong = "Un número erróneo: la tecla manda otro actuador."
+
+[button_2_scenario]
+what = "El número del escenario, de 1 a 10, que inicia la tecla verde."
+practice = "El escenario es una secuencia de acciones programada en la central. El LED se pone rojo cuando arranca."
+usual = "El escenario que necesita el cliente."
+wrong = "Un escenario vacío: la tecla no hace nada. Un escenario erróneo: la tecla hace otra cosa."
+
+[button_3_function]
+what = "Qué hace la tecla azul."
+practice = "Las funciones sobre las áreas son Arma las áreas, Desarma las áreas, Arma o desarma en cada pulsación y Muestra el estado de las áreas. Las otras funciones son La tecla no hace nada, Activa o desactiva una salida y Activa o desactiva la salida de un actuador. Las últimas son Inicia un escenario y Da la alarma de atraco."
+usual = "Una sola tarea clara por tecla."
+wrong = "Una función distinta del uso previsto: la tecla hace otra acción."
+
+[button_3_siren_signal]
+what = "Indica si las sirenas señalan la operación de la tecla azul."
+practice = "Vale para armado, desarmado y las dos alternadas. Las sirenas de las áreas elegidas hacen su señal de armado."
+usual = "Según el proyecto."
+wrong = "Activado con sirenas que no deben sonar de noche: suenan en cada operación."
+
+[button_3_robbery_siren]
+what = "Indica si el atraco de la tecla azul hace sonar la sirena."
+practice = "Activado: la sirena suena durante la duración de la sirena en la alarma de atraco. Desactivado: el aviso es silencioso."
+usual = "Desactivado, para un atraco silencioso."
+wrong = "Activado: la sirena avisa también al agresor."
+
+[button_3_forced_arm]
+what = "Indica si la tecla azul arma también con zonas abiertas."
+practice = "Vale para armado y para armado o desarmado alternados. El LED parpadea en rojo si hay zonas abiertas."
+usual = "Desactivado."
+wrong = "Activado sin motivo: la instalación se arma con una ventana abierta."
+
+[button_3_areas]
+what = "Las áreas en las que opera la tecla azul."
+practice = "La tecla arma, desarma, consulta o da el atraco en estas áreas."
+usual = "Las áreas en las que está instalado el módulo."
+wrong = "Falta un área: el módulo no reacciona a los eventos de esa área. Sobra un área: reacciona a eventos que no le corresponden."
+
+[button_3_command]
+what = "El número de la salida, de 1 a 76, que manda la tecla azul."
+practice = "Cada pulsación enciende o apaga la salida. El LED del mando a distancia muestra el estado: rojo activada, verde desactivada."
+usual = "La salida de un mando a distancia, como la cancela."
+wrong = "Un número erróneo: la tecla manda otra carga."
+
+[button_3_actuator_output]
+what = "El número de la salida de actuador, de 1 a 64, que manda la tecla azul."
+practice = "La salida es la de un actuador de radio o de bus. Cada pulsación la enciende o la apaga."
+usual = "La salida de una luz o de una persiana."
+wrong = "Un número erróneo: la tecla manda otro actuador."
+
+[button_3_scenario]
+what = "El número del escenario, de 1 a 10, que inicia la tecla azul."
+practice = "El escenario es una secuencia de acciones programada en la central. El LED se pone rojo cuando arranca."
+usual = "El escenario que necesita el cliente."
+wrong = "Un escenario vacío: la tecla no hace nada. Un escenario erróneo: la tecla hace otra cosa."
+
+[button_4_function]
+what = "Qué hace la tecla amarilla."
+practice = "Las funciones sobre las áreas son Arma las áreas, Desarma las áreas, Arma o desarma en cada pulsación y Muestra el estado de las áreas. Las otras funciones son La tecla no hace nada, Activa o desactiva una salida y Activa o desactiva la salida de un actuador. Las últimas son Inicia un escenario y Da la alarma de atraco."
+usual = "Una sola tarea clara por tecla."
+wrong = "Una función distinta del uso previsto: la tecla hace otra acción."
+
+[button_4_siren_signal]
+what = "Indica si las sirenas señalan la operación de la tecla amarilla."
+practice = "Vale para armado, desarmado y las dos alternadas. Las sirenas de las áreas elegidas hacen su señal de armado."
+usual = "Según el proyecto."
+wrong = "Activado con sirenas que no deben sonar de noche: suenan en cada operación."
+
+[button_4_robbery_siren]
+what = "Indica si el atraco de la tecla amarilla hace sonar la sirena."
+practice = "Activado: la sirena suena durante la duración de la sirena en la alarma de atraco. Desactivado: el aviso es silencioso."
+usual = "Desactivado, para un atraco silencioso."
+wrong = "Activado: la sirena avisa también al agresor."
+
+[button_4_forced_arm]
+what = "Indica si la tecla amarilla arma también con zonas abiertas."
+practice = "Vale para armado y para armado o desarmado alternados. El LED parpadea en rojo si hay zonas abiertas."
+usual = "Desactivado."
+wrong = "Activado sin motivo: la instalación se arma con una ventana abierta."
+
+[button_4_areas]
+what = "Las áreas en las que opera la tecla amarilla."
+practice = "La tecla arma, desarma, consulta o da el atraco en estas áreas."
+usual = "Las áreas en las que está instalado el módulo."
+wrong = "Falta un área: el módulo no reacciona a los eventos de esa área. Sobra un área: reacciona a eventos que no le corresponden."
+
+[button_4_command]
+what = "El número de la salida, de 1 a 76, que manda la tecla amarilla."
+practice = "Cada pulsación enciende o apaga la salida. El LED del mando a distancia muestra el estado: rojo activada, verde desactivada."
+usual = "La salida de un mando a distancia, como la cancela."
+wrong = "Un número erróneo: la tecla manda otra carga."
+
+[button_4_actuator_output]
+what = "El número de la salida de actuador, de 1 a 64, que manda la tecla amarilla."
+practice = "La salida es la de un actuador de radio o de bus. Cada pulsación la enciende o la apaga."
+usual = "La salida de una luz o de una persiana."
+wrong = "Un número erróneo: la tecla manda otro actuador."
+
+[button_4_scenario]
+what = "El número del escenario, de 1 a 10, que inicia la tecla amarilla."
+practice = "El escenario es una secuencia de acciones programada en la central. El LED se pone rojo cuando arranca."
+usual = "El escenario que necesita el cliente."
+wrong = "Un escenario vacío: la tecla no hace nada. Un escenario erróneo: la tecla hace otra cosa."

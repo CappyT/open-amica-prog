@@ -1,0 +1,23 @@
+[voice_call]
+what = "Activa la llamada de voz para este evento."
+practice = "La central llama a los números que tienen asociado este evento. El mensaje no se puede cambiar e indica qué ha ocurrido, por ejemplo la zona o el módulo. Si aquí está en No, la llamada no se hace, aunque un número tenga el evento."
+usual = "Sí, para los eventos de los que se quiere saber enseguida. Es el valor del programador del fabricante."
+wrong = "Con No nadie recibe la llamada de este evento."
+
+[sms]
+what = "Activa el SMS para este evento. Hace falta el módulo GSM. La avería del módulo GSM no tiene SMS."
+practice = "La central envía el SMS a los números que tienen asociado este evento. El texto no se puede cambiar. Si aquí está en No, el SMS no se envía, aunque un número tenga el evento."
+usual = "Sí, para los eventos de los que se quiere saber enseguida. Es el valor del programador del fabricante."
+wrong = "Con No nadie recibe el SMS de este evento."
+
+[local_signal]
+what = "La señal acústica en casa para este evento. El sabotaje usa las sirenas. Batería baja, falta de corriente de red, falta de línea telefónica y avería del módulo GSM usan el pitido."
+practice = "Sirenas: suenan en caso de sabotaje, pero no por la avería de un sensor. Pitido: un pitido intermitente en los teclados. Los demás eventos no tienen esta opción."
+usual = "Sí. Es el valor del programador del fabricante."
+wrong = "Con No el sabotaje de la central no hace sonar las sirenas. Con No la avería no hace sonar los teclados."
+
+[delay]
+what = "El tiempo de espera antes de enviar la señal remota, si la avería continúa. Es en minutos para falta de corriente de red y avería del módulo GSM, en segundos para los demás eventos con retardo. De 0 a 255."
+practice = "Falta de corriente de red, falta de línea telefónica, corriente de red restablecida y avería del módulo GSM: con 0 la señal remota está apagada. Atraco y coacción: con 0 la señal es inmediata. Durante el retardo de atraco y coacción un código anula la señal. Sabotaje, batería baja y avería general no tienen retardo."
+usual = "Falta de corriente de red 20 minutos, falta de línea telefónica 60 segundos, avería del módulo GSM 20 minutos. Atraco y coacción 0, es decir inmediato. Son los valores de fábrica del manual."
+wrong = "Demasiado corto: una interrupción breve envía una señal inútil. Demasiado largo: la señal llega tarde. Con 0 en falta de corriente de red no se avisa a nadie."

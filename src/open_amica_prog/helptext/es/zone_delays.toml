@@ -1,0 +1,11 @@
+[entry_delay]
+what = "El tiempo, de 1 a 240 segundos, que se tiene para desarmar tras abrir una zona retardada. También se llama prealarma."
+practice = "Al terminar, si no se ha tecleado el código, salta la alarma. Cada grupo de retardos, de 1 a 4, tiene su valor."
+usual = "10 segundos, el valor de fábrica. Se alarga si el recorrido hasta el teclado es largo."
+wrong = "Demasiado corto: la alarma salta antes de llegar al teclado. Demasiado largo: un intruso tiene más tiempo."
+
+[exit_delay]
+what = "El tiempo, de 1 a 240 segundos, que se tiene para salir tras armar la central."
+practice = "Durante el retardo de salida las zonas retardadas no dan alarma. Cada grupo de retardos, de 1 a 4, tiene su valor."
+usual = "20 segundos, el valor de fábrica."
+wrong = "Demasiado corto: la alarma salta mientras se sale. Demasiado largo: la instalación queda sin protección durante más tiempo."

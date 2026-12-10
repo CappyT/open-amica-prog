@@ -1,0 +1,23 @@
+[load]
+what = "La salida conectada a la carga. Cero deja vacía la posición."
+practice = "De 1 a 64: salidas de los actuadores. De 101 a 176: salidas 1 a 76 de la central, más 100. De 65 a 100: no valen."
+usual = "La carga con el índice de prioridad más alto se desconecta primero. La carga menos importante va en la última posición."
+wrong = "Una carga importante al final: se desconecta primero. Una salida equivocada: la central desconecta otra carga."
+
+[manual_only]
+what = "Indica que la central nunca desconecta esta carga por sí sola."
+practice = "Solo el usuario puede desconectarla, desde el teclado o la aplicación. La central la trata como una carga que no se desconecta sola."
+usual = "Activado para las cargas vitales, como un frigorífico o un equipo médico."
+wrong = "Activado para todas: la central no tiene cargas que desconectar y el contador salta."
+
+[count_in_total]
+what = "Indica si la potencia de esta carga entra en el total para el umbral."
+practice = "La central suma la potencia de los módulos con esta opción. Un módulo situado antes de otros cuenta una sola vez: en los demás se desactiva aquí."
+usual = "Activado para un módulo que mide por sí solo. Desactivado para un módulo situado después de otro ya contado."
+wrong = "Activado para dos módulos en serie: la misma potencia cuenta dos veces y la central desconecta las cargas sin necesidad."
+
+[auto_restore]
+what = "Indica si la central vuelve a conectar sola la carga tras el tiempo de restablecimiento."
+practice = "Activado: tras la espera, la central intenta volver a conectar la carga. Desactivado: la carga vuelve solo cuando la potencia total lo permite."
+usual = "Activado para las cargas que siguen apagadas tras la desconexión, como un termo eléctrico."
+wrong = "Activado para una carga que se reactiva sola: la central la vuelve a conectar dos veces."

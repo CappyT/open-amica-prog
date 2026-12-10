@@ -1,0 +1,23 @@
+[voice_call]
+what = "Aktiviert den Sprachanruf für dieses Ereignis."
+practice = "Die Zentrale ruft die Nummern an, denen dieses Ereignis zugeordnet ist. Die Nachricht ist nicht änderbar und nennt, was passiert ist, zum Beispiel die Zone oder das Modul. Steht hier Nein, startet der Anruf nicht, auch wenn eine Nummer das Ereignis hat."
+usual = "Ja, für Ereignisse, die Sie sofort erfahren wollen. Das ist der Wert des Programmiertools des Herstellers."
+wrong = "Bei Nein erhält niemand den Anruf für dieses Ereignis."
+
+[sms]
+what = "Aktiviert die SMS für dieses Ereignis. Sie brauchen das GSM-Modul. Die Störung des GSM-Moduls hat keine SMS."
+practice = "Die Zentrale sendet die SMS an die Nummern, denen dieses Ereignis zugeordnet ist. Der Text ist nicht änderbar. Steht hier Nein, startet die SMS nicht, auch wenn eine Nummer das Ereignis hat."
+usual = "Ja, für Ereignisse, die Sie sofort erfahren wollen. Das ist der Wert des Programmiertools des Herstellers."
+wrong = "Bei Nein erhält niemand die SMS für dieses Ereignis."
+
+[local_signal]
+what = "Die akustische Meldung im Haus für dieses Ereignis. Die Sabotage verwendet die Sirenen. Batterie schwach, Netzausfall, Ausfall der Telefonleitung und Störung des GSM-Moduls verwenden den Signalton."
+practice = "Sirenen: Sie ertönen bei Sabotage, aber nicht bei einer Melderstörung. Signalton: ein intermittierender Signalton an den Bedienteilen. Die anderen Ereignisse haben diese Option nicht."
+usual = "Ja. Das ist der Wert des Programmiertools des Herstellers."
+wrong = "Bei Nein lässt die Sabotage der Zentrale die Sirenen nicht ertönen. Bei Nein lässt die Störung die Bedienteile nicht ertönen."
+
+[delay]
+what = "Die Wartezeit vor dem Senden der Fernmeldung, wenn die Störung noch andauert. Sie ist in Minuten für Netzausfall und Störung des GSM-Moduls, in Sekunden für die anderen Ereignisse mit Verzögerung. Von 0 bis 255."
+practice = "Netzausfall, Ausfall der Telefonleitung, Netzwiederkehr und Störung des GSM-Moduls: Bei 0 ist die Fernmeldung aus. Überfall und Bedrohung: Bei 0 erfolgt die Meldung sofort. Während der Verzögerung bei Überfall und Bedrohung bricht ein Code die Meldung ab. Sabotage, Batterie schwach und allgemeine Störung haben keine Verzögerung."
+usual = "Netzausfall 20 Minuten, Ausfall der Telefonleitung 60 Sekunden, Störung des GSM-Moduls 20 Minuten. Überfall und Bedrohung 0, also sofort. Das sind die Werkswerte des Handbuchs."
+wrong = "Zu kurz: Eine kurze Unterbrechung sendet eine unnötige Meldung. Zu lang: Die Meldung kommt spät. Bei 0 für Netzausfall wird niemand benachrichtigt."

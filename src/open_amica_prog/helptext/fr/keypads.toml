@@ -1,0 +1,89 @@
+[installed]
+what = "Indique que le clavier est programmé dans la centrale."
+practice = "La centrale gère seulement les modules qu'elle a reconnus avec la recherche de modules. Un module hors de la liste ne fonctionne pas bien."
+usual = "Activé pour chaque clavier raccordé. Désactivé pour les adresses libres."
+wrong = "Désactivé pour un clavier raccordé : la centrale ne le gère pas. Activé pour une adresse libre : la centrale cherche un module qui n'existe pas."
+
+[tamper_report]
+what = "Indique si la centrale signale l'ouverture du contact d'autoprotection du clavier."
+practice = "Activé : l'ouverture génère un signalement d'alarme, avec sirène ou appels. Désactivé : l'événement va seulement dans l'historique des événements."
+usual = "Activé."
+wrong = "Désactivé : personne n'est averti si quelqu'un ouvre le clavier."
+
+[bus_fault_report]
+what = "Indique si la centrale signale que le clavier ne répond pas sur le bus."
+practice = "Activé : une coupure de fils ou un défaut du bus génère un signalement d'alarme, avec sirène ou appels. Désactivé : l'événement va seulement dans l'historique des événements."
+usual = "Activé."
+wrong = "Désactivé : personne n'est averti si le clavier se déconnecte."
+
+[scenarios]
+what = "Les scénarios, de 1 à 10, que le clavier peut exécuter."
+practice = "Le scénario est une séquence d'actions programmée sur la centrale. Le clavier propose seulement les scénarios choisis."
+usual = "Tous les scénarios que l'installation utilise."
+wrong = "Un scénario non choisi n'apparaît pas sur le clavier. Un scénario choisi par erreur peut être exécuté par celui qui utilise ce clavier."
+
+[areas]
+what = "Les secteurs que le clavier gère."
+practice = "Le clavier arme, désarme et affiche seulement ces secteurs."
+usual = "Tous les secteurs de l'installation, pour un clavier à l'intérieur. Seulement les secteurs utiles pour un clavier extérieur."
+wrong = "Un clavier ne peut pas commander un secteur non choisi. Un clavier extérieur avec trop de secteurs peut désarmer des parties qu'il ne devrait pas."
+
+[audio]
+what = "Active les messages vocaux de guidage du clavier."
+practice = "Avec l'audio activé, le clavier dit à voix haute ce qui se passe. Cela couvre la mise en service, le désarmement, l'exclusion de zones et les commandes."
+usual = "Activé si le clavier a l'audio raccordé. Désactivé dans les autres cas."
+wrong = "Désactivé : le clavier reste muet. Activé sans module audio : aucun effet."
+
+[chime]
+what = "Active le carillon : un son quand une zone de type carillon s'ouvre."
+practice = "Le carillon est un avertissement vocal ou une séquence de bips. Il s'applique seulement à ce clavier."
+usual = "Activé pour un clavier près d'une entrée ou d'un magasin. Désactivé dans une chambre."
+wrong = "Désactivé : le clavier n'avertit pas quand la porte s'ouvre. Activé là où il gêne : sons inutiles."
+
+[entry_delay_beep]
+what = "Active les bips pendant la temporisation d'entrée."
+practice = "Quand vous entrez, le clavier émet des bips plus longs jusqu'à la saisie du code."
+usual = "Activé sur le clavier près de la porte d'entrée."
+wrong = "Désactivé : vous n'entendez pas combien de temps il reste. Activé sur les claviers éloignés : bips inutiles."
+
+[exit_delay_beep]
+what = "Active les bips pendant la temporisation de sortie."
+practice = "Après la mise en service, le clavier émet une séquence de bips jusqu'à la fin du temps pour sortir."
+usual = "Activé sur le clavier que vous utilisez pour armer."
+wrong = "Désactivé : vous n'entendez pas quand le temps pour sortir va se terminer."
+
+[delayed_zone_notice]
+what = "Avertit s'il y a des zones temporisées ouvertes pendant la mise en service."
+practice = "Le clavier affiche l'avertissement pendant que vous armez l'installation."
+usual = "Activé."
+wrong = "Désactivé : vous ne savez pas qu'une porte temporisée est encore ouverte."
+
+[voice_mailbox]
+what = "Active la messagerie vocale sur le clavier."
+practice = "L'utilisateur peut enregistrer, écouter et effacer le message de messagerie depuis ce clavier."
+usual = "Activé sur un clavier dans un lieu de passage, si l'installation utilise la messagerie."
+wrong = "Désactivé : on ne peut pas utiliser la messagerie depuis ce clavier."
+
+[alarm_beep]
+what = "Active un bip long quand une zone déclenche l'alarme."
+practice = "Le bip dure autant que la sirène. Cela s'applique aux zones activées pour cet avertissement."
+usual = "Désactivé."
+wrong = "Activé dans une chambre : le bip réveille celui qui dort. Désactivé : aucun avertissement sur le clavier."
+
+[quick_forced_arming]
+what = "Active la mise en service rapide forcée depuis ce clavier."
+practice = "L'installation s'arme même avec des zones ouvertes. Cela ne s'applique pas aux claviers Simplya."
+usual = "Activé seulement s'il faut armer même avec une fenêtre ouverte."
+wrong = "Activé : on peut armer l'installation sans remarquer une porte ouverte. Désactivé : la mise en service échoue avec une zone ouverte."
+
+[quick_disarm_by_code]
+what = "Désarme tout de suite quand vous saisissez un code."
+practice = "Avec l'installation armée, le code suffit. Cela s'applique à tous les codes qui peuvent désarmer. Cela ne s'applique pas aux claviers Simplya."
+usual = "Activé : c'est la façon la plus rapide d'entrer."
+wrong = "Désactivé : vous devez appuyer sur d'autres touches avant de saisir le code, et la temporisation d'entrée peut expirer."
+
+[smartweb_zones]
+what = "Rend les zones visibles dans SmartWeb."
+practice = "L'option concerne le module web raccordé comme clavier."
+usual = "Désactivé, sauf si le module est SmartWeb."
+wrong = "Les zones n'apparaissent pas dans SmartWeb, ou apparaissent quand elles ne servent pas."

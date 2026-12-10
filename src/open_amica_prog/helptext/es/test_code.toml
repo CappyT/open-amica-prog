@@ -1,0 +1,5 @@
+[code]
+what = "El código que abre las funciones de Prueba de la instalación, para probar sensores y dispositivos."
+practice = "Se teclea en el teclado, como los demás códigos."
+usual = "El que elige el instalador. El valor de fábrica es 123123, o 1231 con códigos de 4 cifras."
+wrong = "Si queda el de fábrica, quien lo conozca puede iniciar las pruebas en la instalación."

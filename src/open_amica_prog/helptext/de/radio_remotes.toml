@@ -1,0 +1,215 @@
+[serial_code]
+what = "Der achtstellige Code des Handsenders."
+practice = "Der Code ist ein Geheimnis: Wer ihn kennt, kann die Zentrale steuern. Das Bedienteil kann ihn durch einen Tastendruck einlernen."
+usual = "Leer für einen freien Platz."
+wrong = "Ein falscher Code: Der Handsender wird nicht erkannt. Ein doppelter Code: Zwei Plätze antworten auf denselben Handsender."
+
+[description]
+what = "Der Name des Handsenders, bis zu 16 Zeichen."
+practice = "Der Name erscheint im Ereignisarchiv und in den SMS. Er zeigt, wer gehandelt hat."
+usual = "Der Name der Person, die den Handsender nutzt."
+wrong = "Derselbe Name für mehrere Handsender: Im Archiv ist nicht erkennbar, wer gehandelt hat."
+
+[sms_on_arm_disarm]
+what = "Gibt an, ob die Zentrale bei jeder Scharf- und Unscharfschaltung mit diesem Handsender eine SMS sendet."
+practice = "Es braucht das GSM-Modul und die programmierten Telefonnummern. Die SMS nennt den Handsender, der gehandelt hat."
+usual = "Ein nur für Personen, die eine Kontrolle brauchen."
+wrong = "Ein für alle: viele unnötige SMS. Ein ohne GSM-Modul: Es wird keine Nachricht gesendet."
+
+[temporary]
+what = "Macht den Handsender temporär: Die Zentrale ignoriert ihn, außer in den Zeitfenstern eines Zeitprogramms."
+practice = "Ein Zeitprogramm mit der Aktion Gibt die Handsender frei schaltet ihn ein und aus. Außerhalb des Zeitfensters ist der Handsender nutzlos."
+usual = "Aus für Handsender, die immer gültig sind."
+wrong = "Ein ohne Zeitprogramm: Der Handsender funktioniert nie."
+
+[button_1_function]
+what = "Was die rote Taste bewirkt."
+practice = "Die Funktionen sind: Die Taste bewirkt nichts. Schaltet die Bereiche scharf. Schaltet die Bereiche unscharf. Schaltet bei jedem Druck scharf oder unscharf. Zeigt den Status der Bereiche. Schaltet einen Ausgang ein oder aus. Schaltet den Ausgang eines Aktors ein oder aus. Startet ein Szenario. Löst den Überfallalarm aus."
+usual = "Eine einzige klare Aufgabe pro Taste."
+wrong = "Eine Funktion, die nicht der vorgesehenen Nutzung entspricht: Die Taste führt eine andere Aktion aus."
+
+[button_1_siren_signal]
+what = "Gibt an, ob die Sirenen den Vorgang der roten Taste anzeigen."
+practice = "Gilt für die Funktionen Schaltet die Bereiche scharf, Schaltet die Bereiche unscharf und Schaltet bei jedem Druck scharf oder unscharf. Die Sirenen der gewählten Bereiche geben ihre Scharfschaltungsanzeige ab."
+usual = "Wie im Projekt vorgesehen."
+wrong = "Ein bei Sirenen, die nachts nicht ertönen sollen: Sie ertönen bei jedem Vorgang."
+
+[button_1_robbery_siren]
+what = "Gibt an, ob der Überfall der roten Taste die Sirene ertönen lässt."
+practice = "Ein: Die Sirene ertönt während des Überfallalarms für die Sirenendauer. Aus: Die Meldung bleibt stumm."
+usual = "Aus, für einen stillen Überfall."
+wrong = "Ein: Die Sirene warnt auch den Angreifer."
+
+[button_1_forced_arm]
+what = "Gibt an, ob die rote Taste auch bei offenen Zonen scharf schaltet."
+practice = "Gilt für die Funktionen Schaltet die Bereiche scharf und Schaltet bei jedem Druck scharf oder unscharf. Die LED blinkt rot, wenn Zonen offen sind."
+usual = "Aus."
+wrong = "Ohne Grund ein: Die Anlage schaltet mit einem offenen Fenster scharf."
+
+[button_1_areas]
+what = "Die Bereiche, auf die die rote Taste wirkt."
+practice = "Die Taste schaltet auf diesen Bereichen scharf, unscharf, fragt ab oder löst den Überfall aus."
+usual = "Die Bereiche, in denen das Modul installiert ist."
+wrong = "Ein fehlender Bereich: Das Modul reagiert nicht auf Ereignisse dieses Bereichs. Ein zusätzlicher Bereich: Es reagiert auf Ereignisse, die es nicht betreffen."
+
+[button_1_command]
+what = "Die Nummer des Ausgangs, von 1 bis 76, den die rote Taste steuert."
+practice = "Jeder Druck schaltet den Ausgang ein oder aus. Die LED des Handsenders zeigt den Zustand: rot aktiviert, grün deaktiviert."
+usual = "Der Ausgang eines Befehls, wie das Tor."
+wrong = "Eine falsche Nummer: Die Taste steuert eine andere Last."
+
+[button_1_actuator_output]
+what = "Die Nummer des Aktorausgangs, von 1 bis 64, den die rote Taste steuert."
+practice = "Der Ausgang gehört einem Funk- oder Bus-Aktor. Jeder Druck schaltet ihn ein oder aus."
+usual = "Der Ausgang eines Lichts oder eines Rollladens."
+wrong = "Eine falsche Nummer: Die Taste steuert einen anderen Aktor."
+
+[button_1_scenario]
+what = "Die Nummer des Szenarios, von 1 bis 10, das die rote Taste startet."
+practice = "Das Szenario ist eine in der Zentrale programmierte Abfolge von Aktionen. Die LED wird rot, wenn es startet."
+usual = "Das Szenario, das der Kunde braucht."
+wrong = "Ein leeres Szenario: Die Taste tut nichts. Ein falsches Szenario: Die Taste tut etwas anderes."
+
+[button_2_function]
+what = "Was die grüne Taste bewirkt."
+practice = "Die Funktionen sind: Die Taste bewirkt nichts. Schaltet die Bereiche scharf. Schaltet die Bereiche unscharf. Schaltet bei jedem Druck scharf oder unscharf. Zeigt den Status der Bereiche. Schaltet einen Ausgang ein oder aus. Schaltet den Ausgang eines Aktors ein oder aus. Startet ein Szenario. Löst den Überfallalarm aus."
+usual = "Eine einzige klare Aufgabe pro Taste."
+wrong = "Eine Funktion, die nicht der vorgesehenen Nutzung entspricht: Die Taste führt eine andere Aktion aus."
+
+[button_2_siren_signal]
+what = "Gibt an, ob die Sirenen den Vorgang der grünen Taste anzeigen."
+practice = "Gilt für die Funktionen Schaltet die Bereiche scharf, Schaltet die Bereiche unscharf und Schaltet bei jedem Druck scharf oder unscharf. Die Sirenen der gewählten Bereiche geben ihre Scharfschaltungsanzeige ab."
+usual = "Wie im Projekt vorgesehen."
+wrong = "Ein bei Sirenen, die nachts nicht ertönen sollen: Sie ertönen bei jedem Vorgang."
+
+[button_2_robbery_siren]
+what = "Gibt an, ob der Überfall der grünen Taste die Sirene ertönen lässt."
+practice = "Ein: Die Sirene ertönt während des Überfallalarms für die Sirenendauer. Aus: Die Meldung bleibt stumm."
+usual = "Aus, für einen stillen Überfall."
+wrong = "Ein: Die Sirene warnt auch den Angreifer."
+
+[button_2_forced_arm]
+what = "Gibt an, ob die grüne Taste auch bei offenen Zonen scharf schaltet."
+practice = "Gilt für die Funktionen Schaltet die Bereiche scharf und Schaltet bei jedem Druck scharf oder unscharf. Die LED blinkt rot, wenn Zonen offen sind."
+usual = "Aus."
+wrong = "Ohne Grund ein: Die Anlage schaltet mit einem offenen Fenster scharf."
+
+[button_2_areas]
+what = "Die Bereiche, auf die die grüne Taste wirkt."
+practice = "Die Taste schaltet auf diesen Bereichen scharf, unscharf, fragt ab oder löst den Überfall aus."
+usual = "Die Bereiche, in denen das Modul installiert ist."
+wrong = "Ein fehlender Bereich: Das Modul reagiert nicht auf Ereignisse dieses Bereichs. Ein zusätzlicher Bereich: Es reagiert auf Ereignisse, die es nicht betreffen."
+
+[button_2_command]
+what = "Die Nummer des Ausgangs, von 1 bis 76, den die grüne Taste steuert."
+practice = "Jeder Druck schaltet den Ausgang ein oder aus. Die LED des Handsenders zeigt den Zustand: rot aktiviert, grün deaktiviert."
+usual = "Der Ausgang eines Befehls, wie das Tor."
+wrong = "Eine falsche Nummer: Die Taste steuert eine andere Last."
+
+[button_2_actuator_output]
+what = "Die Nummer des Aktorausgangs, von 1 bis 64, den die grüne Taste steuert."
+practice = "Der Ausgang gehört einem Funk- oder Bus-Aktor. Jeder Druck schaltet ihn ein oder aus."
+usual = "Der Ausgang eines Lichts oder eines Rollladens."
+wrong = "Eine falsche Nummer: Die Taste steuert einen anderen Aktor."
+
+[button_2_scenario]
+what = "Die Nummer des Szenarios, von 1 bis 10, das die grüne Taste startet."
+practice = "Das Szenario ist eine in der Zentrale programmierte Abfolge von Aktionen. Die LED wird rot, wenn es startet."
+usual = "Das Szenario, das der Kunde braucht."
+wrong = "Ein leeres Szenario: Die Taste tut nichts. Ein falsches Szenario: Die Taste tut etwas anderes."
+
+[button_3_function]
+what = "Was die blaue Taste bewirkt."
+practice = "Die Funktionen sind: Die Taste bewirkt nichts. Schaltet die Bereiche scharf. Schaltet die Bereiche unscharf. Schaltet bei jedem Druck scharf oder unscharf. Zeigt den Status der Bereiche. Schaltet einen Ausgang ein oder aus. Schaltet den Ausgang eines Aktors ein oder aus. Startet ein Szenario. Löst den Überfallalarm aus."
+usual = "Eine einzige klare Aufgabe pro Taste."
+wrong = "Eine Funktion, die nicht der vorgesehenen Nutzung entspricht: Die Taste führt eine andere Aktion aus."
+
+[button_3_siren_signal]
+what = "Gibt an, ob die Sirenen den Vorgang der blauen Taste anzeigen."
+practice = "Gilt für die Funktionen Schaltet die Bereiche scharf, Schaltet die Bereiche unscharf und Schaltet bei jedem Druck scharf oder unscharf. Die Sirenen der gewählten Bereiche geben ihre Scharfschaltungsanzeige ab."
+usual = "Wie im Projekt vorgesehen."
+wrong = "Ein bei Sirenen, die nachts nicht ertönen sollen: Sie ertönen bei jedem Vorgang."
+
+[button_3_robbery_siren]
+what = "Gibt an, ob der Überfall der blauen Taste die Sirene ertönen lässt."
+practice = "Ein: Die Sirene ertönt während des Überfallalarms für die Sirenendauer. Aus: Die Meldung bleibt stumm."
+usual = "Aus, für einen stillen Überfall."
+wrong = "Ein: Die Sirene warnt auch den Angreifer."
+
+[button_3_forced_arm]
+what = "Gibt an, ob die blaue Taste auch bei offenen Zonen scharf schaltet."
+practice = "Gilt für die Funktionen Schaltet die Bereiche scharf und Schaltet bei jedem Druck scharf oder unscharf. Die LED blinkt rot, wenn Zonen offen sind."
+usual = "Aus."
+wrong = "Ohne Grund ein: Die Anlage schaltet mit einem offenen Fenster scharf."
+
+[button_3_areas]
+what = "Die Bereiche, auf die die blaue Taste wirkt."
+practice = "Die Taste schaltet auf diesen Bereichen scharf, unscharf, fragt ab oder löst den Überfall aus."
+usual = "Die Bereiche, in denen das Modul installiert ist."
+wrong = "Ein fehlender Bereich: Das Modul reagiert nicht auf Ereignisse dieses Bereichs. Ein zusätzlicher Bereich: Es reagiert auf Ereignisse, die es nicht betreffen."
+
+[button_3_command]
+what = "Die Nummer des Ausgangs, von 1 bis 76, den die blaue Taste steuert."
+practice = "Jeder Druck schaltet den Ausgang ein oder aus. Die LED des Handsenders zeigt den Zustand: rot aktiviert, grün deaktiviert."
+usual = "Der Ausgang eines Befehls, wie das Tor."
+wrong = "Eine falsche Nummer: Die Taste steuert eine andere Last."
+
+[button_3_actuator_output]
+what = "Die Nummer des Aktorausgangs, von 1 bis 64, den die blaue Taste steuert."
+practice = "Der Ausgang gehört einem Funk- oder Bus-Aktor. Jeder Druck schaltet ihn ein oder aus."
+usual = "Der Ausgang eines Lichts oder eines Rollladens."
+wrong = "Eine falsche Nummer: Die Taste steuert einen anderen Aktor."
+
+[button_3_scenario]
+what = "Die Nummer des Szenarios, von 1 bis 10, das die blaue Taste startet."
+practice = "Das Szenario ist eine in der Zentrale programmierte Abfolge von Aktionen. Die LED wird rot, wenn es startet."
+usual = "Das Szenario, das der Kunde braucht."
+wrong = "Ein leeres Szenario: Die Taste tut nichts. Ein falsches Szenario: Die Taste tut etwas anderes."
+
+[button_4_function]
+what = "Was die gelbe Taste bewirkt."
+practice = "Die Funktionen sind: Die Taste bewirkt nichts. Schaltet die Bereiche scharf. Schaltet die Bereiche unscharf. Schaltet bei jedem Druck scharf oder unscharf. Zeigt den Status der Bereiche. Schaltet einen Ausgang ein oder aus. Schaltet den Ausgang eines Aktors ein oder aus. Startet ein Szenario. Löst den Überfallalarm aus."
+usual = "Eine einzige klare Aufgabe pro Taste."
+wrong = "Eine Funktion, die nicht der vorgesehenen Nutzung entspricht: Die Taste führt eine andere Aktion aus."
+
+[button_4_siren_signal]
+what = "Gibt an, ob die Sirenen den Vorgang der gelben Taste anzeigen."
+practice = "Gilt für die Funktionen Schaltet die Bereiche scharf, Schaltet die Bereiche unscharf und Schaltet bei jedem Druck scharf oder unscharf. Die Sirenen der gewählten Bereiche geben ihre Scharfschaltungsanzeige ab."
+usual = "Wie im Projekt vorgesehen."
+wrong = "Ein bei Sirenen, die nachts nicht ertönen sollen: Sie ertönen bei jedem Vorgang."
+
+[button_4_robbery_siren]
+what = "Gibt an, ob der Überfall der gelben Taste die Sirene ertönen lässt."
+practice = "Ein: Die Sirene ertönt während des Überfallalarms für die Sirenendauer. Aus: Die Meldung bleibt stumm."
+usual = "Aus, für einen stillen Überfall."
+wrong = "Ein: Die Sirene warnt auch den Angreifer."
+
+[button_4_forced_arm]
+what = "Gibt an, ob die gelbe Taste auch bei offenen Zonen scharf schaltet."
+practice = "Gilt für die Funktionen Schaltet die Bereiche scharf und Schaltet bei jedem Druck scharf oder unscharf. Die LED blinkt rot, wenn Zonen offen sind."
+usual = "Aus."
+wrong = "Ohne Grund ein: Die Anlage schaltet mit einem offenen Fenster scharf."
+
+[button_4_areas]
+what = "Die Bereiche, auf die die gelbe Taste wirkt."
+practice = "Die Taste schaltet auf diesen Bereichen scharf, unscharf, fragt ab oder löst den Überfall aus."
+usual = "Die Bereiche, in denen das Modul installiert ist."
+wrong = "Ein fehlender Bereich: Das Modul reagiert nicht auf Ereignisse dieses Bereichs. Ein zusätzlicher Bereich: Es reagiert auf Ereignisse, die es nicht betreffen."
+
+[button_4_command]
+what = "Die Nummer des Ausgangs, von 1 bis 76, den die gelbe Taste steuert."
+practice = "Jeder Druck schaltet den Ausgang ein oder aus. Die LED des Handsenders zeigt den Zustand: rot aktiviert, grün deaktiviert."
+usual = "Der Ausgang eines Befehls, wie das Tor."
+wrong = "Eine falsche Nummer: Die Taste steuert eine andere Last."
+
+[button_4_actuator_output]
+what = "Die Nummer des Aktorausgangs, von 1 bis 64, den die gelbe Taste steuert."
+practice = "Der Ausgang gehört einem Funk- oder Bus-Aktor. Jeder Druck schaltet ihn ein oder aus."
+usual = "Der Ausgang eines Lichts oder eines Rollladens."
+wrong = "Eine falsche Nummer: Die Taste steuert einen anderen Aktor."
+
+[button_4_scenario]
+what = "Die Nummer des Szenarios, von 1 bis 10, das die gelbe Taste startet."
+practice = "Das Szenario ist eine in der Zentrale programmierte Abfolge von Aktionen. Die LED wird rot, wenn es startet."
+usual = "Das Szenario, das der Kunde braucht."
+wrong = "Ein leeres Szenario: Die Taste tut nichts. Ein falsches Szenario: Die Taste tut etwas anderes."

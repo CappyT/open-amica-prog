@@ -1,0 +1,65 @@
+[peripheral_code]
+what = "Der sechsstellige Code, mit dem die Leitstelle diese Zentrale in den digitalen Berichten erkennt."
+practice = "Beim Format Contact ID hat der Code vier Ziffern. Die Zentrale sendet nur die letzten vier, daher bleiben die ersten zwei 00."
+usual = "Der Code, den die Leitstelle vergibt. Ohne Leitstelle bleibt er leer oder null."
+wrong = "Ein falscher Code: Die Leitstelle empfängt die Berichte, ordnet sie aber einem anderen Kunden zu oder verwirft sie."
+
+[data_format]
+what = "Das Protokoll, mit dem die Zentrale die Berichte an die Leitstelle sendet: Keine Meldung, Contact ID, Multilink, Combivox IP oder SIA IP."
+practice = "Keine Meldung schaltet die digitalen Berichte aus, auch wenn Nummern vorhanden sind. Contact ID ist der Ademco-Standard. Multilink und Combivox IP funktionieren nur mit Combivox-Multilink-Empfängern. SIA IP funktioniert mit SIA-DC-09-Empfängern."
+usual = "Das Format, das der Empfänger der Leitstelle unterstützt. Contact ID für die Telefonleitung, SIA IP oder Combivox IP für das Netzwerk."
+wrong = "Ein Format, das der Empfänger nicht versteht: Die Berichte kommen unlesbar an oder gar nicht."
+
+[call_attempts]
+what = "Wie oft die Zentrale versucht, einen Bericht zu senden, wenn der erste Versuch scheitert."
+practice = "Das Feld gilt für die Nummern der Leitstelle und für die IP-Übertragung."
+usual = "8 (Werkswert). Das Feld geht von 1 bis 9."
+wrong = "Zu niedrig: Eine kurze Störung der Leitung lässt den Bericht verloren gehen."
+
+[gsm_link_type]
+what = "Das Protokoll der Berichte im GSM-Netz: Standard, bei allen Leitstellen gleich, oder Multilink, proprietär von Combivox."
+practice = "Multilink ist im GSM wirksamer, wird aber nur von Combivox-Multilink-Leitstellen verstanden."
+usual = "Standard, außer bei einer Combivox-Multilink-Leitstelle."
+wrong = "Multilink zu einem Empfänger, der es nicht unterstützt: Die Berichte werden nicht gelesen."
+
+[always_via_gsm]
+what = "Sendet den Lebenszeichen-Test immer über das GSM-Netz, auch wenn ein Festnetz vorhanden ist."
+practice = "Das Handbuch betrifft nur den Lebenszeichen-Test. Das Programm des Herstellers nennt das Feld mit dem Namen des Tests."
+usual = "Ein, wenn das Festnetz nicht genügt, um zu beweisen, dass das GSM-Modul funktioniert."
+wrong = "Aus bei gesundem Festnetz: Der Test beweist nicht, dass das Reserve-GSM-Modul funktioniert."
+
+[ip_via_web_module]
+what = "Die Zentrale sendet die IP-Berichte über das LAN-Netzwerk, mit dem Modul Amicaweb oder Smartweb."
+practice = "Es gilt mit dem Format Combivox IP oder SIA IP. Sind auch die Übertragungen über GPRS aktiv, hat das LAN Vorrang, und GPRS ist die Reserve."
+usual = "Ein, wenn das Webmodul am Router angeschlossen ist."
+wrong = "Aus mit nur dem Webmodul: Die IP-Berichte starten nicht."
+
+[ip_via_gprs]
+what = "Die Zentrale sendet die IP-Berichte über das Mobilfunknetz, GPRS oder LTE, mit dem GSM-Modul."
+practice = "Es gilt mit dem Format Combivox IP oder SIA IP. Sie brauchen den richtigen APN der SIM. Ist auch das LAN aktiv, dient GPRS als Reserve."
+usual = "Ein als Reserve des LAN, oder allein ohne Webmodul."
+wrong = "Bei einem falschen APN startet die Datenverbindung nicht oder kostet mehr als erwartet."
+
+[ip_timestamp]
+what = "Fügt jedem SIA-IP-Paket Datum und Uhrzeit hinzu."
+practice = "Es gilt nur mit dem Format SIA IP. Einige Empfänger verlangen die Uhrzeit, andere nicht."
+usual = "Aus (Werkswert). Sie aktivieren es nur, wenn der Empfänger es verlangt."
+wrong = "Sind sich Empfänger und Zentrale über die Uhrzeit nicht einig, können die Pakete abgelehnt werden."
+
+[sia_ip_format]
+what = "Die Art der Daten im SIA-IP-DC-09-Paket: Ademco CID oder SIA-DCS."
+practice = "Die beiden Formate haben unterschiedliche Ereigniscodes. Der Empfänger entscheidet, welches Sie verwenden."
+usual = "Ademco CID (Werkswert)."
+wrong = "Ein anderes Format als das erwartete: Die Leitstelle dekodiert die Ereignisse nicht."
+
+[periodic_test_hours]
+what = "Alle wie viele Stunden die Zentrale der Leitstelle den Lebenszeichen-Test sendet, um zu beweisen, dass sie lebt. Es gilt für Berichte über die Telefonleitung."
+practice = "Der Wert 0 schaltet den Test aus."
+usual = "Der Wert, den die Leitstelle verlangt. Das Feld geht von 0 bis 255. Der Werkswert ist 0."
+wrong = "Zu hoch: Eine Störung bleibt lange verborgen. Bei 0 sieht die Leitstelle nie, dass die Zentrale verschwindet."
+
+[periodic_test_steps]
+what = "Alle wie viele 5-Minuten-Gruppen die Zentrale den Lebenszeichen-Test mit der IP-Übertragung sendet."
+practice = "Der Wert 6 entspricht 30 Minuten. Der Wert 0 schaltet den Test aus. Das Feld geht von 0 bis 255."
+usual = "Der Wert, den die Leitstelle verlangt."
+wrong = "Zu hoch: Die Leitstelle bemerkt eine verschwundene Zentrale spät. Zu niedrig: mehr Datenverkehr als nötig."

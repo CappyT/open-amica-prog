@@ -1,0 +1,29 @@
+[power_limit]
+what = "Der Höchstverbrauch der Elektroanlage, bevor die Zentrale Lasten abschaltet."
+practice = "Er wird in Hundert Watt gezählt, bis 21 kW. Die Zentrale addiert die Leistung der gesteuerten Lasten und schaltet sie ab, wenn die Schwelle überschritten wird."
+usual = "Unterhalb der Schwelle des Zählers. Er löst meist bei 30-40% der Vertragsleistung aus."
+wrong = "Zu hoch: Der Zähler löst vor den Lasten aus. Zu niedrig: Die Zentrale schaltet Lasten ohne Bedarf ab."
+
+[shed_delay]
+what = "Wie viele Sekunden die Zentrale nach dem Überschreiten der Schwelle wartet, bevor sie eine nicht priorisierte Last abschaltet."
+practice = "In dieser Zeit kann der Benutzer die gewünschte Last von Hand abschalten. Der lokale Hinweis ertönt im selben Zeitraum."
+usual = "Eine kurze Zeit, aber unter dem, was der Zähler toleriert."
+wrong = "Zu lang: Der Zähler löst vor dem Abschalten aus. Zu kurz: Der Benutzer hat keine Zeit einzugreifen."
+
+[restore_delay]
+what = "Wie viele Minuten die Zentrale wartet, bevor sie eine abgeschaltete Last wieder zuschaltet."
+practice = "Nach der Wartezeit schaltet die Zentrale die Last wieder zu und prüft den Verbrauch. Ist die Schwelle überschritten, schaltet sie die Last erneut ab, bis zu dreimal."
+usual = "Einige Minuten."
+wrong = "Zu kurz: Die Last wird ständig ab- und wieder zugeschaltet. Zu lang: Der Benutzer bleibt lange ohne die Last."
+
+[local_alert]
+what = "Gibt an, ob die Bedienteile am Bus einen Signalton abgeben, wenn der Verbrauch die Schwelle überschreitet."
+practice = "Der unterbrochene Signalton warnt den Benutzer vor dem automatischen Abschalten. Der Benutzer kann eine Last von Hand entfernen."
+usual = "Ein."
+wrong = "Aus: Niemand hört die Warnung, und die Lasten werden ohne Vorwarnung abgeschaltet."
+
+[local_alert_duration]
+what = "Die Dauer des Signaltons am Bedienteil in Sekunden."
+practice = "Gilt nur, wenn der lokale Hinweis eingeschaltet ist. Das Handbuch nennt kein Maximum. Das PC-Programm akzeptiert 1 bis 20 Sekunden."
+usual = "Einige Sekunden, innerhalb der Abschaltverzögerung."
+wrong = "Länger als die Abschaltverzögerung: Der Signalton läuft nach dem Abschalten weiter."

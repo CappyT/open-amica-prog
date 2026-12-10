@@ -1,0 +1,95 @@
+[serial_code]
+what = "Der achtstellige Code der Funksirene."
+practice = "Die Zentrale leitet das Modell aus den ersten Ziffern ab. Ein leerer Code macht den Platz frei. Die Zentrale verwaltet höchstens zwei Funksirenen."
+usual = "Der auf der Sirene oder der Verpackung aufgedruckte Code."
+wrong = "Ein falscher Code: Die Sirene wird nicht erkannt."
+
+[model]
+what = "Der aus dem Code abgeleitete Sirenentyp. Er lässt sich nicht ändern."
+practice = "Das PC-Programm leitet den Typ aus den ersten Ziffern des Codes ab. Die Zentrale speichert ihn nicht. Der Typ bestimmt, welche Felder gelten."
+usual = "Kein Wert zu wählen."
+wrong = "Ein falscher Code ergibt den falschen Typ: Die angezeigten Optionen sind nicht die des Geräts."
+
+[receiver]
+what = "Der Funkempfänger, von 1 bis 4, der die Sirene verwaltet."
+practice = "Der Empfänger muss mit Funksirenen kompatibel sein. Die Signalstärke am Bedienteil hilft bei der Wahl."
+usual = "Empfänger 1, wenn es nur einen gibt und er kompatibel ist."
+wrong = "Ein nicht kompatibler oder ferner Empfänger: Die Sirene ertönt nicht oder wird nicht überwacht."
+
+[tone]
+what = "Wählt einen der acht Töne der Sirene bei Alarm."
+practice = "Der Ton gilt für alle Alarme. Das Handbuch bietet die Wahl im Menü der Sirene an."
+usual = "Der Ton, den der Errichter bevorzugt."
+wrong = "Ein Ton, der dem von Anlagen in der Nähe zu ähnlich ist: Es ist nicht erkennbar, woher der Alarm kommt."
+
+[tamper_report]
+what = "Gibt an, ob die Zentrale die Sabotage der Sirene meldet, also Öffnen oder Abreißen."
+practice = "Ein: Die Sabotage löst einen Alarm mit Sirene oder Anrufen aus. Aus: Das Ereignis geht nur ins Ereignisarchiv."
+usual = "Ein."
+wrong = "Aus: Niemand wird gewarnt, wenn jemand die Sirene öffnet oder abreißt."
+
+[alarm_when_stay_armed]
+what = "Gibt an, ob die Sirene auch bei einem Alarm während der Teilscharfschaltung ertönt."
+practice = "Aus: Bei Teilscharfschaltung bleibt die Funksirene stumm."
+usual = "Hängt vom Projekt ab."
+wrong = "Aus aus Versehen: Ein Alarm bei Teilscharfschaltung lässt die Sirene nicht ertönen."
+
+[armed_state_signal]
+what = "Wählt, wie die Sirene anzeigt, dass die Anlage scharf ist."
+practice = "Keine Anzeige: Die Sirene zeigt nichts an. Gelbe Leuchte in der Mitte der Sirene schaltet diese Leuchte ein. Seitliche LEDs und Alle LEDs schalten mehrere LEDs ein."
+usual = "Keine Anzeige, oder der Modus, den der Benutzer von außen sehen will."
+wrong = "Der falsche Modus für den Sirenentyp: Die Anzeige ist nicht sichtbar."
+
+[supervision]
+what = "Gibt an, ob die Zentrale eine Störung meldet, wenn sich die Sirene nicht meldet."
+practice = "Ein: Das Ausbleiben der Überwachung löst eine Störungsmeldung aus. Aus: Das Ereignis geht nur ins Ereignisarchiv."
+usual = "Ein."
+wrong = "Aus: Eine Sirene ohne Batterie oder defekt fällt nicht auf."
+
+[volume]
+what = "Die Lautstärke der Funksirene: niedrig, mittel oder hoch."
+practice = "Gilt für Funksirenen der Basisart. Die PRO-WT-Sirenen nutzen die Lautstärke aus ihrer eigenen Tabelle."
+usual = "Hoch, für eine Außensirene."
+wrong = "Zu niedrig: Der Alarm ist nicht zu hören. Zu hoch im Haus: Er stört die Nachbarn."
+
+[volume_wt]
+what = "Die Lautstärke der Funksirene PRO WT: niedrig, mittel oder hoch."
+practice = "Gilt für die PRO-WT-Sirenen, also Mini Sirya Indoor und Sirya e-Sound Outdoor."
+usual = "Hoch, für eine Außensirene."
+wrong = "Zu niedrig: Der Alarm ist nicht zu hören. Zu hoch im Haus: Er stört die Nachbarn."
+
+[supervision_hours]
+what = "Die Stunden ohne Signal, nach denen die Zentrale die Störung meldet, von 2 bis 15."
+practice = "Gilt für Funksirenen der Basisart. Die PRO-WT-Sirenen nutzen die Anzahl der Pings."
+usual = "8 Stunden."
+wrong = "Zu wenige: ständige und falsche Störungsmeldungen. Zu viele: Eine Störung bleibt lange verborgen."
+
+[missed_pings]
+what = "Wie viele Pings fehlen dürfen, bevor die Zentrale den Verbindungsverlust meldet, von 3 bis 15."
+practice = "Gilt für die PRO-WT-Sirenen. Die Sirene sendet in Abständen einen Ping."
+usual = "3 Pings."
+wrong = "Wenige Pings und langer Abstand: Störungen werden wegen einer einzigen verlorenen Nachricht gemeldet."
+
+[ping_interval]
+what = "Alle wie viele Sekunden die PRO-WT-Sirene einen Ping sendet, von 1 bis 100."
+practice = "Die Zentrale zählt die fehlenden Pings. Das PC-Programm gibt 25 Sekunden als Startwert."
+usual = "25 Sekunden."
+wrong = "Ein ungeeigneter Wert: Die Störung fällt spät auf, oder die Batterie ist früh leer."
+
+[repeater]
+what = "Gibt an, ob die Sirene über einen Funkrepeater läuft."
+practice = "Gilt für die PRO-WT-Sirenen. Bei eingeschaltetem Repeater gibt das Feld Repeater-Nummer an, welcher. Nötig, wenn die Sirene weit vom Empfänger entfernt ist."
+usual = "Aus."
+wrong = "Ein ohne Repeater: Die Sirene spricht mit einem Repeater, den es nicht gibt."
+
+[repeater_number]
+what = "Der Funkrepeater, von 1 bis 5, den die Sirene nutzt. Null bedeutet keinen Repeater."
+practice = "Die Nummer ist der Platz in der Repeater-Tabelle. Gilt für die PRO-WT-Sirenen."
+usual = "Null."
+wrong = "Eine Nummer ohne programmierten Repeater: Die Sirene erreicht die Zentrale nicht."
+
+[areas]
+what = "Die Bereiche, die die Sirene ertönen lassen."
+practice = "Die Sirene ertönt bei einem Alarm in einem dieser Bereiche."
+usual = "Die Bereiche, in denen das Modul installiert ist."
+wrong = "Ein fehlender Bereich: Das Modul reagiert nicht auf Ereignisse dieses Bereichs. Ein zusätzlicher Bereich: Es reagiert auf Ereignisse, die es nicht betreffen."

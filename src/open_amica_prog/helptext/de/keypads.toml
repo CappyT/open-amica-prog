@@ -1,0 +1,89 @@
+[installed]
+what = "Legt fest, dass das Bedienteil in der Zentrale programmiert ist."
+practice = "Die Zentrale verwaltet nur die Module, die sie mit der Modulsuche erkannt hat. Ein Modul außerhalb der Liste funktioniert nicht richtig."
+usual = "Ein für jedes angeschlossene Bedienteil. Aus für freie Adressen."
+wrong = "Aus bei einem angeschlossenen Bedienteil: Die Zentrale verwaltet es nicht. Ein bei einer freien Adresse: Die Zentrale sucht ein Modul, das es nicht gibt."
+
+[tamper_report]
+what = "Legt fest, ob die Zentrale das Öffnen des Sabotagekontakts des Bedienteils meldet."
+practice = "Ein: Das Öffnen erzeugt eine Alarmmeldung, mit Sirene oder Anrufen. Aus: Das Ereignis geht nur ins Ereignisarchiv."
+usual = "Ein."
+wrong = "Aus: Niemand wird benachrichtigt, wenn jemand das Bedienteil öffnet."
+
+[bus_fault_report]
+what = "Legt fest, ob die Zentrale meldet, dass das Bedienteil am Bus nicht antwortet."
+practice = "Ein: Ein Leitungsbruch oder eine Störung am Bus erzeugt eine Alarmmeldung, mit Sirene oder Anrufen. Aus: Das Ereignis geht nur ins Ereignisarchiv."
+usual = "Ein."
+wrong = "Aus: Niemand wird benachrichtigt, wenn sich das Bedienteil trennt."
+
+[scenarios]
+what = "Die Szenarien von 1 bis 10, die das Bedienteil ausführen kann."
+practice = "Das Szenario ist eine in der Zentrale programmierte Abfolge von Aktionen. Das Bedienteil bietet nur die gewählten Szenarien an."
+usual = "Alle Szenarien, die die Anlage nutzt."
+wrong = "Ein nicht gewähltes Szenario erscheint nicht am Bedienteil. Ein versehentlich gewähltes Szenario kann von jedem ausgeführt werden, der dieses Bedienteil nutzt."
+
+[areas]
+what = "Die Bereiche, die das Bedienteil verwaltet."
+practice = "Das Bedienteil schaltet nur diese Bereiche scharf und unscharf und zeigt nur sie an."
+usual = "Alle Bereiche der Anlage für ein Bedienteil im Haus. Nur die nützlichen Bereiche für ein Außenbedienteil."
+wrong = "Ein Bedienteil kann einen nicht gewählten Bereich nicht steuern. Ein Außenbedienteil mit zu vielen Bereichen kann Teile unscharf schalten, die es nicht sollte."
+
+[audio]
+what = "Aktiviert die Sprachführung des Bedienteils."
+practice = "Bei eingeschaltetem Audio sagt das Bedienteil per Sprache, was bei Scharfschaltung, Unscharfschaltung, Zonenausschluss und Befehlen passiert."
+usual = "Ein, wenn am Bedienteil das Audio angeschlossen ist. Sonst aus."
+wrong = "Aus: Das Bedienteil bleibt stumm. Ein ohne Audiomodul: keine Wirkung."
+
+[chime]
+what = "Aktiviert den Gong: einen Ton, wenn sich eine Zone vom Typ Gong öffnet."
+practice = "Der Gong ist ein Hinweis per Sprache oder mit einer Folge von Signaltönen. Er gilt nur an diesem Bedienteil."
+usual = "Ein für ein Bedienteil neben einem Eingang oder einem Laden. Aus im Schlafzimmer."
+wrong = "Aus: Das Bedienteil meldet das Öffnen der Tür nicht. Ein, wo es stört: unnötige Töne."
+
+[entry_delay_beep]
+what = "Aktiviert die Signaltöne während der Eingangsverzögerung."
+practice = "Wenn Sie eintreten, gibt das Bedienteil längere Signaltöne aus, bis Sie den Code eingeben."
+usual = "Ein am Bedienteil neben der Eingangstür."
+wrong = "Aus: Sie hören nicht, wie viel Zeit bleibt. Ein an entfernten Bedienteilen: unnötige Signaltöne."
+
+[exit_delay_beep]
+what = "Aktiviert die Signaltöne während der Ausgangsverzögerung."
+practice = "Nach der Scharfschaltung gibt das Bedienteil eine Folge von Signaltönen aus, bis die Zeit zum Verlassen endet."
+usual = "Ein am Bedienteil, mit dem Sie scharf schalten."
+wrong = "Aus: Sie hören nicht, wann die Zeit zum Verlassen abläuft."
+
+[delayed_zone_notice]
+what = "Warnt, wenn bei der Scharfschaltung verzögerte Zonen offen sind."
+practice = "Das Bedienteil zeigt die Warnung an, während Sie die Anlage scharf schalten."
+usual = "Ein."
+wrong = "Aus: Sie wissen nicht, dass eine verzögerte Tür noch offen ist."
+
+[voice_mailbox]
+what = "Aktiviert die Sprachbox am Bedienteil."
+practice = "Der Benutzer kann die Nachricht der Sprachbox an diesem Bedienteil aufnehmen, abhören und löschen."
+usual = "Ein an einem Bedienteil an einem Durchgangsort, wenn die Anlage die Sprachbox nutzt."
+wrong = "Aus: Die Sprachbox lässt sich an diesem Bedienteil nicht nutzen."
+
+[alarm_beep]
+what = "Aktiviert einen langen Signalton, wenn eine Zone Alarm auslöst."
+practice = "Der Signalton dauert so lange wie die Sirene. Er gilt für die Zonen, die für diesen Hinweis freigegeben sind."
+usual = "Aus."
+wrong = "Ein in einem Schlafzimmer: Der Signalton weckt Schlafende. Aus: kein Hinweis am Bedienteil."
+
+[quick_forced_arming]
+what = "Aktiviert die schnelle Scharfschaltung auch bei offenen Zonen an diesem Bedienteil."
+practice = "Die Anlage schaltet auch bei offenen Zonen scharf. Es gilt nicht für Simplya-Bedienteile."
+usual = "Ein nur, wenn Sie auch bei einem offenen Fenster scharf schalten müssen."
+wrong = "Ein: Sie können die Anlage scharf schalten, ohne eine offene Tür zu bemerken. Aus: Die Scharfschaltung scheitert bei einer offenen Zone."
+
+[quick_disarm_by_code]
+what = "Schaltet sofort unscharf, wenn Sie einen Code eingeben."
+practice = "Bei scharfer Anlage genügt der Code. Es gilt für alle Codes, die unscharf schalten dürfen. Es gilt nicht für Simplya-Bedienteile."
+usual = "Ein: Das ist der schnellste Weg hinein."
+wrong = "Aus: Sie müssen vor dem Code andere Tasten drücken, und die Eingangsverzögerung kann ablaufen."
+
+[smartweb_zones]
+what = "Macht die Zonen in SmartWeb sichtbar."
+practice = "Die Option betrifft das Webmodul, das als Bedienteil angeschlossen ist."
+usual = "Aus, außer das Modul ist ein SmartWeb."
+wrong = "Die Zonen erscheinen nicht in SmartWeb, oder sie erscheinen, wenn sie nicht nötig sind."

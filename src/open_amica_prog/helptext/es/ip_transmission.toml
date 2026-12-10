@@ -1,0 +1,77 @@
+[center_1_address]
+what = "La dirección IP del primer receptor IP de la central receptora, al que la central envía los informes."
+practice = "Vale con el formato de datos Combivox IP o SIA IP. Con dos servidores, el primero y el segundo pueden ser dos centrales receptoras distintas."
+usual = "La dirección que da la central receptora. Vacía sin transmisión IP."
+wrong = "Una dirección equivocada: los informes IP no llegan a la central receptora."
+
+[center_1_port]
+what = "El puerto del primer receptor IP de la central receptora."
+practice = "El campo va de 1 a 65535. El puerto debe coincidir con el abierto en el receptor."
+usual = "El puerto que da la central receptora."
+wrong = "Un puerto equivocado: la conexión no se abre y los informes IP se pierden."
+
+[center_2_address]
+what = "La dirección IP del segundo receptor IP, para una segunda central receptora."
+practice = "Vale con el formato de datos Combivox IP o SIA IP."
+usual = "Vacía, si hay una sola central receptora."
+wrong = "Una dirección equivocada: los informes para la segunda central receptora no llegan."
+
+[center_2_port]
+what = "El puerto del segundo receptor IP."
+practice = "El campo va de 1 a 65535. El puerto debe coincidir con el abierto en el receptor."
+usual = "El puerto que da la segunda central receptora. Vacío si no existe."
+wrong = "Un puerto equivocado: la conexión no se abre y los informes para la segunda central receptora se pierden."
+
+[gprs_apn]
+what = "El nombre del punto de acceso de datos (APN) que usa la SIM para la conexión GPRS o LTE."
+practice = "Si el campo está vacío, la central usa el APN predeterminado del operador. Si no está vacío, usa siempre este valor. Con una SIM Combivox el campo debe quedar vacío."
+usual = "Vacío con los operadores conocidos. Se escribe el APN del contrato solo si hace falta."
+wrong = "Un APN equivocado: la conexión de datos no arranca o cuesta de forma distinta a la prevista."
+
+[cloud_address]
+what = "La dirección del servidor de la nube Combivox a la que se conecta la central."
+practice = "El valor es combivox.cloud. Se cambia solo si el fabricante lo comunica, cuando la central ya no consigue conectarse."
+usual = "combivox.cloud."
+wrong = "Una dirección distinta: la central no llega a la nube, y la aplicación y el software de programación remota no la ven."
+
+[cloud_port]
+what = "El puerto del servidor de la nube Combivox."
+practice = "El valor es 2970. Se cambia solo si el fabricante lo comunica."
+usual = "2970."
+wrong = "Un puerto distinto: la central no se conecta a la nube."
+
+[cloud_connection]
+what = "El camino con el que la central se conecta a la nube: ninguno, módulo web en LAN, GPRS o LTE, o módulo web más GPRS."
+practice = "Los valores son 0 ninguno, 1 módulo web, 2 GPRS o LTE, 3 módulo web y GPRS. Se fija antes de conectar la central. Tras un cambio hay que desconectar y volver a conectar la central de la nube."
+usual = "1 con Amicaweb Plus en el router. 2 solo con el módulo GSM. 0 sin nube."
+wrong = "Un camino que no existe en la instalación: la central no se conecta y la aplicación Simplya Cloud no la ve."
+
+[cloud_user_password]
+what = "La contraseña que la central envía a la nube para reconocer al usuario principal. Máximo 16 caracteres."
+practice = "El usuario la escribe cuando se registra en combivoxcloud.com como usuario master. Con la misma contraseña la nube reconoce también a los demás usuarios de la aplicación."
+usual = "Una contraseña elegida por el instalador y entregada al usuario. El valor no debe escribirse aquí."
+wrong = "Una contraseña distinta de la tecleada en el registro: el registro del usuario falla."
+
+[cloud_technician_password]
+what = "La contraseña que la central envía a la nube para reconocer al instalador. Máximo 16 caracteres."
+practice = "El instalador la escribe cuando añade la central para el mantenimiento por la nube. En cada acceso la nube comprueba que coincida con la programada ahora en la central."
+usual = "Una contraseña elegida por el instalador. El valor no debe escribirse aquí."
+wrong = "Si se cambia tras el registro, el acceso del instalador por la nube se rechaza."
+
+[cloud_voice_delay]
+what = "Los segundos que espera la central antes de iniciar las llamadas de voz y los SMS en caso de alarma, cuando la nube está conectada."
+practice = "Mientras tanto la nube envía la notificación push a la aplicación. Las llamadas sirven de reserva si la notificación no llega. Con el módulo 2G la central se desconecta de la nube durante el ciclo de llamadas."
+usual = "15 segundos (valor de fábrica). El valor 0 no añade esperas. El campo va de 0 a 255."
+wrong = "Demasiado alto: quien no tiene la aplicación recibe la llamada con retraso."
+
+[cloud_disconnect_on_lte_voice]
+what = "Desconecta la nube mientras la llamada de voz usa la red LTE, y la vuelve a conectar al terminar la llamada."
+practice = "El manual describe la desconexión para el módulo 2G. Para LTE el texto no dice nada. Durante la llamada la aplicación no llega a la central."
+usual = "El manual no da un valor. El programa del fabricante parte con la casilla apagada."
+wrong = "Activado sin necesidad: la aplicación pierde la central en cada ciclo de llamadas."
+
+[cloud_disconnect_timeout]
+what = "Tras cuántos minutos sin conexión a la nube la central señala la desconexión."
+practice = "El campo va de 1 a 30 minutos. El manual no describe el parámetro."
+usual = "El valor de fábrica. El manual no lo indica."
+wrong = "Demasiado bajo: cada breve interrupción de red da un aviso. Demasiado alto: una desconexión real queda oculta."

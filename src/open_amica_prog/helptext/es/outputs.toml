@@ -1,0 +1,167 @@
+[description]
+what = "El nombre que la central muestra para la salida. Máximo 16 caracteres."
+practice = "El nombre aparece donde el usuario elige una orden, por ejemplo en el teclado o en la aplicación. El nombre cuenta para las salidas mandadas."
+usual = "Lo que controla la salida, por ejemplo Luz jardín."
+wrong = "El funcionamiento no cambia. Al usuario le cuesta reconocer la orden correcta."
+
+[event]
+what = "El motivo por el que se activa la salida."
+practice = "Mandada desde teclado, teléfono o escenario: la salida se enciende bajo petición. La petición llega del teclado, la aplicación, el teléfono, el mando a distancia o el programa horario. Se activa al armar un área y Se activa al desarmar un área: siguen el estado de las áreas. Se activa con una alarma en el área, Sigue activa mientras el área está armada y Alarma siempre activa: siguen una alarma de área. Incendio, Atraco y Código de coacción: siguen una alarma. Sigue a la sirena, Durante el retardo de salida y Durante el retardo de entrada: siguen la sirena y los retardos. Sigue a una zona y Se activa con la alarma de una zona: siguen una zona. Batería baja, Falta de corriente de red, Falta de línea telefónica y Avería del módulo GSM: siguen una avería."
+usual = "Mandada desde teclado, teléfono o escenario para las salidas que encienden luces, cancelas o riego. Sigue a la sirena para la sirena exterior. No usada para los bornes libres."
+wrong = "Una sirena con el evento equivocado no suena con la alarma, o suena por otro motivo. Una salida mandada con otro evento no responde a las teclas."
+
+[areas]
+what = "Las áreas que controla el evento."
+practice = "Los eventos de área son Se activa al armar un área, Se activa con una alarma en el área y Sigue a la sirena. Con ellos la salida mira solo estas áreas. Con Se activa al desarmar un área se activa cuando todas están desarmadas."
+usual = "Las áreas donde está el dispositivo. La sirena de toda la casa usa todas las áreas."
+wrong = "La salida no reacciona a los eventos de las áreas no elegidas. Por ejemplo la sirena no suena con la alarma de esa área."
+
+[zone]
+what = "El número de la zona ligada al evento, de 0 a 199."
+practice = "Con Sigue a una zona y Se activa con la alarma de una zona la salida sigue esta zona. Con Mandada desde teclado, teléfono o escenario indica la zona de realimentación, que lee el estado real de la carga. Con la opción Mandada por una zona indica la zona del interruptor."
+usual = "Para una salida mandada, la zona que lee el estado de la carga. Vale 0 si no hay realimentación."
+wrong = "La salida sigue otro sensor. Con una realimentación equivocada la central muestra un estado de la salida que no corresponde a la carga."
+
+[follow_output]
+what = "El número de la salida que copia esta salida, de 1 a 76."
+practice = "Con el evento Sigue a otra salida esta salida adopta el estado de la otra."
+usual = "Casi siempre vacío. Pocas instalaciones usan este evento."
+wrong = "La salida copia otra salida y se activa por motivos que no se han elegido."
+
+[event_2]
+what = "El segundo evento que puede activar esta salida. Se suma al primero."
+practice = "Vale la misma lista de eventos que en el primero, salvo Mandada desde teclado, teléfono o escenario. El parámetro Cómo se combinan los eventos decide si basta un evento o si hacen falta todos."
+usual = "Sin usar. Casi todas las salidas tienen un solo evento."
+wrong = "Un evento de más cambia cuándo se activa la salida. La salida puede encenderse por un motivo que no se quería."
+
+[areas_2]
+what = "Las áreas del segundo evento."
+practice = "Vale como las áreas del primer evento. Cuenta solo si el segundo evento es un evento de área."
+usual = "Las áreas donde está el dispositivo."
+wrong = "La salida no reacciona a los eventos de las áreas no elegidas para el segundo evento."
+
+[zone_2]
+what = "La zona del segundo evento, de 0 a 199."
+practice = "Vale como la zona del primer evento. Cuenta solo si el segundo evento es Sigue a una zona o Se activa con la alarma de una zona."
+usual = "La zona que debe seguir la salida."
+wrong = "La salida sigue otro sensor."
+
+[follow_output_2]
+what = "La salida copiada por el segundo evento, de 1 a 76."
+practice = "Vale como la salida seguida del primer evento. Cuenta solo si el segundo evento es Sigue a otra salida."
+usual = "Casi siempre vacío."
+wrong = "La salida copia otra salida y se activa por motivos que no se han elegido."
+
+[event_3]
+what = "El tercer evento que puede activar esta salida. Se suma al primero."
+practice = "Vale la misma lista de eventos que en el primero, salvo Mandada desde teclado, teléfono o escenario. El parámetro Cómo se combinan los eventos decide si basta un evento o si hacen falta todos."
+usual = "Sin usar. Casi todas las salidas tienen un solo evento."
+wrong = "Un evento de más cambia cuándo se activa la salida. La salida puede encenderse por un motivo que no se quería."
+
+[areas_3]
+what = "Las áreas del tercer evento."
+practice = "Vale como las áreas del primer evento. Cuenta solo si el tercer evento es un evento de área."
+usual = "Las áreas donde está el dispositivo."
+wrong = "La salida no reacciona a los eventos de las áreas no elegidas para el tercer evento."
+
+[zone_3]
+what = "La zona del tercer evento, de 0 a 199."
+practice = "Vale como la zona del primer evento. Cuenta solo si el tercer evento es Sigue a una zona o Se activa con la alarma de una zona."
+usual = "La zona que debe seguir la salida."
+wrong = "La salida sigue otro sensor."
+
+[follow_output_3]
+what = "La salida copiada por el tercer evento, de 1 a 76."
+practice = "Vale como la salida seguida del primer evento. Cuenta solo si el tercer evento es Sigue a otra salida."
+usual = "Casi siempre vacío."
+wrong = "La salida copia otra salida y se activa por motivos que no se han elegido."
+
+[event_4]
+what = "El cuarto evento que puede activar esta salida. Se suma al primero."
+practice = "Vale la misma lista de eventos que en el primero, salvo Mandada desde teclado, teléfono o escenario. El parámetro Cómo se combinan los eventos decide si basta un evento o si hacen falta todos."
+usual = "Sin usar. Casi todas las salidas tienen un solo evento."
+wrong = "Un evento de más cambia cuándo se activa la salida. La salida puede encenderse por un motivo que no se quería."
+
+[areas_4]
+what = "Las áreas del cuarto evento."
+practice = "Vale como las áreas del primer evento. Cuenta solo si el cuarto evento es un evento de área."
+usual = "Las áreas donde está el dispositivo."
+wrong = "La salida no reacciona a los eventos de las áreas no elegidas para el cuarto evento."
+
+[zone_4]
+what = "La zona del cuarto evento, de 0 a 199."
+practice = "Vale como la zona del primer evento. Cuenta solo si el cuarto evento es Sigue a una zona o Se activa con la alarma de una zona."
+usual = "La zona que debe seguir la salida."
+wrong = "La salida sigue otro sensor."
+
+[follow_output_4]
+what = "La salida copiada por el cuarto evento, de 1 a 76."
+practice = "Vale como la salida seguida del primer evento. Cuenta solo si el cuarto evento es Sigue a otra salida."
+usual = "Casi siempre vacío."
+wrong = "La salida copia otra salida y se activa por motivos que no se han elegido."
+
+[event_mode]
+what = "El modo en que la central combina los eventos de la misma salida."
+practice = "Basta uno de los eventos: un evento activa la salida. Hacen falta todos los eventos: la salida se activa solo con todos los eventos a la vez. Cuenta solo si la salida tiene más de un evento."
+usual = "Basta uno de los eventos."
+wrong = "Con Hacen falta todos los eventos, un evento que no se produce junto con los demás mantiene apagada la salida. Con Basta uno de los eventos la salida se enciende con cada evento."
+
+[rest_state]
+what = "El estado de la salida cuando ningún evento la activa."
+practice = "Apagada en reposo: el contacto está abierto hacia el común negativo, o el relé está desexcitado. Encendida en reposo: el contacto está cerrado, o el relé está excitado."
+usual = "Apagada en reposo. Encendida en reposo solo si el dispositivo conectado debe seguir alimentado en reposo."
+wrong = "El dispositivo conectado funciona al revés. Por ejemplo la sirena suena cuando todo está tranquilo y calla en alarma."
+
+[output_mode]
+what = "El modo en que la salida se enciende y se apaga."
+practice = "Sigue encendida mientras haga falta: la salida queda activa hasta el fin del evento o hasta la petición de apagado. Se enciende durante un tiempo fijo: la salida queda activa durante la duración fijada y luego vuelve a reposo."
+usual = "Sigue encendida mientras haga falta para una carga que debe quedar encendida, como una luz. Se enciende durante un tiempo fijo para un impulso breve, como la apertura de una cancela."
+wrong = "Una cancela que sigue encendida queda accionada y no se vuelve a cerrar. Una luz con tiempo fijo se apaga sola tras la duración."
+
+[duration]
+what = "Los segundos que queda activa una salida con tiempo fijo, de 1 a 255."
+practice = "Pasado este tiempo la salida vuelve a reposo. Cuenta solo con el modo Se enciende durante un tiempo fijo o con la activación temporizada por zona."
+usual = "El tiempo que necesita el dispositivo. El valor inicial de la central es 3 segundos."
+wrong = "Demasiado breve: el dispositivo no tiene tiempo de reaccionar. Demasiado largo: la salida queda activa más de lo necesario."
+
+[command_type]
+what = "El tipo de orden. Sirve para agrupar las órdenes y elegir el icono."
+practice = "Los tipos son Otro, Luz, Cancela, Calefacción, Aire acondicionado, Riego, Persiana, Cierre metálico, Clima, Puerta, Timbre y Mando remoto del clima. Mando remoto del clima es para una salida virtual que enciende un termostato. Vale solo para las salidas mandadas."
+usual = "El tipo que describe la carga, por ejemplo Luz para un punto de luz."
+wrong = "La orden funciona igualmente. Aparece en el grupo equivocado y con el icono equivocado."
+
+[load_type]
+what = "El tipo de aparato conectado a una salida de control de cargas."
+practice = "Los tipos son Otro, Luz, Cancela, Calefacción, Aire acondicionado, Riego, Persiana, Cierre metálico, Línea de enchufes, Frigorífico, Horno, Lavadora y Lavavajillas. Describe la carga que controla el módulo."
+usual = "El tipo del aparato real, por ejemplo Horno o Lavadora."
+wrong = "La carga se describe mal en los programas y en las aplicaciones."
+
+[clip_function]
+what = "Permite activar la orden con una llamada telefónica sin coste."
+practice = "La central reconoce el número de quien llama y activa la salida. Hacen falta los números de teléfono habilitados para la función CLIP en esta orden. Vale solo para las salidas mandadas."
+usual = "Desactivada. Se enciende para una orden que se quiere dar con una llamada, como la apertura de una cancela."
+wrong = "Desactivada por error: la llamada no hace nada. Activada sin números programados: ningún teléfono puede usar la orden."
+
+[climate_output]
+what = "Hace que la orden solo pueda usarla el sistema de clima del teclado Simplya."
+practice = "El sistema de clima usa la salida para encender la calefacción o el aire acondicionado, según la temperatura fijada. Con esta opción el tipo de orden vale solo Calefacción o Aire acondicionado."
+usual = "Desactivada. Se enciende solo para las salidas que controlan la caldera o el aire acondicionado desde el clima Simplya."
+wrong = "Activada por error: el usuario ya no puede usar la orden a mano. Desactivada para un termostato: el clima no lo controla."
+
+[zone_command]
+what = "Permite controlar la salida también con un interruptor o un pulsador conectado a una zona."
+practice = "La zona debe ser de tipo Ejecuta una orden. Con Sigue encendida mientras haga falta, la salida cambia de estado en cada cambio de la zona: hace falta un interruptor. Con Se enciende durante un tiempo fijo, cambia en cada activación de la zona: hace falta un pulsador."
+usual = "Desactivada. Se enciende para una luz que debe tener también un interruptor de pared."
+wrong = "Con el tipo de zona equivocado el interruptor no controla la salida. Con el tipo de salida equivocado el interruptor se comporta de forma distinta a la prevista."
+
+[timed_by_zone]
+what = "Enciende la salida durante el tiempo de duración cuando se activa una zona."
+practice = "La salida queda activa durante la duración fijada. El campo Áreas indica de dónde llega la activación."
+usual = "Desactivada."
+wrong = "La salida se enciende por un motivo que no se quería, o no se enciende cuando se activa la zona."
+
+[load_control]
+what = "Pone la salida bajo el control de cargas."
+practice = "La central lee la potencia absorbida de los módulos de control de cargas. Si supera el umbral, tras un retardo desconecta las cargas menos prioritarias. Después intenta reactivarlas tras un tiempo de restablecimiento."
+usual = "Desactivada. Se enciende para las cargas que se pueden desconectar, como el horno o la lavadora."
+wrong = "Activada en una salida que no es una carga: la central la desconecta en caso de sobrecarga. Desactivada en una carga que debe gestionarse: el contador puede saltar."

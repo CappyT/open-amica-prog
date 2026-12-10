@@ -1,0 +1,77 @@
+[installed]
+what = "Indica que la sirena está programada en la central."
+practice = "La central gestiona solo los módulos que ha reconocido con la búsqueda de módulos. Un módulo fuera de la lista no funciona bien."
+usual = "Activado para cada módulo conectado. Desactivado para las direcciones libres."
+wrong = "Desactivado para un módulo conectado: la central no lo gestiona. Activado para una dirección libre: la central busca un módulo que no existe."
+
+[tamper_report]
+what = "Indica si la central señala la apertura del contacto antisabotaje de la sirena."
+practice = "Activado: la apertura genera una señal de alarma, con sirena o llamadas. Desactivado: el evento va solo al archivo de eventos."
+usual = "Activado."
+wrong = "Desactivado: nadie recibe aviso si alguien abre el módulo."
+
+[bus_fault_report]
+what = "Indica si la central señala que la sirena no responde en el bus."
+practice = "Activado: un corte de cables o una avería en el bus genera una señal de alarma, con sirena o llamadas. Desactivado: el evento va solo al archivo de eventos."
+usual = "Activado."
+wrong = "Desactivado: nadie recibe aviso si el módulo se desconecta."
+
+[arm_signal]
+what = "Elige cómo señala la sirena el armado y el desarmado con llave o con mando a distancia."
+practice = "Sin señalización: queda muda. Sirena a máxima potencia: suena al máximo, un impulso para armar y dos para desarmar. Solo la luz intermitente: parpadea. Tono más bajo y menos molesto: suena más bajo."
+usual = "Tono más bajo y menos molesto o solo la luz intermitente, para no molestar a los vecinos."
+wrong = "Sirena a plena potencia en cada armado: molesta a quien vive cerca."
+
+[alarm_when_stay_armed]
+what = "Indica si la sirena suena también con una alarma durante el armado parcial."
+practice = "Activado: la sirena suena en cualquier tipo de armado. Desactivado: con el armado parcial las personas dentro de la casa no oyen la sirena."
+usual = "Depende del proyecto: encendido si la sirena debe avisar también de noche con la casa habitada."
+wrong = "Desactivado por error: una alarma con el armado parcial no hace sonar la sirena."
+
+[tone]
+what = "Elige uno de los ocho sonidos de la sirena en caso de alarma."
+practice = "Con la sirena conectada, la tecla de aviso de apertura del teclado hace oír el sonido elegido mientras se programa."
+usual = "El sonido que prefiere el instalador. Ningún valor es obligatorio."
+wrong = "Un sonido demasiado parecido al de otras instalaciones cercanas: no se sabe de dónde viene la alarma."
+
+[armed_state_signal]
+what = "Elige cómo muestra la sirena que la instalación está armada."
+practice = "Sin señalización: no muestra nada. Piloto amarillo en el centro de la sirena: enciende el piloto amarillo. LED laterales y Todos los LED: encienden más LED."
+usual = "Sin señalización, o el modo que el usuario quiere ver desde fuera."
+wrong = "El modo equivocado para el tipo de sirena: la señal no se ve."
+
+[areas]
+what = "Las áreas que hacen sonar la sirena."
+practice = "La sirena suena con una alarma en una de estas áreas. Señala también el armado y el desarmado de estas áreas."
+usual = "Las áreas en las que está instalado el módulo."
+wrong = "Un área que falta: el módulo no reacciona a los eventos de esa área. Un área de más: reacciona a eventos que no le conciernen."
+
+[tone_2]
+what = "El sonido de la sirena para las áreas del segundo grupo."
+practice = "La sirena puede usar un sonido distinto para un segundo grupo de áreas. El programador de PC muestra esta opción."
+usual = "El mismo sonido del primer grupo, si no hace falta distinguir."
+wrong = "Un sonido distinto sin áreas en el segundo grupo: no tiene efecto."
+
+[areas_2]
+what = "Las áreas del segundo grupo, que usan el segundo sonido."
+practice = "Una alarma en estas áreas hace sonar la sirena con el segundo sonido."
+usual = "Vacío, si no hace falta un segundo sonido."
+wrong = "Áreas elegidas aquí y en el primer grupo: no está claro qué sonido vale."
+
+[approach_regulation]
+what = "Un tiempo de 1 a 7 segundos para la regulación de la aproximación. Cero la desactiva."
+practice = "El programador de PC ofrece esta regulación para la sirena. El manual no la describe."
+usual = "No activa."
+wrong = "Un valor no adecuado para la sirena: el efecto se desconoce."
+
+[alarm_memory_signal]
+what = "Indica si la sirena muestra que ha habido una alarma."
+practice = "El programador de PC ofrece esta opción para la sirena. El manual no la describe."
+usual = "Según el proyecto."
+wrong = "Activado sin que la sirena lo admita: sin efecto."
+
+[standby_signal]
+what = "Indica si la sirena muestra con una señal que está en espera."
+practice = "El programador de PC ofrece esta opción para la sirena. El manual no la describe."
+usual = "Según el proyecto."
+wrong = "Activado sin que la sirena lo admita: sin efecto."

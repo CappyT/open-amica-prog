@@ -1,0 +1,89 @@
+[number]
+what = "El número de teléfono de una de las 16 memorias de la agenda. La central lo llama en caso de alarma o lo reconoce cuando llama."
+practice = "El número tiene como máximo 16 caracteres. Además de cifras acepta P (pausa de unos 2 segundos), E (pausa que excluye del GSM las cifras anteriores, para las centralitas), * y #. Una I al final oculta el número de la central a quien recibe."
+usual = "El número de un usuario o del instalador. Las memorias no usadas quedan vacías."
+wrong = "Un número equivocado o incompleto: nadie recibe la llamada, o la recibe una persona ajena."
+
+[voice_events]
+what = "Qué eventos de voz, del 1 al 8, hacen llamar a este número. Cada zona tiene un evento de voz, elegido en la ficha de la zona."
+practice = "Si una zona entra en alarma, la central llama solo a los números que tienen marcado el evento de esa zona."
+usual = "Todos los eventos para los números que deben conocer cada alarma. Pocos eventos para quien solo debe conocer ciertas zonas."
+wrong = "Un evento sin marcar: este número no recibe llamada para las zonas que usan ese evento."
+
+[sms_events]
+what = "Qué eventos SMS, del 1 al 8, hacen enviar un SMS a este número. Cada zona tiene un evento SMS, elegido en la ficha de la zona. Hace falta el módulo GSM."
+practice = "Si una zona entra en alarma, la central envía el SMS solo a los números que tienen marcado el evento de esa zona."
+usual = "Como en los eventos de voz. Los SMS llevan el texto del evento, la etiqueta de la zona y los datos de la instalación."
+wrong = "Un evento sin marcar: este número no recibe el SMS para las zonas que usan ese evento."
+
+[special_voice_events]
+what = "Qué señales del sistema hacen llamar a este número. Son Código de coacción, Atraco, Sabotaje, Batería baja, Falta de línea telefónica, Falta de corriente de red, Corriente de red restablecida y Avería general. Falta de línea telefónica incluye la avería del módulo GSM."
+practice = "La central llama solo a los números que tienen marcado el evento especial. Los mensajes de voz de estos eventos son de fábrica y no se cambian."
+usual = "Código de coacción, Atraco y Sabotaje para quien debe intervenir. Falta de corriente de red y Batería baja para quien hace el mantenimiento."
+wrong = "Una opción sin marcar: este número no sabe nada de esa avería."
+
+[special_sms_events]
+what = "Qué señales del sistema hacen enviar un SMS a este número. Además de las de voz hay Armado y desarmado, Saldo de la SIM bajo y SIM a punto de caducar. Hay también Mensaje de prueba periódico, Respuesta a una orden por SMS y Armado o desarmado fallido."
+practice = "El manual llama eco a Respuesta a una orden por SMS. Esta señal reenvía a este número cada SMS que la central recibe y no entiende, incluidos los mensajes del operador. El manual advierte de que puede gastar el saldo muy deprisa."
+usual = "Respuesta a una orden por SMS sin marcar. Mensaje de prueba periódico, Saldo de la SIM bajo y SIM a punto de caducar para quien gestiona la SIM."
+wrong = "Respuesta a una orden por SMS marcada: el SMS del operador se reenvía sin parar y la SIM se queda sin saldo."
+
+[remote_voice_access]
+what = "Permite a este número llamar a la central y usar el menú de voz. Desde el menú se arma y se desarma, se anulan zonas, se cambian números y se ejecutan órdenes."
+practice = "Hace falta el módulo GSM. Con la nube Combivox por GPRS o por SIM Combivox el acceso remoto de voz ya no está disponible, aunque esté habilitado."
+usual = "Activado para el usuario principal y para el instalador."
+wrong = "Activado en un número ajeno: quien llama conoce el menú y aún debe adivinar el código, pero el riesgo existe."
+
+[remote_sms_access]
+what = "Permite a este número enviar a la central SMS de orden: armado, desarmado, activación y desactivación de los mandos a distancia."
+practice = "La central reconoce estos SMS solo si llegan de un número con esta casilla marcada."
+usual = "Activado para quien controla la instalación desde el teléfono."
+wrong = "Desactivado: los SMS de orden de este número se ignoran."
+
+[clip_output]
+what = "El número de la salida cableada, de 1 a 76, que este número controla con un timbrazo sin coste (orden CLIP)."
+practice = "La central ve el número que llama, cuelga y activa la salida. La salida debe estar programada como mando a distancia con función CLIP."
+usual = "0 (ninguna orden). Una salida, por ejemplo la cancela, para quien la abre desde el teléfono."
+wrong = "Una salida no programada para CLIP: el timbrazo no hace nada."
+
+[clip_actuator]
+what = "El número de la orden por radio o BUS, de 1 a 64, que este número controla con un timbrazo sin coste (orden CLIP)."
+practice = "Un actuador de relé con dos salidas usa dos números. Son 1 y 2 para el actuador 1, 3 y 4 para el actuador 2, y así hasta 64."
+usual = "0 (ninguna orden)."
+wrong = "Un número que no corresponde al actuador deseado enciende otra salida."
+
+[notice_sirens]
+what = "Las sirenas del BUS que suenan como aviso cuando este número llama a la central. Forma parte de la función alerta de vigilante en recepción."
+practice = "La central cuelga y hace sonar las sirenas elegidas. El sonido es más bajo que el de una alarma real. Se detiene desde el teclado con un código válido."
+usual = "Una sirena dentro de la casa, donde está el vigilante o quien debe despertarse."
+wrong = "Ninguna sirena elegida: la llamada no produce ningún aviso."
+
+[notice_duration]
+what = "Durante cuántos segundos suenan las sirenas cuando este número las activa con una llamada."
+practice = "El campo va de 1 a 255 segundos. Se puede detener antes desde el teclado, el lector de llaves o el mando a distancia."
+usual = "Pocos segundos, los justos para llamar la atención."
+wrong = "Demasiado corto: el aviso pasa inadvertido. Demasiado largo: molesta sin necesidad."
+
+[notice_level]
+what = "El volumen del sonido de aviso de las sirenas activadas por este número: bajo, medio o alto."
+practice = "El nivel sigue siendo más bajo que el de una alarma normal."
+usual = "Medio o bajo, según el tamaño de la casa."
+wrong = "Demasiado bajo: no se oye. Demasiado alto: asusta a quien lo oye."
+
+[notice_tone]
+what = "El tipo de sonido del aviso: tono 1 o tono 2."
+practice = "Sirve para distinguir el aviso de la alarma."
+usual = "El tono que mejor se distingue de los demás sonidos de la instalación."
+wrong = "No hay daño, pero puede confundirse con otras señales."
+
+[notice_flashing]
+what = "El luz intermitente de la sirena se enciende junto con el sonido del aviso."
+practice = "Vale solo para las sirenas que tienen luz intermitente."
+usual = "Activado si el aviso debe verse también a distancia."
+wrong = "Desactivado: con las sirenas que tienen luz intermitente solo queda el sonido."
+
+[guardian_alert]
+what = "Define este número como vigilante. En caso de alarma la central solo hace sonar la llamada, sin el mensaje de voz. La función alerta de vigilante hace sonar la sirena de otra central Combivox."
+practice = "La llamada usa solo la red GSM. La otra central reconoce el número y activa sus sirenas."
+usual = "Desactivado. Se activa solo para el número de otra central Combivox, por ejemplo la casa o la garita."
+wrong = "Activado en un teléfono normal: quien responde no oye ningún mensaje."

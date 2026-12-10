@@ -1,0 +1,83 @@
+[model]
+what = "Das Modell des Melders am Bus. Die Zentrale leitet es aus den ersten Ziffern des Codes ab."
+practice = "Das Modell legt fest, welche Parameter wirken. Zum Beispiel zählt der zweite Infrarotsensor nur für Praesidio und Scudo."
+usual = "Das auf dem Melder aufgedruckte Modell: Timoteo, Praesidio, Scudo, Tauro oder VideoTauroIR."
+wrong = "Bei einem falschen Code wählt die Zentrale ein anderes Modell. Die angezeigten Parameter passen nicht zum Melder."
+
+[serial_code]
+what = "Der Seriencode des Melders, auf den Melder aufgedruckt."
+practice = "Die Zentrale erkennt am Code den Melder am Bus und leitet daraus das Modell ab."
+usual = "Der Code des Etiketts, fehlerfrei abgeschrieben. Leer für eine nicht verwendete Meldernummer."
+wrong = "Die Zentrale erkennt den Melder nicht. Der Melder wird nicht verwaltet."
+
+[pir_upper_sensitivity]
+what = "Die Empfindlichkeit des oberen Infrarotsensors."
+practice = "Die Werte sind Niedrig, Mittel, Normal und Hoch. Je höher die Empfindlichkeit, desto mehr erkennt der Melder kleine oder weit entfernte Bewegungen."
+usual = "Der Anfangswert der Zentrale ist Hoch."
+wrong = "Zu hoch: mögliche Fehlalarme. Zu niedrig: Der Melder sieht eine vorbeigehende Person möglicherweise nicht."
+
+[pir_lower_sensitivity]
+what = "Die Empfindlichkeit des unteren Infrarotsensors."
+practice = "Die Werte sind Niedrig, Mittel, Normal und Hoch. Es zählt nur für die Modelle mit zwei Infrarotsensoren, Praesidio und Scudo."
+usual = "Der Anfangswert der Zentrale ist Hoch."
+wrong = "Zu hoch: mögliche Fehlalarme. Zu niedrig: Der Melder sieht Vorbeigehende möglicherweise nicht."
+
+[microwave_range]
+what = "Die Reichweite der Mikrowelle, von 10% bis 100% der maximalen Reichweite."
+practice = "Ein höherer Wert vergrößert den überwachten Bereich. Es zählt für Timoteo, Praesidio und Tauro."
+usual = "Der Anfangswert der Zentrale ist 100%."
+wrong = "Zu hoch: Die Mikrowelle kann auch außerhalb des Raums erkennen. Zu niedrig: Sie deckt möglicherweise nicht den ganzen Raum ab."
+
+[alarm_logic]
+what = "Die Regel, mit der der Melder entscheidet, Alarm zu geben."
+practice = "Der Melder hat mehrere Erfassungselemente. Die Regeln sind ODER/UND, ODER, UND mit PIR 1, UND mit PIR 2, AAP und PET. Einige Regeln gibt es nur für Praesidio."
+usual = "ODER/UND, der Anfangswert der Zentrale."
+wrong = "Bei einer zu strengen Regel löst der Melder bei einem echten Einbruch keinen Alarm aus. Bei einer zu weiten gibt er Fehlalarme."
+
+[inertial_disabled]
+what = "Schaltet den Trägheits-Abreißschutz des Melders aus."
+practice = "Der Abreißschutz meldet, wenn der Melder bewegt oder von der Halterung gelöst wird. Schalten Sie ihn aus, meldet der Melder diese Bewegung nicht mehr. Es zählt für Timoteo, Praesidio und Scudo."
+usual = "Aus: Der Abreißschutz bleibt aktiv."
+wrong = "Versehentlich ein: Niemand meldet, dass der Melder bewegt oder gelöst wird."
+
+[microwave_disabled_when_disarmed]
+what = "Schaltet die Mikrowelle aus, wenn die Anlage unscharf ist."
+practice = "Die Mikrowelle sendet bei unscharfer Anlage nicht mehr. Sie startet bei der Scharfschaltung neu."
+usual = "Aus: Die Mikrowelle arbeitet auch bei unscharfer Anlage."
+wrong = "Ein: Die Mikrowelle arbeitet bei unscharfer Anlage nicht. Sie können den Melder nicht für Meldungen bei unscharfer Anlage nutzen."
+
+[buzzer]
+what = "Wann der Melder einen Signalton ausgibt."
+practice = "Die Werte sind Nie, Nur bei unscharfer Anlage und Immer. Der Signalton meldet zum Beispiel, dass der Melder eine Bewegung erkannt hat. Es zählt für Timoteo und Praesidio."
+usual = "Der Anfangswert der Zentrale ist Nur bei unscharfer Anlage."
+wrong = "Der Melder piept, wenn der Benutzer es nicht will, oder gibt den zum Testen nötigen Signalton nicht aus."
+
+[microwave_disabled]
+what = "Schaltet die Mikrowelle des Melders aus."
+practice = "Der Melder arbeitet nur mit den Infrarotsensoren. Die Reichweite der Mikrowelle zählt nicht mehr."
+usual = "Aus: Die Mikrowelle arbeitet."
+wrong = "Versehentlich ein: Der Melder erkennt nicht mehr mit der Mikrowelle."
+
+[led_armed]
+what = "Wie die LED des Melders bei scharfer Anlage leuchtet."
+practice = "Die Werte sind Aus, Nur im Alarmfall und Immer aktiv. Bei Nur im Alarmfall leuchtet die LED nur, wenn es einen Alarm gibt."
+usual = "Der Anfangswert der Zentrale ist Immer aktiv."
+wrong = "Die LED leuchtet nicht, wenn sie soll, oder leuchtet, wenn sie nicht soll."
+
+[led_disarmed]
+what = "Wie die LED des Melders bei unscharfer Anlage leuchtet."
+practice = "Die Werte sind Aus, Nur im Alarmfall und Immer aktiv. Bei Nur im Alarmfall leuchtet die LED nur, wenn es einen Alarm gibt."
+usual = "Der Anfangswert der Zentrale ist Immer aktiv."
+wrong = "Die LED leuchtet nicht, wenn sie soll, oder leuchtet, wenn sie nicht soll."
+
+[bus_fault_report]
+what = "Legt fest, ob die Zentrale meldet, dass der Melder am Bus nicht antwortet."
+practice = "Ein: Ein Leitungsbruch oder eine Störung am Bus erzeugt eine Alarmmeldung, mit Sirene oder Anrufen. Aus: Das Ereignis geht nur ins Ereignisarchiv."
+usual = "Ein."
+wrong = "Aus: Niemand wird benachrichtigt, wenn sich der Melder trennt. Der Melder bleibt unüberwacht."
+
+[aux_zone]
+what = "Verwendet den Zusatzeingang des Melders als Zone."
+practice = "Der Melder hat einen zusätzlichen Eingang, zum Beispiel für einen Kontakt. Ein: Die Zentrale liest diesen Eingang als Zone."
+usual = "Aus. Sie schalten es nur ein, wenn ein Kontakt am Zusatzeingang angeschlossen ist."
+wrong = "Aus bei angeschlossenem Kontakt: Der Kontakt wird nicht überwacht. Ein ohne Kontakt: Die Zone bleibt offen."

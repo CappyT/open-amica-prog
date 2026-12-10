@@ -1,0 +1,83 @@
+[programmed]
+what = "Indica si la estancia está en uso. La central tiene 8 estancias."
+practice = "Una estancia que no está en uso no aparece en el teclado Simplya, en Amicaweb ni en la aplicación, y sus demás parámetros no cuentan."
+usual = "Sí para las estancias que se usan. No para las demás."
+wrong = "Con No, una estancia configurada desaparece de las interfaces. Con Sí en una estancia vacía queda una entrada inútil."
+
+[description]
+what = "El texto que identifica la estancia. Como máximo 16 caracteres."
+practice = "Aparece en el teclado Simplya, en Amicaweb y en la aplicación."
+usual = "La estancia, por ejemplo Salón o Dormitorio."
+wrong = "El funcionamiento no cambia. Cuesta saber a qué estancia se refiere una orden."
+
+[icon]
+what = "El número del icono que representa la estancia. El valor 0 significa estancia sin uso."
+practice = "El valor elegido para una estancia nueva es 1."
+usual = "El icono más cercano al tipo de estancia."
+wrong = "El funcionamiento no cambia. El icono puede no corresponder a la estancia. Con 0 la estancia figura como no usada."
+
+[map]
+what = "El número del mapa al que pertenece la estancia."
+practice = "El programador del fabricante guarda el número y usa 1 para una estancia nueva."
+usual = "1."
+wrong = "No se sabe qué efecto tiene un valor distinto."
+
+[thermostat]
+what = "El termostato que mide la temperatura de la estancia. Con 0, la estancia no tiene termostato."
+practice = "De 1 a 32 es un actuador de radio con función de termostato. De 33 en adelante es un teclado Simplya: el número del teclado más 32. Un termostato sirve a una sola estancia."
+usual = "El termostato instalado en la estancia."
+wrong = "Con el termostato equivocado, el clima sigue la temperatura de otra estancia. Con 0, la estancia no tiene gestión del clima."
+
+[climate_manager]
+what = "El teclado Simplya que gestiona el clima de la estancia desde su pantalla. Con 0, ninguno."
+practice = "Desde allí se enciende y apaga el clima, se regula la temperatura y se ajustan los programas horarios. Un teclado Simplya gestiona como máximo 5 instalaciones de clima."
+usual = "El teclado Simplya que está en la estancia o más cerca de ella."
+wrong = "Con el teclado equivocado, el clima se regula desde otro teclado. Con 0, ningún teclado lo regula."
+
+[heating_output]
+what = "La salida de la central que enciende la caldera, o una electroválvula, según la temperatura de la estancia. Vale en modo invierno. Con 0, ninguna."
+practice = "La salida debe estar programada como mando a distancia, con la opción Salida de clima y el tipo Calefacción."
+usual = "La salida conectada a la caldera o a la válvula de la estancia."
+wrong = "Con la salida equivocada, el termostato enciende otra carga. Con 0, la calefacción no se manda desde la central."
+
+[cooling_output]
+what = "La salida de la central que enciende el aire acondicionado según la temperatura de la estancia. Vale en modo verano. Con 0, ninguna."
+practice = "La salida debe estar programada como mando a distancia, con la opción Salida de clima y el tipo Aire acondicionado."
+usual = "La salida conectada al aire acondicionado de la estancia."
+wrong = "Con la salida equivocada, el termostato enciende otra carga. Con 0, el aire acondicionado no se manda desde la central."
+
+[remote_climate_command]
+what = "La salida virtual que enciende y apaga a distancia el termostato de la estancia, desde el menú de voz. Con 0, ninguna."
+practice = "La salida no se cablea. Debe estar programada como mando a distancia de tipo Mando remoto del clima. Por teléfono no se regula la temperatura."
+usual = "Una salida libre dedicada, si se quiere apagar el clima por teléfono."
+wrong = "Con la salida equivocada, la orden por teléfono actúa sobre otra carga. Con 0, el termostato no se manda por teléfono."
+
+[external_climate]
+what = "Indica que el termostato es del tipo con sonda externa. El programador del fabricante lo ajusta solo, según el modelo del termostato."
+practice = "Vale 1 cuando el termostato es un actuador de radio de los modelos con sonda externa, y 0 en los demás casos."
+usual = "Deje el valor que calcula el programador."
+wrong = "Con un valor distinto del modelo, la estancia puede mostrar el termostato de forma errónea."
+
+[zones]
+what = "Las zonas que pertenecen a la estancia."
+practice = "El manual no explica para qué sirven. Probablemente agrupan los sensores de la estancia en las interfaces."
+usual = "Los sensores que están en la estancia."
+wrong = "No se sabe qué efecto tiene una elección errónea."
+
+[areas]
+what = "Las áreas, de 1 a 32, que pertenecen a la estancia."
+practice = "El manual no explica para qué sirven. Probablemente agrupan las áreas de la estancia en las interfaces."
+usual = "Las áreas que cubren la estancia."
+wrong = "No se sabe qué efecto tiene una elección errónea."
+
+[commands]
+what = "Las salidas cableadas, órdenes y luces, que pertenecen a la estancia."
+practice = "Son las salidas programadas como mando a distancia, por ejemplo persianas motorizadas, riego y luces. Aparecen en la estancia en el teclado, Amicaweb y la aplicación."
+usual = "Las salidas que mandan cargas de la estancia."
+wrong = "Con una salida de menos, esa orden no aparece en la estancia. Con una salida de más, aparece una orden de otra estancia."
+
+[rf_commands]
+what = "Las salidas de los actuadores de radio que pertenecen a la estancia. Cada actuador tiene dos salidas."
+practice = "Son las luces y las órdenes inalámbricas de la estancia. Aparecen en la estancia en el teclado, Amicaweb y la aplicación."
+usual = "Las salidas de los actuadores de radio que mandan cargas de la estancia."
+wrong = "Con una salida de menos, esa orden no aparece en la estancia. Con una salida de más, aparece una orden de otra estancia."

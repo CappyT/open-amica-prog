@@ -1,0 +1,167 @@
+[description]
+what = "Le nom que la centrale affiche pour la sortie. 16 caractères au maximum."
+practice = "Le nom apparaît là où l'utilisateur choisit une commande, par exemple sur le clavier ou dans l'application. Le nom compte pour les sorties Commandée par clavier, téléphone ou scénario."
+usual = "Ce que la sortie commande, par exemple Lumière jardin."
+wrong = "Le fonctionnement ne change pas. L'utilisateur a du mal à reconnaître la bonne commande."
+
+[event]
+what = "La raison pour laquelle la sortie s'active."
+practice = "Commandée par clavier, téléphone ou scénario : la sortie s'allume sur demande, depuis le clavier, l'application, le téléphone, la télécommande ou un programme horaire. S'active à la mise en service d'un secteur et S'active au désarmement d'un secteur : elle suit l'état des secteurs. S'active avec une alarme dans le secteur, Reste active tant que le secteur est armé et Alarme toujours active : elle suit une alarme. Incendie, Agression et Code de contrainte : elle suit aussi une alarme. Suit la sirène, Pendant la temporisation de sortie et Pendant la temporisation d'entrée : elle suit la sirène et les temporisations. Suit une zone et S'active avec l'alarme d'une zone : elle suit une zone. Batterie faible, Absence de courant secteur, Absence de ligne téléphonique et Défaut du module GSM : elle suit un défaut."
+usual = "Commandée par clavier, téléphone ou scénario pour les sorties qui allument lumières, portails ou arrosage. Suit la sirène pour la sirène extérieure. Non utilisée pour les bornes libres."
+wrong = "Une sirène avec le mauvais événement ne sonne pas pour l'alarme, ou sonne pour un autre motif. Une commande avec un autre événement ne répond pas aux touches."
+
+[areas]
+what = "Les secteurs que l'événement contrôle."
+practice = "Les événements de secteur sont S'active à la mise en service d'un secteur, S'active avec une alarme dans le secteur et Suit la sirène. Avec eux, la sortie regarde seulement ces secteurs. Avec S'active au désarmement d'un secteur, elle s'active quand tous sont désarmés."
+usual = "Les secteurs où se trouve le dispositif. La sirène de toute la maison utilise tous les secteurs."
+wrong = "La sortie ne réagit pas aux événements des secteurs non choisis. Par exemple, la sirène ne sonne pas pour l'alarme de ce secteur."
+
+[zone]
+what = "Le numéro de la zone liée à l'événement, de 0 à 199."
+practice = "Avec Suit une zone et S'active avec l'alarme d'une zone, la sortie suit cette zone. Avec Commandée par clavier, téléphone ou scénario, il indique la zone de retour d'état, qui lit l'état réel de la charge. Avec Commandée par une zone, il indique la zone de l'interrupteur."
+usual = "Pour une commande, la zone qui lit l'état de la charge. Il vaut 0 s'il n'y a pas de retour d'état."
+wrong = "La sortie suit un autre capteur. Avec un mauvais retour d'état, la centrale affiche un état de la commande qui ne correspond pas à la charge."
+
+[follow_output]
+what = "Le numéro de la sortie que cette sortie copie, de 1 à 76."
+practice = "Avec l'événement Suit une autre sortie, cette sortie prend l'état de l'autre."
+usual = "Presque toujours vide. Peu d'installations utilisent cet événement."
+wrong = "La sortie copie une autre sortie et s'active pour des raisons que vous n'avez pas choisies."
+
+[event_2]
+what = "Le second événement qui peut activer cette sortie. Il s'ajoute au premier."
+practice = "La même liste d'événements que pour le premier s'applique, sauf Commandée par clavier, téléphone ou scénario. La Combinaison des événements décide si Un seul des événements suffit ou si Tous les événements sont nécessaires."
+usual = "Inutilisé. Presque toutes les sorties ont un seul événement."
+wrong = "Un événement en plus change le moment où la sortie s'active. La sortie peut s'allumer pour un motif que vous ne vouliez pas."
+
+[areas_2]
+what = "Les secteurs du second événement."
+practice = "Cela vaut comme les secteurs du premier événement. Cela compte seulement si le second événement est un événement de secteur."
+usual = "Les secteurs où se trouve le dispositif."
+wrong = "La sortie ne réagit pas aux événements des secteurs non choisis pour le second événement."
+
+[zone_2]
+what = "La zone du second événement, de 0 à 199."
+practice = "Cela vaut comme la zone du premier événement. Cela compte seulement si le second événement est Suit une zone ou S'active avec l'alarme d'une zone."
+usual = "La zone que la sortie doit suivre."
+wrong = "La sortie suit un autre capteur."
+
+[follow_output_2]
+what = "La sortie copiée par le second événement, de 1 à 76."
+practice = "Cela vaut comme la sortie suivie du premier événement. Cela compte seulement si le second événement est Suit une autre sortie."
+usual = "Presque toujours vide."
+wrong = "La sortie copie une autre sortie et s'active pour des raisons que vous n'avez pas choisies."
+
+[event_3]
+what = "Le troisième événement qui peut activer cette sortie. Il s'ajoute au premier."
+practice = "La même liste d'événements que pour le premier s'applique, sauf Commandée par clavier, téléphone ou scénario. La Combinaison des événements décide si Un seul des événements suffit ou si Tous les événements sont nécessaires."
+usual = "Inutilisé. Presque toutes les sorties ont un seul événement."
+wrong = "Un événement en plus change le moment où la sortie s'active. La sortie peut s'allumer pour un motif que vous ne vouliez pas."
+
+[areas_3]
+what = "Les secteurs du troisième événement."
+practice = "Cela vaut comme les secteurs du premier événement. Cela compte seulement si le troisième événement est un événement de secteur."
+usual = "Les secteurs où se trouve le dispositif."
+wrong = "La sortie ne réagit pas aux événements des secteurs non choisis pour le troisième événement."
+
+[zone_3]
+what = "La zone du troisième événement, de 0 à 199."
+practice = "Cela vaut comme la zone du premier événement. Cela compte seulement si le troisième événement est Suit une zone ou S'active avec l'alarme d'une zone."
+usual = "La zone que la sortie doit suivre."
+wrong = "La sortie suit un autre capteur."
+
+[follow_output_3]
+what = "La sortie copiée par le troisième événement, de 1 à 76."
+practice = "Cela vaut comme la sortie suivie du premier événement. Cela compte seulement si le troisième événement est Suit une autre sortie."
+usual = "Presque toujours vide."
+wrong = "La sortie copie une autre sortie et s'active pour des raisons que vous n'avez pas choisies."
+
+[event_4]
+what = "Le quatrième événement qui peut activer cette sortie. Il s'ajoute au premier."
+practice = "La même liste d'événements que pour le premier s'applique, sauf Commandée par clavier, téléphone ou scénario. La Combinaison des événements décide si Un seul des événements suffit ou si Tous les événements sont nécessaires."
+usual = "Inutilisé. Presque toutes les sorties ont un seul événement."
+wrong = "Un événement en plus change le moment où la sortie s'active. La sortie peut s'allumer pour un motif que vous ne vouliez pas."
+
+[areas_4]
+what = "Les secteurs du quatrième événement."
+practice = "Cela vaut comme les secteurs du premier événement. Cela compte seulement si le quatrième événement est un événement de secteur."
+usual = "Les secteurs où se trouve le dispositif."
+wrong = "La sortie ne réagit pas aux événements des secteurs non choisis pour le quatrième événement."
+
+[zone_4]
+what = "La zone du quatrième événement, de 0 à 199."
+practice = "Cela vaut comme la zone du premier événement. Cela compte seulement si le quatrième événement est Suit une zone ou S'active avec l'alarme d'une zone."
+usual = "La zone que la sortie doit suivre."
+wrong = "La sortie suit un autre capteur."
+
+[follow_output_4]
+what = "La sortie copiée par le quatrième événement, de 1 à 76."
+practice = "Cela vaut comme la sortie suivie du premier événement. Cela compte seulement si le quatrième événement est Suit une autre sortie."
+usual = "Presque toujours vide."
+wrong = "La sortie copie une autre sortie et s'active pour des raisons que vous n'avez pas choisies."
+
+[event_mode]
+what = "La façon dont la centrale combine les événements de la même sortie."
+practice = "Un seul des événements suffit : un seul événement active la sortie. Tous les événements sont nécessaires : il faut tous les événements ensemble. Cela compte seulement si la sortie a plus d'un événement."
+usual = "Un seul des événements suffit."
+wrong = "Avec Tous les événements sont nécessaires, un événement qui ne se produit pas avec les autres garde la sortie éteinte. Avec Un seul des événements suffit, la sortie s'allume pour chaque événement."
+
+[rest_state]
+what = "L'état de la sortie quand aucun événement ne l'active."
+practice = "Éteinte au repos : le contact est ouvert vers le commun négatif, ou le relais est désexcité. Allumée au repos : le contact est fermé, ou le relais est excité."
+usual = "Éteinte au repos. Allumée au repos seulement si le dispositif raccordé doit rester alimenté au repos."
+wrong = "Le dispositif raccordé travaille à l'envers. Par exemple, la sirène sonne quand tout est calme et se tait en cas d'alarme."
+
+[output_mode]
+what = "La façon dont la sortie s'allume et s'éteint."
+practice = "Reste allumée tant que nécessaire : la sortie reste active jusqu'à la fin de l'événement ou jusqu'à la demande d'arrêt. S'allume pour une durée fixe : la sortie reste active pendant la durée définie, puis revient au repos."
+usual = "Reste allumée tant que nécessaire pour une charge qui doit rester allumée, comme une lumière. S'allume pour une durée fixe pour une impulsion brève, comme l'ouverture d'un portail."
+wrong = "Avec Reste allumée tant que nécessaire, un portail reste commandé et ne se referme pas. Avec S'allume pour une durée fixe, une lumière s'éteint toute seule après la durée."
+
+[duration]
+what = "Le nombre de secondes pendant lesquelles la sortie reste active, de 1 à 255."
+practice = "Après ce temps, la sortie revient au repos. Cela compte seulement avec le mode S'allume pour une durée fixe ou avec l'activation temporisée par zone."
+usual = "Le temps dont le dispositif a besoin. La valeur initiale de la centrale est 3 secondes."
+wrong = "Trop court : le dispositif n'a pas le temps de réagir. Trop long : la sortie reste active plus que nécessaire."
+
+[command_type]
+what = "Le type de commande. Il sert à regrouper les commandes et à choisir l'icône."
+practice = "Les types sont Autre, Lumière, Portail, Chauffage, Climatiseur, Arrosage, Volet roulant, Rideau métallique, Climat, Porte, Sonnette et Commande à distance du climat. Commande à distance du climat sert pour une sortie virtuelle qui allume un thermostat. Cela s'applique seulement aux sorties Commandée par clavier, téléphone ou scénario."
+usual = "Le type qui décrit la charge, par exemple Lumière pour un point lumineux."
+wrong = "La commande fonctionne quand même. Elle apparaît dans le mauvais groupe et avec la mauvaise icône."
+
+[load_type]
+what = "Le type d'appareil raccordé à une sortie de contrôle de charges."
+practice = "Les types sont Autre, Lumière, Portail, Chauffage, Climatiseur, Arrosage, Volet roulant, Rideau métallique, Ligne de prises, Réfrigérateur, Four, Lave-linge et Lave-vaisselle. Il décrit la charge que le module contrôle."
+usual = "Le type de l'appareil réel, par exemple Four ou Lave-linge."
+wrong = "La charge est mal décrite dans les programmes et les applications."
+
+[clip_function]
+what = "Permet d'activer la commande avec un appel téléphonique sans frais."
+practice = "La centrale reconnaît le numéro de l'appelant et active la sortie. Il faut des numéros de téléphone autorisés pour la fonction CLIP pour cette commande. Cela s'applique seulement aux sorties Commandée par clavier, téléphone ou scénario."
+usual = "Désactivée. On l'active pour une commande que vous voulez donner par téléphone, comme l'ouverture d'un portail."
+wrong = "Désactivée par erreur : l'appel ne fait rien. Activée sans numéros programmés : aucun téléphone ne peut utiliser la commande."
+
+[climate_output]
+what = "Rend la commande utilisable seulement par le système de climat du clavier Simplya."
+practice = "Le système de climat utilise la sortie pour allumer le chauffage ou le climatiseur, selon la température définie. Avec cette option, le type de commande vaut seulement Chauffage ou Climatiseur."
+usual = "Désactivée. On l'active seulement pour les sorties qui commandent la chaudière ou le climatiseur depuis le climat Simplya."
+wrong = "Activée par erreur : l'utilisateur ne peut plus utiliser la commande à la main. Désactivée pour un thermostat : le climat ne le commande pas."
+
+[zone_command]
+what = "Permet de commander la sortie aussi avec un interrupteur ou un bouton raccordé à une zone."
+practice = "La zone doit être de type Exécute une commande. Avec une sortie bistable, la sortie change d'état à chaque changement de la zone : il faut un interrupteur. Avec une sortie impulsionnelle, elle change à chaque activation de la zone : il faut un bouton."
+usual = "Désactivée. On l'active pour une lumière qui doit avoir aussi un interrupteur mural."
+wrong = "Avec le mauvais type de zone, l'interrupteur ne commande pas la sortie. Avec le mauvais type de sortie, l'interrupteur se comporte autrement que prévu."
+
+[timed_by_zone]
+what = "Allume la sortie pendant la durée définie quand une zone se déclenche."
+practice = "La sortie reste active pendant la durée définie. Le champ Secteurs indique d'où vient l'activation."
+usual = "Désactivée."
+wrong = "La sortie s'allume pour un motif que vous ne vouliez pas, ou ne s'allume pas quand la zone se déclenche."
+
+[load_control]
+what = "Place la sortie sous le contrôle de charges."
+practice = "La centrale lit la puissance absorbée par les modules de contrôle de charges. Si elle dépasse le seuil, après une temporisation elle coupe les charges les moins prioritaires. Puis elle essaie de les réactiver après un temps de rétablissement."
+usual = "Désactivé. On l'active pour les charges qu'on peut couper, comme le four ou le lave-linge."
+wrong = "Activé sur une sortie qui n'est pas une charge : la centrale la coupe en cas de surcharge. Désactivé sur une charge à gérer : le compteur peut disjoncter."

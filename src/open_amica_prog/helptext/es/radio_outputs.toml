@@ -1,0 +1,71 @@
+[event_1]
+what = "El primer evento que activa esta salida del actuador."
+practice = "Los eventos son los de las salidas cableadas, salvo Mandada desde teclado, teléfono o escenario. Cada salida tiene tres eventos. El parámetro Cómo se combinan los eventos indica si basta uno o hacen falta todos."
+usual = "Sin usar. Casi todas las salidas tienen un solo evento."
+wrong = "Un evento de más cambia cuándo se activa la salida. La salida puede encenderse por un motivo no deseado."
+
+[areas_1]
+what = "Las áreas del primer evento."
+practice = "Solo cuenta si el evento es de área, como Se activa al armar un área o Se activa con una alarma en el área."
+usual = "Las áreas donde está el dispositivo."
+wrong = "La salida no reacciona a los eventos de las áreas no elegidas."
+
+[zone_1]
+what = "La zona del primer evento, de 0 a 199."
+practice = "Solo cuenta si el evento es Sigue a una zona o Se activa con la alarma de una zona."
+usual = "La zona que debe seguir la salida."
+wrong = "La salida sigue a otro sensor."
+
+[follow_output_1]
+what = "La salida copiada por el primer evento, de 1 a 76."
+practice = "Solo cuenta si el evento es Sigue a otra salida. La salida copia el estado de la otra."
+usual = "Casi siempre vacío."
+wrong = "La salida copia otra salida y se activa por motivos que no ha elegido."
+
+[event_2]
+what = "El segundo evento que activa esta salida del actuador."
+practice = "Los eventos son los de las salidas cableadas, salvo Mandada desde teclado, teléfono o escenario. Cada salida tiene tres eventos. El parámetro Cómo se combinan los eventos indica si basta uno o hacen falta todos."
+usual = "Sin usar. Casi todas las salidas tienen un solo evento."
+wrong = "Un evento de más cambia cuándo se activa la salida. La salida puede encenderse por un motivo no deseado."
+
+[areas_2]
+what = "Las áreas del segundo evento."
+practice = "Solo cuenta si el evento es de área, como Se activa al armar un área o Se activa con una alarma en el área."
+usual = "Las áreas donde está el dispositivo."
+wrong = "La salida no reacciona a los eventos de las áreas no elegidas."
+
+[zone_2]
+what = "La zona del segundo evento, de 0 a 199."
+practice = "Solo cuenta si el evento es Sigue a una zona o Se activa con la alarma de una zona."
+usual = "La zona que debe seguir la salida."
+wrong = "La salida sigue a otro sensor."
+
+[follow_output_2]
+what = "La salida copiada por el segundo evento, de 1 a 76."
+practice = "Solo cuenta si el evento es Sigue a otra salida. La salida copia el estado de la otra."
+usual = "Casi siempre vacío."
+wrong = "La salida copia otra salida y se activa por motivos que no ha elegido."
+
+[event_3]
+what = "El tercer evento que activa esta salida del actuador."
+practice = "Los eventos son los de las salidas cableadas, salvo Mandada desde teclado, teléfono o escenario. Cada salida tiene tres eventos. El parámetro Cómo se combinan los eventos indica si basta uno o hacen falta todos."
+usual = "Sin usar. Casi todas las salidas tienen un solo evento."
+wrong = "Un evento de más cambia cuándo se activa la salida. La salida puede encenderse por un motivo no deseado."
+
+[areas_3]
+what = "Las áreas del tercer evento."
+practice = "Solo cuenta si el evento es de área, como Se activa al armar un área o Se activa con una alarma en el área."
+usual = "Las áreas donde está el dispositivo."
+wrong = "La salida no reacciona a los eventos de las áreas no elegidas."
+
+[zone_3]
+what = "La zona del tercer evento, de 0 a 199."
+practice = "Solo cuenta si el evento es Sigue a una zona o Se activa con la alarma de una zona."
+usual = "La zona que debe seguir la salida."
+wrong = "La salida sigue a otro sensor."
+
+[follow_output_3]
+what = "La salida copiada por el tercer evento, de 1 a 76."
+practice = "Solo cuenta si el evento es Sigue a otra salida. La salida copia el estado de la otra."
+usual = "Casi siempre vacío."
+wrong = "La salida copia otra salida y se activa por motivos que no ha elegido."

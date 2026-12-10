@@ -1,0 +1,83 @@
+[model]
+what = "El modelo del sensor del bus. La central lo obtiene de las primeras cifras del código."
+practice = "El modelo decide qué parámetros tienen efecto. Por ejemplo el segundo infrarrojo cuenta solo para Praesidio y Scudo."
+usual = "El modelo impreso en el sensor: Timoteo, Praesidio, Scudo, Tauro o VideoTauroIR."
+wrong = "Con un código equivocado la central elige otro modelo. Los parámetros mostrados no corresponden al sensor."
+
+[serial_code]
+what = "El código de serie del sensor, impreso en el propio sensor."
+practice = "La central usa el código para reconocer el sensor en el bus y obtener su modelo."
+usual = "El código de la etiqueta, copiado sin errores. Vacío para un número de sensor no usado."
+wrong = "La central no reconoce el sensor. El sensor no se gestiona."
+
+[pir_upper_sensitivity]
+what = "La sensibilidad del infrarrojo alto del sensor."
+practice = "Los valores son Baja, Media, Normal y Alta. Cuanto más alta es la sensibilidad, más movimientos pequeños o lejanos detecta el sensor."
+usual = "El valor inicial de la central es Alta."
+wrong = "Demasiado alta: posibles falsas alarmas. Demasiado baja: el sensor puede no ver a una persona que pasa."
+
+[pir_lower_sensitivity]
+what = "La sensibilidad del infrarrojo bajo del sensor."
+practice = "Los valores son Baja, Media, Normal y Alta. Cuenta solo para los modelos con dos infrarrojos, Praesidio y Scudo."
+usual = "El valor inicial de la central es Alta."
+wrong = "Demasiado alta: posibles falsas alarmas. Demasiado baja: el sensor puede no ver a quien pasa."
+
+[microwave_range]
+what = "El alcance del microondas, del 10% al 100% del alcance máximo."
+practice = "Un valor más alto amplía la zona vigilada. Cuenta para Timoteo, Praesidio y Tauro."
+usual = "El valor inicial de la central es 100%."
+wrong = "Demasiado alto: el microondas puede detectar también fuera de la estancia. Demasiado bajo: puede no cubrir toda la estancia."
+
+[alarm_logic]
+what = "La regla con la que el sensor decide dar alarma."
+practice = "El sensor tiene varios detectores. Las reglas son OR/AND, OR, AND con PIR 1, AND con PIR 2, AAP y PET. Algunas reglas existen solo para Praesidio."
+usual = "OR/AND, el valor inicial de la central."
+wrong = "Con una regla demasiado estricta el sensor no da alarma ante una intrusión real. Con una demasiado amplia da falsas alarmas."
+
+[inertial_disabled]
+what = "Apaga el antiarranque inercial del sensor."
+practice = "El antiarranque avisa si el sensor se mueve o se despega del soporte. Si se apaga, el sensor ya no avisa de este movimiento. Cuenta para Timoteo, Praesidio y Scudo."
+usual = "Desactivado: el antiarranque sigue activo."
+wrong = "Activado por error: nadie recibe aviso de que el sensor se mueve o se despega."
+
+[microwave_disabled_when_disarmed]
+what = "Apaga el microondas cuando la instalación está desarmada."
+practice = "El microondas deja de emitir con la instalación desarmada. Vuelve a emitir al armar."
+usual = "Desactivado: el microondas trabaja también con la instalación desarmada."
+wrong = "Activado: el microondas no trabaja cuando la instalación está desarmada. No se puede usar el sensor para señales con la instalación desarmada."
+
+[buzzer]
+what = "Cuándo emite un pitido el sensor."
+practice = "Los valores son Nunca, Solo con la instalación desarmada y Siempre. El pitido indica por ejemplo que el sensor ha detectado movimiento. Cuenta para Timoteo y Praesidio."
+usual = "El valor inicial de la central es Solo con la instalación desarmada."
+wrong = "El sensor suena cuando el usuario no quiere, o no da el pitido que hace falta para probarlo."
+
+[microwave_disabled]
+what = "Apaga el microondas del sensor."
+practice = "El sensor trabaja solo con los infrarrojos. El alcance del microondas ya no cuenta."
+usual = "Desactivado: el microondas trabaja."
+wrong = "Activado por error: el sensor ya no detecta con el microondas."
+
+[led_armed]
+what = "Cómo se enciende el LED del sensor con la instalación armada."
+practice = "Los valores son Apagado, Solo en caso de alarma y Siempre activo. Con Solo en caso de alarma el LED se enciende solo si hay una alarma."
+usual = "El valor inicial de la central es Siempre activo."
+wrong = "El LED no se enciende cuando hace falta, o se enciende cuando no hace falta."
+
+[led_disarmed]
+what = "Cómo se enciende el LED del sensor con la instalación desarmada."
+practice = "Los valores son Apagado, Solo en caso de alarma y Siempre activo. Con Solo en caso de alarma el LED se enciende solo si hay una alarma."
+usual = "El valor inicial de la central es Siempre activo."
+wrong = "El LED no se enciende cuando hace falta, o se enciende cuando no hace falta."
+
+[bus_fault_report]
+what = "Indica si la central señala que el sensor no responde en el bus."
+practice = "Activado: un corte de cables o una avería en el bus genera una señal de alarma, con sirena o llamadas. Desactivado: el evento va solo al archivo de eventos."
+usual = "Activado."
+wrong = "Desactivado: nadie recibe aviso si el sensor se desconecta. El sensor queda sin control."
+
+[aux_zone]
+what = "Usa la entrada auxiliar del sensor como zona."
+practice = "El sensor tiene una entrada más, por ejemplo para un contacto. Activado: la central lee esta entrada como zona."
+usual = "Desactivado. Se enciende solo si hay un contacto conectado a la entrada auxiliar."
+wrong = "Desactivado con un contacto conectado: el contacto no está vigilado. Activado sin contacto: la zona queda abierta."

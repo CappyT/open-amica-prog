@@ -1,0 +1,5 @@
+[number]
+what = "Die Telefonnummer des Empfängers der Leitstelle. Die Zentrale ruft sie an, um digitale Berichte zu senden. Es gibt 4 Speicher."
+practice = "Speicher 2 ist die Alternative zu 1, Speicher 4 die zu 3. Schlägt ein Versuch fehl, wechselt die Zentrale zwischen den beiden Speichern. Die Speicher 1 und 3 können zwei verschiedene Leitstellen bedienen."
+usual = "Die Nummer, die die Leitstelle nennt. Leer, wenn es keine Leitstelle gibt."
+wrong = "Eine falsche Nummer: Die Berichte kommen nicht an, und bei der Leitstelle sieht niemand die Ereignisse."

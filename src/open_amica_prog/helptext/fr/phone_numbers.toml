@@ -1,0 +1,89 @@
+[number]
+what = "Le numéro de téléphone d'une des 16 mémoires du répertoire. La centrale l'appelle en cas d'alarme ou le reconnaît quand il appelle."
+practice = "Le numéro a 16 caractères au maximum. En plus des chiffres, il accepte P (pause d'environ 2 secondes), * et #. Il accepte aussi E : une pause qui exclut les chiffres précédents du mobile, pour les standards. Un I à la fin masque le numéro de la centrale à celui qui reçoit."
+usual = "Le numéro d'un utilisateur ou de l'installateur. Les mémoires non utilisées restent vides."
+wrong = "Un numéro faux ou incomplet : personne ne reçoit l'appel, ou une personne étrangère le reçoit."
+
+[voice_events]
+what = "Les événements vocaux, de 1 à 8, qui font appeler ce numéro. Chaque zone a un événement vocal, choisi dans la fiche de la zone."
+practice = "Si une zone déclenche l'alarme, la centrale appelle seulement les numéros qui ont coché l'événement de cette zone."
+usual = "Tous les événements pour les numéros qui doivent connaître chaque alarme. Peu d'événements pour ceux qui doivent connaître seulement certaines zones."
+wrong = "Un événement non coché : ce numéro n'est pas appelé pour les zones qui utilisent cet événement."
+
+[sms_events]
+what = "Les événements SMS, de 1 à 8, qui font envoyer un SMS à ce numéro. Chaque zone a un événement SMS, choisi dans la fiche de la zone. Le module GSM est nécessaire."
+practice = "Si une zone déclenche l'alarme, la centrale envoie le SMS seulement aux numéros qui ont coché l'événement de cette zone."
+usual = "Comme pour les événements vocaux. Les SMS contiennent le texte de l'événement, l'étiquette de la zone et les données de l'installation."
+wrong = "Un événement non coché : ce numéro ne reçoit pas le SMS pour les zones qui utilisent cet événement."
+
+[special_voice_events]
+what = "Les signalements système qui font appeler ce numéro. Ce sont : Code de contrainte, Agression, Autoprotection et Batterie faible. Il y a aussi Absence de ligne téléphonique (ou défaut du module GSM), Absence de courant secteur, Retour du courant secteur et Défaut général."
+practice = "La centrale appelle seulement les numéros qui ont coché l'événement spécial. Les messages vocaux de ces événements sont d'usine et ne se changent pas."
+usual = "Code de contrainte, Agression et Autoprotection pour ceux qui doivent intervenir. Absence de courant secteur et Batterie faible pour ceux qui font la maintenance."
+wrong = "Une case non cochée : ce numéro ne sait rien de ce défaut."
+
+[special_sms_events]
+what = "Les signalements système qui font envoyer un SMS à ce numéro. En plus des signalements vocaux, il y a Mise en service et désarmement, Crédit SIM bas et Expiration proche de la SIM. Il y a aussi Message de test périodique et Réponse à une commande SMS."
+practice = "Réponse à une commande SMS transfère à ce numéro chaque SMS que la centrale reçoit sans le comprendre, y compris les messages de l'opérateur. Le manuel avertit qu'il peut épuiser le crédit très vite."
+usual = "Réponse à une commande SMS désactivée. Message de test périodique, Crédit SIM bas et Expiration proche de la SIM pour celui qui gère la SIM."
+wrong = "Réponse à une commande SMS activée : le SMS de l'opérateur est transféré sans cesse et la SIM se vide."
+
+[remote_voice_access]
+what = "Permet à ce numéro d'appeler la centrale et d'utiliser le menu vocal. Depuis le menu, on arme et on désarme, on exclut des zones, on change des numéros et on exécute des commandes."
+practice = "Le module GSM est nécessaire. Avec le cloud Combivox via GPRS ou via SIM Combivox, l'accès vocal à distance n'est plus disponible, même activé."
+usual = "Activé pour l'utilisateur principal et pour l'installateur."
+wrong = "Activé sur un numéro étranger : l'appelant connaît le menu et doit encore deviner le code, mais le risque existe."
+
+[remote_sms_access]
+what = "Permet à ce numéro d'envoyer à la centrale des SMS de commande : mise en service, désarmement, activation et désactivation des télécommandes."
+practice = "La centrale reconnaît ces SMS seulement s'ils arrivent d'un numéro dont cette case est cochée."
+usual = "Activé pour ceux qui commandent l'installation depuis le téléphone."
+wrong = "Désactivé : les SMS de commande de ce numéro sont ignorés."
+
+[clip_output]
+what = "Le numéro de la sortie filaire, de 1 à 76, que ce numéro commande par une sonnerie sans frais (commande CLIP)."
+practice = "La centrale voit le numéro qui appelle, raccroche et active la sortie. La sortie doit être programmée comme télécommande avec la fonction CLIP."
+usual = "0 (aucune commande). Une sortie, par exemple le portail, pour celui qui l'ouvre depuis le téléphone."
+wrong = "Une sortie non programmée pour le CLIP : la sonnerie ne fait rien."
+
+[clip_actuator]
+what = "Le numéro de la commande radio ou BUS, de 1 à 64, que ce numéro commande par une sonnerie sans frais (commande CLIP)."
+practice = "Un actionneur à relais avec deux sorties utilise deux numéros. 1 et 2 sont pour l'actionneur 1, 3 et 4 pour l'actionneur 2, et ainsi de suite jusqu'à 64."
+usual = "0 (aucune commande)."
+wrong = "Un numéro qui ne correspond pas à l'actionneur voulu active une autre sortie."
+
+[notice_sirens]
+what = "Les sirènes BUS qui sonnent comme avertissement quand ce numéro appelle la centrale. Cela fait partie de la fonction alerte gardien en réception."
+practice = "La centrale raccroche et fait sonner les sirènes choisies. Le son est plus faible qu'une vraie alarme. On l'arrête depuis le clavier avec un code valide."
+usual = "Une sirène à l'intérieur de la maison, là où se trouve le gardien ou la personne à réveiller."
+wrong = "Aucune sirène choisie : l'appel ne produit aucun avertissement."
+
+[notice_duration]
+what = "La durée en secondes pendant laquelle les sirènes sonnent quand ce numéro les active par un appel."
+practice = "Le champ va de 1 à 255 secondes. On peut l'arrêter avant depuis le clavier, le lecteur de clés ou la télécommande."
+usual = "Quelques secondes, assez pour attirer l'attention."
+wrong = "Trop court : l'avertissement passe inaperçu. Trop long : il gêne sans nécessité."
+
+[notice_level]
+what = "Le volume du son d'avertissement des sirènes activées par ce numéro : Bas, Moyen ou Élevé."
+practice = "Le niveau reste plus faible qu'une alarme normale."
+usual = "Moyen ou Bas, selon la taille de la maison."
+wrong = "Trop bas : on ne l'entend pas. Trop élevé : il fait peur à ceux qui l'entendent."
+
+[notice_tone]
+what = "Le type de son de l'avertissement : tonalité 1 ou tonalité 2."
+practice = "Cela sert à distinguer l'avertissement de l'alarme."
+usual = "La tonalité qui se distingue le mieux des autres sons de l'installation."
+wrong = "Aucun dommage, mais elle peut se confondre avec d'autres signaux."
+
+[notice_flashing]
+what = "Le feu clignotant de la sirène s'allume en même temps que le son d'avertissement."
+practice = "Cela s'applique seulement aux sirènes qui ont un feu clignotant."
+usual = "Activé si l'avertissement doit aussi se voir de loin."
+wrong = "Désactivé : avec les sirènes équipées d'un feu clignotant, il reste seulement le son."
+
+[guardian_alert]
+what = "Définit ce numéro comme gardien. En cas d'alarme, la centrale sonne seulement, sans message vocal. La fonction alerte gardien fait sonner la sirène d'une autre centrale Combivox."
+practice = "L'appel utilise seulement le réseau mobile. L'autre centrale reconnaît le numéro et active ses sirènes."
+usual = "Désactivé. On l'active seulement pour le numéro d'une autre centrale Combivox, par exemple la maison ou la loge du gardien."
+wrong = "Activé sur un téléphone normal : celui qui répond n'entend aucun message."

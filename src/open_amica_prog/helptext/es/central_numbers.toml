@@ -1,0 +1,5 @@
+[number]
+what = "El número de teléfono del receptor de la central receptora. La central lo llama para enviar los informes digitales. Hay 4 memorias."
+practice = "La memoria 2 es alternativa a la 1, y la 4 a la 3. Si un intento falla, la central alterna las dos memorias. Las memorias 1 y 3 pueden servir a dos centrales receptoras distintas."
+usual = "El número que da la central receptora. Vacío si no hay central receptora."
+wrong = "Un número equivocado: los informes no llegan y nadie en la central receptora ve los eventos."

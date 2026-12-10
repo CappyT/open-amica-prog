@@ -1,0 +1,29 @@
+[power_limit]
+what = "La consommation maximale de l'installation électrique avant que la centrale coupe les charges."
+practice = "Elle se compte en centaines de watts, jusqu'à 21 kW. La centrale additionne la puissance des charges contrôlées et les coupe si elle dépasse le seuil."
+usual = "Sous le seuil du compteur, qui déclenche en général à 30-40 % de la puissance du contrat."
+wrong = "Trop haute : le compteur déclenche avant les charges. Trop basse : la centrale coupe les charges sans nécessité."
+
+[shed_delay]
+what = "Nombre de secondes que la centrale attend avant de couper une charge non prioritaire après le dépassement du seuil."
+practice = "Pendant ce temps, l'utilisateur peut couper à la main la charge de son choix. L'avertissement local sonne pendant la même période."
+usual = "Un temps court, mais inférieur à ce que le compteur tolère."
+wrong = "Trop long : le compteur déclenche avant la coupure. Trop court : l'utilisateur n'a pas le temps d'intervenir."
+
+[restore_delay]
+what = "Nombre de minutes que la centrale attend avant de rebrancher une charge coupée."
+practice = "Après l'attente, la centrale rebranche la charge et contrôle la consommation. Si le seuil est dépassé, elle la coupe de nouveau, jusqu'à trois fois."
+usual = "Quelques minutes."
+wrong = "Trop court : la charge se coupe et se rebranche sans cesse. Trop long : l'utilisateur reste longtemps sans la charge."
+
+[local_alert]
+what = "Indique si les claviers sur le bus émettent un bip quand la consommation dépasse le seuil."
+practice = "Le bip intermittent avertit l'utilisateur avant la coupure automatique. L'utilisateur peut retirer une charge à la main."
+usual = "Activé."
+wrong = "Désactivé : personne n'entend l'avertissement et les charges se coupent sans préavis."
+
+[local_alert_duration]
+what = "La durée en secondes du bip sur le clavier."
+practice = "Elle s'applique seulement si l'avertissement local est activé. Le manuel n'indique pas le maximum ; le logiciel de programmation PC accepte de 1 à 20 secondes."
+usual = "Quelques secondes, dans la limite de la temporisation de coupure."
+wrong = "Plus long que la temporisation de coupure : le bip continue après la coupure."

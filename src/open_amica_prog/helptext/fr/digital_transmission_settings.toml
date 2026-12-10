@@ -1,0 +1,65 @@
+[peripheral_code]
+what = "Le code à six chiffres avec lequel la télésurveillance reconnaît cette centrale dans les rapports numériques."
+practice = "Avec le format Contact ID, le code a quatre chiffres. La centrale envoie seulement les quatre derniers, donc les deux premiers restent 00."
+usual = "Le code que la télésurveillance attribue. Il reste vide ou à zéro sans télésurveillance."
+wrong = "Un code faux : la télésurveillance reçoit les rapports mais les attribue à un autre client ou les rejette."
+
+[data_format]
+what = "Le protocole avec lequel la centrale envoie les rapports à la télésurveillance : Aucun rapport, Contact ID, Multilink, Combivox IP ou SIA IP."
+practice = "Aucun rapport désactive les rapports numériques même si les numéros sont présents. Contact ID est le standard Ademco. Multilink et Combivox IP fonctionnent seulement avec les récepteurs Combivox Multilink. SIA IP fonctionne avec les récepteurs SIA DC-09."
+usual = "Le format que le récepteur de la télésurveillance prend en charge. Contact ID pour la ligne téléphonique, SIA IP ou Combivox IP pour le réseau."
+wrong = "Un format que le récepteur ne comprend pas : les rapports arrivent illisibles ou n'arrivent pas."
+
+[call_attempts]
+what = "Le nombre de fois que la centrale réessaie d'envoyer un rapport si la première tentative échoue."
+practice = "Le champ s'applique aux numéros de centre et à la transmission IP."
+usual = "8 (valeur d'usine). Le champ va de 1 à 9."
+wrong = "Trop bas : une brève perturbation sur la ligne fait perdre le rapport."
+
+[gsm_link_type]
+what = "Le protocole des rapports sur le réseau GSM : Standard, commun à tous les centres de télésurveillance, ou Multilink, propriétaire Combivox."
+practice = "Multilink est plus efficace sur GSM, mais seuls les centres Combivox Multilink le comprennent."
+usual = "Standard, sauf pour une télésurveillance Combivox Multilink."
+wrong = "Multilink vers un récepteur qui ne le prend pas en charge : les rapports ne sont pas lus."
+
+[always_via_gsm]
+what = "Envoie le test périodique toujours par le réseau GSM, même s'il y a une ligne fixe."
+practice = "Le manuel concerne seulement le test périodique. Le logiciel de programmation du fabricant appelle le champ du nom du test."
+usual = "Activé si la ligne fixe ne suffit pas à prouver que le GSM fonctionne."
+wrong = "Désactivé avec une ligne fixe saine : le test ne prouve pas que le GSM de secours fonctionne."
+
+[ip_via_web_module]
+what = "La centrale envoie les rapports IP par le réseau LAN, avec le module Amicaweb ou Smartweb."
+practice = "Cela s'applique avec le format Combivox IP ou SIA IP. Si les transmissions par GPRS sont aussi activées, le LAN est prioritaire et le GPRS sert de secours."
+usual = "Activé si le module web est raccordé au routeur."
+wrong = "Désactivé avec le seul module web : les rapports IP ne partent pas."
+
+[ip_via_gprs]
+what = "La centrale envoie les rapports IP par le réseau mobile, GPRS ou LTE, avec le module GSM."
+practice = "Cela s'applique avec le format Combivox IP ou SIA IP. Il faut le bon APN de la SIM. Si le LAN est aussi activé, le GPRS sert de secours."
+usual = "Activé en secours du LAN, ou seul sans module web."
+wrong = "Avec un mauvais APN, la connexion de données ne démarre pas ou coûte plus que prévu."
+
+[ip_timestamp]
+what = "Ajoute la date et l'heure à chaque paquet SIA IP."
+practice = "Cela s'applique seulement avec le format SIA IP. Certains récepteurs demandent l'heure, d'autres non."
+usual = "Désactivé (valeur d'usine). On l'active seulement si le récepteur le demande."
+wrong = "Si le récepteur et la centrale ne s'accordent pas sur l'heure, les paquets peuvent être refusés."
+
+[sia_ip_format]
+what = "Le type de données dans le paquet SIA IP DC-09 : Ademco CID ou SIA-DCS."
+practice = "Les deux formats ont des codes d'événement différents. Le récepteur décide lequel utiliser."
+usual = "Ademco CID (valeur d'usine)."
+wrong = "Un format différent de celui attendu : la télésurveillance ne décode pas les événements."
+
+[periodic_test_hours]
+what = "Toutes les combien d'heures la centrale envoie à la télésurveillance le test périodique, pour prouver qu'elle est en vie. Il s'applique aux rapports sur ligne téléphonique."
+practice = "La valeur 0 désactive le test."
+usual = "La valeur demandée par la télésurveillance. Le champ va de 0 à 255. La valeur d'usine est 0."
+wrong = "Trop haut : un défaut reste caché longtemps. Avec 0, la télésurveillance ne voit jamais la centrale disparaître."
+
+[periodic_test_steps]
+what = "Tous les combien de groupes de 5 minutes la centrale envoie le test périodique avec la transmission IP."
+practice = "La valeur 6 vaut 30 minutes. La valeur 0 désactive le test. Le champ va de 0 à 255."
+usual = "La valeur demandée par la télésurveillance."
+wrong = "Trop haut : la télésurveillance découvre tard une centrale disparue. Trop bas : plus de trafic de données que nécessaire."

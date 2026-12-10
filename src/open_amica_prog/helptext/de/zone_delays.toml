@@ -1,0 +1,11 @@
+[entry_delay]
+what = "Die Zeit von 1 bis 240 Sekunden, die Sie zum Unscharfschalten haben, nachdem Sie eine verzögerte Zone geöffnet haben. Sie heißt auch Voralarm."
+practice = "Läuft die Zeit ab und Sie haben den Code nicht eingegeben, löst der Alarm aus. Jede Verzögerungsgruppe von 1 bis 4 hat ihren eigenen Wert."
+usual = "10 Sekunden, der Werkswert. Sie verlängern ihn, wenn der Weg zum Bedienteil lang ist."
+wrong = "Zu kurz: Der Alarm startet, bevor Sie das Bedienteil erreichen. Zu lang: Ein Eindringling hat mehr Zeit."
+
+[exit_delay]
+what = "Die Zeit von 1 bis 240 Sekunden, die Sie zum Verlassen haben, nachdem Sie die Zentrale scharf geschaltet haben."
+practice = "Während der Ausgangsverzögerung lösen die verzögerten Zonen keinen Alarm aus. Jede Verzögerungsgruppe von 1 bis 4 hat ihren eigenen Wert."
+usual = "20 Sekunden, der Werkswert."
+wrong = "Zu kurz: Der Alarm startet, während Sie hinausgehen. Zu lang: Die Anlage bleibt länger ungeschützt."

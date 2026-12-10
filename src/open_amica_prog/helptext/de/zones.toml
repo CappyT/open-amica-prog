@@ -1,0 +1,205 @@
+[name]
+what = "Der Text, den die Zentrale für diese Zone anzeigt. Höchstens 16 Zeichen."
+practice = "Er erscheint auf den Bedienteilen und im Ereignisarchiv."
+usual = "Der Ort des Melders, zum Beispiel Fenster Küche."
+wrong = "Die Funktion ändert sich nicht. Es wird schwer zu erkennen, welcher Melder den Alarm ausgelöst hat."
+
+[zone_type]
+what = "Das Verhalten der Zone, wenn der Melder auslöst."
+practice = "Sofort Alarm: Die Zone löst bei scharfer Zentrale sofort Alarm aus. Alarm nach der Verzögerung: Die Eingangsverzögerung startet, und der Alarm löst aus, wenn Sie den Code nicht rechtzeitig eingeben. Folgt der verzögerten Zone: Die Zone löst sofort aus, verhält sich aber wie verzögert, wenn vorher eine verzögerte Zone mit gleicher Verzögerung ausgelöst hat. Immer aktiv, als Sabotage, Immer aktiv, als Überfall und Immer aktiv, sofort Alarm: Die Zone löst immer Alarm aus, auch bei unscharfer Zentrale. Immer aktiv, als Brand: wie Immer aktiv, sofort Alarm, aber die Zentrale überwacht die Zone etwa eine Minute nach dem Einschalten nicht. Die Typen mit Voralarm starten vor dem Alarm eine Voralarmzeit. Schlüssel, der dem Zustand folgt und Impulsschlüssel: schalten die Zentrale scharf und unscharf. Führt einen Befehl aus und Startet ein Szenario: führen einen Befehl oder ein Szenario aus."
+usual = "Alarm nach der Verzögerung für die Tür, durch die Sie eintreten. Sofort Alarm für Fenster und Innenmelder."
+wrong = "Eine Eingangstür mit Sofort Alarm löst den Alarm aus, sobald Sie eintreten. Ein Fenster mit Alarm nach der Verzögerung gibt einem Eindringling die Verzögerungszeit."
+
+[delay_set]
+what = "Die Verzögerungsgruppe von 1 bis 4, die die Zone verwendet. Sie gilt für Alarm nach der Verzögerung, Folgt der verzögerten Zone, Immer aktiv, mit Verzögerung, Immer aktiv, mit Voralarm und Sofort Alarm, mit Voralarm."
+practice = "Die Gruppe legt die Eingangsverzögerung oder Voralarmzeit und die Ausgangsverzögerung fest. Die Werte stehen in der Tabelle Verzögerungen der verzögerten Zonen. Eine Zone vom Typ Folgt der verzögerten Zone und die vorhergehende verzögerte Zone verwenden dieselbe Gruppe."
+usual = "Gruppe 1, wenn eine einzige Verzögerung genügt. Eine zweite Gruppe ist für eine Tür mit längerem Weg zum Bedienteil nötig."
+wrong = "Bei zu kurzer Verzögerung schaffen Sie die Codeeingabe nicht rechtzeitig. Bei zu langer Verzögerung hat der Eindringling mehr Zeit."
+
+[scenario]
+what = "Das Szenario von 1 bis 10, das die Zone beim Auslösen startet."
+practice = "Eine Zone vom Typ Startet ein Szenario löst keinen Alarm aus. Sie führt die Aktionen des gewählten Szenarios aus."
+wrong = "Es startet das falsche Szenario. Prüfen Sie die Aktionen des Szenarios, bevor Sie auf die Zentrale schreiben."
+
+[areas]
+what = "Die Bereiche von 1 bis 8, zu denen die Zone gehört. Bei Schlüsselzonen sind es die Bereiche, die der Schlüssel scharf und unscharf schaltet."
+practice = "Die Zone kann Alarm auslösen, wenn mindestens einer ihrer Bereiche scharf ist."
+usual = "Ein oder zwei Bereiche. Das Programmiertool des Herstellers legt eine neue Zone in Bereich 1 oder 2."
+wrong = "Mit einem zusätzlichen Bereich kann die Zone Alarm auslösen, während Sie im Haus sind. Ohne Bereiche ist die Zone nie scharf."
+
+[siren]
+what = "Legt fest, ob ein Alarm dieser Zone die Sirene auslöst."
+practice = "Die Sirene ertönt für die Sirenendauer, die für alle Zonen gleich ist. Sie ertönt nur, wenn der Bereich des Alarms zu den Bereichen der Sirene gehört. Bei Schlüsselzonen bestätigt die Sirene die Scharfschaltung mit einem Impuls und die Unscharfschaltung mit zwei."
+usual = "Ja. Das ist der Wert einer neuen Zone."
+wrong = "Bei Nein ist der Alarm im Haus nicht zu hören."
+
+[bypassable]
+what = "Erlaubt, diese Zone vom Bedienteil aus auszuschließen."
+practice = "Eine ausgeschlossene Zone löst keinen Alarm aus. Das ist nützlich, um die Anlage mit einem defekten Melder scharf zu schalten."
+usual = "Ja. Das ist der Wert einer neuen Zone."
+wrong = "Bei Ja kann jeder mit einem freigegebenen Code diese Zone aus der Überwachung nehmen."
+
+[line_termination]
+what = "Die Art, wie der Melder an die Klemme angeschlossen ist: mit oder ohne Widerstände."
+practice = "Öffner-Kontakt: ohne Widerstand, das Öffnen löst Alarm aus. Schließer-Kontakt: ohne Widerstand, der Kurzschluss löst Alarm aus. Ein Widerstand: ein Abschlusswiderstand. Zwei Widerstände: unterscheidet Alarm und Sabotage. Dreifachabschluss: drei Widerstände, unterscheidet auch Maskierung oder Störung. Dreifachabschluss, mit doppelter Zone: zwei Melder an derselben Klemme, der zweite ist die doppelte Zone."
+usual = "Der Wert, den der Errichter wählt. Er hängt von den Leitungen und vom Melder ab."
+wrong = "Passt er nicht zur Verdrahtung, liest die Zentrale den Melder falsch. Ändern Sie ihn nicht, ohne die Leitungen zu prüfen."
+
+[radio_tamper]
+what = "Bei einem Funkmelder: welche Meldungen die Zentrale auswertet, nur den Alarm oder auch die Sabotage."
+practice = "Ohne Sabotagekontakt: Die Zentrale ignoriert den Sabotagekontakt des Melders. Mit Sabotagekontakt: Die Zentrale verarbeitet auch die Sabotage. Nicht benutzt: Der Melder ist nicht in Gebrauch."
+wrong = "Bei Ohne Sabotagekontakt löst das Öffnen des Melders keinen Sabotagealarm aus. Bei Nicht benutzt ignoriert die Zentrale den Melder."
+
+[input_source]
+what = "Wo der Eingang der Zone angeschlossen ist. Der Wert ist nicht änderbar: Er hängt von der Zonennummer ab."
+practice = "Zonen 1-8: Klemmen der Zentrale. Zonen 9-120: Eingangserweiterungsmodule, 8 Zonen pro Modul. Zonen 121-128: Doppelzonen der Klemmen 1-8. Zonen 129-192: Funkmelder. Zonen 193-199: Eingänge der Bedienteile 1-7. Ein Melder am Bus belegt die Zonen 89-120 und, wenn er einen Zusatzeingang hat, die Zonen 33-64."
+usual = "Er folgt der Zonennummer."
+
+[software_zone]
+what = "Die Nummer von 1 bis 64, mit der die Zentrale diese Zone verwaltet. Die Zentrale verwaltet höchstens 64 Zonen."
+practice = "Bei 0 verwaltet die Zentrale die Zone nicht: Sie gilt als nicht verwendet. Das Programmiertool des Herstellers akzeptiert nicht zwei Zonen mit derselben Nummer."
+usual = "Gleich der Zonennummer, für die ersten 64 Zonen. Das ist der Wert einer neuen Zone."
+wrong = "Bei 0 wird der Melder nicht mehr überwacht."
+
+[count_pulses]
+what = "Aktiviert die Impulszählung. Sie dient für das Schnurkontakt-Kabel von Rollläden."
+practice = "Der Alarm startet nach der gewählten Impulszahl innerhalb der Impulszählzeit. Eine Öffnung von mehr als 30 Sekunden löst trotzdem Alarm aus, als Störung."
+usual = "Nein."
+wrong = "Bei Ja an einem normalen Melder sind mehrere schnell aufeinanderfolgende Auslösungen für den Alarm nötig."
+
+[pulse_count]
+what = "Wie viele kurze Impulse, von 1 bis 30, die Zone aktivieren."
+practice = "Die Impulse müssen innerhalb der Impulszählzeit eintreffen."
+usual = "1. Das ist der Wert einer neuen Zone."
+wrong = "Bei einer hohen Zahl löst ein Einbruch mit weniger Auslösungen als diese Zahl keinen Alarm aus."
+
+[inertial]
+what = "Für einen Erschütterungs- oder Trägheitsmelder, der direkt an die Zone angeschlossen ist. Aktiviert die Empfindlichkeitsstufe."
+practice = "Eine Öffnung von mehr als 30 Sekunden löst trotzdem Alarm aus, als Störung."
+usual = "Nein."
+wrong = "Bei einer ungeeigneten Stufe löst der Melder Fehlalarme aus oder erkennt Erschütterungen nicht."
+
+[inertial_level]
+what = "Die Empfindlichkeit der Trägheitszone, von 1 bis 10. Stufe 1 ist die höchste Empfindlichkeit, Stufe 10 die niedrigste."
+practice = "Eine niedrige Stufe erkennt auch leichte Erschütterungen. Eine hohe Stufe braucht einen starken Stoß."
+usual = "5. Das ist der Wert einer neuen Zone. Sie stellen ihn mit einem Test vor Ort ein."
+wrong = "Zu empfindlich: Fehlalarme. Zu unempfindlich: Der Melder erkennt den Stoß nicht."
+
+[open_duration]
+what = "Die Mindestzeit, die der Melder ausgelöst bleiben muss, damit die Zone ihn erkennt. Sie wird in Einheiten zu 100 Millisekunden gezählt, von 1 bis 30."
+practice = "Der Wert 5 entspricht 500 Millisekunden. Der Wert 20 entspricht 2 Sekunden."
+usual = "5, also 500 Millisekunden. Das ist der Wert einer neuen Zone."
+wrong = "Zu kurz: Störungen lösen Fehlalarme aus. Zu lang: Eine schnelle Auslösung wird nicht erkannt."
+
+[eol_type]
+what = "Die Abschlusswiderstände des Melders: Standardwiderstände, Widerstände der Zentrale 2012 oder Eigener Widerstand."
+practice = "Standardwiderstände: 4k7, 4k7 und 10k, mit der Zentrale geliefert. Widerstände der Zentrale 2012: 1k, 820 und 1k2, für Anlagen der Combivox-Zentralen der Serie 2012 und für Timoteo-Melder mit internen Widerständen. Eigener Widerstand: nur ein Widerstand, nur für Ein Widerstand und Zwei Widerstände. Sie ändern ihn nur am PC."
+usual = "Standardwiderstände."
+wrong = "Passen die Widerstände nicht zum Melder, liest die Zentrale die Zone falsch."
+
+[eol_custom]
+what = "Der Wert des Abschlusswiderstands in Reihe. Das Handbuch nennt 3k3 bis 56k."
+practice = "Die Zentrale fragt den anderen Widerstand nicht ab, den parallel zum Kontakt. Es funktioniert, wenn dieser mindestens die Hälfte des Reihenwiderstands beträgt. Kennen Sie den Wert nicht, lernt die Zentrale ihn mit dem automatischen Einlernen vom Bedienteil."
+usual = "Der Wert, der im Melder eingebaut ist."
+wrong = "Bei einem anderen Wert als dem eingebauten liest die Zentrale die Zone falsch."
+
+[common_areas]
+what = "Ändert die Bereichsregel: Die Zone ist nur aktiv, wenn alle ihre Bereiche scharf sind."
+practice = "Ohne diese Option genügt ein einziger scharfer Bereich. Sie gilt nicht für Schlüsselzonen."
+usual = "Nein. Das ist der Wert einer neuen Zone."
+wrong = "Bei Ja bleibt die Zone aus, solange auch nur ein Bereich fehlt."
+
+[auto_exclusion]
+what = "Nach dieser Anzahl von Alarmen in derselben Scharfschaltung schließt die Zentrale die Zone selbst aus. Von 0 bis 15."
+practice = "Die folgenden Alarme gehen nur ins Ereignisarchiv. Die Zone ist bei der nächsten Scharfschaltung wieder aktiv. Bei 0 ist die Funktion aus."
+usual = "3. Das ist der Wert einer neuen Zone."
+wrong = "Bei 1 wird die Zone nach dem ersten Alarm ausgeschlossen. Bei 0 lässt ein defekter Melder die Sirene bei jeder Auslösung ertönen."
+
+[forced_arming]
+what = "Erlaubt, die Anlage scharf zu schalten, auch wenn diese Zone offen ist."
+practice = "Die Zone bleibt ausgeschlossen, bis sie wieder in Ruhe ist. Bei einer Schlüsselzone gilt es für die zugeordneten Bereiche."
+usual = "Nein. Das ist der Wert einer neuen Zone. Es hängt von der Anlage ab."
+wrong = "Bei Ja können Sie mit einem offenen Fenster scharf schalten: Dieses Fenster wird nicht überwacht, solange es offen bleibt."
+
+[permanent_forced_arming]
+what = "Wie die Scharfschaltung bei offener Zone, aber die Zone bleibt für die ganze Dauer der Scharfschaltung ausgeschlossen."
+practice = "Die Zone wird beim Schließen nicht wieder aktiv. Sie ist erst bei der Unscharfschaltung wieder aktiv."
+usual = "Nein. Das ist der Wert einer neuen Zone."
+wrong = "Bei Ja bleibt eine bei der Scharfschaltung offene Zone bis zur Unscharfschaltung unüberwacht, auch wenn Sie sie schließen."
+
+[beep]
+what = "Lässt den Summer eines oder mehrerer Bedienteile ertönen, wenn diese Zone Alarm auslöst. Das Handbuch nennt ihn Buzzer."
+practice = "Der Summer ertönt für die Sirenendauer, nur an den Bedienteilen mit der Option Signalton während des Alarms."
+usual = "Nein. Das ist der Wert einer neuen Zone."
+wrong = "Bei Nein bleiben die Bedienteile still. Der Alarm ändert sich nicht."
+
+[timed_output_disarmed]
+what = "Wenn die Zone bei unscharfer Anlage auslöst, aktiviert die Zentrale die zeitgesteuerten Ausgänge, die mit Zonen verknüpft sind."
+practice = "Die Ausgänge sind für ihre Zeit aktiv und schalten dann ab."
+usual = "Nein."
+wrong = "Bei Ja schaltet eine Auslösung der Zone einen Ausgang ein, zum Beispiel ein Licht, auch bei unscharfer Anlage."
+
+[timed_output_armed]
+what = "Wenn die Zone bei scharfer Anlage auslöst, aktiviert die Zentrale die zeitgesteuerten Ausgänge, die mit Zonen verknüpft sind."
+practice = "Die Ausgänge sind für ihre Zeit aktiv und schalten dann ab."
+usual = "Nein."
+wrong = "Bei Ja schaltet eine Auslösung der Zone einen Ausgang ein, zum Beispiel ein Licht, bei scharfer Anlage."
+
+[voice_event]
+what = "Die Sprachnachricht von 1 bis 8, die die Zentrale per Telefon sendet, wenn diese Zone Alarm auslöst."
+practice = "Bei 0 ruft die Zentrale für diese Zone nicht an. Der angerufenen Nummer muss dieses Ereignis zugeordnet sein."
+usual = "1. Das ist der Wert einer neuen Zone."
+wrong = "Bei 0 erhält niemand den Alarmanruf dieser Zone."
+
+[sms_event]
+what = "Die SMS-Nachricht von 1 bis 8, die die Zentrale sendet, wenn diese Zone Alarm auslöst."
+practice = "Bei 0 sendet die Zentrale keine SMS für diese Zone. Der Nummer muss dieses Ereignis zugeordnet sein."
+usual = "1. Das ist der Wert einer neuen Zone."
+wrong = "Bei 0 erhält niemand die Alarm-SMS dieser Zone."
+
+[sms_on_arm]
+what = "Sendet eine SMS, wenn der Schlüssel die Zentrale scharf oder unscharf schaltet."
+practice = "Es gilt nur für Schlüsselzonen. Sie brauchen Nummern, die für den Empfang der SMS bei Scharf- und Unscharfschaltung freigegeben sind."
+usual = "Nein. Das ist der Wert einer neuen Zone."
+wrong = "Bei Nein wird keine SMS gesendet, wenn dieser Schlüssel scharf oder unscharf schaltet."
+
+[archive_restore]
+what = "Schreibt ins Ereignisarchiv, wenn die Zone bei scharfer Anlage wieder in Ruhe ist."
+practice = "So erfahren Sie, wie lange die Auslösung gedauert hat."
+wrong = "Der Alarm ändert sich nicht. Es ändert sich nur, was Sie im Archiv finden."
+
+[archive_prealarm]
+what = "Schreibt ins Ereignisarchiv, wenn eine verzögerte Zone oder eine Zone mit Voralarm bei scharfer Anlage auslöst."
+practice = "Es protokolliert die Auslösung auch dann, wenn Sie danach den Code eingeben und der Alarm nicht startet."
+wrong = "Der Alarm ändert sich nicht. Es ändert sich nur, was Sie im Archiv finden."
+
+[archive_prealarm_restore]
+what = "Schreibt ins Ereignisarchiv, wenn eine verzögerte Zone oder eine Zone mit Voralarm bei scharfer Anlage wieder in Ruhe ist."
+practice = "Es vervollständigt die Protokollierung des Voralarms."
+wrong = "Der Alarm ändert sich nicht. Es ändert sich nur, was Sie im Archiv finden."
+
+[test]
+what = "Testmodus: Alarm und Sabotage dieser Zone gehen nur ins Ereignisarchiv."
+usual = "Nein."
+wrong = "Bei Ja löst die Zone keinen Alarm mehr aus. Verwenden Sie es nur, um einen Melder zu testen, und stellen Sie danach wieder Nein ein."
+
+[test_tamper]
+what = "Testmodus nur für die Sabotage: Sie geht nur ins Ereignisarchiv. Der Alarm der Zone funktioniert normal."
+usual = "Nein."
+wrong = "Bei Ja löst die Sabotage dieser Zone nichts aus. Verwenden Sie es nur, um einen Melder zu testen, und stellen Sie danach wieder Nein ein."
+
+[test_blinding]
+what = "Testmodus für die Maskierung oder für die Störung bei Dreifachabschluss mit Störungserkennung: Sie geht nur ins Ereignisarchiv. Der Alarm funktioniert normal."
+usual = "Nein."
+wrong = "Bei Ja löst eine echte Maskierung keinen Alarm aus. Verwenden Sie es nur, um einen Melder zu testen, und stellen Sie danach wieder Nein ein."
+
+[blinding]
+what = "Aktiviert den Maskierungsschutz der Combivox-Melder, die ihn vorsehen."
+usual = "Es hängt vom Melder ab."
+wrong = "Bei Nein verarbeitet die Zentrale die Maskierung des Melders nicht."
+
+[chime_audio]
+what = "Wenn die Zone als Gong verwendet wird, kündigt eine Sprachnachricht auf den Bedienteilen ihre Öffnung an."
+practice = "Die Nachricht nennt die Nummer oder die Beschreibung der Zone. Sie wiederholt sich so oft, wie die Wiederholungen der Ansage vorgeben. Ohne diese Option ist der Gong ein intermittierender Signalton."
+usual = "Nein. Das ist der Wert einer neuen Zone."
+wrong = "Bei Nein hören Sie nur einen Signalton, ohne den Namen der Zone."

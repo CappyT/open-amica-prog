@@ -1,0 +1,113 @@
+[zones]
+what = "Welche Zonen von 1 bis 64 den Bericht über das Alarmende an die Leitstelle senden."
+practice = "Die angehakte Zone sendet den Bericht, wenn sie wieder in Ruhe ist. Sie blättern die Zonen in Gruppen zu 8."
+usual = "Dieselben Zonen wie beim Alarmbericht."
+wrong = "Eine nicht angehakte Zone: Die Leitstelle sieht den Alarm, weiß aber nicht, wann er endet."
+
+[zone_tampers]
+what = "Welche Zonen den Bericht über das Sabotageende an die Leitstelle senden."
+practice = "Der Bericht startet, wenn die Sabotage einer angehakten Zone endet."
+usual = "Dieselben Zonen wie beim Sabotagebericht."
+wrong = "Eine nicht angehakte Zone: Die Leitstelle weiß nicht, wann der Melder wieder intakt ist."
+
+[areas]
+what = "Welche Bereiche von 1 bis 8 den Scharfschaltungsbericht an die Leitstelle senden."
+practice = "Schaltet ein Benutzer einen angehakten Bereich scharf, erfährt es die Leitstelle."
+usual = "Dieselben Bereiche wie beim Unscharfschaltungsbericht."
+wrong = "Ein nicht angehakter Bereich: Die Leitstelle sieht nicht, wann er scharf geschaltet wird."
+
+[arm_total]
+what = "Meldet der Leitstelle die Scharfschaltung der gesamten Anlage."
+practice = "Der Bericht startet, wenn alle Bereiche als scharf gelten."
+usual = "Ein, wenn die Leitstelle die Öffnungs- und Schließzeiten verfolgt."
+wrong = "Aus: Die Leitstelle sieht die Gesamtscharfschaltung nicht."
+
+[low_battery]
+what = "Meldet der Leitstelle das Ende dieses Ereignisses: die schwache Batterie der Zentrale oder des Bus-Netzteils."
+practice = "Der Bericht startet, wenn die Bedingung endet."
+usual = "Wie beim Alarmbericht desselben Ereignisses."
+wrong = "Aus: Die Leitstelle sieht das Ereignis, weiß aber nicht, wann es endet."
+
+[mains_loss]
+what = "Meldet der Leitstelle das Ende dieses Ereignisses: den Netzausfall."
+practice = "Der Bericht startet, wenn die Bedingung endet."
+usual = "Wie beim Alarmbericht desselben Ereignisses."
+wrong = "Aus: Die Leitstelle sieht das Ereignis, weiß aber nicht, wann es endet."
+
+[robbery]
+what = "Meldet der Leitstelle das Ende dieses Ereignisses: den Überfallalarm."
+practice = "Der Bericht startet, wenn die Bedingung endet."
+usual = "Wie beim Alarmbericht desselben Ereignisses."
+wrong = "Aus: Die Leitstelle sieht das Ereignis, weiß aber nicht, wann es endet."
+
+[duress]
+what = "Meldet der Leitstelle das Ende dieses Ereignisses: den Bedrohungsalarm."
+practice = "Der Bericht startet, wenn die Bedingung endet."
+usual = "Wie beim Alarmbericht desselben Ereignisses."
+wrong = "Aus: Die Leitstelle sieht das Ereignis, weiß aber nicht, wann es endet."
+
+[line_loss]
+what = "Meldet der Leitstelle das Ende dieses Ereignisses: den Ausfall der Telefonleitung."
+practice = "Der Bericht startet, wenn die Bedingung endet."
+usual = "Wie beim Alarmbericht desselben Ereignisses."
+wrong = "Aus: Die Leitstelle sieht das Ereignis, weiß aber nicht, wann es endet."
+
+[general_fault]
+what = "Meldet der Leitstelle das Ende dieses Ereignisses: die allgemeine Störung."
+practice = "Der Bericht startet, wenn die Bedingung endet."
+usual = "Wie beim Alarmbericht desselben Ereignisses."
+wrong = "Aus: Die Leitstelle sieht das Ereignis, weiß aber nicht, wann es endet."
+
+[gsm_fault]
+what = "Meldet der Leitstelle das Ende dieses Ereignisses: die Störung des GSM-Moduls."
+practice = "Der Bericht startet, wenn die Bedingung endet."
+usual = "Wie beim Alarmbericht desselben Ereignisses."
+wrong = "Aus: Die Leitstelle sieht das Ereignis, weiß aber nicht, wann es endet."
+
+[tamper_keypads]
+what = "Meldet der Leitstelle das Ende der Sabotage oder der Bus-Störung eines Bedienteils."
+practice = "Der Bericht startet, wenn die Bedingung endet."
+usual = "Wie beim Alarmbericht desselben Moduls."
+wrong = "Aus: Die Leitstelle sieht die Störung, weiß aber nicht, wann sie endet."
+
+[tamper_input_expanders]
+what = "Meldet der Leitstelle das Ende der Sabotage oder der Bus-Störung eines Eingangserweiterungsmoduls."
+practice = "Der Bericht startet, wenn die Bedingung endet."
+usual = "Wie beim Alarmbericht desselben Moduls."
+wrong = "Aus: Die Leitstelle sieht die Störung, weiß aber nicht, wann sie endet."
+
+[tamper_output_expanders]
+what = "Meldet der Leitstelle das Ende der Sabotage oder der Bus-Störung eines Ausgangserweiterungsmoduls."
+practice = "Der Bericht startet, wenn die Bedingung endet."
+usual = "Wie beim Alarmbericht desselben Moduls."
+wrong = "Aus: Die Leitstelle sieht die Störung, weiß aber nicht, wann sie endet."
+
+[tamper_power_supplies]
+what = "Meldet der Leitstelle das Ende der Sabotage oder der Bus-Störung eines Bus-Netzteils."
+practice = "Der Bericht startet, wenn die Bedingung endet."
+usual = "Wie beim Alarmbericht desselben Moduls."
+wrong = "Aus: Die Leitstelle sieht die Störung, weiß aber nicht, wann sie endet."
+
+[tamper_receivers]
+what = "Meldet der Leitstelle das Ende der Sabotage oder der Bus-Störung eines Bus-Funkempfängers."
+practice = "Der Bericht startet, wenn die Bedingung endet."
+usual = "Wie beim Alarmbericht desselben Moduls."
+wrong = "Aus: Die Leitstelle sieht die Störung, weiß aber nicht, wann sie endet."
+
+[tamper_sirens]
+what = "Meldet der Leitstelle das Ende der Sabotage oder der Bus-Störung einer Bus-Sirene."
+practice = "Der Bericht startet, wenn die Bedingung endet."
+usual = "Wie beim Alarmbericht desselben Moduls."
+wrong = "Aus: Die Leitstelle sieht die Störung, weiß aber nicht, wann sie endet."
+
+[tamper_inserters]
+what = "Meldet der Leitstelle das Ende der Sabotage oder der Bus-Störung eines Bus-Schlüssellesers."
+practice = "Der Bericht startet, wenn die Bedingung endet."
+usual = "Wie beim Alarmbericht desselben Moduls."
+wrong = "Aus: Die Leitstelle sieht die Störung, weiß aber nicht, wann sie endet."
+
+[tamper_panel]
+what = "Meldet der Leitstelle das Ende der Sabotage der Zentrale."
+practice = "Der Bericht startet, wenn der Sabotageschalter wieder in Ruhe ist."
+usual = "Wie beim Alarmbericht."
+wrong = "Aus: Die Leitstelle weiß nicht, wann die Zentrale wieder geschlossen wurde."

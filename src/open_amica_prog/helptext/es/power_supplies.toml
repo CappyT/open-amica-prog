@@ -1,0 +1,35 @@
+[installed]
+what = "Indica que la fuente de alimentación está programada en la central."
+practice = "La central gestiona solo los módulos que ha reconocido con la búsqueda de módulos. Un módulo fuera de la lista no funciona bien."
+usual = "Activado para cada módulo conectado. Desactivado para las direcciones libres."
+wrong = "Desactivado para un módulo conectado: la central no lo gestiona. Activado para una dirección libre: la central busca un módulo que no existe."
+
+[tamper_report]
+what = "Indica si la central señala la apertura del contacto antisabotaje de la fuente de alimentación."
+practice = "Activado: la apertura genera una señal de alarma, con sirena o llamadas. Desactivado: el evento va solo al archivo de eventos."
+usual = "Activado."
+wrong = "Desactivado: nadie recibe aviso si alguien abre el módulo."
+
+[bus_fault_report]
+what = "Indica si la central señala que la fuente de alimentación no responde en el bus."
+practice = "Activado: un corte de cables o una avería en el bus genera una señal de alarma, con sirena o llamadas. Desactivado: el evento va solo al archivo de eventos."
+usual = "Activado."
+wrong = "Desactivado: nadie recibe aviso si el módulo se desconecta."
+
+[arm_signal]
+what = "Indica si la sirena del relé de la fuente de alimentación señala el armado y el desarmado."
+practice = "La señal vale para el armado con mando a distancia o con entrada de llave. Un impulso para armar, dos para desarmar."
+usual = "Activado, si la sirena conectada debe dar confirmación."
+wrong = "Activado con una sirena que no debe sonar de noche: suena en cada operación."
+
+[alarm_when_stay_armed]
+what = "Indica si la sirena del relé suena también con una alarma durante el armado parcial."
+practice = "Desactivado: con el armado parcial la sirena conectada a la fuente de alimentación queda muda."
+usual = "Depende del proyecto."
+wrong = "Desactivado por error: una alarma con el armado parcial no hace sonar la sirena."
+
+[areas]
+what = "Las áreas que hacen sonar la sirena conectada al relé."
+practice = "La sirena suena con una alarma en estas áreas. Señala también el armado y el desarmado de estas áreas."
+usual = "Las áreas en las que está instalado el módulo."
+wrong = "Un área que falta: el módulo no reacciona a los eventos de esa área. Un área de más: reacciona a eventos que no le conciernen."

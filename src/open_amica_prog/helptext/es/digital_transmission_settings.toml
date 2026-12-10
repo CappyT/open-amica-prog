@@ -1,0 +1,65 @@
+[peripheral_code]
+what = "El código de seis cifras con el que la central receptora reconoce esta central en los informes digitales."
+practice = "Con el formato Contact ID el código es de cuatro cifras. La central envía solo las cuatro últimas, así que las dos primeras quedan en 00."
+usual = "El código que asigna la central receptora. Queda vacío o en cero sin central receptora."
+wrong = "Un código equivocado: la central receptora recibe los informes pero los atribuye a otro cliente o los descarta."
+
+[data_format]
+what = "El protocolo con el que la central envía los informes a la central receptora: Sin informe, Contact ID, Multilink, Combivox IP o SIA IP."
+practice = "Sin informe apaga los informes digitales aunque los números estén presentes. Contact ID es el estándar Ademco. Multilink y Combivox IP funcionan solo con receptores Combivox Multilink. SIA IP funciona con receptores SIA DC-09."
+usual = "El formato que admite la central receptora. Contact ID para la línea telefónica, SIA IP o Combivox IP para la red."
+wrong = "Un formato que el receptor no entiende: los informes llegan ilegibles o no llegan."
+
+[call_attempts]
+what = "Cuántas veces reintenta la central enviar un informe si el primer intento falla."
+practice = "El campo vale para los números de central receptora y para la transmisión IP."
+usual = "8 (valor de fábrica). El campo va de 1 a 9."
+wrong = "Demasiado bajo: una interferencia breve en la línea hace perder el informe."
+
+[gsm_link_type]
+what = "El protocolo de los informes en la red GSM: Estándar, común a todas las centrales receptoras, o Multilink, propietario de Combivox."
+practice = "Multilink es más eficaz en GSM, pero solo lo entienden las centrales receptoras Combivox Multilink."
+usual = "Estándar, salvo una central receptora Combivox Multilink."
+wrong = "Multilink hacia un receptor que no lo admite: los informes no se leen."
+
+[always_via_gsm]
+what = "Envía la prueba periódica siempre por la red GSM, aunque haya una línea fija."
+practice = "El manual se refiere solo a la prueba periódica. El programa del fabricante llama al campo con el nombre de la prueba."
+usual = "Activado si la línea fija no basta para probar que el módulo GSM funciona."
+wrong = "Desactivado con la línea fija sana: la prueba no demuestra que el módulo GSM de reserva funciona."
+
+[ip_via_web_module]
+what = "La central envía los informes IP por la red LAN, con el módulo Amicaweb o Smartweb."
+practice = "Vale con el formato Combivox IP o SIA IP. Si también están activas las transmisiones por GPRS, la LAN tiene prioridad y el GPRS es el respaldo."
+usual = "Activado si el módulo web está conectado al router."
+wrong = "Desactivado con solo el módulo web: los informes IP no salen."
+
+[ip_via_gprs]
+what = "La central envía los informes IP por la red móvil, GPRS o LTE, con el módulo GSM."
+practice = "Vale con el formato Combivox IP o SIA IP. Hace falta el APN correcto de la SIM. Si también está activa la LAN, el GPRS hace de respaldo."
+usual = "Activado como reserva de la LAN, o solo si no hay módulo web."
+wrong = "Con un APN equivocado la conexión de datos no arranca o cuesta más de lo previsto."
+
+[ip_timestamp]
+what = "Añade fecha y hora a cada paquete SIA IP."
+practice = "Vale solo con el formato SIA IP. Algunos receptores exigen la hora y otros no."
+usual = "Desactivado (valor de fábrica). Se activa solo si el receptor lo pide."
+wrong = "Si el receptor y la central no coinciden en la hora, los paquetes pueden rechazarse."
+
+[sia_ip_format]
+what = "El tipo de datos dentro del paquete SIA IP DC-09: Ademco CID o SIA-DCS."
+practice = "Los dos formatos tienen códigos de evento distintos. El receptor decide cuál debe usarse."
+usual = "Ademco CID (valor de fábrica)."
+wrong = "Un formato distinto del esperado: la central receptora no decodifica los eventos."
+
+[periodic_test_hours]
+what = "Cada cuántas horas la central envía a la central receptora la prueba periódica, para demostrar que está viva. Vale para los informes por línea telefónica."
+practice = "El valor 0 apaga la prueba."
+usual = "El valor que pide la central receptora. El campo va de 0 a 255. El valor de fábrica es 0."
+wrong = "Demasiado alto: una avería queda oculta durante mucho tiempo. Con 0 la central receptora nunca ve desaparecer la central."
+
+[periodic_test_steps]
+what = "Cada cuántos grupos de 5 minutos la central envía la prueba periódica con la transmisión IP."
+practice = "El valor 6 equivale a 30 minutos. El valor 0 apaga la prueba. El campo va de 0 a 255."
+usual = "El valor que pide la central receptora."
+wrong = "Demasiado alto: la central receptora descubre tarde que la central ha desaparecido. Demasiado bajo: más tráfico de datos del necesario."

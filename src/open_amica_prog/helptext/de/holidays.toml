@@ -1,0 +1,41 @@
+[description]
+what = "Der Name des Feiertagszeitraums. Höchstens 16 Zeichen."
+practice = "Der Name hilft Ihnen, den Zeitraum zu erkennen, wenn Sie ihn einem Programm zuordnen."
+usual = "Der Feiertag, zum Beispiel Weihnachten oder Ostern."
+wrong = "Die Funktion ändert sich nicht. Es ist schwer zu erkennen, welcher Zeitraum welcher ist."
+
+[start_enabled]
+what = "Gibt an, ob der Zeitraum ein Startdatum hat."
+practice = "Bei ausgeschaltetem Startdatum ist der Zeitraum nicht definiert."
+usual = "Ein für jeden genutzten Feiertag. Aus für einen freien Zeitraum."
+wrong = "Aus aus Versehen: Der Zeitraum hat keine Wirkung, und die Programme laufen auch an Feiertagen."
+
+[start_day]
+what = "Der Tag des Monats, an dem der Zeitraum beginnt, von 1 bis 31."
+practice = "Der Zeitraum gilt jedes Jahr ab dem Starttag und Startmonat."
+usual = "Der erste Feiertag."
+wrong = "Die Programme stoppen einen Tag zu früh oder zu spät."
+
+[start_month]
+what = "Der Monat, in dem der Zeitraum beginnt, von 1 bis 12."
+practice = "Der Zeitraum gilt jedes Jahr ab dem Starttag und Startmonat."
+usual = "Der Monat des ersten Feiertags."
+wrong = "Die Programme stoppen im falschen Monat."
+
+[end_enabled]
+what = "Gibt an, ob der Zeitraum ein Enddatum hat."
+practice = "Bei ausgeschaltetem Enddatum dauert der Zeitraum bis zum 31. Dezember desselben Jahres."
+usual = "Ein für einen Zeitraum, der vor Jahresende endet. Aus für einen Zeitraum, der bis Dezember dauert."
+wrong = "Aus aus Versehen: Die Programme bleiben bis zum 31. Dezember gestoppt."
+
+[end_day]
+what = "Der Tag des Monats, an dem der Zeitraum endet, von 1 bis 31."
+practice = "Der Zeitraum gilt bis einschließlich zu diesem Tag. Liegt das Enddatum vor dem Startdatum, endet der Zeitraum im Jahr danach."
+usual = "Der letzte Feiertag."
+wrong = "Die Programme starten einen Tag zu früh oder zu spät wieder."
+
+[end_month]
+what = "Der Monat, in dem der Zeitraum endet, von 1 bis 12."
+practice = "Liegt der Endmonat vor dem Startmonat, geht der Zeitraum über den Jahreswechsel und endet im Jahr danach."
+usual = "Der Monat des letzten Feiertags."
+wrong = "Die Programme starten im falschen Monat wieder. Ein zu früher Endmonat lässt den Zeitraum über das Jahr hinaus dauern."

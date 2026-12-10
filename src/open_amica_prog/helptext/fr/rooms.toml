@@ -1,0 +1,83 @@
+[programmed]
+what = "Indique si la pièce est utilisée. La centrale a 8 pièces."
+practice = "Une pièce non utilisée ne s'affiche pas sur le clavier Simplya, sur Amicaweb ni dans l'application, et ses autres paramètres ne comptent pas."
+usual = "Oui pour les pièces utilisées. Non pour les autres."
+wrong = "Avec Non, une pièce configurée disparaît des interfaces. Avec Oui sur une pièce vide, une entrée inutile reste."
+
+[description]
+what = "Le texte qui identifie la pièce. Au maximum 16 caractères."
+practice = "Il s'affiche sur le clavier Simplya, sur Amicaweb et dans l'application."
+usual = "La pièce, par exemple Séjour ou Chambre."
+wrong = "Le fonctionnement ne change pas. Il devient difficile de savoir à quelle pièce se rapporte une commande."
+
+[icon]
+what = "Le numéro de l'icône qui représente la pièce. La valeur 0 signifie pièce non programmée."
+practice = "La valeur choisie pour une nouvelle pièce est 1."
+usual = "L'icône la plus proche du type de pièce."
+wrong = "Le fonctionnement ne change pas. L'icône peut ne pas correspondre à la pièce. Avec 0, la pièce est considérée comme non utilisée."
+
+[map]
+what = "Le numéro du plan auquel appartient la pièce."
+practice = "Le logiciel de programmation du fabricant enregistre le numéro et utilise 1 pour une nouvelle pièce."
+usual = "1."
+wrong = "L'effet d'une autre valeur est inconnu."
+
+[thermostat]
+what = "Le thermostat qui mesure la température de la pièce. Avec 0, la pièce n'a pas de thermostat."
+practice = "De 1 à 32 : un actionneur radio avec fonction thermostat. À partir de 33 : un clavier Simplya, avec le numéro du clavier plus 32. Un thermostat sert une seule pièce."
+usual = "Le thermostat installé dans la pièce."
+wrong = "Avec un mauvais thermostat, le climat suit la température d'une autre pièce. Avec 0, la pièce n'a pas de gestion du climat."
+
+[climate_manager]
+what = "Le clavier Simplya qui gère le climat de la pièce depuis son écran. Avec 0, aucun."
+practice = "Depuis ce clavier, vous allumez et éteignez le climat, réglez la température et définissez les programmes horaires. Un clavier Simplya gère au maximum 5 installations de climat."
+usual = "Le clavier Simplya situé dans la pièce ou le plus proche de la pièce."
+wrong = "Avec un mauvais clavier, le climat se règle depuis un autre clavier. Avec 0, aucun clavier ne le règle."
+
+[heating_output]
+what = "La sortie de la centrale qui allume la chaudière, ou une électrovanne, selon la température de la pièce. Elle s'applique en mode hiver. Avec 0, aucune."
+practice = "La sortie doit être programmée comme télécommande, avec l'option Sortie pour le climat (Simplya) et le type Chauffage."
+usual = "La sortie reliée à la chaudière ou à la vanne de la pièce."
+wrong = "Avec une mauvaise sortie, le thermostat allume une autre charge. Avec 0, le chauffage ne se commande pas depuis la centrale."
+
+[cooling_output]
+what = "La sortie de la centrale qui allume le climatiseur selon la température de la pièce. Elle s'applique en mode été. Avec 0, aucune."
+practice = "La sortie doit être programmée comme télécommande, avec l'option Sortie pour le climat (Simplya) et le type Climatiseur."
+usual = "La sortie reliée au climatiseur de la pièce."
+wrong = "Avec une mauvaise sortie, le thermostat allume une autre charge. Avec 0, le climatiseur ne se commande pas depuis la centrale."
+
+[remote_climate_command]
+what = "La sortie virtuelle qui allume et éteint à distance le thermostat de la pièce, depuis le menu vocal. Avec 0, aucune."
+practice = "La sortie ne se câble pas. Elle doit être programmée comme télécommande de type Commande à distance du climat. Par téléphone, la température ne se règle pas."
+usual = "Une sortie libre dédiée, si vous voulez éteindre le climat par téléphone."
+wrong = "Avec une mauvaise sortie, la commande par téléphone agit sur une autre charge. Avec 0, le thermostat ne se commande pas par téléphone."
+
+[external_climate]
+what = "Indique que le thermostat est du type avec sonde externe. Le logiciel de programmation du fabricant le définit seul, selon le modèle du thermostat."
+practice = "La valeur est 1 quand le thermostat est un actionneur radio des modèles avec sonde externe, et 0 dans les autres cas."
+usual = "Laissez la valeur que le logiciel calcule."
+wrong = "Avec une valeur différente du modèle, la pièce peut afficher le thermostat de façon erronée."
+
+[zones]
+what = "Les zones qui appartiennent à la pièce."
+practice = "Le manuel n'explique pas leur usage. Elles regroupent probablement les capteurs de la pièce dans les interfaces."
+usual = "Les capteurs situés dans la pièce."
+wrong = "L'effet d'un mauvais choix est inconnu."
+
+[areas]
+what = "Les secteurs, de 1 à 32, qui appartiennent à la pièce."
+practice = "Le manuel n'explique pas leur usage. Ils regroupent probablement les secteurs de la pièce dans les interfaces."
+usual = "Les secteurs qui couvrent la pièce."
+wrong = "L'effet d'un mauvais choix est inconnu."
+
+[commands]
+what = "Les sorties filaires, commandes et lumières, qui appartiennent à la pièce."
+practice = "Ce sont les sorties programmées comme télécommande, par exemple volets roulants motorisés, arrosage et lumières. Elles s'affichent dans la pièce sur le clavier, Amicaweb et l'application."
+usual = "Les sorties qui commandent des charges de la pièce."
+wrong = "Avec une sortie en moins, cette commande ne s'affiche pas dans la pièce. Avec une sortie en plus, une commande d'une autre pièce s'affiche."
+
+[rf_commands]
+what = "Les sorties des actionneurs radio qui appartiennent à la pièce. Chaque actionneur a deux sorties."
+practice = "Ce sont les lumières et les commandes sans fil de la pièce. Elles s'affichent dans la pièce sur le clavier, Amicaweb et l'application."
+usual = "Les sorties des actionneurs radio qui commandent des charges de la pièce."
+wrong = "Avec une sortie en moins, cette commande ne s'affiche pas dans la pièce. Avec une sortie en plus, une commande d'une autre pièce s'affiche."

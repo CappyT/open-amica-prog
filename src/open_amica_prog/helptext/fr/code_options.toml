@@ -1,0 +1,5 @@
+[digits]
+what = "Le nombre de chiffres de tous les codes de la centrale : 4 ou 6."
+practice = "Cela s'applique au code installateur, au code maître, au code d'accès à distance, au code de test de l'installation et aux codes utilisateur. Les codes à 4 chiffres sont plus pratiques mais moins sûrs."
+usual = "6 chiffres. Les valeurs d'usine sont 000000, 123456, 111111 et 123123, ou 0000, 1234, 1111 et 1231 avec 4 chiffres."
+wrong = "Avec 4 chiffres, il y a beaucoup moins de combinaisons, donc un code se devine plus vite. Un code de mauvaise longueur n'est pas accepté."

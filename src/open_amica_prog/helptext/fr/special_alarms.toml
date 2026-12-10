@@ -1,0 +1,23 @@
+[voice_call]
+what = "Active l'appel vocal pour cet événement."
+practice = "La centrale appelle les numéros qui ont cet événement associé. Le message ne peut pas être changé et dit ce qui s'est passé, par exemple la zone ou le module. Si ici c'est Non, l'appel ne part pas, même si un numéro a l'événement."
+usual = "Oui, pour les événements dont vous voulez être informé tout de suite. C'est la valeur du logiciel de programmation du fabricant."
+wrong = "Avec Non, personne ne reçoit l'appel de cet événement."
+
+[sms]
+what = "Active le SMS pour cet événement. Le module GSM est nécessaire. Le défaut GSM n'a pas de SMS."
+practice = "La centrale envoie le SMS aux numéros qui ont cet événement associé. Le texte ne peut pas être changé. Si ici c'est Non, le SMS ne part pas, même si un numéro a l'événement."
+usual = "Oui, pour les événements dont vous voulez être informé tout de suite. C'est la valeur du logiciel de programmation du fabricant."
+wrong = "Avec Non, personne ne reçoit le SMS de cet événement."
+
+[local_signal]
+what = "Le signal sonore dans la maison pour cet événement. L'autoprotection utilise les sirènes. Batterie faible, absence de courant secteur, absence de ligne téléphonique et défaut GSM utilisent le bip."
+practice = "Sirènes : elles sonnent en cas d'autoprotection, mais pas pour le défaut d'un capteur. Bip : un bip intermittent sur les claviers. Les autres événements n'ont pas cette option."
+usual = "Oui. C'est la valeur du logiciel de programmation du fabricant."
+wrong = "Avec Non, l'autoprotection de la centrale ne fait pas sonner les sirènes. Avec Non, le défaut ne fait pas sonner les claviers."
+
+[delay]
+what = "Le temps d'attente avant d'envoyer le signalement à distance, si le défaut dure encore. Il est en minutes pour l'absence de courant secteur et le défaut GSM, en secondes pour les autres événements avec temporisation. De 0 à 255."
+practice = "Absence de courant secteur, absence de ligne téléphonique, retour du courant secteur et défaut GSM : avec 0, le signalement à distance est désactivé. Agression et contrainte : avec 0, le signalement est immédiat. Pendant la temporisation d'agression et de contrainte, un code annule le signalement. Autoprotection, batterie faible et défaut général n'ont pas de temporisation."
+usual = "Absence de courant secteur 20 minutes, absence de ligne téléphonique 60 secondes, défaut GSM 20 minutes. Agression et contrainte 0, c'est-à-dire immédiat. Ce sont les valeurs d'usine du manuel."
+wrong = "Trop court : une brève coupure envoie un signalement inutile. Trop long : le signalement arrive tard. Avec 0 sur absence de courant secteur, personne n'est averti."

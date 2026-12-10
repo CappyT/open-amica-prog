@@ -1,0 +1,23 @@
+[name]
+what = "Le texte que la centrale affiche pour ce secteur. 16 caractères au maximum."
+practice = "Il apparaît sur les claviers, dans les SMS et dans l'historique des événements."
+usual = "La partie de la maison, par exemple Jour, Nuit ou Garage."
+wrong = "Le fonctionnement ne change pas. Il devient difficile de savoir quel secteur est armé."
+
+[quick_arming]
+what = "Permet d'armer ce secteur depuis le clavier sans saisir le code."
+practice = "Le manuel renvoie au manuel du clavier pour la façon de l'utiliser."
+usual = "Oui. C'est la valeur d'un nouveau secteur dans le logiciel de programmation du fabricant."
+wrong = "Avec Oui, toute personne devant le clavier peut armer le secteur. Avec Non, le code est nécessaire."
+
+[sms_on_arm]
+what = "Envoie un SMS de confirmation quand ce secteur est armé ou désarmé."
+practice = "Le SMS indique s'il s'agit d'une mise en service ou d'un désarmement, quels secteurs et qui l'a fait. Il faut aussi des numéros autorisés à le recevoir et des utilisateurs, clés ou télécommandes autorisés pour le SMS."
+usual = "Oui. C'est la valeur d'un nouveau secteur dans le logiciel de programmation du fabricant."
+wrong = "Avec Non, aucun SMS ne part pour ce secteur. Le code maître ne fait jamais partir le SMS."
+
+[sms_quick_arming]
+what = "Envoie le SMS aussi quand le secteur est armé avec la mise en service rapide."
+practice = "C'est nécessaire parce que la mise en service rapide n'a pas de code utilisateur qui autorise le SMS."
+usual = "Oui. C'est la valeur d'un nouveau secteur dans le logiciel de programmation du fabricant."
+wrong = "Avec Non, la mise en service rapide de ce secteur n'envoie aucun SMS."

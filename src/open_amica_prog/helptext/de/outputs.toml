@@ -1,0 +1,167 @@
+[description]
+what = "Der Name, den die Zentrale für den Ausgang anzeigt. Höchstens 16 Zeichen."
+practice = "Der Name erscheint dort, wo der Benutzer einen Befehl wählt, zum Beispiel am Bedienteil oder in der App. Der Name zählt für Ausgänge vom Typ Befehl."
+usual = "Das, was der Ausgang steuert, zum Beispiel Gartenlicht."
+wrong = "Die Funktion ändert sich nicht. Der Benutzer erkennt den richtigen Befehl schwer."
+
+[event]
+what = "Der Grund, aus dem der Ausgang aktiv wird."
+practice = "Befehl: Der Ausgang schaltet auf Anforderung ein, vom Bedienteil, von der App, vom Telefon, vom Handsender oder vom Zeitprogramm. Aktiviert sich bei der Scharfschaltung eines Bereichs und Aktiviert sich beim Unscharfschalten eines Bereichs: folgen dem Zustand der Bereiche. Aktiviert sich bei einem Alarm im Bereich, Bleibt aktiv, solange der Bereich scharf ist, Immer aktiver Alarm, Brand, Überfall und Bedrohungscode: folgen einem Alarm. Folgt der Sirene, Während der Ausgangsverzögerung und Während der Eingangsverzögerung: folgen der Sirene und den Verzögerungen. Folgt einer Zone und Aktiviert sich beim Alarm einer Zone: folgen einer Zone. Batterie schwach, Netzausfall, Ausfall der Telefonleitung und Störung des GSM-Moduls: folgen einer Störung."
+usual = "Befehl für Ausgänge, die Lichter, Tore oder Bewässerung schalten. Folgt der Sirene für die Außensirene. Nicht benutzt für freie Klemmen."
+wrong = "Eine Sirene mit dem falschen Ereignis ertönt nicht beim Alarm oder ertönt aus einem anderen Grund. Ein Befehl mit einem anderen Ereignis reagiert nicht auf die Tasten."
+
+[areas]
+what = "Die Bereiche, die das Ereignis steuert."
+practice = "Bei Ereignissen mit Bereichen, zum Beispiel Aktiviert sich bei der Scharfschaltung eines Bereichs, beachtet der Ausgang nur diese Bereiche. Bei Aktiviert sich beim Unscharfschalten eines Bereichs wird er aktiv, wenn alle unscharf sind."
+usual = "Die Bereiche, in denen das Gerät steht. Die Sirene für das ganze Haus verwendet alle Bereiche."
+wrong = "Der Ausgang reagiert nicht auf die Ereignisse der nicht gewählten Bereiche. Zum Beispiel ertönt die Sirene nicht bei einem Alarm dieses Bereichs."
+
+[zone]
+what = "Die Nummer der Zone, die mit dem Ereignis verknüpft ist, von 0 bis 199."
+practice = "Bei Folgt einer Zone und Aktiviert sich beim Alarm einer Zone folgt der Ausgang dieser Zone. Bei Befehl gibt sie die Rückmeldezone an, die den echten Zustand der Last liest. Bei der Option Von einer Zone gesteuert gibt sie die Zone des Schalters an."
+usual = "Bei einem Befehl die Zone, die den Zustand der Last liest. Sie ist 0, wenn es keine Rückmeldung gibt."
+wrong = "Der Ausgang folgt einem anderen Melder. Bei einer falschen Rückmeldung zeigt die Zentrale einen Zustand des Befehls, der nicht zur Last passt."
+
+[follow_output]
+what = "Die Nummer des Ausgangs, den dieser Ausgang kopiert, von 1 bis 76."
+practice = "Beim Ereignis Folgt einem anderen Ausgang übernimmt dieser Ausgang den Zustand des anderen."
+usual = "Fast immer leer. Nur wenige Anlagen verwenden dieses Ereignis."
+wrong = "Der Ausgang kopiert einen anderen Ausgang und wird aus Gründen aktiv, die Sie nicht gewählt haben."
+
+[event_2]
+what = "Das zweite Ereignis, das diesen Ausgang aktivieren kann. Es kommt zum ersten hinzu."
+practice = "Es gilt dieselbe Ereignisliste wie beim ersten, außer Befehl. Die Einstellung Wie die Ereignisse kombiniert werden legt fest, ob ein Ereignis genügt oder alle nötig sind."
+usual = "Nicht verwendet. Fast alle Ausgänge haben nur ein Ereignis."
+wrong = "Ein zusätzliches Ereignis ändert, wann der Ausgang aktiv wird. Der Ausgang kann aus einem Grund einschalten, den Sie nicht wollten."
+
+[areas_2]
+what = "Die Bereiche des zweiten Ereignisses."
+practice = "Es gilt wie bei den Bereichen des ersten Ereignisses. Es zählt nur, wenn das zweite Ereignis ein Bereichsereignis ist."
+usual = "Die Bereiche, in denen das Gerät steht."
+wrong = "Der Ausgang reagiert nicht auf die Ereignisse der nicht gewählten Bereiche für das zweite Ereignis."
+
+[zone_2]
+what = "Die Zone des zweiten Ereignisses, von 0 bis 199."
+practice = "Es gilt wie bei der Zone des ersten Ereignisses. Es zählt nur, wenn das zweite Ereignis Folgt einer Zone oder Aktiviert sich beim Alarm einer Zone ist."
+usual = "Die Zone, der der Ausgang folgen soll."
+wrong = "Der Ausgang folgt einem anderen Melder."
+
+[follow_output_2]
+what = "Der vom zweiten Ereignis kopierte Ausgang, von 1 bis 76."
+practice = "Es gilt wie beim gefolgten Ausgang des ersten Ereignisses. Es zählt nur, wenn das zweite Ereignis Folgt einem anderen Ausgang ist."
+usual = "Fast immer leer."
+wrong = "Der Ausgang kopiert einen anderen Ausgang und wird aus Gründen aktiv, die Sie nicht gewählt haben."
+
+[event_3]
+what = "Das dritte Ereignis, das diesen Ausgang aktivieren kann. Es kommt zum ersten hinzu."
+practice = "Es gilt dieselbe Ereignisliste wie beim ersten, außer Befehl. Die Einstellung Wie die Ereignisse kombiniert werden legt fest, ob ein Ereignis genügt oder alle nötig sind."
+usual = "Nicht verwendet. Fast alle Ausgänge haben nur ein Ereignis."
+wrong = "Ein zusätzliches Ereignis ändert, wann der Ausgang aktiv wird. Der Ausgang kann aus einem Grund einschalten, den Sie nicht wollten."
+
+[areas_3]
+what = "Die Bereiche des dritten Ereignisses."
+practice = "Es gilt wie bei den Bereichen des ersten Ereignisses. Es zählt nur, wenn das dritte Ereignis ein Bereichsereignis ist."
+usual = "Die Bereiche, in denen das Gerät steht."
+wrong = "Der Ausgang reagiert nicht auf die Ereignisse der nicht gewählten Bereiche für das dritte Ereignis."
+
+[zone_3]
+what = "Die Zone des dritten Ereignisses, von 0 bis 199."
+practice = "Es gilt wie bei der Zone des ersten Ereignisses. Es zählt nur, wenn das dritte Ereignis Folgt einer Zone oder Aktiviert sich beim Alarm einer Zone ist."
+usual = "Die Zone, der der Ausgang folgen soll."
+wrong = "Der Ausgang folgt einem anderen Melder."
+
+[follow_output_3]
+what = "Der vom dritten Ereignis kopierte Ausgang, von 1 bis 76."
+practice = "Es gilt wie beim gefolgten Ausgang des ersten Ereignisses. Es zählt nur, wenn das dritte Ereignis Folgt einem anderen Ausgang ist."
+usual = "Fast immer leer."
+wrong = "Der Ausgang kopiert einen anderen Ausgang und wird aus Gründen aktiv, die Sie nicht gewählt haben."
+
+[event_4]
+what = "Das vierte Ereignis, das diesen Ausgang aktivieren kann. Es kommt zum ersten hinzu."
+practice = "Es gilt dieselbe Ereignisliste wie beim ersten, außer Befehl. Die Einstellung Wie die Ereignisse kombiniert werden legt fest, ob ein Ereignis genügt oder alle nötig sind."
+usual = "Nicht verwendet. Fast alle Ausgänge haben nur ein Ereignis."
+wrong = "Ein zusätzliches Ereignis ändert, wann der Ausgang aktiv wird. Der Ausgang kann aus einem Grund einschalten, den Sie nicht wollten."
+
+[areas_4]
+what = "Die Bereiche des vierten Ereignisses."
+practice = "Es gilt wie bei den Bereichen des ersten Ereignisses. Es zählt nur, wenn das vierte Ereignis ein Bereichsereignis ist."
+usual = "Die Bereiche, in denen das Gerät steht."
+wrong = "Der Ausgang reagiert nicht auf die Ereignisse der nicht gewählten Bereiche für das vierte Ereignis."
+
+[zone_4]
+what = "Die Zone des vierten Ereignisses, von 0 bis 199."
+practice = "Es gilt wie bei der Zone des ersten Ereignisses. Es zählt nur, wenn das vierte Ereignis Folgt einer Zone oder Aktiviert sich beim Alarm einer Zone ist."
+usual = "Die Zone, der der Ausgang folgen soll."
+wrong = "Der Ausgang folgt einem anderen Melder."
+
+[follow_output_4]
+what = "Der vom vierten Ereignis kopierte Ausgang, von 1 bis 76."
+practice = "Es gilt wie beim gefolgten Ausgang des ersten Ereignisses. Es zählt nur, wenn das vierte Ereignis Folgt einem anderen Ausgang ist."
+usual = "Fast immer leer."
+wrong = "Der Ausgang kopiert einen anderen Ausgang und wird aus Gründen aktiv, die Sie nicht gewählt haben."
+
+[event_mode]
+what = "Die Art, wie die Zentrale die Ereignisse desselben Ausgangs kombiniert."
+practice = "Bei Ein Ereignis genügt aktiviert jedes einzelne Ereignis den Ausgang. Bei Alle Ereignisse sind nötig müssen alle Ereignisse zusammen eintreten. Es zählt nur, wenn der Ausgang mehr als ein Ereignis hat."
+usual = "Ein Ereignis genügt."
+wrong = "Bei Alle Ereignisse sind nötig hält ein Ereignis, das nicht zusammen mit den anderen eintritt, den Ausgang aus. Bei Ein Ereignis genügt schaltet der Ausgang bei jedem Ereignis ein."
+
+[rest_state]
+what = "Der Zustand des Ausgangs, wenn ihn kein Ereignis aktiviert."
+practice = "Im Ruhezustand aus: Der Kontakt ist zum negativen Common offen, oder das Relais ist abgefallen. Im Ruhezustand ein: Der Kontakt ist geschlossen, oder das Relais ist angezogen."
+usual = "Im Ruhezustand aus. Im Ruhezustand ein nur, wenn das angeschlossene Gerät im Ruhezustand versorgt bleiben muss."
+wrong = "Das angeschlossene Gerät arbeitet umgekehrt. Zum Beispiel ertönt die Sirene, wenn alles ruhig ist, und schweigt beim Alarm."
+
+[output_mode]
+what = "Die Art, wie der Ausgang ein- und ausschaltet."
+practice = "Bistabil: Der Ausgang bleibt bis zum Ende des Ereignisses oder bis zur Ausschaltanforderung aktiv. Impuls: Der Ausgang bleibt für die eingestellte Dauer aktiv und kehrt dann in den Ruhezustand zurück."
+usual = "Bistabil für eine Last, die eingeschaltet bleiben soll, wie ein Licht. Impuls für einen kurzen Impuls, wie das Öffnen eines Tores."
+wrong = "Ein bistabiles Tor bleibt angesteuert und schließt nicht wieder. Ein Impuls-Licht schaltet nach der Dauer von selbst aus."
+
+[duration]
+what = "Die Sekunden, die ein Impuls-Ausgang aktiv bleibt, von 1 bis 255."
+practice = "Nach dieser Zeit kehrt der Ausgang in den Ruhezustand zurück. Es zählt nur mit der Ausgangsart Impuls oder mit der Option Schaltet sich bei Auslösung einer Zone für eine Zeit ein."
+usual = "Die Zeit, die das Gerät braucht. Der Anfangswert der Zentrale ist 3 Sekunden."
+wrong = "Zu kurz: Das Gerät schafft es nicht zu reagieren. Zu lang: Der Ausgang bleibt länger aktiv als nötig."
+
+[command_type]
+what = "Die Art des Befehls. Sie dient dazu, Befehle zu gruppieren und das Symbol zu wählen."
+practice = "Die Arten sind Sonstiges, Licht, Tor, Heizung, Klimaanlage, Bewässerung, Rollladen, Rolltor, Klima, Tür, Türklingel und Fernsteuerung des Klimas. Fernsteuerung des Klimas ist für einen virtuellen Ausgang, der ein Thermostat einschaltet. Es gilt nur für Ausgänge vom Typ Befehl."
+usual = "Die Art, die die Last beschreibt, zum Beispiel Licht für einen Lichtpunkt."
+wrong = "Der Befehl funktioniert trotzdem. Er erscheint in der falschen Gruppe und mit dem falschen Symbol."
+
+[load_type]
+what = "Die Art des Geräts, das an einem Ausgang der Laststeuerung angeschlossen ist."
+practice = "Die Arten sind Sonstiges, Licht, Tor, Heizung, Klimaanlage, Bewässerung, Rollladen, Rolltor, Steckdosenkreis, Kühlschrank, Backofen, Waschmaschine und Geschirrspüler. Sie beschreibt die Last, die das Modul steuert."
+usual = "Die Art des echten Geräts, zum Beispiel Backofen oder Waschmaschine."
+wrong = "Die Last wird in den Programmen und Apps falsch beschrieben."
+
+[clip_function]
+what = "Erlaubt, den Befehl mit einem kostenlosen Telefonanruf zu aktivieren."
+practice = "Die Zentrale erkennt die Nummer des Anrufers und aktiviert den Ausgang. Sie brauchen die Telefonnummern, die für die CLIP-Funktion dieses Befehls freigegeben sind. Es gilt nur für Ausgänge vom Typ Befehl."
+usual = "Aus. Sie schalten es für einen Befehl ein, den Sie per Anruf geben wollen, wie das Öffnen eines Tores."
+wrong = "Versehentlich aus: Der Anruf bewirkt nichts. Ein ohne programmierte Nummern: Kein Telefon kann den Befehl nutzen."
+
+[climate_output]
+what = "Macht den Befehl nur für das Klimasystem des Simplya-Bedienteils nutzbar."
+practice = "Das Klimasystem verwendet den Ausgang, um die Heizung oder die Klimaanlage nach der eingestellten Temperatur einzuschalten. Mit dieser Option gilt als Befehlsart nur Heizung oder Klimaanlage."
+usual = "Aus. Sie schalten es nur für Ausgänge ein, die Heizkessel oder Klimaanlage über das Simplya-Klima steuern."
+wrong = "Versehentlich ein: Der Benutzer kann den Befehl nicht mehr von Hand nutzen. Aus bei einem Thermostat: Das Klima steuert ihn nicht."
+
+[zone_command]
+what = "Erlaubt, den Ausgang auch mit einem Schalter oder Taster zu steuern, der an eine Zone angeschlossen ist."
+practice = "Die Zone muss vom Typ Führt einen Befehl aus sein. Bei einem bistabilen Ausgang wechselt der Ausgang bei jedem Wechsel der Zone den Zustand: Sie brauchen einen Schalter. Bei einem Impuls-Ausgang wechselt er bei jeder Aktivierung der Zone: Sie brauchen einen Taster."
+usual = "Aus. Sie schalten es für ein Licht ein, das auch einen Wandschalter haben soll."
+wrong = "Bei der falschen Zonenart steuert der Schalter den Ausgang nicht. Bei der falschen Ausgangsart verhält sich der Schalter anders als vorgesehen."
+
+[timed_by_zone]
+what = "Schaltet den Ausgang für die Dauer ein, wenn eine Zone auslöst."
+practice = "Der Ausgang bleibt für die eingestellte Dauer aktiv. Das Feld Bereiche gibt an, woher die Aktivierung kommt."
+usual = "Aus."
+wrong = "Der Ausgang schaltet aus einem Grund ein, den Sie nicht wollten, oder schaltet nicht ein, wenn die Zone auslöst."
+
+[load_control]
+what = "Stellt den Ausgang unter die Laststeuerung."
+practice = "Die Zentrale liest die Leistungsaufnahme von den Laststeuerungsmodulen. Überschreitet sie die Schwelle, trennt sie nach einer Verzögerung die Lasten mit der geringsten Priorität. Danach versucht sie, sie nach einer Wiederherstellungszeit wieder zu aktivieren."
+usual = "Aus. Sie schalten es für Lasten ein, die sich trennen lassen, wie Backofen oder Waschmaschine."
+wrong = "Ein bei einem Ausgang, der keine Last ist: Die Zentrale trennt ihn bei Überlast. Aus bei einer zu steuernden Last: Der Zähler kann auslösen."

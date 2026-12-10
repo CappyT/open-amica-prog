@@ -1,0 +1,5 @@
+[code]
+what = "El código del instalador. Abre la programación técnica, desde el teclado y desde el PC."
+practice = "Un código de usuario con nivel Acceso de instalador puede sustituir al código maestro justo después de este código, para entrar en la programación."
+usual = "El que elige el instalador. El valor de fábrica es 000000, o 0000 con códigos de 4 cifras."
+wrong = "Un código olvidado bloquea la programación técnica. Si queda el de fábrica, quien lo sepa puede reprogramar la central."

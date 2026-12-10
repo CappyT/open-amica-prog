@@ -1,0 +1,215 @@
+[serial_code]
+what = "Le code à huit chiffres de la télécommande."
+practice = "Le code est un secret : qui le connaît peut commander la centrale. Le clavier peut le faire apprendre par l'appui sur une touche."
+usual = "Vide pour une position libre."
+wrong = "Un code erroné : la télécommande n'est pas reconnue. Un code en double : deux positions répondent à la même télécommande."
+
+[description]
+what = "Le nom de la télécommande, jusqu'à 16 caractères."
+practice = "Le nom s'affiche dans l'historique des événements et dans les SMS. Il sert à savoir qui a agi."
+usual = "Le nom de la personne qui utilise la télécommande."
+wrong = "Un même nom pour plusieurs télécommandes : dans l'historique, on ne sait pas qui a agi."
+
+[sms_on_arm_disarm]
+what = "Indique si la centrale envoie un SMS à chaque mise en service et désarmement fait avec cette télécommande."
+practice = "Il faut le module GSM et les numéros de téléphone programmés. Le SMS nomme la télécommande qui a agi."
+usual = "Activé seulement pour qui demande un contrôle."
+wrong = "Activé pour tous : beaucoup de SMS inutiles. Activé sans module GSM : aucun message ne part."
+
+[temporary]
+what = "Rend la télécommande temporaire : la centrale l'ignore, sauf dans les plages horaires d'un programme horaire."
+practice = "Un programme horaire avec l'action Autorise les télécommandes l'active et la désactive. Hors plage, la télécommande ne sert pas."
+usual = "Désactivé pour les télécommandes toujours valides."
+wrong = "Activé sans programme horaire : la télécommande ne fonctionne jamais."
+
+[button_1_function]
+what = "Ce que fait la touche rouge."
+practice = "Les fonctions sont : La touche ne fait rien, Arme les secteurs, Désarme les secteurs et Arme ou désarme à chaque appui. Il y a aussi Affiche l'état des secteurs, Active ou désactive une sortie et Active ou désactive la sortie d'un actionneur. Les dernières sont Lance un scénario et Donne l'alarme d'agression."
+usual = "Une seule tâche claire par touche."
+wrong = "Une fonction différente de l'usage prévu : la touche fait une autre action."
+
+[button_1_siren_signal]
+what = "Indique si les sirènes signalent l'opération de la touche rouge."
+practice = "Cela s'applique aux fonctions Arme les secteurs, Désarme les secteurs et Arme ou désarme à chaque appui. Les sirènes des secteurs choisis font leur signalement de mise en service."
+usual = "Selon le projet."
+wrong = "Activé avec des sirènes qui ne doivent pas sonner la nuit : elles sonnent à chaque opération."
+
+[button_1_robbery_siren]
+what = "Indique si l'agression de la touche rouge fait sonner la sirène."
+practice = "Activé : la sirène sonne pendant la durée de la sirène lors de l'alarme d'agression. Désactivé : le signalement reste silencieux."
+usual = "Désactivé, pour une agression silencieuse."
+wrong = "Activé : la sirène avertit aussi l'agresseur."
+
+[button_1_forced_arm]
+what = "Indique si la touche rouge arme aussi avec des zones ouvertes."
+practice = "Cela s'applique aux fonctions Arme les secteurs et Arme ou désarme à chaque appui. La LED clignote en rouge s'il y a des zones ouvertes."
+usual = "Désactivé."
+wrong = "Activé sans raison : l'installation s'arme avec une fenêtre ouverte."
+
+[button_1_areas]
+what = "Les secteurs sur lesquels agit la touche rouge."
+practice = "La touche arme, désarme, interroge ou donne l'agression sur ces secteurs."
+usual = "Les secteurs où le module est installé."
+wrong = "Un secteur manquant : le module ne réagit pas aux événements de ce secteur. Un secteur en trop : il réagit à des événements qui ne le concernent pas."
+
+[button_1_command]
+what = "Le numéro de la sortie, de 1 à 76, que commande la touche rouge."
+practice = "Chaque appui allume ou éteint la sortie. La LED de la télécommande montre l'état : rouge activé, vert désactivé."
+usual = "La sortie d'une télécommande, comme le portail."
+wrong = "Un mauvais numéro : la touche commande une autre charge."
+
+[button_1_actuator_output]
+what = "Le numéro de la sortie d'actionneur, de 1 à 64, que commande la touche rouge."
+practice = "La sortie est celle d'un actionneur radio ou sur bus. Chaque appui l'allume ou l'éteint."
+usual = "La sortie d'une lumière ou d'un volet roulant."
+wrong = "Un mauvais numéro : la touche commande un autre actionneur."
+
+[button_1_scenario]
+what = "Le numéro du scénario, de 1 à 10, que lance la touche rouge."
+practice = "Le scénario est une séquence d'actions programmée dans la centrale. La LED devient rouge quand il démarre."
+usual = "Le scénario dont le client a besoin."
+wrong = "Un scénario vide : la touche ne fait rien. Un mauvais scénario : la touche fait autre chose."
+
+[button_2_function]
+what = "Ce que fait la touche verte."
+practice = "Les fonctions sont : La touche ne fait rien, Arme les secteurs, Désarme les secteurs et Arme ou désarme à chaque appui. Il y a aussi Affiche l'état des secteurs, Active ou désactive une sortie et Active ou désactive la sortie d'un actionneur. Les dernières sont Lance un scénario et Donne l'alarme d'agression."
+usual = "Une seule tâche claire par touche."
+wrong = "Une fonction différente de l'usage prévu : la touche fait une autre action."
+
+[button_2_siren_signal]
+what = "Indique si les sirènes signalent l'opération de la touche verte."
+practice = "Cela s'applique aux fonctions Arme les secteurs, Désarme les secteurs et Arme ou désarme à chaque appui. Les sirènes des secteurs choisis font leur signalement de mise en service."
+usual = "Selon le projet."
+wrong = "Activé avec des sirènes qui ne doivent pas sonner la nuit : elles sonnent à chaque opération."
+
+[button_2_robbery_siren]
+what = "Indique si l'agression de la touche verte fait sonner la sirène."
+practice = "Activé : la sirène sonne pendant la durée de la sirène lors de l'alarme d'agression. Désactivé : le signalement reste silencieux."
+usual = "Désactivé, pour une agression silencieuse."
+wrong = "Activé : la sirène avertit aussi l'agresseur."
+
+[button_2_forced_arm]
+what = "Indique si la touche verte arme aussi avec des zones ouvertes."
+practice = "Cela s'applique aux fonctions Arme les secteurs et Arme ou désarme à chaque appui. La LED clignote en rouge s'il y a des zones ouvertes."
+usual = "Désactivé."
+wrong = "Activé sans raison : l'installation s'arme avec une fenêtre ouverte."
+
+[button_2_areas]
+what = "Les secteurs sur lesquels agit la touche verte."
+practice = "La touche arme, désarme, interroge ou donne l'agression sur ces secteurs."
+usual = "Les secteurs où le module est installé."
+wrong = "Un secteur manquant : le module ne réagit pas aux événements de ce secteur. Un secteur en trop : il réagit à des événements qui ne le concernent pas."
+
+[button_2_command]
+what = "Le numéro de la sortie, de 1 à 76, que commande la touche verte."
+practice = "Chaque appui allume ou éteint la sortie. La LED de la télécommande montre l'état : rouge activé, vert désactivé."
+usual = "La sortie d'une télécommande, comme le portail."
+wrong = "Un mauvais numéro : la touche commande une autre charge."
+
+[button_2_actuator_output]
+what = "Le numéro de la sortie d'actionneur, de 1 à 64, que commande la touche verte."
+practice = "La sortie est celle d'un actionneur radio ou sur bus. Chaque appui l'allume ou l'éteint."
+usual = "La sortie d'une lumière ou d'un volet roulant."
+wrong = "Un mauvais numéro : la touche commande un autre actionneur."
+
+[button_2_scenario]
+what = "Le numéro du scénario, de 1 à 10, que lance la touche verte."
+practice = "Le scénario est une séquence d'actions programmée dans la centrale. La LED devient rouge quand il démarre."
+usual = "Le scénario dont le client a besoin."
+wrong = "Un scénario vide : la touche ne fait rien. Un mauvais scénario : la touche fait autre chose."
+
+[button_3_function]
+what = "Ce que fait la touche bleue."
+practice = "Les fonctions sont : La touche ne fait rien, Arme les secteurs, Désarme les secteurs et Arme ou désarme à chaque appui. Il y a aussi Affiche l'état des secteurs, Active ou désactive une sortie et Active ou désactive la sortie d'un actionneur. Les dernières sont Lance un scénario et Donne l'alarme d'agression."
+usual = "Une seule tâche claire par touche."
+wrong = "Une fonction différente de l'usage prévu : la touche fait une autre action."
+
+[button_3_siren_signal]
+what = "Indique si les sirènes signalent l'opération de la touche bleue."
+practice = "Cela s'applique aux fonctions Arme les secteurs, Désarme les secteurs et Arme ou désarme à chaque appui. Les sirènes des secteurs choisis font leur signalement de mise en service."
+usual = "Selon le projet."
+wrong = "Activé avec des sirènes qui ne doivent pas sonner la nuit : elles sonnent à chaque opération."
+
+[button_3_robbery_siren]
+what = "Indique si l'agression de la touche bleue fait sonner la sirène."
+practice = "Activé : la sirène sonne pendant la durée de la sirène lors de l'alarme d'agression. Désactivé : le signalement reste silencieux."
+usual = "Désactivé, pour une agression silencieuse."
+wrong = "Activé : la sirène avertit aussi l'agresseur."
+
+[button_3_forced_arm]
+what = "Indique si la touche bleue arme aussi avec des zones ouvertes."
+practice = "Cela s'applique aux fonctions Arme les secteurs et Arme ou désarme à chaque appui. La LED clignote en rouge s'il y a des zones ouvertes."
+usual = "Désactivé."
+wrong = "Activé sans raison : l'installation s'arme avec une fenêtre ouverte."
+
+[button_3_areas]
+what = "Les secteurs sur lesquels agit la touche bleue."
+practice = "La touche arme, désarme, interroge ou donne l'agression sur ces secteurs."
+usual = "Les secteurs où le module est installé."
+wrong = "Un secteur manquant : le module ne réagit pas aux événements de ce secteur. Un secteur en trop : il réagit à des événements qui ne le concernent pas."
+
+[button_3_command]
+what = "Le numéro de la sortie, de 1 à 76, que commande la touche bleue."
+practice = "Chaque appui allume ou éteint la sortie. La LED de la télécommande montre l'état : rouge activé, vert désactivé."
+usual = "La sortie d'une télécommande, comme le portail."
+wrong = "Un mauvais numéro : la touche commande une autre charge."
+
+[button_3_actuator_output]
+what = "Le numéro de la sortie d'actionneur, de 1 à 64, que commande la touche bleue."
+practice = "La sortie est celle d'un actionneur radio ou sur bus. Chaque appui l'allume ou l'éteint."
+usual = "La sortie d'une lumière ou d'un volet roulant."
+wrong = "Un mauvais numéro : la touche commande un autre actionneur."
+
+[button_3_scenario]
+what = "Le numéro du scénario, de 1 à 10, que lance la touche bleue."
+practice = "Le scénario est une séquence d'actions programmée dans la centrale. La LED devient rouge quand il démarre."
+usual = "Le scénario dont le client a besoin."
+wrong = "Un scénario vide : la touche ne fait rien. Un mauvais scénario : la touche fait autre chose."
+
+[button_4_function]
+what = "Ce que fait la touche jaune."
+practice = "Les fonctions sont : La touche ne fait rien, Arme les secteurs, Désarme les secteurs et Arme ou désarme à chaque appui. Il y a aussi Affiche l'état des secteurs, Active ou désactive une sortie et Active ou désactive la sortie d'un actionneur. Les dernières sont Lance un scénario et Donne l'alarme d'agression."
+usual = "Une seule tâche claire par touche."
+wrong = "Une fonction différente de l'usage prévu : la touche fait une autre action."
+
+[button_4_siren_signal]
+what = "Indique si les sirènes signalent l'opération de la touche jaune."
+practice = "Cela s'applique aux fonctions Arme les secteurs, Désarme les secteurs et Arme ou désarme à chaque appui. Les sirènes des secteurs choisis font leur signalement de mise en service."
+usual = "Selon le projet."
+wrong = "Activé avec des sirènes qui ne doivent pas sonner la nuit : elles sonnent à chaque opération."
+
+[button_4_robbery_siren]
+what = "Indique si l'agression de la touche jaune fait sonner la sirène."
+practice = "Activé : la sirène sonne pendant la durée de la sirène lors de l'alarme d'agression. Désactivé : le signalement reste silencieux."
+usual = "Désactivé, pour une agression silencieuse."
+wrong = "Activé : la sirène avertit aussi l'agresseur."
+
+[button_4_forced_arm]
+what = "Indique si la touche jaune arme aussi avec des zones ouvertes."
+practice = "Cela s'applique aux fonctions Arme les secteurs et Arme ou désarme à chaque appui. La LED clignote en rouge s'il y a des zones ouvertes."
+usual = "Désactivé."
+wrong = "Activé sans raison : l'installation s'arme avec une fenêtre ouverte."
+
+[button_4_areas]
+what = "Les secteurs sur lesquels agit la touche jaune."
+practice = "La touche arme, désarme, interroge ou donne l'agression sur ces secteurs."
+usual = "Les secteurs où le module est installé."
+wrong = "Un secteur manquant : le module ne réagit pas aux événements de ce secteur. Un secteur en trop : il réagit à des événements qui ne le concernent pas."
+
+[button_4_command]
+what = "Le numéro de la sortie, de 1 à 76, que commande la touche jaune."
+practice = "Chaque appui allume ou éteint la sortie. La LED de la télécommande montre l'état : rouge activé, vert désactivé."
+usual = "La sortie d'une télécommande, comme le portail."
+wrong = "Un mauvais numéro : la touche commande une autre charge."
+
+[button_4_actuator_output]
+what = "Le numéro de la sortie d'actionneur, de 1 à 64, que commande la touche jaune."
+practice = "La sortie est celle d'un actionneur radio ou sur bus. Chaque appui l'allume ou l'éteint."
+usual = "La sortie d'une lumière ou d'un volet roulant."
+wrong = "Un mauvais numéro : la touche commande un autre actionneur."
+
+[button_4_scenario]
+what = "Le numéro du scénario, de 1 à 10, que lance la touche jaune."
+practice = "Le scénario est une séquence d'actions programmée dans la centrale. La LED devient rouge quand il démarre."
+usual = "Le scénario dont le client a besoin."
+wrong = "Un scénario vide : la touche ne fait rien. Un mauvais scénario : la touche fait autre chose."

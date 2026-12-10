@@ -1,0 +1,23 @@
+[load]
+what = "La sortie reliée à la charge. Zéro laisse la position vide."
+practice = "De 1 à 64 : sorties des actionneurs. De 101 à 176 : sorties 1 à 76 de la centrale, plus 100. De 65 à 100 : non."
+usual = "La charge avec l'indice de priorité le plus haut se coupe en premier : la charge la moins importante va dans la dernière position."
+wrong = "Une charge importante en dernier : elle se coupe en premier. Une sortie erronée : la centrale coupe une autre charge."
+
+[manual_only]
+what = "Indique que la centrale ne coupe jamais cette charge toute seule."
+practice = "Seul l'utilisateur peut la couper, depuis le clavier ou l'application. La centrale la traite comme une charge qui ne se coupe pas seule."
+usual = "Activé pour les charges vitales, comme un réfrigérateur ou un appareil médical."
+wrong = "Activé pour toutes : la centrale n'a aucune charge à couper et le compteur déclenche."
+
+[count_in_total]
+what = "Indique si la puissance de cette charge entre dans le total pour le seuil."
+practice = "La centrale additionne la puissance des modules avec cette option. Un module en amont d'autres compte une seule fois : les autres se désactivent ici."
+usual = "Activé pour un module qui mesure seul. Désactivé pour un module en aval d'un autre déjà compté."
+wrong = "Activé pour deux modules en série : la même puissance compte deux fois et la centrale coupe les charges sans nécessité."
+
+[auto_restore]
+what = "Indique si la centrale rebranche seule la charge après le temps de rétablissement."
+practice = "Activé : après l'attente, la centrale essaie de rebrancher la charge. Désactivé : la charge revient seulement quand la puissance totale le permet."
+usual = "Activé pour les charges qui restent éteintes après la coupure, comme un chauffe-eau."
+wrong = "Activé pour une charge qui se réactive seule : la centrale la rebranche deux fois."

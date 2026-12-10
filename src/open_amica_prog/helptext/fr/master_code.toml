@@ -1,0 +1,5 @@
+[code]
+what = "Le code principal de l'utilisateur. Il donne accès à toutes les fonctions utilisateur."
+practice = "Avec le code maître, on change tous les numéros de téléphone et les codes utilisateur. On arme et on désarme tous les secteurs et on exécute toutes les commandes."
+usual = "Celui choisi par le propriétaire. La valeur d'usine est 123456, ou 1234 avec des codes à 4 chiffres."
+wrong = "S'il reste celui d'usine, toute personne qui le connaît contrôle l'installation. S'il est perdu, l'installateur doit le reprogrammer."

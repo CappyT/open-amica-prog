@@ -1,0 +1,29 @@
+[name]
+what = "Le texte qui identifie le scénario. Au maximum 16 caractères."
+practice = "Il s'affiche sur le clavier Simplya, sur Amicaweb et dans l'application."
+usual = "Ce que fait le scénario, par exemple Départ ou Nuit."
+wrong = "Le scénario fonctionne quand même. Il devient difficile de choisir le bon."
+
+[enabled]
+what = "Indique que le scénario est utilisé."
+practice = "Seuls les scénarios actifs peuvent être affectés aux codes, claviers, clés, télécommandes et programmes horaires."
+usual = "Oui pour les scénarios utilisés. Non pour les scénarios vides."
+wrong = "Avec Non, le scénario ne peut pas être affecté. Avec Oui sur un scénario vide, une entrée inutile reste."
+
+[require_code]
+what = "La centrale demande un code utilisateur valide avant d'exécuter le scénario."
+practice = "Cela s'applique seulement si le scénario part du clavier, d'Amicaweb, de Smartweb ou de l'application. Depuis une clé, une télécommande, un programme horaire ou une zone, il ne demande pas de code."
+usual = "Oui pour les scénarios qui désarment ou ouvrent quelque chose. Non pour les lumières."
+wrong = "Avec Non, toute personne qui a accès au clavier ou à l'application peut lancer le scénario."
+
+[type]
+what = "Le genre du scénario : Arme ou désarme les secteurs ou Commande des sorties et des fonctions."
+practice = "Arme ou désarme les secteurs : parmi les actions, il y a au moins une mise en service ou un désarmement. Commande des sorties et des fonctions : scénario générique. Le type sert seulement à regrouper les scénarios sur le clavier, Amicaweb et l'application."
+usual = "Arme ou désarme les secteurs pour un scénario qui arme ou désarme des secteurs. Commande des sorties et des fonctions pour les lumières et les autres commandes."
+wrong = "Le fonctionnement ne change pas. Le scénario s'affiche dans le mauvais groupe."
+
+[icon]
+what = "Le numéro de l'icône, de 0 à 30, qui représente le scénario."
+practice = "L'icône s'affiche sur le clavier Simplya, sur Amicaweb, sur Smartweb et dans l'application."
+usual = "L'icône la plus proche de ce que fait le scénario."
+wrong = "Le fonctionnement ne change pas. L'icône peut ne pas correspondre au scénario."
